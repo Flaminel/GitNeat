@@ -2710,21 +2710,50 @@ a.sha {
 
 .rm-toolbar {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--toolbar);
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 24px 12px;
+  background: var(--bg-deep);
 }
 
 .rm-toolbar h2 {
-  margin: 0 8px 0 0;
-  font-size: 15px;
+  margin: 0;
+  font-size: 16px;
   font-weight: 600;
 }
 
+.rm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rm-row button {
+  height: 30px;
+  border-radius: 2px;
+}
+
+.rm-primary {
+  background: rgba(77, 136, 255, 0.2);
+  border: 1px solid rgba(77, 136, 255, 0.5);
+}
+
+.rm-plain {
+  background: none;
+  border: none;
+}
+
 .rm-search {
-  width: 240px;
+  flex: 1;
+  height: 36px;
+  background: #121317;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.rm-search:focus {
+  border-color: #4d88ff;
+  outline: none;
 }
 
 .rm-fill {
@@ -2755,7 +2784,10 @@ a.sha {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  background: rgb(39, 42, 49);
   cursor: pointer;
 }
 

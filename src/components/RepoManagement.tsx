@@ -60,6 +60,11 @@ interface Group {
   workspace?: Workspace;
 }
 
+function remoteOwner(url?: string | null): string {
+  const match = url?.match(/[:/]([^:/]+)\/[^/]+?(?:\.git)?\/?$/);
+  return match ? match[1] : "";
+}
+
 export function RepoManagement(props: Props) {
   const { open, favorites, recent, aliases, workspaces, groups } = props;
   const ui = useUi();
@@ -423,7 +428,7 @@ export function RepoManagement(props: Props) {
                   )}
                   <span className="rm-name">{label(p)}</span>
                   <span className="rm-remote" title={s?.remoteUrl ?? undefined}>
-                    {s?.remote ? `${s.remote}${s.remoteUrl ? ` (${s.remoteUrl})` : ""}` : ""}
+                    {s?.remote ? remoteOwner(s.remoteUrl) || s.remote : ""}
                   </span>
                   <span className="rm-branch">{branchCell(s)}</span>
                   {g.id === OPEN && (
@@ -478,30 +483,40 @@ export function RepoManagement(props: Props) {
     );
   };
 
-  const anyCollapsed = allGroups.some((g) => !groups[g.id]?.hidden && !groups[g.id]?.collapsed);
   const shownGroups = allGroups.map(renderGroup).filter(Boolean);
 
   return (
     <div className="repo-management">
       <div className="rm-toolbar">
         <h2>Repository Management</h2>
-        <input className="rm-search" placeholder="Search repositories" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQuery("")} />
-        <label className="check" title="Display WIP summary for all repos. Note: large repos may take longer to load this data.">
-          <input type="checkbox" checked={wip} onChange={(e) => setLayout(WIP_KEY, e.target.checked)} />
-          WIP summary
-        </label>
-        <span className="rm-fill" />
-        {loading && <span className="rm-loading">Loading…</span>}
-        <button onClick={() => setEditing("new")}>New Workspace</button>
-        <button onClick={props.onOpenDialog}>Browse</button>
-        <button onClick={props.onClone}>Clone</button>
-        <button onClick={props.onInit}>Init</button>
-        <button
-          disabled={!!query}
-          onClick={() => props.onGroups((all) => Object.fromEntries(allGroups.map((g) => [g.id, { ...all[g.id], collapsed: anyCollapsed }])))}
-        >
-          {anyCollapsed ? "Collapse" : "Expand"}
-        </button>
+        <div className="rm-row">
+          <button className="rm-primary" onClick={props.onOpenDialog}>Browse</button>
+          <button className="rm-primary" onClick={props.onClone}>Clone</button>
+          <button className="rm-primary" onClick={props.onInit}>Init</button>
+          <button onClick={() => setEditing("new")}>New Workspace</button>
+          <span className="rm-fill" />
+          {loading && <span className="rm-loading">Loading…</span>}
+        </div>
+        <div className="rm-row">
+          <button
+            className="rm-plain"
+            disabled={!!query}
+            onClick={() => props.onGroups((all) => Object.fromEntries(allGroups.map((g) => [g.id, { ...all[g.id], collapsed: true }])))}
+          >
+            Collapse
+          </button>
+          <button
+            className="rm-plain"
+            disabled={!!query}
+            onClick={() => props.onGroups((all) => Object.fromEntries(allGroups.map((g) => [g.id, { ...all[g.id], collapsed: false }])))}
+          >
+            Expand
+          </button>
+          <input className="rm-search" placeholder="Search repositories" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQuery("")} />
+          <label className="check" title="Display WIP summary for all repos. Note: large repos may take longer to load this data.">
+            <input type="checkbox" checked={wip} onChange={(e) => setLayout(WIP_KEY, e.target.checked)} />
+            WIP summary
+          </label>
         <button
           disabled={!hiddenGroups.length}
           title={hiddenGroups.length === 1 ? "1 group is hidden" : `${hiddenGroups.length} groups are hidden`}
@@ -539,6 +554,7 @@ export function RepoManagement(props: Props) {
         >
           {Icon.more}
         </button>
+        </div>
       </div>
       <div className="rm-groups">
         {shownGroups.length ? shownGroups : <div className="rm-empty">{query ? "No results found" : "All repository groups are hidden. Use the hidden groups button to un-hide groups."}</div>}
