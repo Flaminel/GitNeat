@@ -885,3 +885,10 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: The golden tests run on macOS and Linux only. On Windows the path separators in the output differ. The Rust unit tests still run there. A golden file records what Rust does. It does not prove that this is what Source does. The evidence for that stays in `docs/EVIDENCE.md`.
 - Rules: The tests no longer build a fake `git` function for `window.gitneat`. The loaders and actions do not call it (D48).
 - Limits: `test/load-repo.test.ts` runs only with `GITNEAT_SLOW=1`. It starts the `load_repo` example for each fixture, variant, paging run and backend, about 600 starts. It ran more than 23 minutes on a Mac without finishing. The file `test/golden/load-repo.json` does not exist. The golden tests of `actions` also call `load_repo`, so the loader stays in use.
+
+## D112. GitKraken is the reference for the UI
+- Decision: UI work on branch `gitkraken-parity` compares GitNeat with the running GitKraken 11.9.0. Labels, order, checkbox state and colors come from the GitKraken window, not from memory.
+- Rules: Hide and Solo on a remote store the marker `refs/remotes/<name>/` in the hidden or solo list. A list entry that ends with `/` matches every ref under that prefix, so a new branch on the remote is hidden too. In the menu, Hide and Solo are checkboxes. The checked state means hidden or soloed.
+- Rules: The left panel section menu has Maximize this section and a checklist of Local, Remote, Worktrees, Tags and Submodules. The choice is kept in `localStorage` for each viewer. Stashes are always shown.
+- Rules: GitNeat draws its own toolbar icons. GitKraken icons are Font Awesome Pro paths and are not copied.
+- Limits: Cloud Patches, Pull Requests, Issues, Teams and GitHub Actions stay out (D11). Strings and menu templates are read from the GitKraken bundle and the running window. The method is in the session notes, not in the repo.
