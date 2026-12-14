@@ -556,6 +556,8 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         onUndo={undo}
         onRedo={redo}
         onPalette={onPalette}
+        terminalOpen={terminalOpen}
+        onTerminal={() => setTerminalOpen(!terminalOpen)}
       />
       {(data.operation === "cherry-pick" || data.operation === "revert") && (
         <div className="op-banner">
@@ -641,6 +643,12 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
               onRefOpen={(r) => A.openRef(ctx, r)}
             />
           )}
+          {terminalOpen && (
+            <>
+              <Splitter vertical invert value={terminalHeight} set={setTerminalHeight} min={80} max={Math.max(120, window.innerHeight - 200)} />
+              <TerminalPanel cwd={path} settings={settings} height={terminalHeight} onClose={() => setTerminalOpen(false)} />
+            </>
+          )}
         </main>
         {selected && !rightCollapsed && (
           <>
@@ -651,12 +659,6 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
           </>
         )}
       </div>
-      {terminalOpen && (
-        <>
-          <Splitter vertical invert value={terminalHeight} set={setTerminalHeight} min={80} max={Math.max(120, window.innerHeight - 200)} />
-          <TerminalPanel cwd={path} settings={settings} height={terminalHeight} onClose={() => setTerminalOpen(false)} />
-        </>
-      )}
       {rebase && (
         <RebaseModal
           base={rebase.base}

@@ -76,7 +76,7 @@ export function getSession(cwd: string, look: TerminalLook): TerminalSession {
   const term = new Terminal({
     cursorBlink: true,
     scrollback: 5000,
-    theme: { background: color("--bg-deep", "#16181c"), foreground: color("--text", "#d8d8d8"), cursor: color("--accent", "#4d88ff"), selectionBackground: "rgba(77, 136, 255, 0.35)" },
+    theme: { background: "#000000", foreground: color("--text", "#d8d8d8"), cursor: color("--accent", "#4d88ff"), selectionBackground: "rgba(77, 136, 255, 0.35)" },
   });
   apply(term, look);
   const fit = new FitAddon();

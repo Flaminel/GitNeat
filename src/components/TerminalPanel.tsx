@@ -3,6 +3,7 @@ import { gitneat } from "../api";
 import type { Settings } from "../RepoView";
 import { ensureStarted, getSession } from "../terminalSessions";
 import { showMenu } from "../ui";
+import { Icon } from "./icons";
 
 interface Props {
   cwd: string;
@@ -61,8 +62,25 @@ export function TerminalPanel({ cwd, settings, height, onClose }: Props) {
       { label: "Close Terminal", run: onClose },
     ]);
 
-  return <div ref={box} className="terminal-panel" style={{ height }} onContextMenu={(e) => {
-    e.preventDefault();
-    menu();
-  }} />;
+  return (
+    <div className="terminal-panel" style={{ height }}>
+      <div className="terminal-header">
+        <span className="terminal-title">
+          {Icon.terminal}
+          Terminal
+        </span>
+        <button className="terminal-close" title="Close Terminal" onClick={onClose}>
+          ×
+        </button>
+      </div>
+      <div
+        ref={box}
+        className="terminal-body"
+        onContextMenu={(e) => {
+          e.preventDefault();
+          menu();
+        }}
+      />
+    </div>
+  );
 }

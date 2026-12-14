@@ -17,11 +17,13 @@ interface Props {
   onUndo(): void;
   onRedo(): void;
   onPalette(): void;
+  terminalOpen: boolean;
+  onTerminal(): void;
 }
 
-function ToolButton(props: { label: string; icon: React.ReactNode; onClick(): void; disabled?: boolean; badge?: number; onMenu?(): void; title?: string }) {
+function ToolButton(props: { label: string; icon: React.ReactNode; onClick(): void; disabled?: boolean; badge?: number; onMenu?(): void; title?: string; active?: boolean }) {
   return (
-    <div className="tool" title={props.title ?? props.label}>
+    <div className={`tool${props.active ? " active" : ""}`} title={props.title ?? props.label}>
       <button className="tool-btn" disabled={props.disabled} onClick={props.onClick}>
         <span className="tool-label">{props.label}</span>
         <span className="tool-icon">
@@ -44,7 +46,7 @@ const PULL_OPTIONS = A.PULL_OPTIONS;
 
 const detachedText = (label: string) => `${label} is not available when in a detached HEAD state`;
 
-export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, redoLabel, onUndo, onRedo, onPalette }: Props) {
+export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal }: Props) {
   const data = ctx.data;
   const current = data.refs.find((r) => r.current);
   const locals = data.refs.filter((r) => r.kind === "local");
@@ -118,7 +120,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
         <ToolButton label="Stash" icon={Icon.stashTool} onClick={() => A.stashSave(ctx)} disabled={data.status.length === 0} />
         <ToolButton label="Pop" icon={Icon.popTool} onClick={() => A.stashPop(ctx)} disabled={data.stashes.length === 0} />
         <span className="tool-divider" />
-        <ToolButton label="Terminal" icon={Icon.terminal} onClick={() => gitneat().openTerminal(data.cwd)} />
+        <ToolButton label="Terminal" icon={Icon.terminal} active={terminalOpen} onClick={onTerminal} />
       </div>
       <div className="busy">
         {ctx.ui.busy && <span className="spinner">{ctx.ui.busy}…</span>}
