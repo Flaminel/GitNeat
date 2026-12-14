@@ -2606,7 +2606,7 @@ a.sha {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 80px;
+  padding-top: 92px;
   z-index: 20;
 }
 
@@ -2615,9 +2615,13 @@ a.sha {
   max-width: calc(100vw - 32px);
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 3px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   overflow: hidden;
+}
+
+.palette:focus-within .palette-control {
+  box-shadow: inset 0 0 0 2px #4d88ff;
 }
 
 .palette-control {
@@ -2625,7 +2629,7 @@ a.sha {
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  background: var(--bg-deep);
+  background: var(--toolbar);
 }
 
 .palette-control input {
@@ -2664,6 +2668,7 @@ a.sha {
   overflow: hidden;
   white-space: nowrap;
   cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .palette-item.selected {
