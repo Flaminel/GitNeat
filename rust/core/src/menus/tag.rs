@@ -46,11 +46,22 @@ pub(super) fn tag_menu(env: &Env, tag: &RefIn, info: &RangeInfo, panel: bool) ->
     groups(vec![
         push,
         merge,
-        vec![item("checkoutCommit", "Checkout this commit")],
         vec![item(
-            "createWorktreeCommit",
-            "Create worktree from this commit",
+            "checkoutCommit",
+            if panel {
+                format!("Checkout the commit at {}", tag.name)
+            } else {
+                "Checkout this commit".to_string()
+            },
         )],
+        if panel {
+            Vec::new()
+        } else {
+            vec![item(
+                "createWorktreeCommit",
+                "Create worktree from this commit",
+            )]
+        },
         flat(vec![
             Some(item("createBranch", "Create branch here")),
             (!is_head).then(|| item("cherryPick", "Cherry pick commit")),

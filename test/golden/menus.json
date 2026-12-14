@@ -7068,15 +7068,8 @@
  ],
  "detached / ref tag:v1 panel=true / darwin": [
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at v1",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -38748,15 +38741,8 @@
    "type": "separator"
   },
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at annotated",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -38996,15 +38982,8 @@
  ],
  "tags / ref tag:head-tag panel=true / darwin": [
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at head-tag",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -39266,15 +39245,8 @@
    "type": "separator"
   },
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at light",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -39554,15 +39526,8 @@
    "type": "separator"
   },
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at twin",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -42638,15 +42603,8 @@
    "type": "separator"
   },
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at v0",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -42934,15 +42892,8 @@
    "type": "separator"
   },
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at v1",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -52031,15 +51982,8 @@
    "type": "separator"
   },
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at v1",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
@@ -52431,15 +52375,8 @@
    "type": "separator"
   },
   {
-   "label": "Checkout this commit",
+   "label": "Checkout the commit at v2",
    "id": "checkoutCommit"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Create worktree from this commit",
-   "id": "createWorktreeCommit"
   },
   {
    "type": "separator"
