@@ -47,7 +47,7 @@ export const Icon = {
   ),
   worktree: svg(<path d="M8 1.5l3 4h-1.8l2.8 3.5h-2.2l2.7 3.5H3.5L6.2 9H4l2.8-3.5H5z M8 12.5v2" />, 13),
   stash: svg(<path d="M2 4h12v3H2z M3 7v6h10V7 M6.5 9.5h3" />),
-  submodule: svg(<path d="M2 2h8v8H2z M6 6h8v8H6z" />),
+  submodule: svg(<path d="M8 2l6 3-6 3-6-3z M2 8l6 3 6-3 M2 11l6 3 6-3" />),
   search: svg(<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />),
   undo: svg(<path d="M5 3.5L2.5 6 5 8.5 M2.5 6h7a4 4 0 0 1 0 8H6" />, 20),
   redo: svg(<path d="M11 3.5L13.5 6 11 8.5 M13.5 6h-7a4 4 0 0 0 0 8H10" />, 20),

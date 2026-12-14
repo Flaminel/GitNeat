@@ -556,9 +556,10 @@ export function Sidebar({
               onDoubleClick={() => !sm.uninitialized && !sm.deleted && ctx.openTab(`${data.cwd}/${sm.path}`)}
               onContextMenu={() => M.submoduleMenu(ctx, sm)}
             >
+              {sm.new && !sm.deleted && <span className="item-badge">+</span>}
               <span className="item-icon">{Icon.submodule}</span>
               <span className="item-name">{sm.name}</span>
-              {(sm.new || sm.deleted || sm.uninitialized || sm.outOfSync || sm.dirty) && <span className="item-sub">{sm.deleted ? "deleted" : sm.new ? "new" : sm.uninitialized ? "not initialized" : sm.outOfSync ? "out of sync" : "modified"}</span>}
+              {(sm.deleted || sm.uninitialized || sm.outOfSync || sm.dirty) && !sm.new && <span className="item-sub">{sm.deleted ? "deleted" : sm.uninitialized ? "not initialized" : sm.outOfSync ? "out of sync" : "modified"}</span>}
             </div>
           ))}
         </Section>
