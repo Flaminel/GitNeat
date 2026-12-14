@@ -99,6 +99,7 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
         "rewordPlan" => reword_plan(cwd, args).await,
         "rewriteMany" => rewrite_many(cwd, args).await,
         "formatPatch" => format_patch(cwd, args).await,
+        "formatPatches" => format_patches(cwd, args).await,
         _ => return None,
     })
 }
@@ -292,5 +293,22 @@ async fn rewrite_many(cwd: &str, args: &Value) -> Res<Value> {
 async fn format_patch(cwd: &str, args: &Value) -> Res<Value> {
     let a: Sha = parse(args)?;
     let patch = git(cwd, &["format-patch", "-1", "--stdout", &a.sha]).await?;
+    Ok(Value::String(patch))
+}
+
+#[derive(Deserialize)]
+struct ManyShas {
+    shas: Vec<String>,
+}
+
+async fn format_patches(cwd: &str, args: &Value) -> Res<Value> {
+    let a: ManyShas = parse(args)?;
+    let mut list = vec!["rev-list", "--no-walk", "--topo-order", "--reverse"];
+    list.extend(a.shas.iter().map(String::as_str));
+    let ordered = git(cwd, &list).await?;
+    let mut patch = String::new();
+    for sha in ordered.lines() {
+        patch.push_str(&git(cwd, &["format-patch", "-1", "--stdout", sha]).await?);
+    }
     Ok(Value::String(patch))
 }

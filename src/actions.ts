@@ -710,6 +710,13 @@ export async function savePatch(ctx: Ctx, sha: string): Promise<void> {
   });
 }
 
+export async function savePatches(ctx: Ctx, shas: string[]): Promise<void> {
+  await ctx.ui.task("Create patch", async () => {
+    const patch = await act<string>(ctx.cwd, "formatPatches", { shas });
+    await gitneat().saveFile(`${shas.length}-commits.patch`, patch);
+  });
+}
+
 export function runTodo(ctx: Ctx, base: string | null, entries: TodoEntry[]): Promise<boolean> {
   return go(ctx, "Rebase", "runTodo", { base, entries });
 }

@@ -659,7 +659,10 @@ async fn multi_menu(cwd: &str, env: &Env, shas: &[String], wip: bool) -> Res<Vec
     Ok(groups(vec![
         vec![item("cherryPickMany", format!("Cherry pick {n} commits"))],
         rewrite,
-        vec![item("copyShas", "Copy commit shas")],
+        vec![
+            item("copyShas", "Copy commit shas"),
+            item("savePatches", "Create patch from commits"),
+        ],
     ]))
 }
 

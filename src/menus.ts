@@ -346,5 +346,6 @@ export function multiMenu(ctx: Ctx, commits: Commit[], wip = false): Promise<voi
     squash: () => A.rewriteMany(ctx, shas, "squash"),
     drop: () => A.rewriteMany(ctx, shas, "drop"),
     copyShas: () => gitneat().copy(shas.join("\n")),
+    savePatches: () => A.savePatches(ctx, shas),
   });
 }
