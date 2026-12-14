@@ -816,6 +816,10 @@
  ],
  "behind / drop local:main onto local:topic / darwin": [
   {
+   "label": "Fast-forward topic to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge topic into main",
    "id": "mergeTarget"
   },
@@ -828,8 +832,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "behind / drop local:main onto local:topic / darwin: id fastForward": [
@@ -851,6 +871,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "behind / drop local:main onto local:topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "behind / drop local:main onto local:topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "behind / drop local:main onto local:topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "behind / drop local:main onto remote:origin/main / darwin": [
   {
    "label": "Merge origin/main into main",
@@ -867,6 +900,26 @@
   {
    "label": "Push main to origin/main",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "behind / drop local:main onto remote:origin/main / darwin: id mergeTarget": [
@@ -888,6 +941,19 @@
   "action rebaseOnto {\"name\":\"origin/main\"}",
   "refresh"
  ],
+ "behind / drop local:main onto remote:origin/main / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+ ],
+ "behind / drop local:main onto remote:origin/main / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
+ ],
+ "behind / drop local:main onto remote:origin/main / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
+ ],
  "behind / drop local:main onto remote:origin/topic / darwin": [
   {
    "label": "Merge origin/topic into main",
@@ -904,6 +970,26 @@
   {
    "label": "Push main to origin/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "behind / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
@@ -923,6 +1009,19 @@
  "behind / drop local:main onto remote:origin/topic / darwin: id rebaseOntoTarget": [
   "task Rebase onto origin/topic",
   "action rebaseOnto {\"name\":\"origin/topic\"}",
+  "refresh"
+ ],
+ "behind / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "behind / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "behind / drop local:main onto remote:origin/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
   "refresh"
  ],
  "behind / drop local:topic onto local:main / darwin": [
@@ -3957,6 +4056,10 @@
  ],
  "branches / drop local:main onto local:feature/deep / darwin": [
   {
+   "label": "Fast-forward feature/deep to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge feature/deep into main",
    "id": "mergeTarget"
   },
@@ -3969,8 +4072,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward feature/deep to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "branches / drop local:main onto local:feature/deep / darwin: id fastForward": [
@@ -3992,8 +4111,25 @@
   "action rebaseOnto {\"name\":\"feature/deep\"}",
   "refresh"
  ],
+ "branches / drop local:main onto local:feature/deep / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
+ ],
+ "branches / drop local:main onto local:feature/deep / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
+  "refresh"
+ ],
+ "branches / drop local:main onto local:feature/deep / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
+  "refresh"
+ ],
  "branches / drop local:main onto local:merged / darwin": null,
  "branches / drop local:main onto local:unmerged / darwin": [
+  {
+   "label": "Fast-forward unmerged to main",
+   "id": "fastForward"
+  },
   {
    "label": "Merge unmerged into main",
    "id": "mergeTarget"
@@ -4007,8 +4143,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward unmerged to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "branches / drop local:main onto local:unmerged / darwin: id fastForward": [
@@ -4028,6 +4180,19 @@
  "branches / drop local:main onto local:unmerged / darwin: id rebaseOntoTarget": [
   "task Rebase onto unmerged",
   "action rebaseOnto {\"name\":\"unmerged\"}",
+  "refresh"
+ ],
+ "branches / drop local:main onto local:unmerged / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
+ ],
+ "branches / drop local:main onto local:unmerged / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
+  "refresh"
+ ],
+ "branches / drop local:main onto local:unmerged / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
   "refresh"
  ],
  "branches / drop local:merged onto local:feature/deep / darwin": [
@@ -11426,6 +11591,10 @@
  ],
  "diverged / drop local:main onto local:topic / darwin": [
   {
+   "label": "Fast-forward topic to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge topic into main",
    "id": "mergeTarget"
   },
@@ -11438,8 +11607,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "diverged / drop local:main onto local:topic / darwin: id fastForward": [
@@ -11461,6 +11646,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "diverged / drop local:main onto local:topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "diverged / drop local:main onto local:topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "diverged / drop local:main onto local:topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "diverged / drop local:main onto remote:origin/main / darwin": [
   {
    "label": "Merge origin/main into main",
@@ -11477,6 +11675,26 @@
   {
    "label": "Push main to origin/main",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "diverged / drop local:main onto remote:origin/main / darwin: id mergeTarget": [
@@ -11498,6 +11716,19 @@
   "action rebaseOnto {\"name\":\"origin/main\"}",
   "refresh"
  ],
+ "diverged / drop local:main onto remote:origin/main / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+ ],
+ "diverged / drop local:main onto remote:origin/main / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
+ ],
+ "diverged / drop local:main onto remote:origin/main / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
+ ],
  "diverged / drop local:main onto remote:origin/topic / darwin": [
   {
    "label": "Merge origin/topic into main",
@@ -11514,6 +11745,26 @@
   {
    "label": "Push main to origin/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "diverged / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
@@ -11533,6 +11784,19 @@
  "diverged / drop local:main onto remote:origin/topic / darwin: id rebaseOntoTarget": [
   "task Rebase onto origin/topic",
   "action rebaseOnto {\"name\":\"origin/topic\"}",
+  "refresh"
+ ],
+ "diverged / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "diverged / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "diverged / drop local:main onto remote:origin/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
   "refresh"
  ],
  "diverged / drop local:topic onto local:main / darwin": [
@@ -14367,6 +14631,10 @@
  ],
  "ff-behind / drop local:feature onto local:main / darwin": [
   {
+   "label": "Fast-forward main to feature",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge main into feature",
    "id": "mergeTarget"
   },
@@ -14379,8 +14647,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward main to feature",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset feature to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "ff-behind / drop local:feature onto local:main / darwin: id fastForward": [
@@ -14400,6 +14684,19 @@
  "ff-behind / drop local:feature onto local:main / darwin: id rebaseOntoTarget": [
   "task Rebase onto main",
   "action rebaseOnto {\"name\":\"main\"}",
+  "refresh"
+ ],
+ "ff-behind / drop local:feature onto local:main / darwin: id reset:hard": [
+  "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
+ ],
+ "ff-behind / drop local:feature onto local:main / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
+ ],
+ "ff-behind / drop local:feature onto local:main / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
   "refresh"
  ],
  "ff-behind / drop local:main onto local:feature / darwin": [
@@ -16259,6 +16556,10 @@
  ],
  "ff-head / drop local:main onto local:feature / darwin": [
   {
+   "label": "Fast-forward feature to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge feature into main",
    "id": "mergeTarget"
   },
@@ -16271,8 +16572,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward feature to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "ff-head / drop local:main onto local:feature / darwin: id fastForward": [
@@ -16292,6 +16609,19 @@
  "ff-head / drop local:main onto local:feature / darwin: id rebaseOntoTarget": [
   "task Rebase onto feature",
   "action rebaseOnto {\"name\":\"feature\"}",
+  "refresh"
+ ],
+ "ff-head / drop local:main onto local:feature / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
+ ],
+ "ff-head / drop local:main onto local:feature / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
+ ],
+ "ff-head / drop local:main onto local:feature / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
   "refresh"
  ],
  "ff-head / drop missing source / darwin": null,
@@ -19685,6 +20015,10 @@
  ],
  "merges / drop local:main onto local:feat / darwin": [
   {
+   "label": "Fast-forward feat to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge feat into main",
    "id": "mergeTarget"
   },
@@ -19697,8 +20031,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward feat to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "merges / drop local:main onto local:feat / darwin: id fastForward": [
@@ -19718,6 +20068,19 @@
  "merges / drop local:main onto local:feat / darwin: id rebaseOntoTarget": [
   "task Rebase onto feat",
   "action rebaseOnto {\"name\":\"feat\"}",
+  "refresh"
+ ],
+ "merges / drop local:main onto local:feat / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
+ ],
+ "merges / drop local:main onto local:feat / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
+  "refresh"
+ ],
+ "merges / drop local:main onto local:feat / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
   "refresh"
  ],
  "merges / drop missing source / darwin": null,
@@ -21470,6 +21833,10 @@
  ],
  "merging / drop local:main onto local:side / darwin": [
   {
+   "label": "Fast-forward side to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge side into main",
    "id": "mergeTarget"
   },
@@ -21482,8 +21849,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward side to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "merging / drop local:main onto local:side / darwin: id fastForward": [
@@ -21503,6 +21886,19 @@
  "merging / drop local:main onto local:side / darwin: id rebaseOntoTarget": [
   "task Rebase onto side",
   "action rebaseOnto {\"name\":\"side\"}",
+  "refresh"
+ ],
+ "merging / drop local:main onto local:side / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+ ],
+ "merging / drop local:main onto local:side / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
+ ],
+ "merging / drop local:main onto local:side / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
   "refresh"
  ],
  "merging / drop local:side onto local:main / darwin": [
@@ -24481,6 +24877,10 @@
  ],
  "orphan / drop local:main onto local:other / darwin": [
   {
+   "label": "Fast-forward other to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge other into main",
    "id": "mergeTarget"
   },
@@ -24493,8 +24893,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward other to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "orphan / drop local:main onto local:other / darwin: id fastForward": [
@@ -24514,6 +24930,19 @@
  "orphan / drop local:main onto local:other / darwin: id rebaseOntoTarget": [
   "task Rebase onto other",
   "action rebaseOnto {\"name\":\"other\"}",
+  "refresh"
+ ],
+ "orphan / drop local:main onto local:other / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
+ ],
+ "orphan / drop local:main onto local:other / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
+  "refresh"
+ ],
+ "orphan / drop local:main onto local:other / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
   "refresh"
  ],
  "orphan / drop local:other onto local:main / darwin": [
@@ -26304,6 +26733,10 @@
  ],
  "picking / drop local:main onto local:side / darwin": [
   {
+   "label": "Fast-forward side to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge side into main",
    "id": "mergeTarget"
   },
@@ -26316,8 +26749,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward side to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "picking / drop local:main onto local:side / darwin: id fastForward": [
@@ -26337,6 +26786,19 @@
  "picking / drop local:main onto local:side / darwin: id rebaseOntoTarget": [
   "task Rebase onto side",
   "action rebaseOnto {\"name\":\"side\"}",
+  "refresh"
+ ],
+ "picking / drop local:main onto local:side / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+ ],
+ "picking / drop local:main onto local:side / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
+ ],
+ "picking / drop local:main onto local:side / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
   "refresh"
  ],
  "picking / drop local:side onto local:main / darwin": [
@@ -30418,6 +30880,10 @@
  ],
  "remote / drop local:main onto local:topic / darwin": [
   {
+   "label": "Fast-forward topic to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge topic into main",
    "id": "mergeTarget"
   },
@@ -30430,8 +30896,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "remote / drop local:main onto local:topic / darwin: id fastForward": [
@@ -30453,6 +30935,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "remote / drop local:main onto local:topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "remote / drop local:main onto local:topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "remote / drop local:main onto local:topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "remote / drop local:main onto remote:origin/main / darwin": null,
  "remote / drop local:main onto remote:origin/topic / darwin": [
   {
@@ -30470,6 +30965,26 @@
   {
    "label": "Push main to origin/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "remote / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
@@ -30489,6 +31004,19 @@
  "remote / drop local:main onto remote:origin/topic / darwin: id rebaseOntoTarget": [
   "task Rebase onto origin/topic",
   "action rebaseOnto {\"name\":\"origin/topic\"}",
+  "refresh"
+ ],
+ "remote / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "remote / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "remote / drop local:main onto remote:origin/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
   "refresh"
  ],
  "remote / drop local:topic onto local:main / darwin": [
@@ -33810,6 +34338,10 @@
  ],
  "slashes / drop local:main onto local:feature/x / darwin": [
   {
+   "label": "Fast-forward feature/x to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge feature/x into main",
    "id": "mergeTarget"
   },
@@ -33822,8 +34354,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward feature/x to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "slashes / drop local:main onto local:feature/x / darwin: id fastForward": [
@@ -33845,7 +34393,24 @@
   "action rebaseOnto {\"name\":\"feature/x\"}",
   "refresh"
  ],
+ "slashes / drop local:main onto local:feature/x / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
+ ],
+ "slashes / drop local:main onto local:feature/x / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
+  "refresh"
+ ],
+ "slashes / drop local:main onto local:feature/x / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
+  "refresh"
+ ],
  "slashes / drop local:main onto local:topic / darwin": [
+  {
+   "label": "Fast-forward topic to main",
+   "id": "fastForward"
+  },
   {
    "label": "Merge topic into main",
    "id": "mergeTarget"
@@ -33859,8 +34424,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "slashes / drop local:main onto local:topic / darwin: id fastForward": [
@@ -33882,6 +34463,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "slashes / drop local:main onto local:topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "slashes / drop local:main onto local:topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "slashes / drop local:main onto local:topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "slashes / drop local:main onto remote:origin/main / darwin": null,
  "slashes / drop local:main onto remote:origin/release/v1 / darwin": null,
  "slashes / drop local:main onto remote:origin/topic / darwin": [
@@ -33900,6 +34494,26 @@
   {
    "label": "Push main to origin/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "slashes / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
@@ -33919,6 +34533,19 @@
  "slashes / drop local:main onto remote:origin/topic / darwin: id rebaseOntoTarget": [
   "task Rebase onto origin/topic",
   "action rebaseOnto {\"name\":\"origin/topic\"}",
+  "refresh"
+ ],
+ "slashes / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "slashes / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "slashes / drop local:main onto remote:origin/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
   "refresh"
  ],
  "slashes / drop local:topic onto local:feature/x / darwin": [
@@ -38697,6 +39324,10 @@
  ],
  "tags / drop local:main onto local:onTag / darwin": [
   {
+   "label": "Fast-forward onTag to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge onTag into main",
    "id": "mergeTarget"
   },
@@ -38709,8 +39340,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward onTag to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "tags / drop local:main onto local:onTag / darwin: id fastForward": [
@@ -38730,6 +39377,19 @@
  "tags / drop local:main onto local:onTag / darwin: id rebaseOntoTarget": [
   "task Rebase onto onTag",
   "action rebaseOnto {\"name\":\"onTag\"}",
+  "refresh"
+ ],
+ "tags / drop local:main onto local:onTag / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+ ],
+ "tags / drop local:main onto local:onTag / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
+ ],
+ "tags / drop local:main onto local:onTag / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
   "refresh"
  ],
  "tags / drop local:onTag onto local:main / darwin": [
@@ -41633,6 +42293,10 @@
  ],
  "tags-remote / drop local:main onto local:topic / darwin": [
   {
+   "label": "Fast-forward topic to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge topic into main",
    "id": "mergeTarget"
   },
@@ -41645,8 +42309,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "tags-remote / drop local:main onto local:topic / darwin: id fastForward": [
@@ -41668,6 +42348,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "tags-remote / drop local:main onto local:topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "tags-remote / drop local:main onto local:topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "tags-remote / drop local:main onto local:topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "tags-remote / drop local:main onto remote:origin/main / darwin": null,
  "tags-remote / drop local:main onto remote:origin/topic / darwin": [
   {
@@ -41685,6 +42378,26 @@
   {
    "label": "Push main to origin/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   }
  ],
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
@@ -41704,6 +42417,19 @@
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id rebaseOntoTarget": [
   "task Rebase onto origin/topic",
   "action rebaseOnto {\"name\":\"origin/topic\"}",
+  "refresh"
+ ],
+ "tags-remote / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "tags-remote / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "tags-remote / drop local:main onto remote:origin/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
   "refresh"
  ],
  "tags-remote / drop local:topic onto local:main / darwin": [
@@ -46133,6 +46859,10 @@
  ],
  "web / drop local:main onto local:topic / darwin": [
   {
+   "label": "Fast-forward topic to main",
+   "id": "fastForward"
+  },
+  {
    "label": "Merge topic into main",
    "id": "mergeTarget"
   },
@@ -46145,8 +46875,24 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -46249,6 +46995,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "web / drop local:main onto local:topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "web / drop local:main onto local:topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "web / drop local:main onto local:topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "web / drop local:main onto remote:bb/main / darwin": null,
  "web / drop local:main onto remote:bb/topic / darwin": [
   {
@@ -46266,6 +47025,26 @@
   {
    "label": "Push main to bb/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -46368,6 +47147,19 @@
   "action rebaseOnto {\"name\":\"bb/topic\"}",
   "refresh"
  ],
+ "web / drop local:main onto remote:bb/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "web / drop local:main onto remote:bb/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "web / drop local:main onto remote:bb/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "web / drop local:main onto remote:mirror/main / darwin": null,
  "web / drop local:main onto remote:mirror/topic / darwin": [
   {
@@ -46385,6 +47177,26 @@
   {
    "label": "Push main to mirror/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -46487,6 +47299,19 @@
   "action rebaseOnto {\"name\":\"mirror/topic\"}",
   "refresh"
  ],
+ "web / drop local:main onto remote:mirror/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "web / drop local:main onto remote:mirror/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "web / drop local:main onto remote:mirror/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
  "web / drop local:main onto remote:origin/main / darwin": null,
  "web / drop local:main onto remote:origin/topic / darwin": [
   {
@@ -46504,6 +47329,26 @@
   {
    "label": "Push main to origin/topic",
    "id": "pushTo"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Reset main to this commit",
+   "submenu": [
+    {
+     "label": "Soft - keep all changes",
+     "id": "reset:soft"
+    },
+    {
+     "label": "Mixed - keep working copy but reset index",
+     "id": "reset:mixed"
+    },
+    {
+     "label": "Hard - discard all changes",
+     "id": "reset:hard"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -46604,6 +47449,19 @@
  "web / drop local:main onto remote:origin/topic / darwin: id rebaseOntoTarget": [
   "task Rebase onto origin/topic",
   "action rebaseOnto {\"name\":\"origin/topic\"}",
+  "refresh"
+ ],
+ "web / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
+  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+ ],
+ "web / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
+  "task Reset",
+  "action reset {\"mode\":\"mixed\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
+ ],
+ "web / drop local:main onto remote:origin/topic / darwin: id reset:soft": [
+  "task Reset",
+  "action reset {\"mode\":\"soft\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
   "refresh"
  ],
  "web / drop local:topic onto local:main / darwin": [

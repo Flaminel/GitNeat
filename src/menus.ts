@@ -301,6 +301,9 @@ export function dropMenu(ctx: Ctx, sourceFull: string, target: Ref): Promise<voi
     rebaseOntoTarget: () => A.rebaseOnto(ctx, target.name),
     rebaseInteractiveTarget: () => A.startInteractiveRebase(ctx, target.name),
     fastForward: () => A.fastForward(ctx, target, source.name),
+    "reset:soft": () => A.reset(ctx, "soft", target.sha),
+    "reset:mixed": () => A.reset(ctx, "mixed", target.sha),
+    "reset:hard": () => A.reset(ctx, "hard", target.sha),
     pushTo: () => A.pushTo(ctx, source.name, remote, rest.join("/")),
   };
   heads.forEach((head, i) =>

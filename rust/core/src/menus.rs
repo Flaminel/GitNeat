@@ -592,7 +592,13 @@ fn drop_menu(env: &Env, source_full: &str, target: &RefIn) -> Option<Vec<MenuSpe
     let cur = current_name(env);
     let target_is_current = target.current == Some(true);
     let source_is_current = source.current == Some(true);
-    let local = flat(vec![
+    let fast_forward = (target.kind == RefKind::Local && !target_is_current).then(|| {
+        item(
+            "fastForward",
+            format!("Fast-forward {} to {}", target.name, source.name),
+        )
+    });
+    let mut local = flat(vec![
         target_is_current.then(|| item("merge", format!("Merge {} into {cur}", source.name))),
         target_is_current.then(|| item("rebaseOnto", format!("Rebase {cur} onto {}", source.name))),
         target_is_current.then(|| {
@@ -614,16 +620,26 @@ fn drop_menu(env: &Env, source_full: &str, target: &RefIn) -> Option<Vec<MenuSpe
                 format!("Interactive Rebase {cur} onto {}", target.name),
             )
         }),
-        (target.kind == RefKind::Local && !target_is_current).then(|| {
-            item(
-                "fastForward",
-                format!("Fast-forward {} to {}", target.name, source.name),
-            )
-        }),
         (source.kind == RefKind::Local && target.kind == RefKind::Remote)
             .then(|| item("pushTo", format!("Push {} to {}", source.name, target.name))),
     ]);
-    let items = groups(vec![local, branch::drop_pr_items(env, source, target)]);
+    if let Some(ff) = fast_forward {
+        if source_is_current {
+            local.insert(0, ff);
+        } else {
+            local.push(ff);
+        }
+    }
+    let reset = source_is_current
+        .then(|| branch::reset_item(env))
+        .flatten()
+        .into_iter()
+        .collect();
+    let items = groups(vec![
+        local,
+        reset,
+        branch::drop_pr_items(env, source, target),
+    ]);
     items.iter().any(|i| !is_sep(i)).then_some(items)
 }
 
