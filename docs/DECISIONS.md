@@ -931,3 +931,30 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: The WIP file menu in GitKraken has Unstage and delete file, Edit file and Delete file, and a different order. GitNeat keeps its order and omits those items (D113).
 - Limits: Not compared in this pass: worktree row, submodule row, tag row in the left panel, multi select commit menu, drag and drop menus, breadcrumb dropdowns, Pull caret, diff view header and the Windows and Linux CSS. The repository has no submodule to test. The left click in the harness opened a diff instead of the target row for these rows.
 - Evidence: The GitKraken diff header shows the path, UTF-8, an Unstage File button and a close button. The second row has Edit in Working Directory, Staged, File View, Diff View, previous and next change, three view icons and two whitespace icons.
+
+## D115. GitKraken parity, fourth pass
+- Evidence: A right-click on a left panel section header gives a native menu. Local, Remote, Stashes and Tags start with Hide all and Show all. Show all is disabled when nothing is hidden. Worktrees has no such pair. Every section menu then has Maximize this section and the section checklist. Local in the checklist is disabled.
+- Decision: The Stashes section menu now follows the same pattern. Stashes is in the checklist and can hide. This replaces the D112 rule that Stashes are always shown. Hide all and Show all are enabled only when they change something.
+- Evidence: The panel tag row menu says `Checkout the commit at <tag>` and has no worktree item. The tag pill menu keeps `Checkout this commit` and the worktree item.
+- Decision: GitNeat follows both. The `panel` flag already splits the two menus.
+- Evidence: The worktree row of the open repository has one item, `(no actions)`. A linked worktree has Open this worktree, Remove this worktree and Lock this worktree.
+- Decision: GitNeat drops Copy path and Show in Finder from the worktree menu and shows `(no actions)` when the menu is empty.
+- Evidence: The file menu in a commit has File History, File Blame, Open in external diff tool, Open in external editor, Open file in default program, Show in Finder and Copy file path.
+- Decision: GitNeat adds Open in external editor to every file menu. The item opens the file with the editor from Preferences. Open file is now named Open file in default program.
+- Evidence: The Pull caret opens a popover that only sets the default operation. It does not run a pull.
+- Decision: The Pull caret menu has a disabled hint line and the four operations as checkboxes. A choice sets the default.
+- Evidence: The repository and branch breadcrumbs open popovers with a search field. The branch list shows the current branch first, then branches with a worktree.
+- Decision: GitNeat draws the same two popovers (`CrumbPopover` in `src/components/Toolbar.tsx`). A branch with a worktree opens that worktree. Enter picks the first match.
+- Evidence: A stash row in the graph shows the short sha and subject of the base commit, in the normal text style. GitKraken shows a faded copy of the branch pill when the pointer rests on a row.
+- Decision: The graph stash row uses the base text and no italics. The ghost pill follows the hovered row and the selected row.
+- Evidence: GitKraken builds Undo from the HEAD reflog. A commit made by any tool enables Undo. The tooltip reads `Undo Commit "<subject>"`.
+- Decision: The `lastCommit` action reads the newest HEAD reflog entry. If the entry is a plain commit, Undo resets softly to the parent. The in-app stack wins when its top entry matches the current head. Amended commits, merges and other reflog entries give no external Undo.
+- Evidence: A multi select of commits shows the menu of the clicked commit plus Cherry pick 3 commits, Drop 3 commits and Create patch from commits.
+- Decision: The multi select menu gets Create patch from commits. The patch holds the commits oldest first. GitNeat keeps its separate multi select menu.
+- Evidence: A drag of the current branch onto another branch gives Fast-forward first, the merge and rebase items, then Reset <branch> to this commit.
+- Decision: GitNeat adds the Reset item and moves Fast-forward to the top for that drag. The reset target is the dropped branch.
+- Limits: GitKraken labels the merge item `Merge <current> into <target>`. GitNeat merges the target into the current branch and keeps its older label. A GitKraken merge into a non current branch needs a checkout first.
+- Limits: The WIP file menu order differs. GitKraken lists the open items before Copy file path and Create patch. GitNeat keeps its order. GitNeat omits Unstage and delete file.
+- Limits: The graph shows avatar photos in GitKraken. GitNeat shows initials. A worktree pill in the graph carries a worktree icon in GitKraken. GitNeat shows the local icon.
+- Limits: The diff view header matches GitKraken in layout and controls. No difference was found.
+- Limits: Not compared: submodule row (the repository has none), drag and drop onto a remote branch, and Windows or Linux runs. The new CSS uses no macOS value. The traffic light position applies on macOS only.
