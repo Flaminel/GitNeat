@@ -22,6 +22,7 @@ GitNeat has one frontend, one Rust core and two hosts (D108).
 | `src/components/KeyboardShortcuts.tsx` | Keyboard Shortcuts modal (D102) |
 | `src/components/MenuBar.tsx` | Menu bar for Windows and Linux (D102) |
 | `src/components/TabsList.tsx` | Tabs list popup (D102) |
+| `src/components/Preferences.tsx` | Preferences page: sections, controls and the repository Commit page (D113) |
 | `src/components/TerminalPanel.tsx` | Terminal panel view and context menu (D103) |
 | `src/terminalSessions.ts` | xterm sessions by repository path (D103) |
 | `src/graphNav.ts` | Next and previous commit on the branch for Shift+J and Shift+K (D102) |
@@ -134,7 +135,7 @@ GitNeat has one frontend, one Rust core and two hosts (D108).
 | Change the Tauri window buttons | `WindowControls` in `src/components/Tabs.tsx`, `.window-controls` in `src/styles.css` |
 | Change the build targets | `bundle` in `rust/core/tauri.conf.json` and `.github/workflows/build.yml` |
 | Change undo or redo | `undo` and `redo` in `src/actions.ts`, the stacks in `src/RepoView.tsx` |
-| Change the Preferences dialog, auto-fetch or the commit settings (D84) | `preferences` in `src/App.tsx`, the auto-fetch effect and `loadMore` in `src/RepoView.tsx`, `src/commitLimit.ts` |
+| Change the Preferences page, auto-fetch or the commit settings (D84, D113) | `src/components/Preferences.tsx`, `preferences` in `src/App.tsx`, the auto-fetch effect and `loadMore` in `src/RepoView.tsx`, `src/commitLimit.ts` |
 | Change the submodule menu, status or actions (D97) | `submodule_menu` in `rust/core/src/menus.rs`, `rust/core/src/actions/submodule.rs`, the submodule functions in `src/actions.ts`, the SUBMODULES section in `src/components/Sidebar.tsx` |
 | Change a drag and drop action | `dropMenu` in `src/menus.ts` |
 | Change the left panel selection, the multi menu or the folder menu (D98) | `clickRef` and `menuRef` in `src/components/Sidebar.tsx`, `refsMenu` and `folderMenu` in `src/menus.ts`, `refs_menu` and `folder_menu` in `rust/core/src/menus/branch.rs`, `deleteBranches` in `src/actions.ts` |

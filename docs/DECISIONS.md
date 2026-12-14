@@ -897,4 +897,22 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Rules: A commit panel shows a banner with View Changes when the working directory has changes. The WIP panel has a discard-all button, the sort and Path / Tree row, and the commit box in the order Amend, message box, Commit options, button.
 - Rules: In Repository Management the remote column shows the owner taken from the remote URL.
 - Rules: A commit menu offers Copy link to this commit on remote only for a commit that a remote branch contains. The check walks the loaded commits.
-- Limits: The checks above were made on macOS only. GitKraken avatars, ghost branch pills in the graph, Apply patch, Delete branch on the current branch, the Preferences window, the terminal panel and the search bar are not compared yet.
+- Limits: The checks above were made on macOS only. GitKraken avatars are not compared. D113 covers the later work.
+
+## D113. GitKraken parity, second pass
+- Decision: Preferences is a full page, not a modal. The gear in the tab row opens it. A left list has General, External Tools, UI Customization, Editor and In-App Terminal, and for the open repository a Commit page. Each control saves at once. A number field saves only a valid value. Files: `src/components/Preferences.tsx`, `.prefs-*` in `src/styles.css`.
+- Decision: The Commit page also holds the per-repository submodule update choice. GitKraken has no such page for it.
+- Decision: The Terminal toolbar button toggles the terminal panel and stays highlighted while it is open. The panel sits under the graph, between the side panels, and has a 30 px header with a close button. The setting Use In-App Terminal now only controls the Open Repo in Terminal command.
+- Decision: The graph search bar is a blue box at the top right of the graph with the field `find commit`, a result count, previous and next buttons and a close button. The Search toolbar button is disabled while a diff is open.
+- Decision: The NEW tab page is left aligned and uses the labels Open, Clone and Create. The search field is always shown. GitKraken shows a promo column and Resources links. GitNeat omits them.
+- Decision: The graph shows a faded copy of the branch pill on the selected commit. The pill comes from the nearest commit above on the same lane. A branch wins over a tag. GitKraken also shows it on hover. GitNeat does not.
+- Decision: A pill shrinks and shows an ellipsis when the Branch / Tag column is narrow.
+- Decision: The tag menu has the merge group, `Checkout this commit` and `Annotate <tag>`. Annotate replaces the tag with an annotated tag on the same commit (`git tag -f -a`). Fast-forward of a tag is not offered, because a tag does not move by merge.
+- Decision: GitNeat does not add Apply patch to the current branch menu. It needs a file picker in both hosts and a conflict flow. Delete on the current branch stays out, because git refuses it. Push and start a pull request stays out (D11).
+- Decision: The commit file menu does not get Edit file or Delete file. Open file and the external editor cover the first. The second would change the working copy from a commit view.
+- Decision: The graph column keeps its lane based width. GitKraken uses 84 px. The two are equal for one lane. A fixed width would cut the lanes of a branched history.
+- Decision: The menu bar row on Windows and Linux is a drag region (`-webkit-app-region: drag`, `data-tauri-drag-region`). Its buttons are not. Before, only the tab row dragged, so the top row of the frameless window could not move it. The tab row and the Electron main process had no other gap.
+- Limits: After the tag menu, the capture of the GitKraken menus for the branch pill, stash row, WIP row and commit row returned nothing. The hook on `POPUP_MENU` saw no call, and no menu showed. The stash row, tag row, worktree, submodule, WIP file, multi select, drag and drop, tab, Pull caret and breadcrumb menus were not compared in this pass.
+- Limits: GitKraken enabled Undo after commits made outside the app, and disabled Stash with a dirty working copy in one capture. The rule is not known. GitNeat keeps its own rules.
+- Limits: GitKraken shows the stash row as the short sha and subject of the base commit. GitNeat shows the stash message.
+- Limits: Windows and Linux were not run. The new CSS uses no macOS specific value.
