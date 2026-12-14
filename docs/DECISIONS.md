@@ -916,3 +916,18 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: GitKraken enabled Undo after commits made outside the app, and disabled Stash with a dirty working copy in one capture. The rule is not known. GitNeat keeps its own rules.
 - Limits: GitKraken shows the stash row as the short sha and subject of the base commit. GitNeat shows the stash message.
 - Limits: Windows and Linux were not run. The new CSS uses no macOS specific value.
+
+## D114. GitKraken parity, third pass
+- Evidence: A GitKraken right-click gives a `POPUP_MENU` call only after a left click in the window. Without the click, the call does not fire. The hook on `ipcRenderer.invoke` is enough. The Pull caret and the breadcrumb dropdowns are page elements, not native menus.
+- Decision: The stash menu is Apply Stash, Pop Stash, Delete Stash, Edit stash message and a Hide checkbox. The Copy commit sha item is gone. GitKraken has no such item.
+- Decision: The tab menu is Close tab, Close other tabs, Close tabs to the right, Alias repository and Reopen Closed Tab. The favorites item is gone. The NEW tab page keeps it.
+- Decision: The Stashes section row shows the short sha and the subject of the base commit. GitKraken does the same. If the base commit is not loaded, the row shows the stash message.
+- Decision: The macOS traffic lights sit at x 14 and y 20. They center on the 34 px tab row.
+- Evidence: Stash is enabled with a dirty working copy and disabled with a clean one. Pop is enabled when a stash exists. GitNeat already follows both rules.
+- Evidence: GitKraken builds Undo from the HEAD reflog. After a commit made outside the app, the tooltip reads `Undo Commit "<subject>"`. Redo stays disabled.
+- Limits: GitNeat keeps its own Undo stack. A reflog based Undo needs a reversal for each reflog entry kind. This pass does not add it.
+- Limits: The graph stash row still shows the stash message. GitKraken shows the base sha and subject.
+- Limits: The WIP row menu in GitKraken holds only an AI item. GitNeat keeps Stash all changes and Discard all changes.
+- Limits: The WIP file menu in GitKraken has Unstage and delete file, Edit file and Delete file, and a different order. GitNeat keeps its order and omits those items (D113).
+- Limits: Not compared in this pass: worktree row, submodule row, tag row in the left panel, multi select commit menu, drag and drop menus, breadcrumb dropdowns, Pull caret, diff view header and the Windows and Linux CSS. The repository has no submodule to test. The left click in the harness opened a diff instead of the target row for these rows.
+- Evidence: The GitKraken diff header shows the path, UTF-8, an Unstage File button and a close button. The second row has Edit in Working Directory, Staged, File View, Diff View, previous and next change, three view icons and two whitespace icons.
