@@ -191,6 +191,7 @@ const RowView = memo(function RowView(props: {
   row: GraphRow;
   index: number;
   pills: Pill[];
+  ghost?: Pill;
   graphWidth: number;
   refsWidth: number;
   cols: Columns;
@@ -320,6 +321,15 @@ const RowView = memo(function RowView(props: {
         onMouseLeave={leaveZone}
         onWheel={leaveZone}
       >
+        {!first && props.ghost && (
+          <span className="pill ghost">
+            {props.ghost.current && Icon.check}
+            <span className="pill-label">{props.ghost.label}</span>
+            {props.ghost.local && Icon.local}
+            {props.ghost.remote && Icon.remote}
+            {props.ghost.tag && Icon.tag}
+          </span>
+        )}
         {first && (
           <>
             {!expanded && (
@@ -506,6 +516,28 @@ export function GraphView(props: Props) {
     }
     return map;
   }, [props.refs]);
+
+  const ghost = useMemo(() => {
+    const i = props.commits.findIndex((c) => c.sha === props.selected);
+    if (i < 0 || props.commits[i].stash || props.commits[i].sha === WIP || refsBySha.has(props.commits[i].sha)) {
+      return null;
+    }
+    let tag: Pill | null = null;
+    for (let j = i - 1; j >= 0; j--) {
+      if (props.rows[j].color === props.rows[i].color && !props.commits[j].stash && refsBySha.has(props.commits[j].sha)) {
+        const pills = pillsFor(refsBySha.get(props.commits[j].sha) ?? []);
+        const branch = pills.find((p) => !p.tag);
+        if (branch) {
+          return { index: i, pill: branch };
+        }
+        tag = tag ?? pills[0];
+      }
+    }
+    if (tag) {
+      return { index: i, pill: tag };
+    }
+    return null;
+  }, [props.commits, props.rows, props.selected, refsBySha]);
 
   const autoGraphWidth = useMemo(() => {
     const lanes = props.rows.reduce((max, r) => Math.max(max, r.width), 1);
@@ -726,6 +758,7 @@ export function GraphView(props: Props) {
                 row={props.rows[i]}
                 index={i}
                 pills={commit.stash ? [] : pillsFor(refsBySha.get(commit.sha) ?? [])}
+                ghost={ghost?.index === i ? ghost.pill : undefined}
                 graphWidth={graphWidth}
                 refsWidth={refsWidth}
                 cols={cols}

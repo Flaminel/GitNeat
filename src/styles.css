@@ -938,6 +938,11 @@ body.resizing-row * {
   position: relative;
 }
 
+.cell.refs > .pill:not(.more) {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
 .ref-overlay {
   position: fixed;
   z-index: 30;
@@ -1031,6 +1036,11 @@ body.resizing-row * {
 .pill.current,
 .row.selected .pill {
   background: var(--row-bg50);
+}
+
+.pill.ghost {
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .pill.current .pill-label {
