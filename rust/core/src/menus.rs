@@ -676,7 +676,8 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
         MenuKind::Ref => {
             let a: RefArgs = actions::parse(args)?;
             if a.reference.kind == RefKind::Tag {
-                tag::tag_menu(&a.env, &a.reference, a.panel)
+                let info = range_info(cwd, &a.reference.sha).await?;
+                tag::tag_menu(&a.env, &a.reference, &info, a.panel)
             } else {
                 branch::ref_menu(cwd, &a.env, &a.reference, a.panel).await?
             }
@@ -688,7 +689,8 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
         }
         MenuKind::Tag => {
             let a: RefArgs = actions::parse(args)?;
-            tag::tag_menu(&a.env, &a.reference, a.panel)
+            let info = range_info(cwd, &a.reference.sha).await?;
+            tag::tag_menu(&a.env, &a.reference, &info, a.panel)
         }
         MenuKind::Remote => {
             let a: RemoteArgs = actions::parse(args)?;

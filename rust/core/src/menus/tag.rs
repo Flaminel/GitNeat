@@ -1,8 +1,8 @@
-use super::branch::{reset_item, solo_items};
-use super::{Env, RefIn, flat, groups, item, sub};
+use super::branch::{merge_items, reset_item, solo_items};
+use super::{Env, RangeInfo, RefIn, flat, groups, has, item, sub};
 use crate::menu::MenuSpec;
 
-pub(super) fn tag_menu(env: &Env, tag: &RefIn, panel: bool) -> Vec<MenuSpec> {
+pub(super) fn tag_menu(env: &Env, tag: &RefIn, info: &RangeInfo, panel: bool) -> Vec<MenuSpec> {
     let remotes = &env.remotes;
     let is_head = env.head.as_deref() == Some(tag.sha.as_str());
     let push = match remotes.as_slice() {
@@ -38,12 +38,15 @@ pub(super) fn tag_menu(env: &Env, tag: &RefIn, panel: bool) -> Vec<MenuSpec> {
                 .collect(),
         )
     });
+    let merge = if !is_head && has(&env.branch) {
+        merge_items(env, tag, info)
+    } else {
+        Vec::new()
+    };
     groups(vec![
         push,
-        vec![item(
-            "checkoutCommit",
-            format!("Checkout the commit at {}", tag.name),
-        )],
+        merge,
+        vec![item("checkoutCommit", "Checkout this commit")],
         vec![item(
             "createWorktreeCommit",
             "Create worktree from this commit",
@@ -60,5 +63,6 @@ pub(super) fn tag_menu(env: &Env, tag: &RefIn, panel: bool) -> Vec<MenuSpec> {
         ]),
         vec![item("copyTagName", "Copy tag name")],
         solo_items(env, std::slice::from_ref(tag), panel),
+        vec![item("annotateTag", format!("Annotate {}", tag.name))],
     ])
 }

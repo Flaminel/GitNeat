@@ -185,6 +185,10 @@ function tagMenu(ctx: Ctx, ref: Ref, panel: boolean): Promise<void> {
     deleteTag: () => A.deleteTag(ctx, ref.name),
     ...Object.fromEntries(remotes.map((r, i) => [`deleteTagRemote:${i}`, () => A.deleteTag(ctx, ref.name, r.name)])),
     copyTagName: () => gitneat().copy(ref.name),
+    annotateTag: () => A.annotateTag(ctx, ref),
+    rebaseOnto: () => A.rebaseOnto(ctx, ref.name),
+    rebaseInteractive: () => A.startInteractiveRebase(ctx, ref.name),
+    merge: () => A.merge(ctx, ref.name),
   });
 }
 

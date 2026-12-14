@@ -69,6 +69,8 @@ struct CreateTag {
     annotated: bool,
     name: String,
     message: Option<String>,
+    #[serde(default)]
+    force: bool,
 }
 
 #[derive(Deserialize)]
@@ -323,12 +325,12 @@ async fn create_tag(cwd: &str, args: &Value) -> Res<Value> {
             .as_deref()
             .filter(|m| !m.is_empty())
             .unwrap_or(name);
-        return run(
-            cwd,
-            true,
-            git(cwd, &["tag", "-a", name, "-m", message, &a.sha]),
-        )
-        .await;
+        let mut args = vec!["tag"];
+        if a.force {
+            args.push("-f");
+        }
+        args.extend(["-a", name, "-m", message, &a.sha]);
+        return run(cwd, true, git(cwd, &args)).await;
     }
     run(cwd, true, git(cwd, &["tag", name, &a.sha])).await
 }

@@ -6948,7 +6948,7 @@
  ],
  "detached / ref tag:v1 panel=false / darwin": [
   {
-   "label": "Checkout the commit at v1",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -7011,7 +7011,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v1",
+   "id": "annotateTag"
   }
+ ],
+ "detached / ref tag:v1 panel=false / darwin: id annotateTag": [
+  "prompt Annotate v1"
  ],
  "detached / ref tag:v1 panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -7058,7 +7068,7 @@
  ],
  "detached / ref tag:v1 panel=true / darwin": [
   {
-   "label": "Checkout the commit at v1",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -7126,7 +7136,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v1",
+   "id": "annotateTag"
   }
+ ],
+ "detached / ref tag:v1 panel=true / darwin: id annotateTag": [
+  "prompt Annotate v1"
  ],
  "detached / ref tag:v1 panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -38589,7 +38609,18 @@
  ],
  "tags / ref tag:annotated panel=false / darwin": [
   {
-   "label": "Checkout the commit at annotated",
+   "label": "Rebase main onto annotated",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto annotated",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -38652,7 +38683,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate annotated",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:annotated panel=false / darwin: id annotateTag": [
+  "prompt Annotate annotated"
  ],
  "tags / ref tag:annotated panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -38675,6 +38716,15 @@
  ],
  "tags / ref tag:annotated panel=false / darwin: id deleteTag": [
   "confirm Delete tag | Delete annotated locally?"
+ ],
+ "tags / ref tag:annotated panel=false / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"annotated\"}",
+  "openRebase [\"annotated\",[]]"
+ ],
+ "tags / ref tag:annotated panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto annotated",
+  "action rebaseOnto {\"name\":\"annotated\"}",
+  "refresh"
  ],
  "tags / ref tag:annotated panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -38699,7 +38749,18 @@
  ],
  "tags / ref tag:annotated panel=true / darwin": [
   {
-   "label": "Checkout the commit at annotated",
+   "label": "Rebase main onto annotated",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto annotated",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -38767,7 +38828,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate annotated",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:annotated panel=true / darwin: id annotateTag": [
+  "prompt Annotate annotated"
  ],
  "tags / ref tag:annotated panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -38790,6 +38861,15 @@
  ],
  "tags / ref tag:annotated panel=true / darwin: id deleteTag": [
   "confirm Delete tag | Delete annotated locally?"
+ ],
+ "tags / ref tag:annotated panel=true / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"annotated\"}",
+  "openRebase [\"annotated\",[]]"
+ ],
+ "tags / ref tag:annotated panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto annotated",
+  "action rebaseOnto {\"name\":\"annotated\"}",
+  "refresh"
  ],
  "tags / ref tag:annotated panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -38817,7 +38897,7 @@
  ],
  "tags / ref tag:head-tag panel=false / darwin": [
   {
-   "label": "Checkout the commit at head-tag",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -38876,7 +38956,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate head-tag",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:head-tag panel=false / darwin: id annotateTag": [
+  "prompt Annotate head-tag"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
@@ -38918,7 +39008,7 @@
  ],
  "tags / ref tag:head-tag panel=true / darwin": [
   {
-   "label": "Checkout the commit at head-tag",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -38982,7 +39072,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate head-tag",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:head-tag panel=true / darwin: id annotateTag": [
+  "prompt Annotate head-tag"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
@@ -39027,7 +39127,18 @@
  ],
  "tags / ref tag:light panel=false / darwin": [
   {
-   "label": "Checkout the commit at light",
+   "label": "Rebase main onto light",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto light",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -39090,7 +39201,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate light",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:light panel=false / darwin: id annotateTag": [
+  "prompt Annotate light"
  ],
  "tags / ref tag:light panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -39113,6 +39234,15 @@
  ],
  "tags / ref tag:light panel=false / darwin: id deleteTag": [
   "confirm Delete tag | Delete light locally?"
+ ],
+ "tags / ref tag:light panel=false / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"light\"}",
+  "openRebase [\"light\",[]]"
+ ],
+ "tags / ref tag:light panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto light",
+  "action rebaseOnto {\"name\":\"light\"}",
+  "refresh"
  ],
  "tags / ref tag:light panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
@@ -39137,7 +39267,18 @@
  ],
  "tags / ref tag:light panel=true / darwin": [
   {
-   "label": "Checkout the commit at light",
+   "label": "Rebase main onto light",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto light",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -39205,7 +39346,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate light",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:light panel=true / darwin: id annotateTag": [
+  "prompt Annotate light"
  ],
  "tags / ref tag:light panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -39228,6 +39379,15 @@
  ],
  "tags / ref tag:light panel=true / darwin: id deleteTag": [
   "confirm Delete tag | Delete light locally?"
+ ],
+ "tags / ref tag:light panel=true / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"light\"}",
+  "openRebase [\"light\",[]]"
+ ],
+ "tags / ref tag:light panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto light",
+  "action rebaseOnto {\"name\":\"light\"}",
+  "refresh"
  ],
  "tags / ref tag:light panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
@@ -39255,7 +39415,18 @@
  ],
  "tags / ref tag:twin panel=false / darwin": [
   {
-   "label": "Checkout the commit at twin",
+   "label": "Rebase main onto twin",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto twin",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -39318,7 +39489,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate twin",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:twin panel=false / darwin: id annotateTag": [
+  "prompt Annotate twin"
  ],
  "tags / ref tag:twin panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -39341,6 +39522,15 @@
  ],
  "tags / ref tag:twin panel=false / darwin: id deleteTag": [
   "confirm Delete tag | Delete twin locally?"
+ ],
+ "tags / ref tag:twin panel=false / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"twin\"}",
+  "openRebase [\"twin\",[]]"
+ ],
+ "tags / ref tag:twin panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto twin",
+  "action rebaseOnto {\"name\":\"twin\"}",
+  "refresh"
  ],
  "tags / ref tag:twin panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
@@ -39365,7 +39555,18 @@
  ],
  "tags / ref tag:twin panel=true / darwin": [
   {
-   "label": "Checkout the commit at twin",
+   "label": "Rebase main onto twin",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto twin",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -39433,7 +39634,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate twin",
+   "id": "annotateTag"
   }
+ ],
+ "tags / ref tag:twin panel=true / darwin: id annotateTag": [
+  "prompt Annotate twin"
  ],
  "tags / ref tag:twin panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -39456,6 +39667,15 @@
  ],
  "tags / ref tag:twin panel=true / darwin: id deleteTag": [
   "confirm Delete tag | Delete twin locally?"
+ ],
+ "tags / ref tag:twin panel=true / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"twin\"}",
+  "openRebase [\"twin\",[]]"
+ ],
+ "tags / ref tag:twin panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto twin",
+  "action rebaseOnto {\"name\":\"twin\"}",
+  "refresh"
  ],
  "tags / ref tag:twin panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
@@ -42255,7 +42475,18 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v0",
+   "label": "Rebase main onto v0",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto v0",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -42327,7 +42558,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v0",
+   "id": "annotateTag"
   }
+ ],
+ "tags-remote / ref tag:v0 panel=false / darwin: id annotateTag": [
+  "prompt Annotate v0"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -42357,6 +42598,15 @@
  "tags-remote / ref tag:v0 panel=false / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
+  "refresh"
+ ],
+ "tags-remote / ref tag:v0 panel=false / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"v0\"}",
+  "openRebase [\"v0\",[]]"
+ ],
+ "tags-remote / ref tag:v0 panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto v0",
+  "action rebaseOnto {\"name\":\"v0\"}",
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id reset:hard": [
@@ -42389,7 +42639,18 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v0",
+   "label": "Rebase main onto v0",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto v0",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -42466,7 +42727,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v0",
+   "id": "annotateTag"
   }
+ ],
+ "tags-remote / ref tag:v0 panel=true / darwin: id annotateTag": [
+  "prompt Annotate v0"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -42496,6 +42767,15 @@
  "tags-remote / ref tag:v0 panel=true / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
+  "refresh"
+ ],
+ "tags-remote / ref tag:v0 panel=true / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"v0\"}",
+  "openRebase [\"v0\",[]]"
+ ],
+ "tags-remote / ref tag:v0 panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto v0",
+  "action rebaseOnto {\"name\":\"v0\"}",
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id reset:hard": [
@@ -42531,7 +42811,7 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v1",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -42599,7 +42879,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v1",
+   "id": "annotateTag"
   }
+ ],
+ "tags-remote / ref tag:v1 panel=false / darwin: id annotateTag": [
+  "prompt Annotate v1"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -42656,7 +42946,7 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v1",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -42729,7 +43019,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v1",
+   "id": "annotateTag"
   }
+ ],
+ "tags-remote / ref tag:v1 panel=true / darwin: id annotateTag": [
+  "prompt Annotate v1"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -51516,7 +51816,18 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v1",
+   "label": "Rebase main onto v1",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto v1",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -51596,7 +51907,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v1",
+   "id": "annotateTag"
   }
+ ],
+ "web / ref tag:v1 panel=false / darwin: id annotateTag": [
+  "prompt Annotate v1"
  ],
  "web / ref tag:v1 panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -51655,6 +51976,15 @@
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh"
  ],
+ "web / ref tag:v1 panel=false / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"v1\"}",
+  "openRebase [\"v1\",[]]"
+ ],
+ "web / ref tag:v1 panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto v1",
+  "action rebaseOnto {\"name\":\"v1\"}",
+  "refresh"
+ ],
  "web / ref tag:v1 panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
  ],
@@ -51702,7 +52032,18 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v1",
+   "label": "Rebase main onto v1",
+   "id": "rebaseOnto"
+  },
+  {
+   "label": "Interactive Rebase main onto v1",
+   "id": "rebaseInteractive"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -51787,7 +52128,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v1",
+   "id": "annotateTag"
   }
+ ],
+ "web / ref tag:v1 panel=true / darwin: id annotateTag": [
+  "prompt Annotate v1"
  ],
  "web / ref tag:v1 panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -51846,6 +52197,15 @@
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh"
  ],
+ "web / ref tag:v1 panel=true / darwin: id rebaseInteractive": [
+  "action rebaseRange {\"base\":\"v1\"}",
+  "openRebase [\"v1\",[]]"
+ ],
+ "web / ref tag:v1 panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto v1",
+  "action rebaseOnto {\"name\":\"v1\"}",
+  "refresh"
+ ],
  "web / ref tag:v1 panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
  ],
@@ -51896,7 +52256,7 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v2",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -51972,7 +52332,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v2",
+   "id": "annotateTag"
   }
+ ],
+ "web / ref tag:v2 panel=false / darwin: id annotateTag": [
+  "prompt Annotate v2"
  ],
  "web / ref tag:v2 panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -52073,7 +52443,7 @@
    "type": "separator"
   },
   {
-   "label": "Checkout the commit at v2",
+   "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
   {
@@ -52154,7 +52524,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Annotate v2",
+   "id": "annotateTag"
   }
+ ],
+ "web / ref tag:v2 panel=true / darwin: id annotateTag": [
+  "prompt Annotate v2"
  ],
  "web / ref tag:v2 panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",

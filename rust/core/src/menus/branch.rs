@@ -131,7 +131,7 @@ fn ref_groups(refs: &[RefIn]) -> Vec<Vec<RefIn>> {
         .collect()
 }
 
-fn merge_items(env: &Env, r: &RefIn, info: &RangeInfo) -> Vec<MenuSpec> {
+pub(super) fn merge_items(env: &Env, r: &RefIn, info: &RangeInfo) -> Vec<MenuSpec> {
     let cur = current_name(env);
     let rebase = vec![
         Some(item("rebaseOnto", format!("Rebase {cur} onto {}", r.name))),

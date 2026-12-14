@@ -324,6 +324,14 @@ export async function createTag(ctx: Ctx, sha: string, annotated: boolean): Prom
   await go(ctx, "Create tag", "createTag", { sha, annotated, name: v.name, message: v.message });
 }
 
+export async function annotateTag(ctx: Ctx, ref: Ref): Promise<void> {
+  const v = await ctx.ui.prompt(`Annotate ${ref.name}`, [{ name: "message", label: "Message", kind: "textarea" } as never], "Annotate tag");
+  if (!v) {
+    return;
+  }
+  await go(ctx, "Annotate tag", "createTag", { sha: ref.sha, annotated: true, name: ref.name, message: v.message, force: true });
+}
+
 export async function deleteBranch(ctx: Ctx, ref: Ref, alsoRemote = false): Promise<void> {
   const ok = await ctx.ui.confirm("Delete branch", `Delete ${ref.name}${alsoRemote && ref.upstream ? ` and ${ref.upstream}` : ""}?`, "Delete", true);
   if (!ok) {
