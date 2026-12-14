@@ -46,7 +46,7 @@ function createWindow(): void {
     backgroundColor: "#1c1e23",
     frame: isMac,
     titleBarStyle: isMac ? "hiddenInset" : undefined,
-    trafficLightPosition: { x: 12, y: 11 },
+    trafficLightPosition: { x: 14, y: 20 },
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
