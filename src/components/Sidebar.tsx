@@ -200,7 +200,10 @@ export function Sidebar({
   const isClosed = (id: string) => !filter && closed.has(id);
 
   const hideGroup = (kind: Ref["kind"], hide: boolean) =>
-    ctx.setHidden(data.refs.filter((r) => r.kind === kind).map((r) => r.full), hide);
+    ctx.setHidden(
+      kind === "remote" ? data.remotes.map((r) => `refs/remotes/${r.name}/`) : data.refs.filter((r) => r.kind === kind).map((r) => r.full),
+      hide,
+    );
 
   const groupMenu = (kind: Ref["kind"], noun: string) => () =>
     showMenu([
