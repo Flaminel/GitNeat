@@ -122,7 +122,7 @@ function submoduleStatus(sm: Submodule, base: string): string {
 
 const SECTION_HEADER_HEIGHT = 30;
 const SECTIONS = ["LOCAL", "REMOTE", "WORKTREES", "STASHES", "TAGS", "SUBMODULES"];
-const TOGGLEABLE = ["LOCAL", "REMOTE", "WORKTREES", "TAGS", "SUBMODULES"];
+const TOGGLEABLE = ["LOCAL", "REMOTE", "WORKTREES", "STASHES", "TAGS", "SUBMODULES"];
 const HIDDEN_KEY = "gitneat.hiddenSections";
 
 function readHiddenSections(): string[] {
@@ -164,7 +164,7 @@ export function Sidebar({
   const heights = ys ? sectionHeights(sections, ys) : null;
   const handles = resizableHandles(limits);
   const sectionMenu = (title: string, lead: MenuItem[] = []) => () => {
-    const names: Record<string, string> = { LOCAL: "Local", REMOTE: "Remote", WORKTREES: "Worktrees", TAGS: "Tags", SUBMODULES: "Submodules" };
+    const names: Record<string, string> = { LOCAL: "Local", REMOTE: "Remote", WORKTREES: "Worktrees", STASHES: "Stashes", TAGS: "Tags", SUBMODULES: "Submodules" };
     showMenu([
       ...lead,
       ...(lead.length ? ["-" as const] : []),
@@ -173,6 +173,7 @@ export function Sidebar({
       ...TOGGLEABLE.map((t) => ({
         label: names[t],
         checked: !hiddenSections.includes(t),
+        enabled: t !== "LOCAL",
         run: () => {
           const next = hiddenSections.includes(t) ? hiddenSections.filter((x) => x !== t) : [...hiddenSections, t];
           setHiddenSections(next);
@@ -245,17 +246,16 @@ export function Sidebar({
   const filtered = ctx.solo.length > 0 || visible !== allBranches.length;
   const isClosed = (id: string) => !filter && closed.has(id);
 
-  const hideGroup = (kind: Ref["kind"], hide: boolean) =>
-    ctx.setHidden(
-      kind === "remote" ? data.remotes.map((r) => `refs/remotes/${r.name}/`) : data.refs.filter((r) => r.kind === kind).map((r) => r.full),
-      hide,
-    );
+  const groupKeys = (kind: Ref["kind"]) =>
+    kind === "remote" ? data.remotes.map((r) => `refs/remotes/${r.name}/`) : data.refs.filter((r) => r.kind === kind).map((r) => r.full);
 
-  const groupMenu = (title: string, kind: Ref["kind"], noun: string) =>
+  const hideMenu = (title: string, keys: string[], noun: string) =>
     sectionMenu(title, [
-      { label: `Hide all ${noun}`, run: () => hideGroup(kind, true) },
-      { label: `Show all ${noun}`, run: () => hideGroup(kind, false) },
+      { label: `Hide all ${noun}`, enabled: keys.some((k) => !listed(ctx.hidden, k)), run: () => ctx.setHidden(keys, true) },
+      { label: `Show all ${noun}`, enabled: keys.some((k) => listed(ctx.hidden, k)), run: () => ctx.setHidden(keys, false) },
     ]);
+
+  const groupMenu = (title: string, kind: Ref["kind"], noun: string) => hideMenu(title, groupKeys(kind), noun);
 
   const toggleFolder = (key: string) => {
     const next = new Set(closed);
@@ -517,12 +517,7 @@ export function Sidebar({
         <Section {...sectionProps("STASHES")} title="STASHES"
           icon={Icon.stash}
           count={data.stashes.length}
-          onMenu={() =>
-            showMenu([
-              { label: "Hide all stashes", run: () => ctx.setHidden([STASH_REF], true) },
-              { label: "Show all stashes", run: () => ctx.setHidden([STASH_REF], false) },
-            ])
-          }
+          onMenu={hideMenu("STASHES", [STASH_REF], "stashes")}
         >
           {data.stashes.map((s) => (
             <div
