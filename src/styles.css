@@ -616,6 +616,22 @@ body.resizing-row * {
   flex: 1;
 }
 
+.section-head:hover {
+  color: #fff;
+}
+
+.section-actions {
+  display: none;
+}
+
+.section-head:hover .section-actions {
+  display: flex;
+}
+
+.item.remote-row .chevron {
+  display: none;
+}
+
 .section-count {
   color: var(--accent);
   font-weight: 500;
