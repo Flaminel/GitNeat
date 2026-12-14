@@ -2719,19 +2719,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "behind / remote https / darwin: id copyRemoteUrl": [
@@ -2777,19 +2782,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "behind / remote no web url / darwin: id copyRemoteUrl": [
@@ -2832,19 +2839,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: origin",
+   "id": "copyRemoteUrl"
   }
  ],
  "behind / remote origin / darwin: id copyRemoteUrl": [
@@ -5501,19 +5510,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "branches / remote https / darwin: id copyRemoteUrl": [
@@ -5559,19 +5573,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "branches / remote no web url / darwin: id copyRemoteUrl": [
@@ -7147,19 +7163,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "detached / remote https / darwin: id copyRemoteUrl": [
@@ -7205,19 +7226,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "detached / remote no web url / darwin: id copyRemoteUrl": [
@@ -9202,19 +9225,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "dirty / remote https / darwin: id copyRemoteUrl": [
@@ -9260,19 +9288,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "dirty / remote no web url / darwin: id copyRemoteUrl": [
@@ -12863,19 +12893,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "diverged / remote https / darwin: id copyRemoteUrl": [
@@ -12921,19 +12956,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "diverged / remote no web url / darwin: id copyRemoteUrl": [
@@ -12976,19 +13013,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: origin",
+   "id": "copyRemoteUrl"
   }
  ],
  "diverged / remote origin / darwin: id copyRemoteUrl": [
@@ -14820,19 +14859,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "ff-behind / remote https / darwin: id copyRemoteUrl": [
@@ -14878,19 +14922,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "ff-behind / remote no web url / darwin: id copyRemoteUrl": [
@@ -16480,19 +16526,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "ff-head / remote https / darwin: id copyRemoteUrl": [
@@ -16538,19 +16589,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "ff-head / remote no web url / darwin: id copyRemoteUrl": [
@@ -17951,19 +18004,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "linear / remote https / darwin: id copyRemoteUrl": [
@@ -18009,19 +18067,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "linear / remote no web url / darwin: id copyRemoteUrl": [
@@ -19819,19 +19879,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "merges / remote https / darwin: id copyRemoteUrl": [
@@ -19877,19 +19942,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "merges / remote no web url / darwin: id copyRemoteUrl": [
@@ -22369,19 +22436,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "merging / remote https / darwin: id copyRemoteUrl": [
@@ -22427,19 +22499,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "merging / remote no web url / darwin: id copyRemoteUrl": [
@@ -24421,19 +24495,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "orphan / remote https / darwin: id copyRemoteUrl": [
@@ -24479,19 +24558,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "orphan / remote no web url / darwin: id copyRemoteUrl": [
@@ -26451,19 +26532,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "picking / remote https / darwin: id copyRemoteUrl": [
@@ -26509,19 +26595,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "picking / remote no web url / darwin: id copyRemoteUrl": [
@@ -28404,19 +28492,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "rebasing / remote https / darwin: id copyRemoteUrl": [
@@ -28462,19 +28555,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "rebasing / remote no web url / darwin: id copyRemoteUrl": [
@@ -31154,19 +31249,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "remote / remote https / darwin: id copyRemoteUrl": [
@@ -31212,19 +31312,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "remote / remote no web url / darwin: id copyRemoteUrl": [
@@ -31267,19 +31369,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: origin",
+   "id": "copyRemoteUrl"
   }
  ],
  "remote / remote origin / darwin: id copyRemoteUrl": [
@@ -35305,19 +35409,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "slashes / remote https / darwin: id copyRemoteUrl": [
@@ -35363,19 +35472,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "slashes / remote no web url / darwin: id copyRemoteUrl": [
@@ -35418,19 +35529,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: origin",
+   "id": "copyRemoteUrl"
   }
  ],
  "slashes / remote origin / darwin: id copyRemoteUrl": [
@@ -36566,19 +36679,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "stashed / remote https / darwin: id copyRemoteUrl": [
@@ -36624,19 +36742,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "stashed / remote no web url / darwin: id copyRemoteUrl": [
@@ -39226,19 +39346,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "tags / remote https / darwin: id copyRemoteUrl": [
@@ -39284,19 +39409,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "tags / remote no web url / darwin: id copyRemoteUrl": [
@@ -42504,19 +42631,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "tags-remote / remote https / darwin: id copyRemoteUrl": [
@@ -42562,19 +42694,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "tags-remote / remote no web url / darwin: id copyRemoteUrl": [
@@ -42617,19 +42751,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: origin",
+   "id": "copyRemoteUrl"
   }
  ],
  "tags-remote / remote origin / darwin: id copyRemoteUrl": [
@@ -43345,19 +43481,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "unborn / remote https / darwin: id copyRemoteUrl": [
@@ -43403,19 +43544,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "unborn / remote no web url / darwin: id copyRemoteUrl": [
@@ -51918,19 +52061,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: bb",
+   "id": "copyRemoteUrl"
   }
  ],
  "web / remote bb / darwin: id copyRemoteUrl": [
@@ -51980,19 +52128,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "web / remote https / darwin: id copyRemoteUrl": [
@@ -52042,19 +52195,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: mirror",
+   "id": "copyRemoteUrl"
   }
  ],
  "web / remote mirror / darwin: id copyRemoteUrl": [
@@ -52100,19 +52258,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "web / remote no web url / darwin: id copyRemoteUrl": [
@@ -52159,19 +52319,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: origin",
+   "id": "copyRemoteUrl"
   }
  ],
  "web / remote origin / darwin: id copyRemoteUrl": [
@@ -54355,19 +54520,24 @@
    "id": "openRemoteWeb"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: Up",
+   "id": "copyRemoteUrl"
   }
  ],
  "worktrees / remote https / darwin: id copyRemoteUrl": [
@@ -54413,19 +54583,21 @@
    "type": "separator"
   },
   {
-   "label": "Copy remote URL",
-   "id": "copyRemoteUrl"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": false
+  },
+  {
+   "label": "Solo",
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
   },
   {
-   "label": "Hide",
-   "id": "toggleHidden"
-  },
-  {
-   "label": "Solo",
-   "id": "solo"
+   "label": "Copy link to remote: local",
+   "id": "copyRemoteUrl"
   }
  ],
  "worktrees / remote no web url / darwin: id copyRemoteUrl": [

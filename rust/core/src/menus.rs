@@ -226,6 +226,13 @@ fn item(id: impl Into<String>, label: impl Into<String>) -> MenuSpec {
     }
 }
 
+fn check(id: impl Into<String>, label: impl Into<String>, checked: bool) -> MenuSpec {
+    MenuSpec {
+        checked: Some(checked),
+        ..item(id, label)
+    }
+}
+
 fn sep() -> MenuSpec {
     MenuSpec {
         label: None,
@@ -350,7 +357,6 @@ fn host(web: &str) -> String {
 
 fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
     let web = web_base(url);
-    let prefix = format!("{name}/");
     let marker = format!("refs/remotes/{name}/");
     let all_hidden = env.hidden.contains(&marker);
     let all_solo = env.solo.contains(&marker);
@@ -360,16 +366,17 @@ fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
             item("editRemote", format!("Edit {name}")),
             item("removeRemote", format!("Remove {name}")),
         ],
-        flat(vec![
-            web.map(|w| item("openRemoteWeb", format!("View {name} on {}", host(&w)))),
-            Some(item("copyRemoteUrl", "Copy remote URL")),
-        ]),
-        {
-            vec![
-                item("toggleHidden", if all_hidden { "Show" } else { "Hide" }),
-                item("solo", if all_solo { "Stop soloing" } else { "Solo" }),
-            ]
-        },
+        flat(vec![web.map(|w| {
+            item("openRemoteWeb", format!("View {name} on {}", host(&w)))
+        })]),
+        vec![
+            check("toggleHidden", "Hide", all_hidden),
+            check("solo", "Solo", all_solo),
+        ],
+        vec![item(
+            "copyRemoteUrl",
+            format!("Copy link to remote: {name}"),
+        )],
     ])
 }
 
