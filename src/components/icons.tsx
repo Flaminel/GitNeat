@@ -22,6 +22,7 @@ export const Icon = {
       <path d="M8 1.5v2 M8 12.5v2 M1.5 8h2 M12.5 8h2 M3.4 3.4l1.4 1.4 M11.2 11.2l1.4 1.4 M3.4 12.6l1.4-1.4 M11.2 4.8l1.4-1.4" />
     </>,
   ),
+  trash: svg(<path d="M2.5 4h11 M6 4V2.5h4V4 M3.8 4l.7 9.5h7l.7-9.5 M6.5 6.5v5 M9.5 6.5v5" />, 14),
   check: svg(<path d="M3 8.5l3 3 7-7" strokeWidth="2" />, 13),
   branch: svg(
     <>

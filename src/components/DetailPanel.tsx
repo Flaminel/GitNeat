@@ -528,6 +528,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   const setDescription = (value: string) => setPending(ctx.cwd, { description: value });
   const [amend, setAmend] = useState(false);
   const [tree, setTree] = useState(false);
+  const [desc, setDesc] = useState(false);
   const [pendingPush, setPendingPush] = useState<boolean | null>(null);
   const [pendingSkip, setPendingSkip] = useState<boolean | null>(null);
   const pushAfter = pendingPush ?? ctx.commitDefaults.push;
@@ -537,8 +538,9 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   const [hook, setHook] = useState(false);
   const status = ctx.data.status;
   const conflicted = status.filter((e) => statusCode(e, false) === "U");
-  const unstaged = status.filter((e) => (e.work !== " " || e.index === "?") && statusCode(e, false) !== "U");
-  const staged = status.filter((e) => e.index !== " " && e.index !== "?" && statusCode(e, true) !== "U");
+  const byPath = (a: { path: string }, b: { path: string }) => (desc ? b.path.localeCompare(a.path) : a.path.localeCompare(b.path));
+  const unstaged = status.filter((e) => (e.work !== " " || e.index === "?") && statusCode(e, false) !== "U").sort(byPath);
+  const staged = status.filter((e) => e.index !== " " && e.index !== "?" && statusCode(e, true) !== "U").sort(byPath);
 
   const unstagedPaths = unstaged.map((e) => e.path);
   const stagedPaths = staged.map((e) => e.path);
@@ -584,7 +586,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
     }
   };
 
-  const baseLabel = !staged.length && !amend ? "Stage files/changes to commit" : amend ? "Amend previous commit" : `Commit changes to ${staged.length} file${staged.length === 1 ? "" : "s"}`;
+  const baseLabel = !staged.length && !amend ? "Stage Changes to Commit" : amend ? "Amend previous commit" : `Commit changes to ${staged.length} file${staged.length === 1 ? "" : "s"}`;
   const commitLabel = staged.length || amend ? `${baseLabel}${pushAfter ? " and Push" : ""}${skip ? " (Skip Hooks)" : ""}` : baseLabel;
   const canCommit = !!summary.trim() && (staged.length > 0 || amend);
   const commitKey = (e: React.KeyboardEvent) => {
@@ -665,7 +667,10 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
 
   return (
     <div className="detail wip-detail">
-      <div className="detail-head">
+      <div className="detail-head wip-head">
+        <button className="discard-all" title="Discard all changes" disabled={!status.length} onClick={() => A.discardAll(ctx)}>
+          {Icon.trash}
+        </button>
         {operation && conflicted.length > 0 ? (
           <span>
             <span className="detached-icon">⚠</span>
@@ -673,14 +678,11 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           </span>
         ) : (
           <span>
-            {ctx.data.status.length} file changes on <b>{ctx.data.branch ?? "detached HEAD"}</b>
+            {ctx.data.status.length} file changes on <b className="branch-badge">{ctx.data.branch ?? "detached HEAD"}</b>
           </span>
         )}
-        <span className="segmented small">
-          <button className={!tree ? "on" : ""} onClick={() => setTree(false)}>☰</button>
-          <button className={tree ? "on" : ""} onClick={() => setTree(true)}>⊞</button>
-        </span>
       </div>
+      <FileToolbar desc={desc} setDesc={setDesc} tree={tree} setTree={setTree} />
       {operation && conflicted.length > 0 && opInfo && opInfo.from && opInfo.to && (
         <div className="conflicts-header">
           {operation === "rebase" ? `Rebasing ${opInfo.from} onto ${opInfo.to}` : `Merging ${opInfo.from} into ${opInfo.to}`}
@@ -719,9 +721,9 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       )}
       <div className="stage-section">
         <div className="stage-head">
-          <span>Unstaged Files ({unstaged.length})</span>
+          <span><span className="stage-caret">▾</span> Unstaged Files ({unstaged.length})</span>
           <button className="stage-btn" disabled={!unstaged.length} onClick={() => A.stageAll(ctx)}>
-            Stage all changes
+            Stage All Changes
           </button>
         </div>
         <div className="files">
@@ -743,9 +745,9 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       </div>
       <div className="stage-section">
         <div className="stage-head">
-          <span>{ctx.data.operation ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
+          <span><span className="stage-caret">▾</span> {ctx.data.operation ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
           <button className="stage-btn unstage" disabled={!staged.length} onClick={() => A.unstageAll(ctx)}>
-            Unstage all changes
+            Unstage All Changes
           </button>
         </div>
         <div className="files">
@@ -786,26 +788,18 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
         </div>
       ) : (
         <div className="commit-box">
-          <div className="commit-box-head">
-            <span>Commit</span>
-            <label className="check">
-              <input type="checkbox" checked={amend} disabled={!ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend
-            </label>
+          <label className="check amend-row">
+            <input type="checkbox" checked={amend} disabled={!ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend previous commit
+          </label>
+          <div className="message-box">
+            <div className="summary-row">
+              <input className="summary" placeholder="Commit summary" maxLength={200} value={summary} onChange={(e) => setSummary(e.target.value)} onKeyDown={commitKey} />
+              <SummaryCounter value={summary} />
+            </div>
+            <textarea className="description" placeholder="Description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} onKeyDown={commitKey} />
           </div>
-          <div className="summary-row">
-            <input className="summary" placeholder="Commit summary" maxLength={200} value={summary} onChange={(e) => setSummary(e.target.value)} onKeyDown={commitKey} />
-            <SummaryCounter value={summary} />
-          </div>
-          <textarea className="description" placeholder="Description" rows={4} value={description} onChange={(e) => setDescription(e.target.value)} onKeyDown={commitKey} />
-          <button
-            className="commit-btn"
-            disabled={!canCommit}
-            onClick={doCommit}
-          >
-            {commitLabel}
-          </button>
           <button className="commit-options-toggle" onClick={() => setOptionsOpen(!optionsOpen)}>
-            Commit options {optionsOpen ? "▾" : "▸"}
+            {optionsOpen ? "▾" : "›"} Commit options
           </button>
           {optionsOpen && (
             <div className="commit-options">
@@ -819,6 +813,9 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
               )}
             </div>
           )}
+          <button className="commit-btn" disabled={!canCommit} onClick={doCommit}>
+            {commitLabel}
+          </button>
         </div>
       )}
     </div>
