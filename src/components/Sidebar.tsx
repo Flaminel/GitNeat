@@ -5,7 +5,7 @@ import { Ctx } from "../actions";
 import * as M from "../menus";
 import { boundedYs, limitsFor, resizableHandles, sectionHeights } from "../leftPanel";
 import { listed, Ref, samePath, Submodule } from "../repo";
-import { cap, showMenu, Splitter } from "../ui";
+import { cap, MenuItem, showMenu, Splitter } from "../ui";
 import { Icon } from "./icons";
 
 interface Props {
@@ -63,10 +63,14 @@ function Section(props: {
   children: ReactNode;
   actions?: ReactNode;
   open: boolean;
+  hidden?: boolean;
   height?: number;
   toggle(): void;
   onMenu?(e: MouseEvent): void;
 }) {
+  if (props.hidden) {
+    return null;
+  }
   return (
     <div className={`section${props.open ? " open" : ""}`} style={{ height: props.height }}>
       <div className="section-head" onClick={props.toggle} onContextMenu={props.onMenu}>
@@ -113,6 +117,16 @@ function submoduleStatus(sm: Submodule, base: string): string {
 
 const SECTION_HEADER_HEIGHT = 30;
 const SECTIONS = ["LOCAL", "REMOTE", "WORKTREES", "STASHES", "TAGS", "SUBMODULES"];
+const TOGGLEABLE = ["LOCAL", "REMOTE", "WORKTREES", "TAGS", "SUBMODULES"];
+const HIDDEN_KEY = "gitneat.hiddenSections";
+
+function readHiddenSections(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(HIDDEN_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
 
 export function Sidebar({
   ctx,
@@ -134,15 +148,41 @@ export function Sidebar({
   const asked = useRef<string | null>(null);
   const [submodules, setSubmodules] = useState<Submodule[]>([]);
   const closed = new Set(closedList);
-  const lastOpen = SECTIONS.filter((s) => openSections.includes(s)).pop();
+  const [hiddenSections, setHiddenSections] = useState<string[]>(readHiddenSections);
+  const sections = SECTIONS.filter((s) => !hiddenSections.includes(s));
+  const lastOpen = sections.filter((s) => openSections.includes(s)).pop();
   const [drag, setDrag] = useState<Record<string, number> | null>(null);
   const [panelHeight, setPanelHeight] = useState(0);
   const sectionsRef = useRef<HTMLDivElement>(null);
-  const limits = SECTIONS.map((s) => limitsFor(openSections.includes(s)));
-  const ys = panelHeight ? boundedYs(SECTIONS, limits, panelHeight, drag ?? sectionYs) : null;
-  const heights = ys ? sectionHeights(SECTIONS, ys) : null;
+  const limits = sections.map((s) => limitsFor(openSections.includes(s)));
+  const ys = panelHeight ? boundedYs(sections, limits, panelHeight, drag ?? sectionYs) : null;
+  const heights = ys ? sectionHeights(sections, ys) : null;
   const handles = resizableHandles(limits);
+  const sectionMenu = (title: string, lead: MenuItem[] = []) => () => {
+    const names: Record<string, string> = { LOCAL: "Local", REMOTE: "Remote", WORKTREES: "Worktrees", TAGS: "Tags", SUBMODULES: "Submodules" };
+    showMenu([
+      ...lead,
+      ...(lead.length ? ["-" as const] : []),
+      { label: "Maximize this section", run: () => setOpenSections([title]) },
+      "-",
+      ...TOGGLEABLE.map((t) => ({
+        label: names[t],
+        checked: !hiddenSections.includes(t),
+        run: () => {
+          const next = hiddenSections.includes(t) ? hiddenSections.filter((x) => x !== t) : [...hiddenSections, t];
+          setHiddenSections(next);
+          try {
+            localStorage.setItem(HIDDEN_KEY, JSON.stringify(next));
+          } catch {
+            return;
+          }
+        },
+      })),
+    ]);
+  };
   const sectionProps = (title: string) => ({
+    hidden: hiddenSections.includes(title),
+    onMenu: sectionMenu(title),
     open: openSections.includes(title),
     height: heights?.[title],
     toggle: () =>
@@ -206,8 +246,8 @@ export function Sidebar({
       hide,
     );
 
-  const groupMenu = (kind: Ref["kind"], noun: string) => () =>
-    showMenu([
+  const groupMenu = (title: string, kind: Ref["kind"], noun: string) =>
+    sectionMenu(title, [
       { label: `Hide all ${noun}`, run: () => hideGroup(kind, true) },
       { label: `Show all ${noun}`, run: () => hideGroup(kind, false) },
     ]);
@@ -421,12 +461,7 @@ export function Sidebar({
               ? `${locals.filter((r) => (ctx.solo.length ? listed(ctx.solo, r.full) : !listed(ctx.hidden, r.full))).length}/${locals.length}`
               : locals.length
           }
-          onMenu={() =>
-            showMenu([
-              { label: "Hide all local branches", run: () => hideGroup("local", true) },
-              { label: "Show all local branches", run: () => hideGroup("local", false) },
-            ])
-          }
+          onMenu={groupMenu("LOCAL", "local", "local branches")}
         >
           {renderTree(buildTree(locals), 0, "local")}
         </Section>
@@ -435,7 +470,7 @@ export function Sidebar({
           title="REMOTE"
           icon={Icon.remote}
           count={data.refs.filter((r) => r.kind === "remote").length}
-          onMenu={groupMenu("remote", "remotes")}
+          onMenu={groupMenu("REMOTE", "remote", "remotes")}
           actions={
             <button className="icon-btn" title="Add remote" onClick={() => A.addRemote(ctx)}>
               {Icon.plus}
@@ -498,7 +533,7 @@ export function Sidebar({
             </div>
           ))}
         </Section>
-        <Section {...sectionProps("TAGS")} title="TAGS" icon={Icon.tag} count={tags.length} onMenu={groupMenu("tag", "tags")}>
+        <Section {...sectionProps("TAGS")} title="TAGS" icon={Icon.tag} count={tags.length} onMenu={groupMenu("TAGS", "tag", "tags")}>
           {renderTree(buildTree(tags), 0, "tags")}
         </Section>
         <Section
@@ -528,7 +563,7 @@ export function Sidebar({
           ))}
         </Section>
         {ys &&
-          SECTIONS.map(
+          sections.map(
             (title, i) =>
               handles[i] && (
                 <div key={title} className="section-split-wrap" style={{ top: ys[title] }}>
