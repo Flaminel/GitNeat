@@ -1001,11 +1001,6 @@ body.resizing-row * {
   display: none;
 }
 
-.row.stash .cell.message {
-  font-style: italic;
-  color: var(--text-dim);
-}
-
 .cell.message > span:first-child {
   flex: 1;
   overflow: hidden;

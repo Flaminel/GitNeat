@@ -191,6 +191,7 @@ const RowView = memo(function RowView(props: {
   row: GraphRow;
   index: number;
   pills: Pill[];
+  stashText?: string;
   ghost?: Pill;
   graphWidth: number;
   refsWidth: number;
@@ -401,7 +402,7 @@ const RowView = memo(function RowView(props: {
           </span>
         ) : (
           <span>
-            {commit.subject}
+            {props.stashText ?? commit.subject}
             {commit.body && <span className="message-body">{commit.body}</span>}
           </span>
         )}
@@ -508,6 +509,18 @@ export function GraphView(props: Props) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  const stashTexts = useMemo(() => {
+    const bySha = new Map(props.commits.map((c) => [c.sha, c]));
+    const map = new Map<string, string>();
+    for (const c of props.commits) {
+      const base = c.stash ? bySha.get(c.parents[0]) : undefined;
+      if (base) {
+        map.set(c.sha, `${base.sha.slice(0, 7)} ${base.subject}`);
+      }
+    }
+    return map;
+  }, [props.commits]);
 
   const refsBySha = useMemo(() => {
     const map = new Map<string, Ref[]>();
@@ -757,6 +770,7 @@ export function GraphView(props: Props) {
                 commit={commit}
                 row={props.rows[i]}
                 index={i}
+                stashText={stashTexts.get(commit.sha)}
                 pills={commit.stash ? [] : pillsFor(refsBySha.get(commit.sha) ?? [])}
                 ghost={ghost?.index === i ? ghost.pill : undefined}
                 graphWidth={graphWidth}
