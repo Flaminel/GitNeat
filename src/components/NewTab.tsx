@@ -72,13 +72,30 @@ export function NewTab(props: Props) {
     <div className="new-tab">
       <h2>Repositories</h2>
       <div className="new-tab-actions">
-        <button className="primary" onClick={props.onOpenDialog}>
-          Open a repository
+        <button onClick={props.onOpenDialog}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M2 14V4h5l1.5 2H15v2M2 14l2.5-6H17l-2.5 6z" />
+          </svg>
+          Open
         </button>
-        <button onClick={props.onClone}>Clone a repository</button>
-        <button onClick={props.onInit}>Start a local repository</button>
+        <button onClick={props.onClone}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M5 13a3.5 3.5 0 0 1-.3-7A4.5 4.5 0 0 1 13 5.5a3 3 0 0 1 0 7.5 M9 8v6 M6.5 11.5L9 14l2.5-2.5" />
+          </svg>
+          Clone
+        </button>
+        <button onClick={props.onInit}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <rect x="2.5" y="2.5" width="13" height="13" rx="2" />
+            <path d="M9 5.5v7M5.5 9h7" />
+          </svg>
+          Create
+        </button>
       </div>
-      {favorites.length + recent.length > 10 && (
+      <div className="new-tab-find">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />
+        </svg>
         <input
           className="new-tab-search"
           autoComplete="off"
@@ -95,7 +112,7 @@ export function NewTab(props: Props) {
             }
           }}
         />
-      )}
+      </div>
       {shownFavorites.length > 0 && (
         <div className="recent">
           <h4>Favorite</h4>
