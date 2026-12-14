@@ -575,13 +575,17 @@ fn file_menu(a: &FileArgs) -> Vec<MenuSpec> {
     } else {
         "Create patch from file changes".to_string()
     };
-    let mut tail = vec![if many { Vec::new() } else { history }, open];
+    let mut last = Vec::new();
     if !many {
-        tail.push(vec![item("copyFilePath", "Copy file path")]);
+        last.push(item("copyFilePath", "Copy file path"));
     }
-    let mut list = vec![changes, vec![item("exportPatch", patch)]];
-    list.extend(tail);
-    groups(list)
+    last.push(item("exportPatch", patch));
+    groups(vec![
+        changes,
+        if many { Vec::new() } else { history },
+        open,
+        last,
+    ])
 }
 
 #[derive(Clone, Copy, PartialEq)]
