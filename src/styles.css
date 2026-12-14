@@ -3155,9 +3155,11 @@ a.sha {
   flex-shrink: 0;
   background: var(--bg-deep);
   border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
 }
 
 .menubar button {
+  -webkit-app-region: no-drag;
   border: none;
   background: none;
   padding: 0 12px;

@@ -42,7 +42,7 @@ export function MenuBar({ menus, checks, run }: Props) {
       };
     });
   return (
-    <div className="menubar">
+    <div className="menubar" data-tauri-drag-region>
       {menus.map((menu) => (
         <button key={menu.label} onClick={() => void showMenu(toItems(menu.items))}>
           {menu.label}
