@@ -7,3 +7,5 @@ rust/tauri/gen
 dist-electron
 native
 bundle
+
+.impeccable/
