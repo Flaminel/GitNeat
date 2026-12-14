@@ -70,7 +70,7 @@ export function Tabs(props: Props) {
               { label: "Close tab", run: () => props.onClose(i) },
               { label: "Close other tabs", enabled: props.tabs.length > 1, run: () => props.onCloseOthers(i) },
               { label: "Close tabs to the right", enabled: i < props.tabs.length - 1, run: () => props.onCloseRight(i) },
-              { label: "Rename tab", enabled: !!tab.path, run: () => props.onRename(i) },
+              { label: "Alias repository", enabled: !!tab.path, run: () => props.onRename(i) },
               {
                 label: tab.path && props.favorites.includes(tab.path) ? "Remove from favorites" : "Add to favorites",
                 enabled: !!tab.path,

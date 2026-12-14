@@ -433,9 +433,9 @@ export function GraphView(props: Props) {
   const [showRef, setShowRef] = useStored<boolean>("col.ref", true);
   const [showGraph, setShowGraph] = useStored<boolean>("col.graph", true);
   const [showMessage, setShowMessage] = useStored<boolean>("col.message", true);
-  const [showAuthor, setShowAuthor] = useStored<boolean>("col.author", true);
-  const [showDate, setShowDate] = useStored<boolean>("col.date", true);
-  const [showSha, setShowSha] = useStored<boolean>("col.sha", true);
+  const [showAuthor, setShowAuthor] = useStored<boolean>("col.author", false);
+  const [showDate, setShowDate] = useStored<boolean>("col.date", false);
+  const [showSha, setShowSha] = useStored<boolean>("col.sha", false);
   const userCols = useMemo<Columns>(
     () => ({ ref: showRef, graph: showGraph, message: showMessage, author: showAuthor, date: showDate, sha: showSha }),
     [showRef, showGraph, showMessage, showAuthor, showDate, showSha],
@@ -446,9 +446,9 @@ export function GraphView(props: Props) {
     setShowRef(true);
     setShowGraph(true);
     setShowMessage(true);
-    setShowAuthor(true);
-    setShowDate(!compact);
-    setShowSha(true);
+    setShowAuthor(false);
+    setShowDate(false);
+    setShowSha(false);
     setRefsWidth(compact ? REF_COMPACT : REF_DEFAULT);
     setGraphUser(compact ? GRAPH_COMPACT : -1);
     setAuthorWidth(compact ? AUTHOR_MIN : AUTHOR_DEFAULT);
@@ -461,10 +461,13 @@ export function GraphView(props: Props) {
     e.stopPropagation();
     return showMenu([
       ...COLUMNS.map((c) => ({
-        label: `${userCols[c.key] ? "✓ " : ""}${c.label}`,
+        label: c.label,
+        checked: userCols[c.key],
         enabled: !(userCols[c.key] && visibleCount === 1),
         run: () => setters[c.key](!userCols[c.key]),
       })),
+      "-",
+      { label: "Compact Graph Column", checked: graphUser === GRAPH_COMPACT, run: () => setGraphUser(graphUser === GRAPH_COMPACT ? -1 : GRAPH_COMPACT) },
       "-",
       { label: "Reset columns to default layout", run: () => resetColumns(false) },
       { label: "Reset columns to compact layout", run: () => resetColumns(true) },
