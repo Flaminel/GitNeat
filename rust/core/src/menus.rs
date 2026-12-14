@@ -335,11 +335,7 @@ fn wip_menu() -> Vec<MenuSpec> {
 }
 
 fn stash_menu(hidden: &[String]) -> Vec<MenuSpec> {
-    let toggle = if hidden.iter().any(|h| h == "refs/stash") {
-        "Show"
-    } else {
-        "Hide"
-    };
+    let is_hidden = hidden.iter().any(|h| h == "refs/stash");
     groups(vec![
         vec![
             item("stashApply", "Apply Stash"),
@@ -347,8 +343,7 @@ fn stash_menu(hidden: &[String]) -> Vec<MenuSpec> {
             item("stashDrop", "Delete Stash"),
         ],
         vec![item("stashEdit", "Edit stash message")],
-        vec![item("copySha", "Copy commit sha")],
-        vec![item("toggleHidden", toggle)],
+        vec![check("toggleHidden", "Hide", is_hidden)],
     ])
 }
 

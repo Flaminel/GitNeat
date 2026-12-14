@@ -35828,15 +35828,9 @@
    "type": "separator"
   },
   {
-   "label": "Copy commit sha",
-   "id": "copySha"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   }
  ],
  "stashed / commit WIP on main: 10d7a0a second (stash) / darwin: id copySha": [
@@ -36962,15 +36956,9 @@
    "type": "separator"
   },
   {
-   "label": "Copy commit sha",
-   "id": "copySha"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   }
  ],
  "stashed / stash stash@{0} / darwin: id copySha": [
