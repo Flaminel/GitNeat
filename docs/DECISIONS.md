@@ -958,3 +958,37 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: The graph shows avatar photos in GitKraken. GitNeat shows initials. A worktree pill in the graph carries a worktree icon in GitKraken. GitNeat shows the local icon.
 - Limits: The diff view header matches GitKraken in layout and controls. No difference was found.
 - Limits: Not compared: submodule row (the repository has none), drag and drop onto a remote branch, and Windows or Linux runs. The new CSS uses no macOS value. The traffic light position applies on macOS only.
+
+## D116. GitKraken parity, fifth pass: drag and drop
+- Evidence: GitKraken builds the drop menu from the ancestry of the two refs, not from which one is current. The older ref gets `Fast-forward <old> to <new>` and `Merge <new> into <old>`. Two diverged refs get no Fast-forward. The merge then runs `Merge <dragged> into <target>`.
+- Evidence: `Rebase <dragged> onto <target>` shows when the dragged ref is a local branch. `Interactive Rebase` shows only when the dragged ref is the current branch. `Reset <branch> to this commit` shows only for the current branch.
+- Evidence: A drop on a remote branch has no Fast-forward and no Merge. It lists the rebase items, then `Push <branch> to <remote branch>` and Reset in one group, then the pull request items. A drop of a remote branch on a local branch lists Fast-forward and Merge only.
+- Evidence: Picking `Merge parity into tmp-div` in GitKraken checks out the target, merges the dragged branch and checks out the first branch again. The target branch moves. A target that another worktree holds does nothing.
+- Decision: `drop_menu` takes the ancestry from `git merge-base --is-ancestor`. The ids are `ffSource`, `ffTarget`, `mergeSource`, `mergeTarget` and `rebaseOntoTarget`. The new actions `mergeInto` and `rebaseBranch` check out the other branch, run the operation and check out the first branch again. If the operation stops on a conflict, the repository stays on the other branch.
+- Limits: GitKraken offers Fast-forward and Merge when the older ref is a remote branch. GitNeat omits both, because the action would write to a remote branch. The in-app Undo does not record `mergeInto` and `rebaseBranch` when the repository ends on the same branch and commit.
+- Limits: The golden file `test/golden/menus.json` changed in many places. Review it when you change the drop menu.
+
+## D117. GitKraken parity, fifth pass: WIP file menu
+- Evidence: The WIP file menu has the groups change items, File History and File Blame, the open items, then `Copy file path` and `Create patch from file changes` together. An untracked file has no Discard changes and no history items.
+- Decision: GitNeat moves Create patch below Copy file path. The panel menu now follows this order.
+- Limits: GitKraken adds Edit file and Delete file at the end. GitNeat omits both (D113). GitKraken has no Discard changes for an untracked file. GitNeat keeps it, because Delete file is not offered.
+
+## D118. GitKraken parity, fifth pass: Undo from the reflog
+- Evidence: GitKraken reads the newest HEAD reflog entry. A commit gives `Undo Commit "<subject>"`. An amend gives `Undo Commit amend "<subject>"`. A checkout gives `Undo Checkout from "<from>" to "<to>"`. A reset gives `Undo Action with reflog message "reset: moving to <target>"`.
+- Evidence: A merge is not supported. The button is off and the tooltip reads `Cannot undo Action with reflog message "<message>". Only commit (with a parent), checkout, and some discard operations are currently supported.`
+- Evidence: Undo of an amend, a checkout and a reset moves HEAD back to the previous reflog position. Changes in the working directory stay.
+- Decision: `lastCommit` handles commit, amend, checkout and reset. The result carries a `detail` text for the tooltip. Amend and commit undo with `reset --soft`. Checkout and reset undo with `reset --keep` or a checkout. Merge entries give no Undo, as in GitKraken.
+- Limits: GitKraken shows the long unsupported text as a tooltip on a disabled button. GitNeat disables the button without a tooltip.
+
+## D119. GitKraken parity, fifth pass: graph and submodules
+- Evidence: A worktree branch pill carries a pine tree icon in place of the local icon. The main worktree branch keeps the local icon. A tag pill uses the branch pill style with a tag icon after the name.
+- Decision: GitNeat draws its own tree icon for worktree pills and for the Worktrees section. A pill shows it for a branch that a linked worktree holds. The icon on the ghost pill follows.
+- Evidence: A new submodule row shows a green plus before a layers icon. The row has no status text. The submodule menu is Commit Changes, Update, Edit, Open this submodule and Delete this submodule. The section menu is Maximize this section and the section checklist.
+- Decision: GitNeat draws a layers icon and a green plus for a new submodule. Other states keep their status text. The submodule menu already matched.
+- Limits: Only the new state was captured. GitKraken marks for the other states were not compared.
+- Limits: GitKraken shows an avatar on the remote part of a pill. GitNeat shows a cloud icon.
+
+## D120. Path separators in menu handlers
+- Decision: `joinPath` in `src/repo.ts` joins a repository path and a relative path with the separator of the repository path. The file menu and the submodule menu use it. Before, the code joined with `/`. On Windows this gave `C:\repo/dir/file`. Electron reveals such a path in the wrong folder.
+- Evidence: The new CSS and Rust code of this pass has no macOS only value. The macOS code stays behind `cfg(target_os = "macos")` or the `mac` class. The editor launch code already checks the platform.
+- Limits: No Windows or Linux run was made. `test/join-path.test.ts` covers the function.
