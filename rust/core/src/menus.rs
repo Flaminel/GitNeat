@@ -484,7 +484,8 @@ fn file_menu(a: &FileArgs) -> Vec<MenuSpec> {
         open.push(item("openDiffTool", tool_label(a.diff_tool, "diff")));
     }
     if !a.missing {
-        open.push(item("openFile", "Open file"));
+        open.push(item("openEditor", "Open in external editor"));
+        open.push(item("openFile", "Open file in default program"));
         open.push(item("showItem", reveal_label(&a.platform)));
     }
     let history = if a.history {
@@ -826,7 +827,8 @@ mod tests {
             file_labels(args.clone(), false, false),
             [
                 "Open in diff tool",
-                "Open file",
+                "Open in external editor",
+                "Open file in default program",
                 "Show in Finder",
                 "-",
                 "Copy file path"
@@ -854,7 +856,8 @@ mod tests {
                 "Mark resolved",
                 "Discard changes",
                 "-",
-                "Open file",
+                "Open in external editor",
+                "Open file in default program",
                 "Show in Finder",
                 "-",
                 "Copy file path"

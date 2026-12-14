@@ -69,6 +69,7 @@ interface Props {
   setPrefs(prefs: Partial<RepoPrefs>): void;
   mainSections(mainPath: string): Partial<RepoPrefs> | undefined;
   openTab(path: string): void;
+  openInEditor(path: string): void;
   recent: string[];
   favorites: string[];
   aliases: Record<string, string>;
@@ -108,7 +109,7 @@ function toggle(list: string[], item: string): string[] {
 
 const hasWip = (d: RepoData) => d.status.length > 0 || d.operation !== null;
 
-export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainSections, openTab, recent, favorites, aliases, onViewAll,onPalette, onPanels }: Props) {
+export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainSections, openTab, openInEditor, recent, favorites, aliases, onViewAll,onPalette, onPanels }: Props) {
   const ui = useUi();
   const { layout, set: setLayout } = useContext(LayoutContext);
   const cached = cache.get(path);
@@ -268,6 +269,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         ui,
         refresh: () => void load(),
         openTab,
+        openInEditor,
         openRebase: (base, entries) => setRebase({ base, entries }),
         compareWip: (sha) => {
           setSelected(sha);
@@ -298,7 +300,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
           setRedoStack([]);
         },
       },
-    [data, path, ui, load, openTab, prefs, setPrefs, layout, setLayout, settings.autoPrune, settings.autoUpdateSubmodules],
+    [data, path, ui, load, openTab, openInEditor, prefs, setPrefs, layout, setLayout, settings.autoPrune, settings.autoUpdateSubmodules],
   );
 
   const undo = async () => {

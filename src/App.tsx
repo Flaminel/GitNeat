@@ -505,6 +505,7 @@ export function App() {
               return openSections ? { openSections, sectionYsByKey } : undefined;
             }}
             openTab={openTab}
+            openInEditor={(path) => openInEditor([path])}
             recent={state.recent}
             favorites={state.favorites}
             aliases={state.aliases}

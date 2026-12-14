@@ -362,6 +362,9 @@ function makeCtx(d: Dirs, data: RepoData, log: string[], marks: { hidden: string
     openTab: (p) => {
       log.push(`openTab ${p}`);
     },
+    openInEditor: (p) => {
+      log.push(`openInEditor ${p}`);
+    },
     openRebase: (b, e) => {
       log.push(`openRebase ${JSON.stringify([b, e])}`);
     },

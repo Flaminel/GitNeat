@@ -272,6 +272,7 @@ export function fileMenu(
     takeCurrent: () => A.resolveFile(ctx, path, "ours"),
     takeIncoming: () => A.resolveFile(ctx, path, "theirs"),
     markResolved: () => A.markResolved(ctx, [path]),
+    openEditor: () => ctx.openInEditor(abs),
     openFile: () => gitneat().openPath(abs),
     showItem: () => gitneat().showItem(abs),
     copyFilePath: () => gitneat().copy(path),

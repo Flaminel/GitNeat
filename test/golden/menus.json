@@ -1042,7 +1042,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -1063,6 +1067,9 @@
  "behind / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "behind / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/behind/repo/dir/a.txt"
+ ],
  "behind / file commit / darwin: id openFile": [
   "openPath <root>/run/behind/repo/dir/a.txt"
  ],
@@ -1075,7 +1082,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -1095,6 +1106,9 @@
  ],
  "behind / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "behind / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/behind/repo/dir/a.txt"
  ],
  "behind / file commit / win32: id openFile": [
   "openPath <root>/run/behind/repo/dir/a.txt"
@@ -4060,7 +4074,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -4081,6 +4099,9 @@
  "branches / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "branches / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/branches/repo/dir/a.txt"
+ ],
  "branches / file commit / darwin: id openFile": [
   "openPath <root>/run/branches/repo/dir/a.txt"
  ],
@@ -4093,7 +4114,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -4113,6 +4138,9 @@
  ],
  "branches / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "branches / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/branches/repo/dir/a.txt"
  ],
  "branches / file commit / win32: id openFile": [
   "openPath <root>/run/branches/repo/dir/a.txt"
@@ -6487,7 +6515,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -6508,6 +6540,9 @@
  "detached / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "detached / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/detached/repo/dir/a.txt"
+ ],
  "detached / file commit / darwin: id openFile": [
   "openPath <root>/run/detached/repo/dir/a.txt"
  ],
@@ -6520,7 +6555,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -6540,6 +6579,9 @@
  ],
  "detached / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "detached / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/detached/repo/dir/a.txt"
  ],
  "detached / file commit / win32: id openFile": [
   "openPath <root>/run/detached/repo/dir/a.txt"
@@ -7698,7 +7740,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -7719,6 +7765,9 @@
  "dirty / file a.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "dirty / file a.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/a.txt"
+ ],
  "dirty / file a.txt plain / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/a.txt"
  ],
@@ -7731,7 +7780,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -7752,6 +7805,9 @@
  "dirty / file a.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "dirty / file a.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/a.txt"
+ ],
  "dirty / file a.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty/repo/a.txt"
  ],
@@ -7771,7 +7827,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -7791,6 +7851,9 @@
  ],
  "dirty / file a.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "dirty / file a.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/a.txt"
  ],
  "dirty / file a.txt staged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/a.txt"
@@ -7816,7 +7879,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -7836,6 +7903,9 @@
  ],
  "dirty / file a.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "dirty / file a.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/a.txt"
  ],
  "dirty / file a.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/a.txt"
@@ -7865,7 +7935,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -7888,6 +7962,9 @@
  ],
  "dirty / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+ ],
+ "dirty / file a.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/a.txt"
  ],
  "dirty / file a.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/a.txt"
@@ -7917,7 +7994,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -7941,6 +8022,9 @@
  "dirty / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "dirty / file a.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/a.txt"
+ ],
  "dirty / file a.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/a.txt"
  ],
@@ -7958,7 +8042,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -7979,6 +8067,9 @@
  "dirty / file b.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
  ],
+ "dirty / file b.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/b.txt"
+ ],
  "dirty / file b.txt plain / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/b.txt"
  ],
@@ -7991,7 +8082,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8012,6 +8107,9 @@
  "dirty / file b.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
  ],
+ "dirty / file b.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/b.txt"
+ ],
  "dirty / file b.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty/repo/b.txt"
  ],
@@ -8031,7 +8129,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8051,6 +8153,9 @@
  ],
  "dirty / file b.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+ ],
+ "dirty / file b.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/b.txt"
  ],
  "dirty / file b.txt staged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/b.txt"
@@ -8076,7 +8181,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8096,6 +8205,9 @@
  ],
  "dirty / file b.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+ ],
+ "dirty / file b.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/b.txt"
  ],
  "dirty / file b.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/b.txt"
@@ -8125,7 +8237,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8148,6 +8264,9 @@
  ],
  "dirty / file b.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+ ],
+ "dirty / file b.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/b.txt"
  ],
  "dirty / file b.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/b.txt"
@@ -8177,7 +8296,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8201,6 +8324,9 @@
  "dirty / file b.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
  ],
+ "dirty / file b.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/b.txt"
+ ],
  "dirty / file b.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/b.txt"
  ],
@@ -8218,7 +8344,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8239,6 +8369,9 @@
  "dirty / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "dirty / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/dir/a.txt"
+ ],
  "dirty / file commit / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/dir/a.txt"
  ],
@@ -8251,7 +8384,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8272,6 +8409,9 @@
  "dirty / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "dirty / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/dir/a.txt"
+ ],
  "dirty / file commit / win32: id openFile": [
   "openPath <root>/run/dirty/repo/dir/a.txt"
  ],
@@ -8284,7 +8424,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8305,6 +8449,9 @@
  "dirty / file new.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false}"
  ],
+ "dirty / file new.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/new.txt"
+ ],
  "dirty / file new.txt plain / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/new.txt"
  ],
@@ -8317,7 +8464,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8338,6 +8489,9 @@
  "dirty / file new.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false}"
  ],
+ "dirty / file new.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/new.txt"
+ ],
  "dirty / file new.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty/repo/new.txt"
  ],
@@ -8357,7 +8511,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8377,6 +8535,9 @@
  ],
  "dirty / file new.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"staged\":true}"
+ ],
+ "dirty / file new.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/new.txt"
  ],
  "dirty / file new.txt staged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/new.txt"
@@ -8402,7 +8563,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8422,6 +8587,9 @@
  ],
  "dirty / file new.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"staged\":true}"
+ ],
+ "dirty / file new.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/new.txt"
  ],
  "dirty / file new.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/new.txt"
@@ -8451,7 +8619,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8474,6 +8646,9 @@
  ],
  "dirty / file new.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true}"
+ ],
+ "dirty / file new.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/new.txt"
  ],
  "dirty / file new.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/new.txt"
@@ -8503,7 +8678,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8527,6 +8706,9 @@
  "dirty / file new.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true}"
  ],
+ "dirty / file new.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/new.txt"
+ ],
  "dirty / file new.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/new.txt"
  ],
@@ -8544,7 +8726,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8565,6 +8751,9 @@
  "dirty / file staged.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
  ],
+ "dirty / file staged.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/staged.txt"
+ ],
  "dirty / file staged.txt plain / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/staged.txt"
  ],
@@ -8577,7 +8766,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8598,6 +8791,9 @@
  "dirty / file staged.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
  ],
+ "dirty / file staged.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/staged.txt"
+ ],
  "dirty / file staged.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty/repo/staged.txt"
  ],
@@ -8617,7 +8813,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8637,6 +8837,9 @@
  ],
  "dirty / file staged.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true}"
+ ],
+ "dirty / file staged.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/staged.txt"
  ],
  "dirty / file staged.txt staged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/staged.txt"
@@ -8662,7 +8865,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8682,6 +8889,9 @@
  ],
  "dirty / file staged.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true}"
+ ],
+ "dirty / file staged.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/staged.txt"
  ],
  "dirty / file staged.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/staged.txt"
@@ -8711,7 +8921,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8734,6 +8948,9 @@
  ],
  "dirty / file staged.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+ ],
+ "dirty / file staged.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/staged.txt"
  ],
  "dirty / file staged.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/dirty/repo/staged.txt"
@@ -8763,7 +8980,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -8786,6 +9007,9 @@
  ],
  "dirty / file staged.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+ ],
+ "dirty / file staged.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty/repo/staged.txt"
  ],
  "dirty / file staged.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty/repo/staged.txt"
@@ -9418,7 +9642,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9439,6 +9667,9 @@
  "dirty-win32 / file a.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "dirty-win32 / file a.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/a.txt"
+ ],
  "dirty-win32 / file a.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/a.txt"
  ],
@@ -9458,7 +9689,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9478,6 +9713,9 @@
  ],
  "dirty-win32 / file a.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "dirty-win32 / file a.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/a.txt"
  ],
  "dirty-win32 / file a.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/a.txt"
@@ -9507,7 +9745,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9531,6 +9773,9 @@
  "dirty-win32 / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "dirty-win32 / file a.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/a.txt"
+ ],
  "dirty-win32 / file a.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/a.txt"
  ],
@@ -9548,7 +9793,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9569,6 +9818,9 @@
  "dirty-win32 / file b.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
  ],
+ "dirty-win32 / file b.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/b.txt"
+ ],
  "dirty-win32 / file b.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/b.txt"
  ],
@@ -9588,7 +9840,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9608,6 +9864,9 @@
  ],
  "dirty-win32 / file b.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+ ],
+ "dirty-win32 / file b.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/b.txt"
  ],
  "dirty-win32 / file b.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/b.txt"
@@ -9637,7 +9896,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9661,6 +9924,9 @@
  "dirty-win32 / file b.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
  ],
+ "dirty-win32 / file b.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/b.txt"
+ ],
  "dirty-win32 / file b.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/b.txt"
  ],
@@ -9678,7 +9944,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9699,6 +9969,9 @@
  "dirty-win32 / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "dirty-win32 / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/dir/a.txt"
+ ],
  "dirty-win32 / file commit / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/dir/a.txt"
  ],
@@ -9711,7 +9984,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9732,6 +10009,9 @@
  "dirty-win32 / file new.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false}"
  ],
+ "dirty-win32 / file new.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/new.txt"
+ ],
  "dirty-win32 / file new.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/new.txt"
  ],
@@ -9751,7 +10031,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9771,6 +10055,9 @@
  ],
  "dirty-win32 / file new.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"staged\":true}"
+ ],
+ "dirty-win32 / file new.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/new.txt"
  ],
  "dirty-win32 / file new.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/new.txt"
@@ -9800,7 +10087,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9824,6 +10115,9 @@
  "dirty-win32 / file new.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true}"
  ],
+ "dirty-win32 / file new.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/new.txt"
+ ],
  "dirty-win32 / file new.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/new.txt"
  ],
@@ -9841,7 +10135,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9862,6 +10160,9 @@
  "dirty-win32 / file staged.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
  ],
+ "dirty-win32 / file staged.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/staged.txt"
+ ],
  "dirty-win32 / file staged.txt plain / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/staged.txt"
  ],
@@ -9881,7 +10182,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9901,6 +10206,9 @@
  ],
  "dirty-win32 / file staged.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true}"
+ ],
+ "dirty-win32 / file staged.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/staged.txt"
  ],
  "dirty-win32 / file staged.txt staged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/staged.txt"
@@ -9930,7 +10238,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -9953,6 +10265,9 @@
  ],
  "dirty-win32 / file staged.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+ ],
+ "dirty-win32 / file staged.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/dirty-win32/repo/staged.txt"
  ],
  "dirty-win32 / file staged.txt unstaged / win32: id openFile": [
   "openPath <root>/run/dirty-win32/repo/staged.txt"
@@ -11193,7 +11508,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -11214,6 +11533,9 @@
  "diverged / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "diverged / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/diverged/repo/dir/a.txt"
+ ],
  "diverged / file commit / darwin: id openFile": [
   "openPath <root>/run/diverged/repo/dir/a.txt"
  ],
@@ -11226,7 +11548,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -11246,6 +11572,9 @@
  ],
  "diverged / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "diverged / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/diverged/repo/dir/a.txt"
  ],
  "diverged / file commit / win32: id openFile": [
   "openPath <root>/run/diverged/repo/dir/a.txt"
@@ -13928,7 +14257,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -13949,6 +14282,9 @@
  "ff-behind / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "ff-behind / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/ff-behind/repo/dir/a.txt"
+ ],
  "ff-behind / file commit / darwin: id openFile": [
   "openPath <root>/run/ff-behind/repo/dir/a.txt"
  ],
@@ -13961,7 +14297,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -13981,6 +14321,9 @@
  ],
  "ff-behind / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "ff-behind / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/ff-behind/repo/dir/a.txt"
  ],
  "ff-behind / file commit / win32: id openFile": [
   "openPath <root>/run/ff-behind/repo/dir/a.txt"
@@ -15742,7 +16085,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -15763,6 +16110,9 @@
  "ff-head / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "ff-head / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/ff-head/repo/dir/a.txt"
+ ],
  "ff-head / file commit / darwin: id openFile": [
   "openPath <root>/run/ff-head/repo/dir/a.txt"
  ],
@@ -15775,7 +16125,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -15795,6 +16149,9 @@
  ],
  "ff-head / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "ff-head / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/ff-head/repo/dir/a.txt"
  ],
  "ff-head / file commit / win32: id openFile": [
   "openPath <root>/run/ff-head/repo/dir/a.txt"
@@ -17502,7 +17859,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -17523,6 +17884,9 @@
  "linear / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "linear / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/linear/repo/dir/a.txt"
+ ],
  "linear / file commit / darwin: id openFile": [
   "openPath <root>/run/linear/repo/dir/a.txt"
  ],
@@ -17535,7 +17899,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -17555,6 +17923,9 @@
  ],
  "linear / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "linear / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/linear/repo/dir/a.txt"
  ],
  "linear / file commit / win32: id openFile": [
   "openPath <root>/run/linear/repo/dir/a.txt"
@@ -19068,7 +19439,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -19089,6 +19464,9 @@
  "merges / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "merges / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/merges/repo/dir/a.txt"
+ ],
  "merges / file commit / darwin: id openFile": [
   "openPath <root>/run/merges/repo/dir/a.txt"
  ],
@@ -19101,7 +19479,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -19121,6 +19503,9 @@
  ],
  "merges / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "merges / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/merges/repo/dir/a.txt"
  ],
  "merges / file commit / win32: id openFile": [
   "openPath <root>/run/merges/repo/dir/a.txt"
@@ -20831,7 +21216,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -20852,6 +21241,9 @@
  "merging / file a.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "merging / file a.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/a.txt"
+ ],
  "merging / file a.txt plain / darwin: id openFile": [
   "openPath <root>/run/merging/repo/a.txt"
  ],
@@ -20864,7 +21256,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -20885,6 +21281,9 @@
  "merging / file a.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "merging / file a.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/a.txt"
+ ],
  "merging / file a.txt plain / win32: id openFile": [
   "openPath <root>/run/merging/repo/a.txt"
  ],
@@ -20904,7 +21303,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -20924,6 +21327,9 @@
  ],
  "merging / file a.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "merging / file a.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/a.txt"
  ],
  "merging / file a.txt staged / darwin: id openFile": [
   "openPath <root>/run/merging/repo/a.txt"
@@ -20949,7 +21355,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -20969,6 +21379,9 @@
  ],
  "merging / file a.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "merging / file a.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/a.txt"
  ],
  "merging / file a.txt staged / win32: id openFile": [
   "openPath <root>/run/merging/repo/a.txt"
@@ -20998,7 +21411,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21021,6 +21438,9 @@
  ],
  "merging / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+ ],
+ "merging / file a.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/a.txt"
  ],
  "merging / file a.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/merging/repo/a.txt"
@@ -21050,7 +21470,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21074,6 +21498,9 @@
  "merging / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "merging / file a.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/a.txt"
+ ],
  "merging / file a.txt unstaged / win32: id openFile": [
   "openPath <root>/run/merging/repo/a.txt"
  ],
@@ -21091,7 +21518,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21112,6 +21543,9 @@
  "merging / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "merging / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/dir/a.txt"
+ ],
  "merging / file commit / darwin: id openFile": [
   "openPath <root>/run/merging/repo/dir/a.txt"
  ],
@@ -21124,7 +21558,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21145,6 +21583,9 @@
  "merging / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "merging / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/dir/a.txt"
+ ],
  "merging / file commit / win32: id openFile": [
   "openPath <root>/run/merging/repo/dir/a.txt"
  ],
@@ -21157,7 +21598,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21178,6 +21623,9 @@
  "merging / file ok.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
  ],
+ "merging / file ok.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/ok.txt"
+ ],
  "merging / file ok.txt plain / darwin: id openFile": [
   "openPath <root>/run/merging/repo/ok.txt"
  ],
@@ -21190,7 +21638,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21211,6 +21663,9 @@
  "merging / file ok.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
  ],
+ "merging / file ok.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/ok.txt"
+ ],
  "merging / file ok.txt plain / win32: id openFile": [
   "openPath <root>/run/merging/repo/ok.txt"
  ],
@@ -21230,7 +21685,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21250,6 +21709,9 @@
  ],
  "merging / file ok.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"staged\":true}"
+ ],
+ "merging / file ok.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/ok.txt"
  ],
  "merging / file ok.txt staged / darwin: id openFile": [
   "openPath <root>/run/merging/repo/ok.txt"
@@ -21275,7 +21737,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21295,6 +21761,9 @@
  ],
  "merging / file ok.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"staged\":true}"
+ ],
+ "merging / file ok.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/ok.txt"
  ],
  "merging / file ok.txt staged / win32: id openFile": [
   "openPath <root>/run/merging/repo/ok.txt"
@@ -21324,7 +21793,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21347,6 +21820,9 @@
  ],
  "merging / file ok.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
+ ],
+ "merging / file ok.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/ok.txt"
  ],
  "merging / file ok.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/merging/repo/ok.txt"
@@ -21376,7 +21852,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21400,6 +21880,9 @@
  "merging / file ok.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
  ],
+ "merging / file ok.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/ok.txt"
+ ],
  "merging / file ok.txt unstaged / win32: id openFile": [
   "openPath <root>/run/merging/repo/ok.txt"
  ],
@@ -21417,7 +21900,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21438,6 +21925,9 @@
  "merging / file untracked.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":false}"
  ],
+ "merging / file untracked.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/untracked.txt"
+ ],
  "merging / file untracked.txt plain / darwin: id openFile": [
   "openPath <root>/run/merging/repo/untracked.txt"
  ],
@@ -21450,7 +21940,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21471,6 +21965,9 @@
  "merging / file untracked.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":false}"
  ],
+ "merging / file untracked.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/untracked.txt"
+ ],
  "merging / file untracked.txt plain / win32: id openFile": [
   "openPath <root>/run/merging/repo/untracked.txt"
  ],
@@ -21490,7 +21987,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21510,6 +22011,9 @@
  ],
  "merging / file untracked.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"staged\":true}"
+ ],
+ "merging / file untracked.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/untracked.txt"
  ],
  "merging / file untracked.txt staged / darwin: id openFile": [
   "openPath <root>/run/merging/repo/untracked.txt"
@@ -21535,7 +22039,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21555,6 +22063,9 @@
  ],
  "merging / file untracked.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"staged\":true}"
+ ],
+ "merging / file untracked.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/untracked.txt"
  ],
  "merging / file untracked.txt staged / win32: id openFile": [
   "openPath <root>/run/merging/repo/untracked.txt"
@@ -21584,7 +22095,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21607,6 +22122,9 @@
  ],
  "merging / file untracked.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true}"
+ ],
+ "merging / file untracked.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/merging/repo/untracked.txt"
  ],
  "merging / file untracked.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/merging/repo/untracked.txt"
@@ -21636,7 +22154,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -21659,6 +22181,9 @@
  ],
  "merging / file untracked.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true}"
+ ],
+ "merging / file untracked.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/merging/repo/untracked.txt"
  ],
  "merging / file untracked.txt unstaged / win32: id openFile": [
   "openPath <root>/run/merging/repo/untracked.txt"
@@ -23666,7 +24191,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -23687,6 +24216,9 @@
  "orphan / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "orphan / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/orphan/repo/dir/a.txt"
+ ],
  "orphan / file commit / darwin: id openFile": [
   "openPath <root>/run/orphan/repo/dir/a.txt"
  ],
@@ -23699,7 +24231,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -23719,6 +24255,9 @@
  ],
  "orphan / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "orphan / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/orphan/repo/dir/a.txt"
  ],
  "orphan / file commit / win32: id openFile": [
   "openPath <root>/run/orphan/repo/dir/a.txt"
@@ -25439,7 +25978,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25460,6 +26003,9 @@
  "picking / file a.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "picking / file a.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/picking/repo/a.txt"
+ ],
  "picking / file a.txt plain / darwin: id openFile": [
   "openPath <root>/run/picking/repo/a.txt"
  ],
@@ -25472,7 +26018,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25493,6 +26043,9 @@
  "picking / file a.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "picking / file a.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/picking/repo/a.txt"
+ ],
  "picking / file a.txt plain / win32: id openFile": [
   "openPath <root>/run/picking/repo/a.txt"
  ],
@@ -25512,7 +26065,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25532,6 +26089,9 @@
  ],
  "picking / file a.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "picking / file a.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/picking/repo/a.txt"
  ],
  "picking / file a.txt staged / darwin: id openFile": [
   "openPath <root>/run/picking/repo/a.txt"
@@ -25557,7 +26117,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25577,6 +26141,9 @@
  ],
  "picking / file a.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "picking / file a.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/picking/repo/a.txt"
  ],
  "picking / file a.txt staged / win32: id openFile": [
   "openPath <root>/run/picking/repo/a.txt"
@@ -25606,7 +26173,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25629,6 +26200,9 @@
  ],
  "picking / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+ ],
+ "picking / file a.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/picking/repo/a.txt"
  ],
  "picking / file a.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/picking/repo/a.txt"
@@ -25658,7 +26232,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25682,6 +26260,9 @@
  "picking / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "picking / file a.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/picking/repo/a.txt"
+ ],
  "picking / file a.txt unstaged / win32: id openFile": [
   "openPath <root>/run/picking/repo/a.txt"
  ],
@@ -25699,7 +26280,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25720,6 +26305,9 @@
  "picking / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "picking / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/picking/repo/dir/a.txt"
+ ],
  "picking / file commit / darwin: id openFile": [
   "openPath <root>/run/picking/repo/dir/a.txt"
  ],
@@ -25732,7 +26320,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -25752,6 +26344,9 @@
  ],
  "picking / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "picking / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/picking/repo/dir/a.txt"
  ],
  "picking / file commit / win32: id openFile": [
   "openPath <root>/run/picking/repo/dir/a.txt"
@@ -27456,7 +28051,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27477,6 +28076,9 @@
  "rebasing / file a.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "rebasing / file a.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/a.txt"
+ ],
  "rebasing / file a.txt plain / darwin: id openFile": [
   "openPath <root>/run/rebasing/repo/a.txt"
  ],
@@ -27489,7 +28091,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27510,6 +28116,9 @@
  "rebasing / file a.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "rebasing / file a.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/a.txt"
+ ],
  "rebasing / file a.txt plain / win32: id openFile": [
   "openPath <root>/run/rebasing/repo/a.txt"
  ],
@@ -27529,7 +28138,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27549,6 +28162,9 @@
  ],
  "rebasing / file a.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "rebasing / file a.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/a.txt"
  ],
  "rebasing / file a.txt staged / darwin: id openFile": [
   "openPath <root>/run/rebasing/repo/a.txt"
@@ -27574,7 +28190,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27594,6 +28214,9 @@
  ],
  "rebasing / file a.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "rebasing / file a.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/a.txt"
  ],
  "rebasing / file a.txt staged / win32: id openFile": [
   "openPath <root>/run/rebasing/repo/a.txt"
@@ -27623,7 +28246,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27646,6 +28273,9 @@
  ],
  "rebasing / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+ ],
+ "rebasing / file a.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/a.txt"
  ],
  "rebasing / file a.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/rebasing/repo/a.txt"
@@ -27675,7 +28305,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27699,6 +28333,9 @@
  "rebasing / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "rebasing / file a.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/a.txt"
+ ],
  "rebasing / file a.txt unstaged / win32: id openFile": [
   "openPath <root>/run/rebasing/repo/a.txt"
  ],
@@ -27716,7 +28353,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27737,6 +28378,9 @@
  "rebasing / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "rebasing / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/dir/a.txt"
+ ],
  "rebasing / file commit / darwin: id openFile": [
   "openPath <root>/run/rebasing/repo/dir/a.txt"
  ],
@@ -27749,7 +28393,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -27769,6 +28417,9 @@
  ],
  "rebasing / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "rebasing / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/rebasing/repo/dir/a.txt"
  ],
  "rebasing / file commit / win32: id openFile": [
   "openPath <root>/run/rebasing/repo/dir/a.txt"
@@ -29462,7 +30113,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -29483,6 +30138,9 @@
  "remote / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "remote / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/remote/repo/dir/a.txt"
+ ],
  "remote / file commit / darwin: id openFile": [
   "openPath <root>/run/remote/repo/dir/a.txt"
  ],
@@ -29495,7 +30153,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -29515,6 +30177,9 @@
  ],
  "remote / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "remote / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/remote/repo/dir/a.txt"
  ],
  "remote / file commit / win32: id openFile": [
   "openPath <root>/run/remote/repo/dir/a.txt"
@@ -31453,7 +32118,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -31473,6 +32142,9 @@
  ],
  "remote-win32 / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "remote-win32 / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/remote-win32/repo/dir/a.txt"
  ],
  "remote-win32 / file commit / win32: id openFile": [
   "openPath <root>/run/remote-win32/repo/dir/a.txt"
@@ -32906,7 +33578,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -32927,6 +33603,9 @@
  "slashes / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "slashes / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/slashes/repo/dir/a.txt"
+ ],
  "slashes / file commit / darwin: id openFile": [
   "openPath <root>/run/slashes/repo/dir/a.txt"
  ],
@@ -32939,7 +33618,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -32959,6 +33642,9 @@
  ],
  "slashes / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "slashes / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/slashes/repo/dir/a.txt"
  ],
  "slashes / file commit / win32: id openFile": [
   "openPath <root>/run/slashes/repo/dir/a.txt"
@@ -36137,7 +36823,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -36158,6 +36848,9 @@
  "stashed / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "stashed / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/stashed/repo/dir/a.txt"
+ ],
  "stashed / file commit / darwin: id openFile": [
   "openPath <root>/run/stashed/repo/dir/a.txt"
  ],
@@ -36170,7 +36863,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -36190,6 +36887,9 @@
  ],
  "stashed / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "stashed / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/stashed/repo/dir/a.txt"
  ],
  "stashed / file commit / win32: id openFile": [
   "openPath <root>/run/stashed/repo/dir/a.txt"
@@ -37491,7 +38191,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -37512,6 +38216,9 @@
  "tags / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "tags / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/tags/repo/dir/a.txt"
+ ],
  "tags / file commit / darwin: id openFile": [
   "openPath <root>/run/tags/repo/dir/a.txt"
  ],
@@ -37524,7 +38231,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -37544,6 +38255,9 @@
  ],
  "tags / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "tags / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/tags/repo/dir/a.txt"
  ],
  "tags / file commit / win32: id openFile": [
   "openPath <root>/run/tags/repo/dir/a.txt"
@@ -40470,7 +41184,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -40491,6 +41209,9 @@
  "tags-remote / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "tags-remote / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/tags-remote/repo/dir/a.txt"
+ ],
  "tags-remote / file commit / darwin: id openFile": [
   "openPath <root>/run/tags-remote/repo/dir/a.txt"
  ],
@@ -40503,7 +41224,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -40523,6 +41248,9 @@
  ],
  "tags-remote / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "tags-remote / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/tags-remote/repo/dir/a.txt"
  ],
  "tags-remote / file commit / win32: id openFile": [
   "openPath <root>/run/tags-remote/repo/dir/a.txt"
@@ -43061,7 +43789,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43082,6 +43814,9 @@
  "unborn / file a.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "unborn / file a.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/a.txt"
+ ],
  "unborn / file a.txt plain / darwin: id openFile": [
   "openPath <root>/run/unborn/repo/a.txt"
  ],
@@ -43094,7 +43829,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43115,6 +43854,9 @@
  "unborn / file a.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "unborn / file a.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/a.txt"
+ ],
  "unborn / file a.txt plain / win32: id openFile": [
   "openPath <root>/run/unborn/repo/a.txt"
  ],
@@ -43134,7 +43876,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43154,6 +43900,9 @@
  ],
  "unborn / file a.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "unborn / file a.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/a.txt"
  ],
  "unborn / file a.txt staged / darwin: id openFile": [
   "openPath <root>/run/unborn/repo/a.txt"
@@ -43179,7 +43928,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43199,6 +43952,9 @@
  ],
  "unborn / file a.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+ ],
+ "unborn / file a.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/a.txt"
  ],
  "unborn / file a.txt staged / win32: id openFile": [
   "openPath <root>/run/unborn/repo/a.txt"
@@ -43228,7 +43984,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43251,6 +44011,9 @@
  ],
  "unborn / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+ ],
+ "unborn / file a.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/a.txt"
  ],
  "unborn / file a.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/unborn/repo/a.txt"
@@ -43280,7 +44043,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43304,6 +44071,9 @@
  "unborn / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
  ],
+ "unborn / file a.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/a.txt"
+ ],
  "unborn / file a.txt unstaged / win32: id openFile": [
   "openPath <root>/run/unborn/repo/a.txt"
  ],
@@ -43321,7 +44091,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43342,6 +44116,9 @@
  "unborn / file b.txt plain / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
  ],
+ "unborn / file b.txt plain / darwin: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/b.txt"
+ ],
  "unborn / file b.txt plain / darwin: id openFile": [
   "openPath <root>/run/unborn/repo/b.txt"
  ],
@@ -43354,7 +44131,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43375,6 +44156,9 @@
  "unborn / file b.txt plain / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
  ],
+ "unborn / file b.txt plain / win32: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/b.txt"
+ ],
  "unborn / file b.txt plain / win32: id openFile": [
   "openPath <root>/run/unborn/repo/b.txt"
  ],
@@ -43394,7 +44178,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43414,6 +44202,9 @@
  ],
  "unborn / file b.txt staged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+ ],
+ "unborn / file b.txt staged / darwin: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/b.txt"
  ],
  "unborn / file b.txt staged / darwin: id openFile": [
   "openPath <root>/run/unborn/repo/b.txt"
@@ -43439,7 +44230,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43459,6 +44254,9 @@
  ],
  "unborn / file b.txt staged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+ ],
+ "unborn / file b.txt staged / win32: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/b.txt"
  ],
  "unborn / file b.txt staged / win32: id openFile": [
   "openPath <root>/run/unborn/repo/b.txt"
@@ -43488,7 +44286,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43511,6 +44313,9 @@
  ],
  "unborn / file b.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true}"
+ ],
+ "unborn / file b.txt unstaged / darwin: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/b.txt"
  ],
  "unborn / file b.txt unstaged / darwin: id openFile": [
   "openPath <root>/run/unborn/repo/b.txt"
@@ -43540,7 +44345,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43564,6 +44373,9 @@
  "unborn / file b.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true}"
  ],
+ "unborn / file b.txt unstaged / win32: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/b.txt"
+ ],
  "unborn / file b.txt unstaged / win32: id openFile": [
   "openPath <root>/run/unborn/repo/b.txt"
  ],
@@ -43581,7 +44393,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43602,6 +44418,9 @@
  "unborn / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "unborn / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/dir/a.txt"
+ ],
  "unborn / file commit / darwin: id openFile": [
   "openPath <root>/run/unborn/repo/dir/a.txt"
  ],
@@ -43614,7 +44433,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -43634,6 +44457,9 @@
  ],
  "unborn / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "unborn / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/unborn/repo/dir/a.txt"
  ],
  "unborn / file commit / win32: id openFile": [
   "openPath <root>/run/unborn/repo/dir/a.txt"
@@ -47588,7 +48414,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -47609,6 +48439,9 @@
  "web / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "web / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/web/repo/dir/a.txt"
+ ],
  "web / file commit / darwin: id openFile": [
   "openPath <root>/run/web/repo/dir/a.txt"
  ],
@@ -47621,7 +48454,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -47641,6 +48478,9 @@
  ],
  "web / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "web / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/web/repo/dir/a.txt"
  ],
  "web / file commit / win32: id openFile": [
   "openPath <root>/run/web/repo/dir/a.txt"
@@ -53387,7 +54227,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -53408,6 +54252,9 @@
  "worktrees / file commit / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
  ],
+ "worktrees / file commit / darwin: id openEditor": [
+  "openInEditor <root>/run/worktrees/repo/dir/a.txt"
+ ],
  "worktrees / file commit / darwin: id openFile": [
   "openPath <root>/run/worktrees/repo/dir/a.txt"
  ],
@@ -53420,7 +54267,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -53440,6 +54291,9 @@
  ],
  "worktrees / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "worktrees / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/worktrees/repo/dir/a.txt"
  ],
  "worktrees / file commit / win32: id openFile": [
   "openPath <root>/run/worktrees/repo/dir/a.txt"
@@ -55161,7 +56015,11 @@
    "id": "openDiffTool"
   },
   {
-   "label": "Open file",
+   "label": "Open in external editor",
+   "id": "openEditor"
+  },
+  {
+   "label": "Open file in default program",
    "id": "openFile"
   },
   {
@@ -55181,6 +56039,9 @@
  ],
  "worktrees-win32 / file commit / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+ ],
+ "worktrees-win32 / file commit / win32: id openEditor": [
+  "openInEditor <root>/run/worktrees-win32/repo/dir/a.txt"
  ],
  "worktrees-win32 / file commit / win32: id openFile": [
   "openPath <root>/run/worktrees-win32/repo/dir/a.txt"
