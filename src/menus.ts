@@ -173,10 +173,10 @@ function tagMenu(ctx: Ctx, ref: Ref, panel: boolean): Promise<void> {
 }
 
 export function remoteMenu(ctx: Ctx, name: string, url: string): Promise<void> {
-  const own = ctx.data.refs.filter((r) => r.kind === "remote" && r.name.startsWith(`${name}/`)).map((r) => r.full);
+  const marker = `refs/remotes/${name}/`;
   return present(ctx, "remote", { ...env(ctx), name, url }, {
-    toggleHidden: () => ctx.setHidden(own, !own.every((f) => ctx.hidden.includes(f))),
-    solo: () => ctx.setSolo(own, !own.every((f) => ctx.solo.includes(f))),
+    toggleHidden: () => ctx.setHidden([marker], !ctx.hidden.includes(marker)),
+    solo: () => ctx.setSolo([marker], !ctx.solo.includes(marker)),
     fetchRemote: () => A.fetchRemote(ctx, name),
     editRemote: () => A.editRemote(ctx, name, url),
     removeRemote: () => A.removeRemote(ctx, name),

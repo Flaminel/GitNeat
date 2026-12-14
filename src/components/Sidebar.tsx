@@ -4,7 +4,7 @@ import { gitneat } from "../api";
 import { Ctx } from "../actions";
 import * as M from "../menus";
 import { boundedYs, limitsFor, resizableHandles, sectionHeights } from "../leftPanel";
-import { Ref, samePath, Submodule } from "../repo";
+import { listed, Ref, samePath, Submodule } from "../repo";
 import { cap, showMenu, Splitter } from "../ui";
 import { Icon } from "./icons";
 
@@ -194,7 +194,7 @@ export function Sidebar({
   const tags = data.refs.filter((r) => r.kind === "tag" && match(r.name));
   const allBranches = data.refs;
   const visible = allBranches.filter((r) =>
-    ctx.solo.length ? ctx.solo.includes(r.full) : !ctx.hidden.includes(r.full),
+    ctx.solo.length ? listed(ctx.solo, r.full) : !listed(ctx.hidden, r.full),
   ).length;
 
   const isClosed = (id: string) => !filter && closed.has(id);
@@ -270,7 +270,7 @@ export function Sidebar({
   };
 
   const renderRef = (ref: Ref, label: string, depth: number) => {
-    const hidden = ctx.solo.length ? !ctx.solo.includes(ref.full) : ctx.hidden.includes(ref.full);
+    const hidden = ctx.solo.length ? !listed(ctx.solo, ref.full) : listed(ctx.hidden, ref.full);
     const branch = ref.kind !== "tag";
     return (
       <div
@@ -410,7 +410,7 @@ export function Sidebar({
           {...sectionProps("LOCAL")}
           title="LOCAL"
           icon={Icon.local}
-          count={`${locals.filter((r) => (ctx.solo.length ? ctx.solo.includes(r.full) : !ctx.hidden.includes(r.full))).length}/${locals.length}`}
+          count={`${locals.filter((r) => (ctx.solo.length ? listed(ctx.solo, r.full) : !listed(ctx.hidden, r.full))).length}/${locals.length}`}
           onMenu={() =>
             showMenu([
               { label: "Hide all local branches", run: () => hideGroup("local", true) },
@@ -437,7 +437,7 @@ export function Sidebar({
             const own = remotes.filter((r) => r.name.startsWith(remote.name + "/"));
             return (
               <div key={remote.name}>
-                <div className="item folder" style={{ paddingLeft: 26 }} onClick={() => toggleFolder(id)} onContextMenu={() => M.remoteMenu(ctx, remote.name, remote.url)}>
+                <div className={`item folder${ctx.hidden.includes(`refs/remotes/${remote.name}/`) ? " hidden-ref" : ""}`} style={{ paddingLeft: 26 }} onClick={() => toggleFolder(id)} onContextMenu={() => M.remoteMenu(ctx, remote.name, remote.url)}>
                   <span className={`chevron${isClosed(id) ? "" : " open"}`}>›</span>
                   <span className="item-icon">{Icon.remote}</span>
                   <span className="item-name">{remote.name}</span>

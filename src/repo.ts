@@ -145,6 +145,9 @@ export function samePath(a: string, b: string): boolean {
   return norm(a) === norm(b);
 }
 
+export const listed = (list: string[], full: string): boolean =>
+  list.some((e) => e === full || (e.endsWith("/") && full.startsWith(e)));
+
 export const loadRepo = (cwd: string, hidden: string[], solo: string[], limit: number): Promise<RepoData> => gitneat().loadRepo(cwd, hidden, solo, limit);
 
 export const loadCommits = (cwd: string, hidden: string[], solo: string[], skip: number, limit: number, lanes: Lanes): Promise<CommitPage> =>

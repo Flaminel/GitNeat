@@ -537,6 +537,11 @@ fn tips(repo: &gix::Repository) -> Result<(Tips, Vec<(String, ObjectId)>), Strin
     ))
 }
 
+pub fn listed(list: &[String], full: &str) -> bool {
+    list.iter()
+        .any(|e| e == full || (e.ends_with('/') && full.starts_with(e.as_str())))
+}
+
 fn log_gix(
     repo: &gix::Repository,
     known: &Tips,
@@ -554,9 +559,9 @@ fn log_gix(
             .iter()
             .filter(|r| {
                 if solo.is_empty() {
-                    !hidden.contains(&r.full)
+                    !listed(hidden, &r.full)
                 } else {
-                    solo.contains(&r.full)
+                    listed(solo, &r.full)
                 }
             })
             .filter_map(|r| by_name.get(r.full.as_str()).copied())

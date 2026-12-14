@@ -351,13 +351,9 @@ fn host(web: &str) -> String {
 fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
     let web = web_base(url);
     let prefix = format!("{name}/");
-    let own: Vec<&RefIn> = env
-        .refs
-        .iter()
-        .filter(|r| r.kind == RefKind::Remote && r.name.starts_with(&prefix))
-        .collect();
-    let all_hidden = !own.is_empty() && own.iter().all(|r| env.hidden.contains(&r.full));
-    let all_solo = !own.is_empty() && own.iter().all(|r| env.solo.contains(&r.full));
+    let marker = format!("refs/remotes/{name}/");
+    let all_hidden = env.hidden.contains(&marker);
+    let all_solo = env.solo.contains(&marker);
     groups(vec![
         vec![item("fetchRemote", format!("Fetch {name}"))],
         vec![
@@ -368,9 +364,7 @@ fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
             web.map(|w| item("openRemoteWeb", format!("View {name} on {}", host(&w)))),
             Some(item("copyRemoteUrl", "Copy remote URL")),
         ]),
-        if own.is_empty() {
-            Vec::new()
-        } else {
+        {
             vec![
                 item("toggleHidden", if all_hidden { "Show" } else { "Hide" }),
                 item("solo", if all_solo { "Stop soloing" } else { "Solo" }),

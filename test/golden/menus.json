@@ -2721,6 +2721,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "behind / remote https / darwin: id copyRemoteUrl": [
@@ -2739,6 +2750,12 @@
  ],
  "behind / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "behind / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "behind / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "behind / remote no web url / darwin": [
   {
@@ -2762,6 +2779,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "behind / remote no web url / darwin: id copyRemoteUrl": [
@@ -2777,6 +2805,12 @@
  ],
  "behind / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "behind / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "behind / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "behind / remote origin / darwin": [
   {
@@ -2828,10 +2862,10 @@
   "confirm Remove remote | Remove origin?"
  ],
  "behind / remote origin / darwin: id solo": [
-  "setSolo [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setSolo [[\"refs/remotes/origin/\"],true]"
  ],
  "behind / remote origin / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setHidden [[\"refs/remotes/origin/\"],true]"
  ],
  "behind / wip / darwin": [
   {
@@ -5469,6 +5503,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "branches / remote https / darwin: id copyRemoteUrl": [
@@ -5487,6 +5532,12 @@
  ],
  "branches / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "branches / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "branches / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "branches / remote no web url / darwin": [
   {
@@ -5510,6 +5561,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "branches / remote no web url / darwin: id copyRemoteUrl": [
@@ -5525,6 +5587,12 @@
  ],
  "branches / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "branches / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "branches / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "branches / wip / darwin": [
   {
@@ -7081,6 +7149,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "detached / remote https / darwin: id copyRemoteUrl": [
@@ -7099,6 +7178,12 @@
  ],
  "detached / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "detached / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "detached / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "detached / remote no web url / darwin": [
   {
@@ -7122,6 +7207,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "detached / remote no web url / darwin: id copyRemoteUrl": [
@@ -7137,6 +7233,12 @@
  ],
  "detached / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "detached / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "detached / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "detached / wip / darwin": [
   {
@@ -9102,6 +9204,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "dirty / remote https / darwin: id copyRemoteUrl": [
@@ -9120,6 +9233,12 @@
  ],
  "dirty / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "dirty / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "dirty / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "dirty / remote no web url / darwin": [
   {
@@ -9143,6 +9262,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "dirty / remote no web url / darwin: id copyRemoteUrl": [
@@ -9158,6 +9288,12 @@
  ],
  "dirty / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "dirty / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "dirty / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "dirty / wip / darwin": [
   {
@@ -12729,6 +12865,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "diverged / remote https / darwin: id copyRemoteUrl": [
@@ -12747,6 +12894,12 @@
  ],
  "diverged / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "diverged / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "diverged / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "diverged / remote no web url / darwin": [
   {
@@ -12770,6 +12923,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "diverged / remote no web url / darwin: id copyRemoteUrl": [
@@ -12785,6 +12949,12 @@
  ],
  "diverged / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "diverged / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "diverged / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "diverged / remote origin / darwin": [
   {
@@ -12836,10 +13006,10 @@
   "confirm Remove remote | Remove origin?"
  ],
  "diverged / remote origin / darwin: id solo": [
-  "setSolo [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setSolo [[\"refs/remotes/origin/\"],true]"
  ],
  "diverged / remote origin / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setHidden [[\"refs/remotes/origin/\"],true]"
  ],
  "diverged / wip / darwin": [
   {
@@ -14652,6 +14822,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "ff-behind / remote https / darwin: id copyRemoteUrl": [
@@ -14670,6 +14851,12 @@
  ],
  "ff-behind / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "ff-behind / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "ff-behind / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "ff-behind / remote no web url / darwin": [
   {
@@ -14693,6 +14880,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "ff-behind / remote no web url / darwin: id copyRemoteUrl": [
@@ -14708,6 +14906,12 @@
  ],
  "ff-behind / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "ff-behind / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "ff-behind / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "ff-behind / wip / darwin": [
   {
@@ -16278,6 +16482,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "ff-head / remote https / darwin: id copyRemoteUrl": [
@@ -16296,6 +16511,12 @@
  ],
  "ff-head / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "ff-head / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "ff-head / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "ff-head / remote no web url / darwin": [
   {
@@ -16319,6 +16540,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "ff-head / remote no web url / darwin: id copyRemoteUrl": [
@@ -16334,6 +16566,12 @@
  ],
  "ff-head / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "ff-head / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "ff-head / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "ff-head / wip / darwin": [
   {
@@ -17715,6 +17953,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "linear / remote https / darwin: id copyRemoteUrl": [
@@ -17733,6 +17982,12 @@
  ],
  "linear / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "linear / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "linear / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "linear / remote no web url / darwin": [
   {
@@ -17756,6 +18011,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "linear / remote no web url / darwin: id copyRemoteUrl": [
@@ -17771,6 +18037,12 @@
  ],
  "linear / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "linear / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "linear / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "linear / wip / darwin": [
   {
@@ -19549,6 +19821,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "merges / remote https / darwin: id copyRemoteUrl": [
@@ -19567,6 +19850,12 @@
  ],
  "merges / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "merges / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "merges / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "merges / remote no web url / darwin": [
   {
@@ -19590,6 +19879,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "merges / remote no web url / darwin: id copyRemoteUrl": [
@@ -19605,6 +19905,12 @@
  ],
  "merges / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "merges / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "merges / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "merges / wip / darwin": [
   {
@@ -22065,6 +22371,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "merging / remote https / darwin: id copyRemoteUrl": [
@@ -22083,6 +22400,12 @@
  ],
  "merging / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "merging / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "merging / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "merging / remote no web url / darwin": [
   {
@@ -22106,6 +22429,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "merging / remote no web url / darwin: id copyRemoteUrl": [
@@ -22121,6 +22455,12 @@
  ],
  "merging / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "merging / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "merging / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "merging / wip / darwin": [
   {
@@ -24083,6 +24423,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "orphan / remote https / darwin: id copyRemoteUrl": [
@@ -24101,6 +24452,12 @@
  ],
  "orphan / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "orphan / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "orphan / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "orphan / remote no web url / darwin": [
   {
@@ -24124,6 +24481,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "orphan / remote no web url / darwin: id copyRemoteUrl": [
@@ -24139,6 +24507,12 @@
  ],
  "orphan / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "orphan / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "orphan / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "orphan / wip / darwin": [
   {
@@ -26079,6 +26453,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "picking / remote https / darwin: id copyRemoteUrl": [
@@ -26097,6 +26482,12 @@
  ],
  "picking / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "picking / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "picking / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "picking / remote no web url / darwin": [
   {
@@ -26120,6 +26511,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "picking / remote no web url / darwin: id copyRemoteUrl": [
@@ -26135,6 +26537,12 @@
  ],
  "picking / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "picking / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "picking / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "picking / wip / darwin": [
   {
@@ -27998,6 +28406,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "rebasing / remote https / darwin: id copyRemoteUrl": [
@@ -28016,6 +28435,12 @@
  ],
  "rebasing / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "rebasing / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "rebasing / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "rebasing / remote no web url / darwin": [
   {
@@ -28039,6 +28464,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "rebasing / remote no web url / darwin: id copyRemoteUrl": [
@@ -28054,6 +28490,12 @@
  ],
  "rebasing / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "rebasing / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "rebasing / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "rebasing / wip / darwin": [
   {
@@ -30714,6 +31156,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "remote / remote https / darwin: id copyRemoteUrl": [
@@ -30732,6 +31185,12 @@
  ],
  "remote / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "remote / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "remote / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "remote / remote no web url / darwin": [
   {
@@ -30755,6 +31214,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "remote / remote no web url / darwin: id copyRemoteUrl": [
@@ -30770,6 +31240,12 @@
  ],
  "remote / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "remote / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "remote / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "remote / remote origin / darwin": [
   {
@@ -30821,10 +31297,10 @@
   "confirm Remove remote | Remove origin?"
  ],
  "remote / remote origin / darwin: id solo": [
-  "setSolo [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setSolo [[\"refs/remotes/origin/\"],true]"
  ],
  "remote / remote origin / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setHidden [[\"refs/remotes/origin/\"],true]"
  ],
  "remote / wip / darwin": [
   {
@@ -34831,6 +35307,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "slashes / remote https / darwin: id copyRemoteUrl": [
@@ -34849,6 +35336,12 @@
  ],
  "slashes / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "slashes / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "slashes / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "slashes / remote no web url / darwin": [
   {
@@ -34872,6 +35365,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "slashes / remote no web url / darwin: id copyRemoteUrl": [
@@ -34887,6 +35391,12 @@
  ],
  "slashes / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "slashes / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "slashes / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "slashes / remote origin / darwin": [
   {
@@ -34938,10 +35448,10 @@
   "confirm Remove remote | Remove origin?"
  ],
  "slashes / remote origin / darwin: id solo": [
-  "setSolo [[\"refs/remotes/origin/main\",\"refs/remotes/origin/release/v1\",\"refs/remotes/origin/topic\"],true]"
+  "setSolo [[\"refs/remotes/origin/\"],true]"
  ],
  "slashes / remote origin / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/origin/main\",\"refs/remotes/origin/release/v1\",\"refs/remotes/origin/topic\"],true]"
+  "setHidden [[\"refs/remotes/origin/\"],true]"
  ],
  "slashes / wip / darwin": [
   {
@@ -36058,6 +36568,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "stashed / remote https / darwin: id copyRemoteUrl": [
@@ -36076,6 +36597,12 @@
  ],
  "stashed / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "stashed / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "stashed / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "stashed / remote no web url / darwin": [
   {
@@ -36099,6 +36626,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "stashed / remote no web url / darwin: id copyRemoteUrl": [
@@ -36114,6 +36652,12 @@
  ],
  "stashed / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "stashed / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "stashed / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "stashed / stash stash@{0} / darwin": [
   {
@@ -38684,6 +39228,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "tags / remote https / darwin: id copyRemoteUrl": [
@@ -38702,6 +39257,12 @@
  ],
  "tags / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "tags / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "tags / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "tags / remote no web url / darwin": [
   {
@@ -38725,6 +39286,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "tags / remote no web url / darwin: id copyRemoteUrl": [
@@ -38740,6 +39312,12 @@
  ],
  "tags / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "tags / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "tags / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "tags / wip / darwin": [
   {
@@ -41928,6 +42506,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "tags-remote / remote https / darwin: id copyRemoteUrl": [
@@ -41946,6 +42535,12 @@
  ],
  "tags-remote / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "tags-remote / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "tags-remote / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "tags-remote / remote no web url / darwin": [
   {
@@ -41969,6 +42564,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "tags-remote / remote no web url / darwin: id copyRemoteUrl": [
@@ -41984,6 +42590,12 @@
  ],
  "tags-remote / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "tags-remote / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "tags-remote / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "tags-remote / remote origin / darwin": [
   {
@@ -42035,10 +42647,10 @@
   "confirm Remove remote | Remove origin?"
  ],
  "tags-remote / remote origin / darwin: id solo": [
-  "setSolo [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setSolo [[\"refs/remotes/origin/\"],true]"
  ],
  "tags-remote / remote origin / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setHidden [[\"refs/remotes/origin/\"],true]"
  ],
  "tags-remote / wip / darwin": [
   {
@@ -42735,6 +43347,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "unborn / remote https / darwin: id copyRemoteUrl": [
@@ -42753,6 +43376,12 @@
  ],
  "unborn / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "unborn / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "unborn / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "unborn / remote no web url / darwin": [
   {
@@ -42776,6 +43405,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "unborn / remote no web url / darwin: id copyRemoteUrl": [
@@ -42791,6 +43431,12 @@
  ],
  "unborn / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "unborn / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "unborn / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "unborn / wip / darwin": [
   {
@@ -51305,10 +51951,10 @@
   "confirm Remove remote | Remove bb?"
  ],
  "web / remote bb / darwin: id solo": [
-  "setSolo [[\"refs/remotes/bb/main\",\"refs/remotes/bb/topic\"],true]"
+  "setSolo [[\"refs/remotes/bb/\"],true]"
  ],
  "web / remote bb / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/bb/main\",\"refs/remotes/bb/topic\"],true]"
+  "setHidden [[\"refs/remotes/bb/\"],true]"
  ],
  "web / remote https / darwin": [
   {
@@ -51336,6 +51982,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "web / remote https / darwin: id copyRemoteUrl": [
@@ -51354,6 +52011,12 @@
  ],
  "web / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "web / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "web / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "web / remote mirror / darwin": [
   {
@@ -51412,10 +52075,10 @@
   "confirm Remove remote | Remove mirror?"
  ],
  "web / remote mirror / darwin: id solo": [
-  "setSolo [[\"refs/remotes/mirror/main\",\"refs/remotes/mirror/topic\"],true]"
+  "setSolo [[\"refs/remotes/mirror/\"],true]"
  ],
  "web / remote mirror / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/mirror/main\",\"refs/remotes/mirror/topic\"],true]"
+  "setHidden [[\"refs/remotes/mirror/\"],true]"
  ],
  "web / remote no web url / darwin": [
   {
@@ -51439,6 +52102,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "web / remote no web url / darwin: id copyRemoteUrl": [
@@ -51454,6 +52128,12 @@
  ],
  "web / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "web / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "web / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "web / remote origin / darwin": [
   {
@@ -51512,10 +52192,10 @@
   "confirm Remove remote | Remove origin?"
  ],
  "web / remote origin / darwin: id solo": [
-  "setSolo [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setSolo [[\"refs/remotes/origin/\"],true]"
  ],
  "web / remote origin / darwin: id toggleHidden": [
-  "setHidden [[\"refs/remotes/origin/main\",\"refs/remotes/origin/topic\"],true]"
+  "setHidden [[\"refs/remotes/origin/\"],true]"
  ],
  "web / wip / darwin": [
   {
@@ -53677,6 +54357,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "worktrees / remote https / darwin: id copyRemoteUrl": [
@@ -53695,6 +54386,12 @@
  ],
  "worktrees / remote https / darwin: id removeRemote": [
   "confirm Remove remote | Remove Up?"
+ ],
+ "worktrees / remote https / darwin: id solo": [
+  "setSolo [[\"refs/remotes/Up/\"],true]"
+ ],
+ "worktrees / remote https / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/Up/\"],true]"
  ],
  "worktrees / remote no web url / darwin": [
   {
@@ -53718,6 +54415,17 @@
   {
    "label": "Copy remote URL",
    "id": "copyRemoteUrl"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Hide",
+   "id": "toggleHidden"
+  },
+  {
+   "label": "Solo",
+   "id": "solo"
   }
  ],
  "worktrees / remote no web url / darwin: id copyRemoteUrl": [
@@ -53733,6 +54441,12 @@
  ],
  "worktrees / remote no web url / darwin: id removeRemote": [
   "confirm Remove remote | Remove local?"
+ ],
+ "worktrees / remote no web url / darwin: id solo": [
+  "setSolo [[\"refs/remotes/local/\"],true]"
+ ],
+ "worktrees / remote no web url / darwin: id toggleHidden": [
+  "setHidden [[\"refs/remotes/local/\"],true]"
  ],
  "worktrees / wip / darwin": [
   {
