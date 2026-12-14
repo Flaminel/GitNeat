@@ -25,6 +25,7 @@ interface Props {
   onManagement(): void;
   tabsListOpen: boolean;
   onTabsList(): void;
+  onPreferences(): void;
   tabsList: ReactNode;
 }
 
@@ -102,6 +103,9 @@ export function Tabs(props: Props) {
         </button>
         {props.tabsListOpen && props.tabsList}
       </div>
+      <button className="tabs-gear" title="Preferences" onClick={props.onPreferences}>
+        {Icon.gear}
+      </button>
       {controls && <WindowControls />}
     </div>
   );

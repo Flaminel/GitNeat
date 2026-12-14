@@ -3,10 +3,11 @@ import { AskpassReply, AskpassRequest, ExternalEditor, gitneat } from "./api";
 import { KeyboardShortcuts } from "./components/KeyboardShortcuts";
 import { MenuBar } from "./components/MenuBar";
 import { NewTab } from "./components/NewTab";
+import { Preferences, PrefsPage } from "./components/Preferences";
 import { TabsList } from "./components/TabsList";
 import { TERMINAL_EVENT } from "./terminalSessions";
 import { AppMenu, matchAccel, menuAccels } from "./keymap";
-import { repoName, Tab, Tabs } from "./components/Tabs";
+import { repoLabel, repoName, Tab, Tabs } from "./components/Tabs";
 import { samePath } from "./repo";
 import { AUTO_FETCH_MAX, DEFAULT_SETTINGS, forgetRepos, MAX_COMMITS_MIN, RepoPrefs, RepoView, Settings, SubmoduleAutoUpdate, TERMINAL_FONT_SIZE, TERMINAL_LINE_HEIGHT, TerminalCursor } from "./RepoView";
 import { Palette } from "./components/Palette";
@@ -97,12 +98,18 @@ export function App() {
   const [menus, setMenus] = useState<AppMenu[]>([]);
   const [shortcuts, setShortcuts] = useState(false);
   const [tabsList, setTabsList] = useState(false);
+  const [prefsPage, setPrefsPage] = useState<PrefsPage | null>(null);
   const [panels, setPanels] = useState<{ left: boolean; details: boolean; terminal: boolean } | null>(null);
   const mac = gitneat().platform === "darwin";
 
   useEffect(() => {
     void gitneat().appMenu().then(setMenus);
   }, []);
+
+  const activeIndex = state?.active;
+  useEffect(() => {
+    setPrefsPage(null);
+  }, [activeIndex]);
 
   useEffect(() => {
     void gitneat().setPanelChecks(panels && panels.left, panels && panels.details, panels && panels.terminal);
@@ -203,123 +210,11 @@ export function App() {
   };
 
   const preferences = async () => {
-    if (!state) {
-      return;
-    }
-    const { autoFetch, lazyLoad, maxCommits, autoPrune, defaultBranch, rememberTabs, toolbarLabels, syntaxHighlighting, autoUpdateSubmodules, externalEditor, externalEditorPath, inAppTerminal, terminalFont, terminalFontSize, terminalLineHeight, terminalCursor } = state.settings;
-    const editorLabel = (id: string) => (id === "custom" ? CUSTOM_EDITOR : editors.find((e) => e.id === id)?.label ?? NO_EDITOR);
-    const v = await ui.prompt(
-      "Preferences",
-      [
-        { name: "autoFetch", label: "Auto-Fetch Interval", help: "In minutes, between 0 and 60 (0 disables auto-fetch). Fetches all visible remotes.", value: String(autoFetch) },
-        { name: "autoPrune", label: "Auto-Prune", kind: "checkbox", value: String(autoPrune) },
-        {
-          name: "autoUpdateSubmodules",
-          label: "Keep submodules up to date",
-          help: "Automatically update all submodules after performing a Git action",
-          kind: "checkbox",
-          value: String(autoUpdateSubmodules),
-        },
-        { name: "defaultBranch", label: "Default Branch Name", help: "Sets the default branch name when initializing new repositories.", placeholder: "main", value: defaultBranch, ref: true },
-        { name: "externalEditor", label: "External Editor", kind: "select", options: [NO_EDITOR, ...editors.map((e) => e.label), CUSTOM_EDITOR], value: editorLabel(externalEditor) },
-        {
-          name: "externalEditorPath",
-          label: "Editor Executable",
-          help: `Path to the editor executable. Used when External Editor is ${CUSTOM_EDITOR}.`,
-          value: externalEditorPath,
-        },
-        { name: "inAppTerminal", label: "Use In-App Terminal Instead", help: "Open Repo in Terminal shows the terminal panel instead of an external terminal.", kind: "checkbox", value: String(inAppTerminal) },
-        { name: "terminalFont", label: "In-App Terminal Font", help: "Font family. Changes apply on the next terminal start.", value: terminalFont },
-        { name: "terminalFontSize", label: "In-App Terminal Font Size", help: `From ${TERMINAL_FONT_SIZE.min} to ${TERMINAL_FONT_SIZE.max}.`, value: String(terminalFontSize) },
-        { name: "terminalLineHeight", label: "In-App Terminal Line Height", help: `From ${TERMINAL_LINE_HEIGHT.min} to ${TERMINAL_LINE_HEIGHT.max}.`, value: String(terminalLineHeight) },
-        { name: "terminalCursor", label: "In-App Terminal Cursor Style", kind: "select", options: ["Block", "Underline", "Bar"], value: terminalCursor.replace(/^./, (c) => c.toUpperCase()) },
-        { name: "rememberTabs", label: "Remember tabs", kind: "checkbox", value: String(rememberTabs) },
-        { name: "toolbarLabels", label: "Show toolbar icon labels", kind: "checkbox", value: String(toolbarLabels) },
-        { name: "syntaxHighlighting", label: "Syntax Highlighting", kind: "checkbox", value: String(syntaxHighlighting) },
-        { name: "lazyLoad", label: "Lazy Load Commits in Graph", kind: "checkbox", value: String(lazyLoad) },
-        {
-          name: "maxCommits",
-          label: "Initial Commits in Graph",
-          help: `Minimum ${MAX_COMMITS_MIN}. If commit lazy loading is enabled, GitNeat loads additional commits if you reach the earliest commit in the graph. Increasing this value may adversely affect performance.`,
-          value: String(maxCommits),
-        },
-      ],
-      "Save",
-    );
-    if (!v) {
-      return;
-    }
-    const fetchMinutes = Number(v.autoFetch.trim());
-    const commitCount = Number(v.maxCommits.trim());
-    if (!Number.isInteger(fetchMinutes) || fetchMinutes < 0 || fetchMinutes > AUTO_FETCH_MAX) {
-      ui.toast(`The Auto-Fetch interval must be a whole number from 0 to ${AUTO_FETCH_MAX}.`, "error", "Preferences");
-      return;
-    }
-    if (!Number.isInteger(commitCount) || commitCount < MAX_COMMITS_MIN) {
-      ui.toast(`The maximum commit count must be a whole number of at least ${MAX_COMMITS_MIN}.`, "error", "Preferences");
-      return;
-    }
-    const fontSize = Number(v.terminalFontSize.trim());
-    const lineHeight = Number(v.terminalLineHeight.trim());
-    if (!Number.isInteger(fontSize) || fontSize < TERMINAL_FONT_SIZE.min || fontSize > TERMINAL_FONT_SIZE.max) {
-      ui.toast(`The terminal font size must be a whole number from ${TERMINAL_FONT_SIZE.min} to ${TERMINAL_FONT_SIZE.max}.`, "error", "Preferences");
-      return;
-    }
-    if (!(lineHeight >= TERMINAL_LINE_HEIGHT.min && lineHeight <= TERMINAL_LINE_HEIGHT.max)) {
-      ui.toast(`The terminal line height must be a number from ${TERMINAL_LINE_HEIGHT.min} to ${TERMINAL_LINE_HEIGHT.max}.`, "error", "Preferences");
-      return;
-    }
-    update((s) => ({
-      ...s,
-      settings: {
-        inAppTerminal: v.inAppTerminal === "true",
-        terminalFont: v.terminalFont.trim(),
-        terminalFontSize: fontSize,
-        terminalLineHeight: lineHeight,
-        terminalCursor: v.terminalCursor.toLowerCase() as TerminalCursor,
-        autoFetch: fetchMinutes,
-        lazyLoad: v.lazyLoad === "true",
-        maxCommits: commitCount,
-        autoPrune: v.autoPrune === "true",
-        defaultBranch: v.defaultBranch.trim() === "main" ? "" : v.defaultBranch.trim(),
-        rememberTabs: v.rememberTabs === "true",
-        toolbarLabels: v.toolbarLabels === "true",
-        syntaxHighlighting: v.syntaxHighlighting === "true",
-        autoUpdateSubmodules: v.autoUpdateSubmodules === "true",
-        externalEditor: v.externalEditor === CUSTOM_EDITOR ? "custom" : editors.find((e) => e.label === v.externalEditor)?.id ?? "",
-        externalEditorPath: v.externalEditorPath.trim(),
-      },
-    }));
+    setPrefsPage("general");
   };
 
   const repoPreferences = async () => {
-    const path = state?.tabs[state.active]?.path;
-    if (!state || !path) {
-      return;
-    }
-    const current = state.prefs[path]?.commitDefaults;
-    const auto = state.prefs[path]?.autoUpdateSubmodules ?? "default";
-    const v = await ui.prompt(
-      "Repository Preferences",
-      [
-        { name: "push", label: "Push after each commit", kind: "checkbox", value: String(current?.push ?? false) },
-        { name: "skipHooks", label: "Skip git hooks by default when committing", kind: "checkbox", value: String(current?.skipHooks ?? false) },
-        {
-          name: "autoUpdateSubmodules",
-          label: "Keep submodules up to date",
-          kind: "select",
-          options: Object.values(AUTO_UPDATE_LABELS),
-          value: AUTO_UPDATE_LABELS[auto],
-        },
-      ],
-      "Save",
-    );
-    if (!v) {
-      return;
-    }
-    const commitDefaults = { push: v.push === "true", skipHooks: v.skipHooks === "true" };
-    const autoUpdateSubmodules = (Object.keys(AUTO_UPDATE_LABELS) as SubmoduleAutoUpdate[]).find((k) => AUTO_UPDATE_LABELS[k] === v.autoUpdateSubmodules) ?? "default";
-    update((s) => ({ ...s, prefs: { ...s.prefs, [path]: { ...(s.prefs[path] ?? NO_PREFS), commitDefaults, autoUpdateSubmodules } } }));
+    setPrefsPage(state?.tabs[state.active]?.path ? "commit" : "general");
   };
 
   const openInEditor = async (paths: string[]) => {
@@ -536,6 +431,7 @@ export function App() {
           onReopen={() => reopen()}
           tabsListOpen={tabsList}
           onTabsList={() => setTabsList((s) => !s)}
+          onPreferences={() => void preferences()}
           tabsList={
             <TabsList
               tabs={state.tabs}
@@ -563,7 +459,18 @@ export function App() {
           }
           onNew={newTab}
         />
-        {state.active === MANAGEMENT ? (
+        {prefsPage ? (
+          <Preferences
+            start={prefsPage}
+            settings={state.settings}
+            setSettings={(patch) => update((s) => ({ ...s, settings: { ...s.settings, ...patch } }))}
+            editors={editors}
+            repoName={activePath ? repoLabel(activePath, state.aliases) : null}
+            repoPrefs={activePath ? state.prefs[activePath] ?? NO_PREFS : null}
+            setRepoPrefs={(prefs) => activePath && update((s) => ({ ...s, prefs: { ...s.prefs, [activePath]: { ...(s.prefs[activePath] ?? NO_PREFS), ...prefs } } }))}
+            onExit={() => setPrefsPage(null)}
+          />
+        ) : state.active === MANAGEMENT ? (
           <RepoManagement
             open={state.tabs.flatMap((t) => (t.path ? [t.path] : []))}
             favorites={state.favorites}
