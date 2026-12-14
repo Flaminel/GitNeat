@@ -558,6 +558,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         onPalette={onPalette}
         terminalOpen={terminalOpen}
         onTerminal={() => setTerminalOpen(!terminalOpen)}
+        searchDisabled={openFile !== null}
       />
       {(data.operation === "cherry-pick" || data.operation === "revert") && (
         <div className="op-banner">

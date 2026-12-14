@@ -19,6 +19,7 @@ interface Props {
   onPalette(): void;
   terminalOpen: boolean;
   onTerminal(): void;
+  searchDisabled: boolean;
 }
 
 function ToolButton(props: { label: string; icon: React.ReactNode; onClick(): void; disabled?: boolean; badge?: number; onMenu?(): void; title?: string; active?: boolean }) {
@@ -46,7 +47,7 @@ const PULL_OPTIONS = A.PULL_OPTIONS;
 
 const detachedText = (label: string) => `${label} is not available when in a detached HEAD state`;
 
-export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal }: Props) {
+export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal, searchDisabled }: Props) {
   const data = ctx.data;
   const current = data.refs.find((r) => r.current);
   const locals = data.refs.filter((r) => r.kind === "local");
@@ -128,6 +129,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
         <ToolButton
           label="Search"
           icon={Icon.searchTool}
+          disabled={searchDisabled}
           onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "f", metaKey: true, ctrlKey: true }))}
         />
       </div>
