@@ -77,7 +77,8 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
           }}
         >
           <small>repository</small>
-          <b>{data.name} ▾</b>
+          <b>{data.name}</b>
+          <span className="crumb-caret">▾</span>
         </button>
         <span className="crumb-sep">›</span>
         <button
@@ -87,7 +88,8 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
           }
         >
           <small>branch</small>
-          <b>{data.branch ?? `${data.head?.slice(0, 7) ?? "no commits"} (detached)`} ▾</b>
+          <b>{data.branch ?? `${data.head?.slice(0, 7) ?? "no commits"} (detached)`}</b>
+          <span className="crumb-caret">▾</span>
         </button>
       </div>
       <div className="tools">

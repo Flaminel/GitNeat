@@ -81,7 +81,7 @@ export function Tabs(props: Props) {
             ])
           }
         >
-          <span className="tab-icon">▸</span>
+          <span className="tab-icon">{Icon.branch}</span>
           <span className="tab-title">{tabTitle(tab, props.aliases)}</span>
           <button
             className="tab-close"
