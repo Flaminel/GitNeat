@@ -2500,27 +2500,50 @@ a.sha {
 .graph-search {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   position: absolute;
-  right: 28px;
-  top: 2px;
-  z-index: 2;
-  padding-left: 6px;
-  background: var(--bg);
-  color: var(--text-dim);
+  right: 12px;
+  top: 4px;
+  z-index: 3;
+  height: 34px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  background: linear-gradient(rgba(77, 136, 255, 0.5), rgba(77, 136, 255, 0.5)), rgb(50, 54, 63);
+  color: #fff;
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  text-transform: none;
   letter-spacing: normal;
 }
 
 .graph-search input {
-  height: 20px;
-  width: 220px;
-  padding: 0 6px;
-  font-size: 12px;
+  height: 24px;
+  width: 200px;
+  padding: 1px 5px;
+  box-sizing: border-box;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--accent);
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
 }
 
 .search-count {
-  font-size: 11px;
-  min-width: 52px;
+  min-width: 60px;
+  font-size: 14px;
+}
+
+.search-step {
+  display: grid;
+  place-items: center;
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: #fff;
 }
 
 .pill[draggable="true"] {

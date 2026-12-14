@@ -675,7 +675,7 @@ export function GraphView(props: Props) {
               {Icon.search}
               <input
                 id="graph-search"
-                placeholder="Search commits"
+                placeholder="find commit"
                 value={query}
                 spellCheck={false}
                 onChange={(e) => setQuery(e.target.value)}
@@ -687,9 +687,21 @@ export function GraphView(props: Props) {
                   }
                 }}
               />
-              <span className="search-count">{matches === null ? "" : matchList.length === 0 ? "0 results" : `${matchIndex + 1} of ${matchList.length}`}</span>
-              <button className="icon-btn" onClick={() => setQuery(null)}>
-                ×
+              <span className="search-count">{matches === null ? "0 results" : matchList.length === 0 ? "0 results" : matchIndex >= 0 ? `${matchIndex + 1} of ${matchList.length}` : `${matchList.length} results`}</span>
+              <button className="search-step" title="Previous result" onClick={() => jump(-1)}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M7 12V2M3 6l4-4 4 4" />
+                </svg>
+              </button>
+              <button className="search-step" title="Next result" onClick={() => jump(1)}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M7 2v10M3 8l4 4 4-4" />
+                </svg>
+              </button>
+              <button className="search-step" title="Close" onClick={() => setQuery(null)}>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M2 2l8 8M10 2l-8 8" />
+                </svg>
               </button>
             </span>
           )}
