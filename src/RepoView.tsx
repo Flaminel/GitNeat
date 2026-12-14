@@ -619,6 +619,11 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
               selected={selected}
               multi={multi}
               wipCount={data.status.length}
+              wipSummary={{
+                modified: data.status.filter((e) => e.index !== "?" && e.index !== "A" && e.work !== "D" && e.index !== "D").length,
+                added: data.status.filter((e) => e.index === "?" || e.index === "A").length,
+                deleted: data.status.filter((e) => e.index === "D" || e.work === "D").length,
+              }}
               hasMore={hasMore}
               footerCount={showsFooter(settings.lazyLoad) ? data.commits.filter((c) => !c.stash).length : null}
               onPreferences={onPreferences}

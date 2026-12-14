@@ -1096,12 +1096,23 @@ body.resizing-row * {
   font-style: italic;
 }
 
-.wip-count {
+.wip-counts {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: 12px;
   font-style: normal;
-  background: var(--panel-2);
-  border-radius: 8px;
-  padding: 0 6px;
-  margin-left: 6px;
+}
+
+.wip-mod {
+  color: var(--orange);
+}
+
+.wip-add {
+  color: var(--green);
+}
+
+.wip-del {
+  color: var(--red);
 }
 
 .right-panel {

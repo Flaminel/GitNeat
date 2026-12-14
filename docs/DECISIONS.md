@@ -892,3 +892,9 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Rules: The left panel section menu has Maximize this section and a checklist of Local, Remote, Worktrees, Tags and Submodules. The choice is kept in `localStorage` for each viewer. Stashes are always shown.
 - Rules: GitNeat draws its own toolbar icons. GitKraken icons are Font Awesome Pro paths and are not copied.
 - Limits: Cloud Patches, Pull Requests, Issues, Teams and GitHub Actions stay out (D11). Strings and menu templates are read from the GitKraken bundle and the running window. The method is in the session notes, not in the repo.
+- Rules: The graph shows Branch / Tag, Graph and Commit message by default. Author, Date / Time and Sha start hidden. The column menu uses checkboxes and has Compact Graph Column.
+- Rules: While a diff is open, the left panel shows as a 36 px rail. A click on the rail expands it until the diff closes.
+- Rules: A commit panel shows a banner with View Changes when the working directory has changes. The WIP panel has a discard-all button, the sort and Path / Tree row, and the commit box in the order Amend, message box, Commit options, button.
+- Rules: In Repository Management the remote column shows the owner taken from the remote URL.
+- Rules: A commit menu offers Copy link to this commit on remote only for a commit that a remote branch contains. The check walks the loaded commits.
+- Limits: The checks above were made on macOS only. GitKraken avatars, ghost branch pills in the graph, Apply patch, Delete branch on the current branch, the Preferences window, the terminal panel and the search bar are not compared yet.

@@ -65,6 +65,7 @@ interface Props {
   onRefOpen(ref: Ref): void;
   onRefDrop(source: string, target: Ref): void;
   wipCount: number;
+  wipSummary: { modified: number; added: number; deleted: number };
   hasMore: boolean;
   footerCount: number | null;
   onPreferences(): void;
@@ -201,6 +202,7 @@ const RowView = memo(function RowView(props: {
   isHead: boolean;
   dateLabel: string | null;
   wipCount: number;
+  wipSummary: { modified: number; added: number; deleted: number };
   onSelect(sha: string, mode?: SelectMode): void;
   onCommitMenu(commit: Commit, e: MouseEvent): void;
   onRefMenu(ref: Ref, e: MouseEvent): void;
@@ -380,7 +382,12 @@ const RowView = memo(function RowView(props: {
       <div className="cell message">
         {isWip ? (
           <span className="wip-label">
-            // WIP <span className="wip-count">{props.wipCount}</span>
+            // WIP
+            <span className="wip-counts">
+              {props.wipSummary.modified > 0 && <span className="wip-mod">✎ {props.wipSummary.modified}</span>}
+              {props.wipSummary.added > 0 && <span className="wip-add">+ {props.wipSummary.added}</span>}
+              {props.wipSummary.deleted > 0 && <span className="wip-del">− {props.wipSummary.deleted}</span>}
+            </span>
           </span>
         ) : (
           <span>
@@ -718,6 +725,7 @@ export function GraphView(props: Props) {
                 isHead={commit.sha === props.head}
                 dateLabel={dateLabels[i]}
                 wipCount={props.wipCount}
+                wipSummary={props.wipSummary}
                 onSelect={props.onSelect}
                 onCommitMenu={props.onCommitMenu}
                 onRefMenu={props.onRefMenu}
