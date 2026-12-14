@@ -107,12 +107,9 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
           title={pullBlocked ? detachedText(pullLabel) : pullLabel}
           onMenu={() =>
             showMenu([
-              ...PULL_OPTIONS.map((o) => ({ label: o.label, enabled: o.mode === "fetch" || !detached, run: () => A.pull(ctx, o.mode) })),
+              { label: "Select a default pull/fetch operation to execute when clicking this button", enabled: false },
               "-" as const,
-              {
-                label: "Select a default pull/fetch operation to execute when clicking this button",
-                submenu: PULL_OPTIONS.map((o) => ({ label: o.mode === pullDefault ? `✓ ${o.label}` : o.label, run: () => setPullDefault(o.mode) })),
-              },
+              ...PULL_OPTIONS.map((o) => ({ label: o.label, checked: o.mode === pullDefault, run: () => setPullDefault(o.mode) })),
             ])
           }
         />
