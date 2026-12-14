@@ -55,6 +55,12 @@ pub struct RemoteIn {
 pub struct CommitRow {
     sha: String,
     parents: usize,
+    #[serde(default = "yes", rename = "onRemote")]
+    on_remote: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 #[derive(Deserialize, Debug)]

@@ -10,6 +10,7 @@ type Handlers = Record<string, () => unknown>;
 const baseName = (ref: Ref) => (ref.kind === "remote" ? ref.name.split("/").slice(1).join("/") : ref.name);
 
 function env(ctx: Ctx, shas: string[] = []) {
+  const reachable = shas.length ? remoteReachable(ctx) : new Set<string>();
   return {
     platform: gitneat().platform,
     head: ctx.data.head,
@@ -19,8 +20,23 @@ function env(ctx: Ctx, shas: string[] = []) {
     remotes: ctx.data.remotes,
     hidden: ctx.hidden,
     solo: ctx.solo,
-    commits: ctx.data.commits.filter((c) => shas.includes(c.sha)).map((c) => ({ sha: c.sha, parents: c.parents.length })),
+    commits: ctx.data.commits.filter((c) => shas.includes(c.sha)).map((c) => ({ sha: c.sha, parents: c.parents.length, onRemote: reachable.has(c.sha) })),
   };
+}
+
+function remoteReachable(ctx: Ctx): Set<string> {
+  const parents = new Map(ctx.data.commits.map((c) => [c.sha, c.parents]));
+  const seen = new Set<string>();
+  const stack = ctx.data.refs.filter((r) => r.kind === "remote").map((r) => r.sha);
+  while (stack.length) {
+    const sha = stack.pop() as string;
+    if (seen.has(sha)) {
+      continue;
+    }
+    seen.add(sha);
+    stack.push(...(parents.get(sha) ?? []));
+  }
+  return seen;
 }
 
 async function present(ctx: Ctx, kind: MenuKind, args: object, handlers: Handlers): Promise<void> {

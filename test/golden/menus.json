@@ -254,7 +254,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -445,7 +446,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -1281,7 +1283,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "behind / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -1435,11 +1438,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "behind / ref local:main panel=true / darwin: id copyBranchName": [
@@ -1863,11 +1868,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "behind / ref local:topic panel=true / darwin: id checkout:0": [
@@ -2054,7 +2061,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "behind / ref remote:origin/main panel=false / darwin: id checkout:0": [
@@ -2213,11 +2221,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "behind / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -2624,11 +2634,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -3220,7 +3232,8 @@
     },
     {
      "label": "Solo",
-     "id": "g0:solo"
+     "id": "g0:solo",
+     "checked": false
     }
    ]
   },
@@ -3298,7 +3311,8 @@
     },
     {
      "label": "Solo",
-     "id": "g1:solo"
+     "id": "g1:solo",
+     "checked": false
     }
    ]
   },
@@ -3549,7 +3563,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -3754,7 +3769,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -4308,7 +4324,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:feature/deep panel=false / darwin: id checkout:0": [
@@ -4474,11 +4491,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:feature/deep panel=true / darwin: id checkout:0": [
@@ -4630,7 +4649,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -4756,11 +4776,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:main panel=true / darwin: id copyBranchName": [
@@ -4916,7 +4938,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:merged panel=false / darwin: id checkout:0": [
@@ -5071,11 +5094,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:merged panel=true / darwin: id checkout:0": [
@@ -5246,7 +5271,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:unmerged panel=false / darwin: id checkout:0": [
@@ -5412,11 +5438,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "branches / ref local:unmerged panel=true / darwin: id checkout:0": [
@@ -5786,7 +5814,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -6719,7 +6748,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "detached / ref local:main panel=false / darwin: id checkout:0": [
@@ -6855,11 +6885,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "detached / ref local:main panel=true / darwin: id checkout:0": [
@@ -6977,7 +7009,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "detached / ref tag:v1 panel=false / darwin: id checkoutCommit": [
@@ -7086,11 +7119,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "detached / ref tag:v1 panel=true / darwin: id checkoutCommit": [
@@ -7589,7 +7624,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -9019,7 +9055,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "dirty / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -9145,11 +9182,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "dirty / ref local:main panel=true / darwin: id copyBranchName": [
@@ -10241,7 +10280,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -10437,7 +10477,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -11461,7 +11502,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "diverged / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -11615,11 +11657,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "diverged / ref local:main panel=true / darwin: id copyBranchName": [
@@ -12042,11 +12086,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "diverged / ref local:topic panel=true / darwin: id checkout:0": [
@@ -12232,7 +12278,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id checkout:0": [
@@ -12390,11 +12437,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -12799,11 +12848,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -13376,7 +13427,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -13737,7 +13789,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -14215,7 +14268,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-behind / ref local:feature panel=false / darwin: id checkoutCommit": [
@@ -14341,11 +14395,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-behind / ref local:feature panel=true / darwin: id copyBranchName": [
@@ -14528,7 +14584,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-behind / ref local:main panel=false / darwin: id checkout:0": [
@@ -14739,11 +14796,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-behind / ref local:main panel=true / darwin: id checkout:0": [
@@ -15265,7 +15324,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -15595,7 +15655,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -15998,7 +16059,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-head / ref local:feature panel=false / darwin: id checkout:0": [
@@ -16164,11 +16226,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-head / ref local:feature panel=true / darwin: id checkout:0": [
@@ -16320,7 +16384,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-head / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -16446,11 +16511,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "ff-head / ref local:main panel=true / darwin: id copyBranchName": [
@@ -16791,7 +16858,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -17798,7 +17866,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "linear / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -17924,11 +17993,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "linear / ref local:main panel=true / darwin: id copyBranchName": [
@@ -18269,7 +18340,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -18456,7 +18528,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -19353,7 +19426,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merges / ref local:feat panel=false / darwin: id checkout:0": [
@@ -19518,11 +19592,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merges / ref local:feat panel=true / darwin: id checkout:0": [
@@ -19673,7 +19749,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merges / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -19799,11 +19876,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merges / ref local:main panel=true / darwin: id copyBranchName": [
@@ -20305,7 +20384,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -20673,7 +20753,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -21884,7 +21965,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merging / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -22010,11 +22092,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merging / ref local:main panel=true / darwin: id copyBranchName": [
@@ -22174,7 +22258,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merging / ref local:side panel=false / darwin: id checkout:0": [
@@ -22339,11 +22424,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "merging / ref local:side panel=true / darwin: id checkout:0": [
@@ -22701,7 +22788,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -23200,7 +23288,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -23943,7 +24032,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "orphan / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -24069,11 +24159,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "orphan / ref local:main panel=true / darwin: id copyBranchName": [
@@ -24233,7 +24325,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "orphan / ref local:other panel=false / darwin: id checkout:0": [
@@ -24398,11 +24491,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "orphan / ref local:other panel=true / darwin: id checkout:0": [
@@ -24921,7 +25016,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -25289,7 +25385,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -25980,7 +26077,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "picking / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -26106,11 +26204,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "picking / ref local:main panel=true / darwin: id copyBranchName": [
@@ -26270,7 +26370,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "picking / ref local:side panel=false / darwin: id checkout:0": [
@@ -26435,11 +26536,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "picking / ref local:side panel=true / darwin: id checkout:0": [
@@ -26933,7 +27036,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -27367,7 +27471,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -27985,7 +28090,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "rebasing / ref local:main panel=false / darwin: id checkout:0": [
@@ -28121,11 +28227,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "rebasing / ref local:main panel=true / darwin: id checkout:0": [
@@ -28273,7 +28381,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "rebasing / ref local:side panel=false / darwin: id checkout:0": [
@@ -28409,11 +28518,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "rebasing / ref local:side panel=true / darwin: id checkout:0": [
@@ -29939,12 +30050,14 @@
    "type": "separator"
   },
   {
-   "label": "Show",
-   "id": "toggleHidden"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": true
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "remote / ref local:main panel=true / darwin: id copyBranchName": [
@@ -30368,11 +30481,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
-   "label": "Stop soloing",
-   "id": "solo"
+   "label": "Solo",
+   "id": "solo",
+   "checked": true
   }
  ],
  "remote / ref local:topic panel=true / darwin: id checkout:0": [
@@ -30750,11 +30865,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
-   "label": "Stop soloing",
-   "id": "solo"
+   "label": "Solo",
+   "id": "solo",
+   "checked": true
   }
  ],
  "remote / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -31154,11 +31271,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -31935,7 +32054,8 @@
     },
     {
      "label": "Solo",
-     "id": "g1:solo"
+     "id": "g1:solo",
+     "checked": false
     }
    ]
   },
@@ -32500,7 +32620,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -33219,7 +33340,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref local:feature/x panel=false / darwin: id checkout:0": [
@@ -33409,11 +33531,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref local:feature/x panel=true / darwin: id checkout:0": [
@@ -33788,11 +33912,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref local:main panel=true / darwin: id copyBranchName": [
@@ -34216,11 +34342,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref local:topic panel=true / darwin: id checkout:0": [
@@ -34598,11 +34726,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -34762,7 +34892,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id checkout:0": [
@@ -34910,11 +35041,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id checkout:0": [
@@ -35314,11 +35447,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -36100,7 +36235,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -36473,7 +36609,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "stashed / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -36599,11 +36736,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "stashed / ref local:main panel=true / darwin: id copyBranchName": [
@@ -37045,8 +37184,9 @@
    "type": "separator"
   },
   {
-   "label": "Stop soloing",
-   "id": "solo"
+   "label": "Solo",
+   "id": "solo",
+   "checked": true
   },
   {
    "type": "separator"
@@ -37402,7 +37542,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   },
   {
    "type": "separator"
@@ -37840,7 +37981,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -37965,12 +38107,14 @@
    "type": "separator"
   },
   {
-   "label": "Show",
-   "id": "toggleHidden"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": true
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref local:main panel=true / darwin: id copyBranchName": [
@@ -38148,8 +38292,9 @@
    "type": "separator"
   },
   {
-   "label": "Stop soloing",
-   "id": "solo"
+   "label": "Solo",
+   "id": "solo",
+   "checked": true
   }
  ],
  "tags / ref local:onTag panel=false / darwin: id checkout:0": [
@@ -38350,11 +38495,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
-   "label": "Stop soloing",
-   "id": "solo"
+   "label": "Solo",
+   "id": "solo",
+   "checked": true
   }
  ],
  "tags / ref local:onTag panel=true / darwin: id checkout:0": [
@@ -38503,7 +38650,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:annotated panel=false / darwin: id checkoutCommit": [
@@ -38612,11 +38760,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:annotated panel=true / darwin: id checkoutCommit": [
@@ -38724,7 +38874,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:head-tag panel=false / darwin: id checkoutCommit": [
@@ -38824,11 +38975,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:head-tag panel=true / darwin: id checkoutCommit": [
@@ -38935,7 +39088,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:light panel=false / darwin: id checkoutCommit": [
@@ -39044,11 +39198,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:light panel=true / darwin: id checkoutCommit": [
@@ -39160,7 +39316,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:twin panel=false / darwin: id checkoutCommit": [
@@ -39269,11 +39426,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags / ref tag:twin panel=true / darwin: id checkoutCommit": [
@@ -40794,11 +40953,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref local:main panel=true / darwin: id copyBranchName": [
@@ -41222,11 +41383,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref local:topic panel=true / darwin: id checkout:0": [
@@ -41604,11 +41767,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -42008,11 +42173,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -42158,7 +42325,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id checkoutCommit": [
@@ -42291,11 +42459,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id checkoutCommit": [
@@ -42427,7 +42597,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id checkoutCommit": [
@@ -42551,11 +42722,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id checkoutCommit": [
@@ -47925,12 +48098,14 @@
    "type": "separator"
   },
   {
-   "label": "Show",
-   "id": "toggleHidden"
+   "label": "Hide",
+   "id": "toggleHidden",
+   "checked": true
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref local:main panel=true / darwin: id copyBranchName": [
@@ -48424,11 +48599,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
-   "label": "Stop soloing",
-   "id": "solo"
+   "label": "Solo",
+   "id": "solo",
+   "checked": true
   }
  ],
  "web / ref local:topic panel=true / darwin: id checkout:0": [
@@ -48883,11 +49060,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
-   "label": "Stop soloing",
-   "id": "solo"
+   "label": "Solo",
+   "id": "solo",
+   "checked": true
   }
  ],
  "web / ref remote:bb/main panel=true / darwin: id checkout:0": [
@@ -49367,11 +49546,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref remote:bb/topic panel=true / darwin: id checkout:0": [
@@ -49813,11 +49994,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref remote:mirror/main panel=true / darwin: id checkout:0": [
@@ -50297,11 +50480,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id checkout:0": [
@@ -50743,11 +50928,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -51227,11 +51414,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -51405,7 +51594,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref tag:v1 panel=false / darwin: id checkoutCommit": [
@@ -51590,11 +51780,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref tag:v1 panel=true / darwin: id checkoutCommit": [
@@ -51778,7 +51970,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref tag:v2 panel=false / darwin: id checkoutCommit": [
@@ -51954,11 +52147,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "web / ref tag:v2 panel=true / darwin: id checkoutCommit": [
@@ -52706,7 +52901,8 @@
     },
     {
      "label": "Solo",
-     "id": "g0:solo"
+     "id": "g0:solo",
+     "checked": false
     }
    ]
   },
@@ -52770,7 +52966,8 @@
     },
     {
      "label": "Solo",
-     "id": "g1:solo"
+     "id": "g1:solo",
+     "checked": false
     }
    ]
   },
@@ -52834,7 +53031,8 @@
     },
     {
      "label": "Solo",
-     "id": "g2:solo"
+     "id": "g2:solo",
+     "checked": false
     }
    ]
   },
@@ -52898,7 +53096,8 @@
     },
     {
      "label": "Solo",
-     "id": "g3:solo"
+     "id": "g3:solo",
+     "checked": false
     }
    ]
   },
@@ -53429,7 +53628,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:main panel=false / darwin: id checkoutCommit": [
@@ -53555,11 +53755,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:main panel=true / darwin: id copyBranchName": [
@@ -53701,7 +53903,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:wtb panel=false / darwin: id checkoutCommit": [
@@ -53844,11 +54047,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:wtb panel=true / darwin: id copyBranchName": [
@@ -53996,7 +54201,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:wtg panel=false / darwin: id checkoutCommit": [
@@ -54139,11 +54345,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:wtg panel=true / darwin: id copyBranchName": [
@@ -54291,7 +54499,8 @@
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:wtl panel=false / darwin: id checkoutCommit": [
@@ -54434,11 +54643,13 @@
   },
   {
    "label": "Hide",
-   "id": "toggleHidden"
+   "id": "toggleHidden",
+   "checked": false
   },
   {
    "label": "Solo",
-   "id": "solo"
+   "id": "solo",
+   "checked": false
   }
  ],
  "worktrees / ref local:wtl panel=true / darwin: id copyBranchName": [

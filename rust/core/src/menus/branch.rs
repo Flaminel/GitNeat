@@ -1,6 +1,6 @@
 use super::{
-    CommitRow, Env, RangeInfo, RefIn, RefKind, current_name, flat, groups, has, item, range_info,
-    scoped, sep, short, sub, tag_actions,
+    CommitRow, Env, RangeInfo, RefIn, RefKind, check, current_name, flat, groups, has, item,
+    range_info, scoped, sep, short, sub, tag_actions,
 };
 use crate::actions::Res;
 use crate::menu::MenuSpec;
@@ -75,8 +75,13 @@ fn rebase_actions(env: &Env, sha: &str, parents: usize, info: &RangeInfo) -> Vec
 
 fn copy_actions(env: &Env, sha: &str) -> Vec<MenuSpec> {
     let mut out = vec![item("copySha", "Copy commit sha")];
+    let on_remote = env
+        .commits
+        .iter()
+        .find(|c| c.sha == sha)
+        .is_none_or(|c| c.on_remote);
     for (i, remote) in env.remotes.iter().enumerate() {
-        if commit_url(&remote.url, sha).is_some() {
+        if on_remote && commit_url(&remote.url, sha).is_some() {
             out.push(item(
                 format!("copyLink:{i}"),
                 format!("Copy link to this commit on remote: {}", remote.name),
@@ -258,14 +263,9 @@ pub(super) fn solo_items(env: &Env, group: &[RefIn], panel: bool) -> Vec<MenuSpe
         }
     };
     if let [r] = group {
-        let hidden = if env.hidden.contains(&r.full) {
-            "Show"
-        } else {
-            "Hide"
-        };
         return flat(vec![
-            panel.then(|| item("toggleHidden", hidden)),
-            Some(item("solo", solo(r))),
+            panel.then(|| check("toggleHidden", "Hide", env.hidden.contains(&r.full))),
+            Some(check("solo", "Solo", env.solo.contains(&r.full))),
         ]);
     }
     let children = group
