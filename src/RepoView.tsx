@@ -125,6 +125,13 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   const openSections = prefs.openSections ?? DEFAULT_SECTIONS;
   const [leftWidth, setLeftWidth] = useStoredWidth("left", 296);
   const [leftCollapsed, setLeftCollapsed] = useStoredFlag("left.collapsed", false);
+  const [expandedInDiff, setExpandedInDiff] = useState(false);
+  useEffect(() => {
+    if (!openFile) {
+      setExpandedInDiff(false);
+    }
+  }, [openFile]);
+  const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
   const [rightCollapsed, setRightCollapsed] = useStoredFlag("right.collapsed", false);
   const [terminalOpen, setTerminalOpen] = useStoredFlag("terminal.open", false);
   const [terminalHeight, setTerminalHeight] = useStoredWidth("terminal", 260);
@@ -565,13 +572,13 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         </div>
       )}
       <div className="panes">
-        <div className="pane" style={{ width: leftCollapsed ? 32 : leftWidth }}>
+        <div className="pane" style={{ width: leftRail ? 36 : leftWidth }}>
           <Sidebar
             ctx={ctx}
             onSelectSha={select}
             showAll={() => setPrefs({ hidden: [], solo: [] })}
-            collapsed={leftCollapsed}
-            setCollapsed={setLeftCollapsed}
+            collapsed={leftRail}
+            setCollapsed={(value) => (openFile ? setExpandedInDiff(!value) : setLeftCollapsed(value))}
             closed={closed}
             setClosed={(list) => setPrefs({ closed: list })}
             openSections={openSections}
@@ -581,7 +588,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
             selectedSha={selected}
           />
         </div>
-        {!leftCollapsed && <Splitter value={leftWidth} set={setLeftWidth} min={180} max={600} />}
+        {!leftRail && <Splitter value={leftWidth} set={setLeftWidth} min={180} max={600} />}
         <main className="center">
           {openFile?.merge ? (
             <MergeView ctx={ctx} path={openFile.path} onClose={() => setOpenFile(null)} />
