@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as A from "../actions";
 import { Ctx } from "../actions";
 import { gitneat } from "../api";
@@ -45,12 +45,103 @@ const RECENT_BREADCRUMBS = 4;
 
 const PULL_OPTIONS = A.PULL_OPTIONS;
 
+interface CrumbItem {
+  label: string;
+  icon?: React.ReactNode;
+  header?: boolean;
+  active?: boolean;
+  hint?: string;
+  run?: () => void;
+}
+
+function CrumbPopover({ items, footer, onClose }: { items: CrumbItem[]; footer?: CrumbItem; onClose(): void }) {
+  const [query, setQuery] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const away = (e: MouseEvent) => {
+      if (!box.current?.contains(e.target as Node)) {
+        onClose();
+      }
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("mousedown", away);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("mousedown", away);
+      window.removeEventListener("keydown", key);
+    };
+  }, [onClose]);
+  const needle = query.trim().toLowerCase();
+  const shown = needle ? items.filter((i) => !i.header && i.label.toLowerCase().includes(needle)) : items;
+  const choose = (item: CrumbItem) => {
+    onClose();
+    item.run?.();
+  };
+  return (
+    <div className="crumb-pop" ref={box}>
+      <div className="crumb-search">
+        {Icon.search}
+        <input
+          autoFocus
+          placeholder="Search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            const first = shown.find((i) => !i.header);
+            if (e.key === "Enter" && first) {
+              choose(first);
+            }
+          }}
+        />
+      </div>
+      {shown.map((item, i) =>
+        item.header ? (
+          <div key={`h${i}`} className="crumb-head">
+            {item.icon}
+            {item.label}
+          </div>
+        ) : (
+          <button key={`${item.label}${i}`} className={`crumb-item${item.active ? " active" : ""}`} onClick={() => choose(item)}>
+            {item.icon}
+            <span>{item.label}</span>
+            {item.hint && <em>{item.hint}</em>}
+          </button>
+        ),
+      )}
+      {footer && (
+        <button className="crumb-foot" onClick={() => choose(footer)}>
+          {footer.label}
+        </button>
+      )}
+    </div>
+  );
+}
+
 const detachedText = (label: string) => `${label} is not available when in a detached HEAD state`;
 
 export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal, searchDisabled }: Props) {
   const data = ctx.data;
   const current = data.refs.find((r) => r.current);
   const locals = data.refs.filter((r) => r.kind === "local");
+  const [popover, setPopover] = useState<"repo" | "branch" | null>(null);
+  const MOD = gitneat().platform === "darwin" ? "⌘" : "Ctrl+";
+  const favs = favorites.slice(0, 9);
+  const worktreeOf = (name: string) => data.worktrees.find((w) => w.branch === name);
+  const branchItems: CrumbItem[] = [...locals]
+    .sort((a, b) => Number(Boolean(b.current)) - Number(Boolean(a.current)) || Number(Boolean(worktreeOf(b.name))) - Number(Boolean(worktreeOf(a.name))))
+    .map((r) => {
+      const wt = worktreeOf(r.name);
+      return {
+        label: r.name,
+        active: r.current,
+        icon: wt ? Icon.worktree : Icon.branchTool,
+        run: () => (r.current ? undefined : wt ? ctx.openTab(wt.path) : void A.checkoutRef(ctx, r.name)),
+      };
+    });
   const detached = !data.branch;
   const [pullDefault, setPullDefault] = useStored<A.PullMode>("pull.default", "ff", (v) => PULL_OPTIONS.some((o) => o.mode === v));
   const pullLabel = PULL_OPTIONS.find((o) => o.mode === pullDefault)?.label ?? "Pull";
@@ -59,41 +150,42 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
   return (
     <div className="toolbar">
       <div className="repo-switch">
-        <button
-          className="crumb"
-          onClick={() => {
-            const MOD = gitneat().platform === "darwin" ? "⌘" : "Ctrl+";
-            const open = (p: string) => ({ run: () => ctx.openTab(p) });
-            const favs = favorites.slice(0, 9);
-            showMenu([
-              favs.length > 0 && { label: "Favorites", enabled: false },
-              ...favs.map((p, i) => ({ label: `${repoLabel(p, aliases)}    ${MOD}${i + 1}`, ...open(p) })),
-              favs.length > 0 && "-",
-              { label: "Recently opened", enabled: false },
-              ...recent
-                .filter((p) => p !== data.cwd && !favorites.includes(p))
-                .slice(0, RECENT_BREADCRUMBS)
-                .map((p) => ({ label: repoLabel(p, aliases), ...open(p) })),
-              "-",
-              { label: "View all repositories", run: onViewAll },
-            ]);
-          }}
-        >
-          <small>repository</small>
-          <b>{data.name}</b>
-          <span className="crumb-caret">▾</span>
-        </button>
+        <div className="crumb-wrap">
+          <button className={`crumb${popover === "repo" ? " open" : ""}`} onClick={() => setPopover(popover === "repo" ? null : "repo")}>
+            <small>repository</small>
+            <b>{data.name}</b>
+            <span className="crumb-caret">{popover === "repo" ? "▴" : "▾"}</span>
+          </button>
+          {popover === "repo" && (
+            <CrumbPopover
+              onClose={() => setPopover(null)}
+              items={[
+                ...(favs.length > 0 ? [{ label: "Favorites", header: true }] : []),
+                ...favs.map((p, i) => ({ label: repoLabel(p, aliases), hint: `${MOD}${i + 1}`, run: () => ctx.openTab(p) })),
+                { label: "Recently opened", header: true },
+                ...recent
+                  .filter((p) => p !== data.cwd && !favorites.includes(p))
+                  .slice(0, RECENT_BREADCRUMBS)
+                  .map((p) => ({ label: repoLabel(p, aliases), run: () => ctx.openTab(p) })),
+              ]}
+              footer={{ label: "View all repositories", run: onViewAll }}
+            />
+          )}
+        </div>
         <span className="crumb-sep">›</span>
-        <button
-          className="crumb"
-          onClick={() =>
-            showMenu(locals.map((r) => ({ label: r.current ? `✓ ${r.name}` : r.name, run: () => !r.current && A.checkoutRef(ctx, r.name) })))
-          }
-        >
-          <small>branch</small>
-          <b>{data.branch ?? `${data.head?.slice(0, 7) ?? "no commits"} (detached)`}</b>
-          <span className="crumb-caret">▾</span>
-        </button>
+        <div className="crumb-wrap">
+          <button className={`crumb${popover === "branch" ? " open" : ""}`} onClick={() => setPopover(popover === "branch" ? null : "branch")}>
+            <small>branch</small>
+            <b>{data.branch ?? `${data.head?.slice(0, 7) ?? "no commits"} (detached)`}</b>
+            <span className="crumb-caret">{popover === "branch" ? "▴" : "▾"}</span>
+          </button>
+          {popover === "branch" && (
+            <CrumbPopover
+              onClose={() => setPopover(null)}
+              items={branchItems}
+            />
+          )}
+        </div>
       </div>
       <div className="tools">
         <ToolButton label="Undo" icon={Icon.undo} onClick={onUndo} disabled={!undoLabel} title={undoLabel && `Undo ${undoLabel}`} />

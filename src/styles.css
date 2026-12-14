@@ -3606,3 +3606,101 @@ a.sha {
 .terminal-host .xterm {
   height: 100%;
 }
+
+.crumb-wrap {
+  position: relative;
+}
+
+.crumb-pop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 30;
+  width: 250px;
+  max-height: 60vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  background: var(--panel-2);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  -webkit-app-region: no-drag;
+}
+
+.crumb-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 4px 6px;
+  padding: 0 8px;
+  height: 34px;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--text-dim);
+}
+
+.crumb-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.crumb-search .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.crumb-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.crumb-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 27px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+}
+
+.crumb-item:hover,
+.crumb-item.active {
+  background: rgba(92, 184, 92, 0.28);
+}
+
+.crumb-item .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--text-dim);
+}
+
+.crumb-item em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--text-faint);
+}
+
+.crumb-foot {
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  text-align: left;
+}
