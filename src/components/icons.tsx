@@ -51,7 +51,7 @@ export const Icon = {
   undo: svg(<path d="M5 3.5L2.5 6 5 8.5 M2.5 6h7a4 4 0 0 1 0 8H6" />, 20),
   redo: svg(<path d="M11 3.5L13.5 6 11 8.5 M13.5 6h-7a4 4 0 0 0 0 8H10" />, 20),
   pull: svg(<path d="M8 2v9 M4.5 7.5L8 11l3.5-3.5 M3 14h10" />, 20),
-  push: svg(<path d="M8 14V5 M4.5 8.5L8 5l3.5 3.5 M3 2h10" />, 20),
+  push: svg(<path d="M8 11V2 M4.5 5.5L8 2l3.5 3.5 M3 14h10" />, 20),
   branchTool: svg(
     <>
       <circle cx="4.5" cy="3.5" r="1.5" />
