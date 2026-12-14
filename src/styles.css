@@ -149,9 +149,10 @@ select:focus {
 .tabbar {
   display: flex;
   align-items: stretch;
-  height: 40px;
-  background: var(--bg-deep);
-  border-bottom: 1px solid var(--border);
+  height: 44px;
+  padding-top: 10px;
+  box-sizing: border-box;
+  background: var(--toolbar);
   -webkit-app-region: drag;
   flex-shrink: 0;
 }
@@ -217,15 +218,15 @@ select:focus {
   min-width: 90px;
   max-width: 200px;
   padding: 0 8px 0 12px;
-  border-right: 1px solid var(--border);
+  font-size: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--text-dim);
   cursor: default;
 }
 
 .tab.active {
-  background: var(--bg);
-  color: var(--text);
-  font-weight: 600;
+  background: rgb(51, 55, 63);
+  color: #fff;
 }
 
 .tab-title {
@@ -266,9 +267,9 @@ select:focus {
 .toolbar {
   display: flex;
   align-items: center;
-  height: 52px;
+  height: 48px;
   padding: 0 12px;
-  background: var(--toolbar);
+  background: rgb(51, 55, 63);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
@@ -2388,12 +2389,12 @@ a.sha {
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 24px;
-  padding: 0 12px;
-  background: var(--bg-deep);
-  border-top: 1px solid var(--border);
-  color: var(--text-dim);
-  font-size: 11px;
+  height: 26px;
+  padding: 0 10px;
+  background: var(--panel);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 12px;
   flex-shrink: 0;
 }
 
