@@ -164,6 +164,12 @@ async function confirmForce(ctx: Ctx, skippable: boolean): Promise<boolean> {
   return true;
 }
 
+export interface ExternalUndo extends UndoEntry {
+  subject: string;
+}
+
+export const lastCommit = (cwd: string): Promise<ExternalUndo | null> => act<ExternalUndo | null>(cwd, "lastCommit", {});
+
 export async function undo(ctx: Ctx, entry: UndoEntry): Promise<boolean> {
   const ok = await ctx.ui.task(`Undo ${entry.label}`, () => act(ctx.cwd, "undo", { entry }));
   if (ok) {

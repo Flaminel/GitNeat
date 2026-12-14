@@ -91,6 +91,7 @@ struct RangeInfo {
 pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
     Some(match name {
         "headState" => Ok(json!(head_state(cwd).await)),
+        "lastCommit" => last_commit(cwd).await,
         "rangeInfo" => range_info(cwd, args).await,
         "undo" => undo(cwd, args).await,
         "redo" => redo(cwd, args).await,
@@ -106,6 +107,35 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
         "markResolved" => mark_resolved(cwd, args).await,
         _ => return None,
     })
+}
+
+async fn last_commit(cwd: &str) -> Res<Value> {
+    let note = git(cwd, &["reflog", "-1", "--format=%gs", "HEAD"])
+        .await
+        .unwrap_or_default();
+    if !note.trim().starts_with("commit: ") {
+        return Ok(Value::Null);
+    }
+    let after = head_state(cwd).await;
+    let Some(head) = after.head.clone() else {
+        return Ok(Value::Null);
+    };
+    let Ok(parent) = git(cwd, &["rev-parse", "--verify", "-q", &format!("{head}^")]).await else {
+        return Ok(Value::Null);
+    };
+    let subject = git(cwd, &["log", "-1", "--format=%s", &head])
+        .await
+        .unwrap_or_default();
+    let before = HeadState {
+        head: Some(parent.trim().to_string()),
+        branch: after.branch.clone(),
+    };
+    Ok(json!({
+        "label": "Commit",
+        "subject": subject.trim(),
+        "before": before,
+        "after": after,
+    }))
 }
 
 async fn move_to(cwd: &str, from: &HeadState, to: &HeadState, soft: bool) -> Res<Value> {

@@ -122,6 +122,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   const [refreshKey, setRefreshKey] = useState(0);
   const [undoStack, setUndoStack] = useState<UndoEntry[]>(cached?.undoStack ?? []);
   const [redoStack, setRedoStack] = useState<UndoEntry[]>(cached?.redoStack ?? []);
+  const [external, setExternal] = useState<A.ExternalUndo | null>(null);
   const closed = prefs.closed ?? [];
   const openSections = prefs.openSections ?? DEFAULT_SECTIONS;
   const [leftWidth, setLeftWidth] = useStoredWidth("left", 296);
@@ -303,8 +304,22 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
     [data, path, ui, load, openTab, openInEditor, prefs, setPrefs, layout, setLayout, settings.autoPrune, settings.autoUpdateSubmodules],
   );
 
+  useEffect(() => {
+    let live = true;
+    A.lastCommit(path).then(
+      (found) => live && setExternal(found),
+      () => live && setExternal(null),
+    );
+    return () => {
+      live = false;
+    };
+  }, [path, data?.head]);
+
+  const stackTop = undoStack[undoStack.length - 1];
+  const nextUndo = external && external.after.head !== stackTop?.after.head ? external : stackTop;
+
   const undo = async () => {
-    const entry = undoStack[undoStack.length - 1];
+    const entry = nextUndo;
     if (ctx && entry && (await A.undo(ctx, entry))) {
       setUndoStack((list) => list.filter((x) => x !== entry));
       setRedoStack((list) => [...list, entry]);
@@ -347,7 +362,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
       ctx,
       undo,
       redo,
-      canUndo: undoStack.length > 0,
+      canUndo: Boolean(nextUndo),
       canRedo: redoStack.length > 0,
       select: (sha) => {
         setOpenFile(null);
@@ -553,7 +568,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         favorites={favorites}
         aliases={aliases}
         onViewAll={onViewAll}
-        undoLabel={undoStack[undoStack.length - 1]?.label}
+        undoLabel={nextUndo === external && external ? `Commit "${external.subject}"` : nextUndo?.label}
         redoLabel={redoStack[redoStack.length - 1]?.label}
         onUndo={undo}
         onRedo={redo}
