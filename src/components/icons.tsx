@@ -45,7 +45,7 @@ export const Icon = {
       <path d="M2 2l12 12" />
     </>,
   ),
-  worktree: svg(<path d="M8 1.5v13 M8 5l-4-2.5 M8 8l4-2.5 M8 11l-4-2" />),
+  worktree: svg(<path d="M8 1.5l3 4h-1.8l2.8 3.5h-2.2l2.7 3.5H3.5L6.2 9H4l2.8-3.5H5z M8 12.5v2" />, 13),
   stash: svg(<path d="M2 4h12v3H2z M3 7v6h10V7 M6.5 9.5h3" />),
   submodule: svg(<path d="M2 2h8v8H2z M6 6h8v8H6z" />),
   search: svg(<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />),

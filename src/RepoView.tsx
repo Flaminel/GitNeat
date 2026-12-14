@@ -635,6 +635,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
               commits={commits}
               rows={rows}
               refs={data.refs.filter((r) => (prefs.solo.length ? prefs.solo.includes(r.full) : !prefs.hidden.includes(r.full)))}
+              linked={data.worktrees.filter((w) => !w.main && w.branch).map((w) => w.branch as string)}
               head={data.head}
               selected={selected}
               multi={multi}

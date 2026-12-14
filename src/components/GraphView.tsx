@@ -56,6 +56,7 @@ interface Props {
   commits: Commit[];
   rows: GraphRow[];
   refs: Ref[];
+  linked: string[];
   head: string | null;
   selected: string | null;
   multi: string[];
@@ -149,6 +150,7 @@ interface Pill {
   local: boolean;
   remote: boolean;
   tag: boolean;
+  worktree: boolean;
   current: boolean;
 }
 
@@ -163,7 +165,7 @@ function upstreamTitle(behind: number, ahead: number, upstream: string): string 
     : `${cap(ahead)} commit(s) ahead of ${upstream}\n Double-click to push changes`;
 }
 
-function pillsFor(refs: Ref[]): Pill[] {
+function pillsFor(refs: Ref[], linked: string[]): Pill[] {
   const pills: Pill[] = [];
   const locals = refs.filter((r) => r.kind === "local");
   const remotes = refs.filter((r) => r.kind === "remote");
@@ -173,15 +175,15 @@ function pillsFor(refs: Ref[]): Pill[] {
     if (twin) {
       used.add(twin.full);
     }
-    pills.push({ key: l.full, label: l.name, ref: l, local: true, remote: !!twin, tag: false, current: !!l.current });
+    pills.push({ key: l.full, label: l.name, ref: l, local: true, remote: !!twin, tag: false, worktree: linked.includes(l.name), current: !!l.current });
   }
   for (const r of remotes) {
     if (!used.has(r.full)) {
-      pills.push({ key: r.full, label: r.name.split("/").slice(1).join("/"), ref: r, local: false, remote: true, tag: false, current: false });
+      pills.push({ key: r.full, label: r.name.split("/").slice(1).join("/"), ref: r, local: false, remote: true, tag: false, worktree: false, current: false });
     }
   }
   for (const t of refs.filter((r) => r.kind === "tag")) {
-    pills.push({ key: t.full, label: t.name, ref: t, local: false, remote: false, tag: true, current: false });
+    pills.push({ key: t.full, label: t.name, ref: t, local: false, remote: false, tag: true, worktree: false, current: false });
   }
   return pills.sort((a, b) => Number(b.current) - Number(a.current));
 }
@@ -268,7 +270,7 @@ const RowView = memo(function RowView(props: {
       >
         {p.current && Icon.check}
         <span className="pill-label">{p.label}</span>
-        {p.local && Icon.local}
+        {p.worktree ? Icon.worktree : p.local && Icon.local}
         {p.remote && Icon.remote}
         {p.tag && Icon.tag}
         {(behind > 0 || ahead > 0) && (
@@ -326,7 +328,7 @@ const RowView = memo(function RowView(props: {
           <span className="pill ghost">
             {props.ghost.current && Icon.check}
             <span className="pill-label">{props.ghost.label}</span>
-            {props.ghost.local && Icon.local}
+            {props.ghost.worktree ? Icon.worktree : props.ghost.local && Icon.local}
             {props.ghost.remote && Icon.remote}
             {props.ghost.tag && Icon.tag}
           </span>
@@ -542,7 +544,7 @@ export function GraphView(props: Props) {
       let tag: Pill | null = null;
       for (let j = i - 1; j >= 0; j--) {
         if (props.rows[j].color === props.rows[i].color && !props.commits[j].stash && refsBySha.has(props.commits[j].sha)) {
-          const pills = pillsFor(refsBySha.get(props.commits[j].sha) ?? []);
+          const pills = pillsFor(refsBySha.get(props.commits[j].sha) ?? [], props.linked);
           const branch = pills.find((p) => !p.tag);
           if (branch) {
             tag = branch;
@@ -781,7 +783,7 @@ export function GraphView(props: Props) {
                 row={props.rows[i]}
                 index={i}
                 stashText={stashTexts.get(commit.sha)}
-                pills={commit.stash ? [] : pillsFor(refsBySha.get(commit.sha) ?? [])}
+                pills={commit.stash ? [] : pillsFor(refsBySha.get(commit.sha) ?? [], props.linked)}
                 ghost={ghosts.get(i)}
                 graphWidth={graphWidth}
                 refsWidth={refsWidth}
