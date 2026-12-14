@@ -206,14 +206,13 @@ export function remoteMenu(ctx: Ctx, name: string, url: string): Promise<void> {
 }
 
 export function worktreeMenu(ctx: Ctx, wt: Worktree): Promise<void> {
-  return present(ctx, "worktree", { platform: gitneat().platform, wt }, {
+  return present(ctx, "worktree", { wt }, {
     openWorktree: () => ctx.openTab(wt.path),
     removeWorktree: () => A.removeWorktree(ctx, wt.path),
     lockWorktree: () => A.lockWorktree(ctx, wt.path, true),
     unlockWorktree: () => A.lockWorktree(ctx, wt.path, false),
     pruneWorktrees: () => A.pruneWorktrees(ctx),
-    copyPath: () => gitneat().copy(wt.path),
-    showItem: () => gitneat().showItem(wt.path),
+    noAction: () => undefined,
   });
 }
 

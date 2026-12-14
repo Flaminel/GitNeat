@@ -2909,65 +2909,53 @@
  ],
  "behind / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "behind / worktree repo / darwin: id copyPath": [
   "copy <root>/run/behind/repo"
  ],
+ "behind / worktree repo / darwin: id noAction": [],
  "behind / worktree repo / darwin: id showItem": [
   "showItem <root>/run/behind/repo"
  ],
  "behind / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "behind / worktree repo / win32: id copyPath": [
   "copy <root>/run/behind/repo"
  ],
+ "behind / worktree repo / win32: id noAction": [],
  "behind / worktree repo / win32: id showItem": [
   "showItem <root>/run/behind/repo"
  ],
  "behind / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "behind / worktree self / darwin: id copyPath": [
   "copy <root>/run/behind/repo/"
  ],
+ "behind / worktree self / darwin: id noAction": [],
  "behind / worktree self / darwin: id showItem": [
   "showItem <root>/run/behind/repo/"
  ],
  "behind / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "behind / worktree self / win32: id copyPath": [
   "copy <root>/run/behind/repo/"
  ],
+ "behind / worktree self / win32: id noAction": [],
  "behind / worktree self / win32: id showItem": [
   "showItem <root>/run/behind/repo/"
  ],
@@ -5659,65 +5647,53 @@
  ],
  "branches / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "branches / worktree repo / darwin: id copyPath": [
   "copy <root>/run/branches/repo"
  ],
+ "branches / worktree repo / darwin: id noAction": [],
  "branches / worktree repo / darwin: id showItem": [
   "showItem <root>/run/branches/repo"
  ],
  "branches / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "branches / worktree repo / win32: id copyPath": [
   "copy <root>/run/branches/repo"
  ],
+ "branches / worktree repo / win32: id noAction": [],
  "branches / worktree repo / win32: id showItem": [
   "showItem <root>/run/branches/repo"
  ],
  "branches / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "branches / worktree self / darwin: id copyPath": [
   "copy <root>/run/branches/repo/"
  ],
+ "branches / worktree self / darwin: id noAction": [],
  "branches / worktree self / darwin: id showItem": [
   "showItem <root>/run/branches/repo/"
  ],
  "branches / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "branches / worktree self / win32: id copyPath": [
   "copy <root>/run/branches/repo/"
  ],
+ "branches / worktree self / win32: id noAction": [],
  "branches / worktree self / win32: id showItem": [
   "showItem <root>/run/branches/repo/"
  ],
@@ -7332,65 +7308,53 @@
  ],
  "detached / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "detached / worktree repo / darwin: id copyPath": [
   "copy <root>/run/detached/repo"
  ],
+ "detached / worktree repo / darwin: id noAction": [],
  "detached / worktree repo / darwin: id showItem": [
   "showItem <root>/run/detached/repo"
  ],
  "detached / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "detached / worktree repo / win32: id copyPath": [
   "copy <root>/run/detached/repo"
  ],
+ "detached / worktree repo / win32: id noAction": [],
  "detached / worktree repo / win32: id showItem": [
   "showItem <root>/run/detached/repo"
  ],
  "detached / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "detached / worktree self / darwin: id copyPath": [
   "copy <root>/run/detached/repo/"
  ],
+ "detached / worktree self / darwin: id noAction": [],
  "detached / worktree self / darwin: id showItem": [
   "showItem <root>/run/detached/repo/"
  ],
  "detached / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "detached / worktree self / win32: id copyPath": [
   "copy <root>/run/detached/repo/"
  ],
+ "detached / worktree self / win32: id noAction": [],
  "detached / worktree self / win32: id showItem": [
   "showItem <root>/run/detached/repo/"
  ],
@@ -9398,65 +9362,53 @@
  ],
  "dirty / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "dirty / worktree repo / darwin: id copyPath": [
   "copy <root>/run/dirty/repo"
  ],
+ "dirty / worktree repo / darwin: id noAction": [],
  "dirty / worktree repo / darwin: id showItem": [
   "showItem <root>/run/dirty/repo"
  ],
  "dirty / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "dirty / worktree repo / win32: id copyPath": [
   "copy <root>/run/dirty/repo"
  ],
+ "dirty / worktree repo / win32: id noAction": [],
  "dirty / worktree repo / win32: id showItem": [
   "showItem <root>/run/dirty/repo"
  ],
  "dirty / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "dirty / worktree self / darwin: id copyPath": [
   "copy <root>/run/dirty/repo/"
  ],
+ "dirty / worktree self / darwin: id noAction": [],
  "dirty / worktree self / darwin: id showItem": [
   "showItem <root>/run/dirty/repo/"
  ],
  "dirty / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "dirty / worktree self / win32: id copyPath": [
   "copy <root>/run/dirty/repo/"
  ],
+ "dirty / worktree self / win32: id noAction": [],
  "dirty / worktree self / win32: id showItem": [
   "showItem <root>/run/dirty/repo/"
  ],
@@ -10015,33 +9967,27 @@
  ],
  "dirty-win32 / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "dirty-win32 / worktree repo / win32: id copyPath": [
   "copy <root>/run/dirty-win32/repo"
  ],
+ "dirty-win32 / worktree repo / win32: id noAction": [],
  "dirty-win32 / worktree repo / win32: id showItem": [
   "showItem <root>/run/dirty-win32/repo"
  ],
  "dirty-win32 / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "dirty-win32 / worktree self / win32: id copyPath": [
   "copy <root>/run/dirty-win32/repo/"
  ],
+ "dirty-win32 / worktree self / win32: id noAction": [],
  "dirty-win32 / worktree self / win32: id showItem": [
   "showItem <root>/run/dirty-win32/repo/"
  ],
@@ -13135,65 +13081,53 @@
  ],
  "diverged / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "diverged / worktree repo / darwin: id copyPath": [
   "copy <root>/run/diverged/repo"
  ],
+ "diverged / worktree repo / darwin: id noAction": [],
  "diverged / worktree repo / darwin: id showItem": [
   "showItem <root>/run/diverged/repo"
  ],
  "diverged / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "diverged / worktree repo / win32: id copyPath": [
   "copy <root>/run/diverged/repo"
  ],
+ "diverged / worktree repo / win32: id noAction": [],
  "diverged / worktree repo / win32: id showItem": [
   "showItem <root>/run/diverged/repo"
  ],
  "diverged / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "diverged / worktree self / darwin: id copyPath": [
   "copy <root>/run/diverged/repo/"
  ],
+ "diverged / worktree self / darwin: id noAction": [],
  "diverged / worktree self / darwin: id showItem": [
   "showItem <root>/run/diverged/repo/"
  ],
  "diverged / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "diverged / worktree self / win32: id copyPath": [
   "copy <root>/run/diverged/repo/"
  ],
+ "diverged / worktree self / win32: id noAction": [],
  "diverged / worktree self / win32: id showItem": [
   "showItem <root>/run/diverged/repo/"
  ],
@@ -15052,65 +14986,53 @@
  ],
  "ff-behind / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-behind / worktree repo / darwin: id copyPath": [
   "copy <root>/run/ff-behind/repo"
  ],
+ "ff-behind / worktree repo / darwin: id noAction": [],
  "ff-behind / worktree repo / darwin: id showItem": [
   "showItem <root>/run/ff-behind/repo"
  ],
  "ff-behind / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-behind / worktree repo / win32: id copyPath": [
   "copy <root>/run/ff-behind/repo"
  ],
+ "ff-behind / worktree repo / win32: id noAction": [],
  "ff-behind / worktree repo / win32: id showItem": [
   "showItem <root>/run/ff-behind/repo"
  ],
  "ff-behind / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-behind / worktree self / darwin: id copyPath": [
   "copy <root>/run/ff-behind/repo/"
  ],
+ "ff-behind / worktree self / darwin: id noAction": [],
  "ff-behind / worktree self / darwin: id showItem": [
   "showItem <root>/run/ff-behind/repo/"
  ],
  "ff-behind / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-behind / worktree self / win32: id copyPath": [
   "copy <root>/run/ff-behind/repo/"
  ],
+ "ff-behind / worktree self / win32: id noAction": [],
  "ff-behind / worktree self / win32: id showItem": [
   "showItem <root>/run/ff-behind/repo/"
  ],
@@ -16727,65 +16649,53 @@
  ],
  "ff-head / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-head / worktree repo / darwin: id copyPath": [
   "copy <root>/run/ff-head/repo"
  ],
+ "ff-head / worktree repo / darwin: id noAction": [],
  "ff-head / worktree repo / darwin: id showItem": [
   "showItem <root>/run/ff-head/repo"
  ],
  "ff-head / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-head / worktree repo / win32: id copyPath": [
   "copy <root>/run/ff-head/repo"
  ],
+ "ff-head / worktree repo / win32: id noAction": [],
  "ff-head / worktree repo / win32: id showItem": [
   "showItem <root>/run/ff-head/repo"
  ],
  "ff-head / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-head / worktree self / darwin: id copyPath": [
   "copy <root>/run/ff-head/repo/"
  ],
+ "ff-head / worktree self / darwin: id noAction": [],
  "ff-head / worktree self / darwin: id showItem": [
   "showItem <root>/run/ff-head/repo/"
  ],
  "ff-head / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "ff-head / worktree self / win32: id copyPath": [
   "copy <root>/run/ff-head/repo/"
  ],
+ "ff-head / worktree self / win32: id noAction": [],
  "ff-head / worktree self / win32: id showItem": [
   "showItem <root>/run/ff-head/repo/"
  ],
@@ -18209,65 +18119,53 @@
  ],
  "linear / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "linear / worktree repo / darwin: id copyPath": [
   "copy <root>/run/linear/repo"
  ],
+ "linear / worktree repo / darwin: id noAction": [],
  "linear / worktree repo / darwin: id showItem": [
   "showItem <root>/run/linear/repo"
  ],
  "linear / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "linear / worktree repo / win32: id copyPath": [
   "copy <root>/run/linear/repo"
  ],
+ "linear / worktree repo / win32: id noAction": [],
  "linear / worktree repo / win32: id showItem": [
   "showItem <root>/run/linear/repo"
  ],
  "linear / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "linear / worktree self / darwin: id copyPath": [
   "copy <root>/run/linear/repo/"
  ],
+ "linear / worktree self / darwin: id noAction": [],
  "linear / worktree self / darwin: id showItem": [
   "showItem <root>/run/linear/repo/"
  ],
  "linear / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "linear / worktree self / win32: id copyPath": [
   "copy <root>/run/linear/repo/"
  ],
+ "linear / worktree self / win32: id noAction": [],
  "linear / worktree self / win32: id showItem": [
   "showItem <root>/run/linear/repo/"
  ],
@@ -20092,65 +19990,53 @@
  ],
  "merges / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merges / worktree repo / darwin: id copyPath": [
   "copy <root>/run/merges/repo"
  ],
+ "merges / worktree repo / darwin: id noAction": [],
  "merges / worktree repo / darwin: id showItem": [
   "showItem <root>/run/merges/repo"
  ],
  "merges / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merges / worktree repo / win32: id copyPath": [
   "copy <root>/run/merges/repo"
  ],
+ "merges / worktree repo / win32: id noAction": [],
  "merges / worktree repo / win32: id showItem": [
   "showItem <root>/run/merges/repo"
  ],
  "merges / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merges / worktree self / darwin: id copyPath": [
   "copy <root>/run/merges/repo/"
  ],
+ "merges / worktree self / darwin: id noAction": [],
  "merges / worktree self / darwin: id showItem": [
   "showItem <root>/run/merges/repo/"
  ],
  "merges / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merges / worktree self / win32: id copyPath": [
   "copy <root>/run/merges/repo/"
  ],
+ "merges / worktree self / win32: id noAction": [],
  "merges / worktree self / win32: id showItem": [
   "showItem <root>/run/merges/repo/"
  ],
@@ -22657,65 +22543,53 @@
  ],
  "merging / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merging / worktree repo / darwin: id copyPath": [
   "copy <root>/run/merging/repo"
  ],
+ "merging / worktree repo / darwin: id noAction": [],
  "merging / worktree repo / darwin: id showItem": [
   "showItem <root>/run/merging/repo"
  ],
  "merging / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merging / worktree repo / win32: id copyPath": [
   "copy <root>/run/merging/repo"
  ],
+ "merging / worktree repo / win32: id noAction": [],
  "merging / worktree repo / win32: id showItem": [
   "showItem <root>/run/merging/repo"
  ],
  "merging / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merging / worktree self / darwin: id copyPath": [
   "copy <root>/run/merging/repo/"
  ],
+ "merging / worktree self / darwin: id noAction": [],
  "merging / worktree self / darwin: id showItem": [
   "showItem <root>/run/merging/repo/"
  ],
  "merging / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "merging / worktree self / win32: id copyPath": [
   "copy <root>/run/merging/repo/"
  ],
+ "merging / worktree self / win32: id noAction": [],
  "merging / worktree self / win32: id showItem": [
   "showItem <root>/run/merging/repo/"
  ],
@@ -24724,65 +24598,53 @@
  ],
  "orphan / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "orphan / worktree repo / darwin: id copyPath": [
   "copy <root>/run/orphan/repo"
  ],
+ "orphan / worktree repo / darwin: id noAction": [],
  "orphan / worktree repo / darwin: id showItem": [
   "showItem <root>/run/orphan/repo"
  ],
  "orphan / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "orphan / worktree repo / win32: id copyPath": [
   "copy <root>/run/orphan/repo"
  ],
+ "orphan / worktree repo / win32: id noAction": [],
  "orphan / worktree repo / win32: id showItem": [
   "showItem <root>/run/orphan/repo"
  ],
  "orphan / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "orphan / worktree self / darwin: id copyPath": [
   "copy <root>/run/orphan/repo/"
  ],
+ "orphan / worktree self / darwin: id noAction": [],
  "orphan / worktree self / darwin: id showItem": [
   "showItem <root>/run/orphan/repo/"
  ],
  "orphan / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "orphan / worktree self / win32: id copyPath": [
   "copy <root>/run/orphan/repo/"
  ],
+ "orphan / worktree self / win32: id noAction": [],
  "orphan / worktree self / win32: id showItem": [
   "showItem <root>/run/orphan/repo/"
  ],
@@ -26769,65 +26631,53 @@
  ],
  "picking / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "picking / worktree repo / darwin: id copyPath": [
   "copy <root>/run/picking/repo"
  ],
+ "picking / worktree repo / darwin: id noAction": [],
  "picking / worktree repo / darwin: id showItem": [
   "showItem <root>/run/picking/repo"
  ],
  "picking / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "picking / worktree repo / win32: id copyPath": [
   "copy <root>/run/picking/repo"
  ],
+ "picking / worktree repo / win32: id noAction": [],
  "picking / worktree repo / win32: id showItem": [
   "showItem <root>/run/picking/repo"
  ],
  "picking / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "picking / worktree self / darwin: id copyPath": [
   "copy <root>/run/picking/repo/"
  ],
+ "picking / worktree self / darwin: id noAction": [],
  "picking / worktree self / darwin: id showItem": [
   "showItem <root>/run/picking/repo/"
  ],
  "picking / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "picking / worktree self / win32: id copyPath": [
   "copy <root>/run/picking/repo/"
  ],
+ "picking / worktree self / win32: id noAction": [],
  "picking / worktree self / win32: id showItem": [
   "showItem <root>/run/picking/repo/"
  ],
@@ -28737,65 +28587,53 @@
  ],
  "rebasing / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "rebasing / worktree repo / darwin: id copyPath": [
   "copy <root>/run/rebasing/repo"
  ],
+ "rebasing / worktree repo / darwin: id noAction": [],
  "rebasing / worktree repo / darwin: id showItem": [
   "showItem <root>/run/rebasing/repo"
  ],
  "rebasing / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "rebasing / worktree repo / win32: id copyPath": [
   "copy <root>/run/rebasing/repo"
  ],
+ "rebasing / worktree repo / win32: id noAction": [],
  "rebasing / worktree repo / win32: id showItem": [
   "showItem <root>/run/rebasing/repo"
  ],
  "rebasing / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "rebasing / worktree self / darwin: id copyPath": [
   "copy <root>/run/rebasing/repo/"
  ],
+ "rebasing / worktree self / darwin: id noAction": [],
  "rebasing / worktree self / darwin: id showItem": [
   "showItem <root>/run/rebasing/repo/"
  ],
  "rebasing / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "rebasing / worktree self / win32: id copyPath": [
   "copy <root>/run/rebasing/repo/"
  ],
+ "rebasing / worktree self / win32: id noAction": [],
  "rebasing / worktree self / win32: id showItem": [
   "showItem <root>/run/rebasing/repo/"
  ],
@@ -31559,65 +31397,53 @@
  ],
  "remote / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "remote / worktree repo / darwin: id copyPath": [
   "copy <root>/run/remote/repo"
  ],
+ "remote / worktree repo / darwin: id noAction": [],
  "remote / worktree repo / darwin: id showItem": [
   "showItem <root>/run/remote/repo"
  ],
  "remote / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "remote / worktree repo / win32: id copyPath": [
   "copy <root>/run/remote/repo"
  ],
+ "remote / worktree repo / win32: id noAction": [],
  "remote / worktree repo / win32: id showItem": [
   "showItem <root>/run/remote/repo"
  ],
  "remote / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "remote / worktree self / darwin: id copyPath": [
   "copy <root>/run/remote/repo/"
  ],
+ "remote / worktree self / darwin: id noAction": [],
  "remote / worktree self / darwin: id showItem": [
   "showItem <root>/run/remote/repo/"
  ],
  "remote / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "remote / worktree self / win32: id copyPath": [
   "copy <root>/run/remote/repo/"
  ],
+ "remote / worktree self / win32: id noAction": [],
  "remote / worktree self / win32: id showItem": [
   "showItem <root>/run/remote/repo/"
  ],
@@ -31656,33 +31482,27 @@
  ],
  "remote-win32 / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "remote-win32 / worktree repo / win32: id copyPath": [
   "copy <root>/run/remote-win32/repo"
  ],
+ "remote-win32 / worktree repo / win32: id noAction": [],
  "remote-win32 / worktree repo / win32: id showItem": [
   "showItem <root>/run/remote-win32/repo"
  ],
  "remote-win32 / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "remote-win32 / worktree self / win32: id copyPath": [
   "copy <root>/run/remote-win32/repo/"
  ],
+ "remote-win32 / worktree self / win32: id noAction": [],
  "remote-win32 / worktree self / win32: id showItem": [
   "showItem <root>/run/remote-win32/repo/"
  ],
@@ -35735,65 +35555,53 @@
  ],
  "slashes / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "slashes / worktree repo / darwin: id copyPath": [
   "copy <root>/run/slashes/repo"
  ],
+ "slashes / worktree repo / darwin: id noAction": [],
  "slashes / worktree repo / darwin: id showItem": [
   "showItem <root>/run/slashes/repo"
  ],
  "slashes / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "slashes / worktree repo / win32: id copyPath": [
   "copy <root>/run/slashes/repo"
  ],
+ "slashes / worktree repo / win32: id noAction": [],
  "slashes / worktree repo / win32: id showItem": [
   "showItem <root>/run/slashes/repo"
  ],
  "slashes / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "slashes / worktree self / darwin: id copyPath": [
   "copy <root>/run/slashes/repo/"
  ],
+ "slashes / worktree self / darwin: id noAction": [],
  "slashes / worktree self / darwin: id showItem": [
   "showItem <root>/run/slashes/repo/"
  ],
  "slashes / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "slashes / worktree self / win32: id copyPath": [
   "copy <root>/run/slashes/repo/"
  ],
+ "slashes / worktree self / win32: id noAction": [],
  "slashes / worktree self / win32: id showItem": [
   "showItem <root>/run/slashes/repo/"
  ],
@@ -36997,65 +36805,53 @@
  ],
  "stashed / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "stashed / worktree repo / darwin: id copyPath": [
   "copy <root>/run/stashed/repo"
  ],
+ "stashed / worktree repo / darwin: id noAction": [],
  "stashed / worktree repo / darwin: id showItem": [
   "showItem <root>/run/stashed/repo"
  ],
  "stashed / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "stashed / worktree repo / win32: id copyPath": [
   "copy <root>/run/stashed/repo"
  ],
+ "stashed / worktree repo / win32: id noAction": [],
  "stashed / worktree repo / win32: id showItem": [
   "showItem <root>/run/stashed/repo"
  ],
  "stashed / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "stashed / worktree self / darwin: id copyPath": [
   "copy <root>/run/stashed/repo/"
  ],
+ "stashed / worktree self / darwin: id noAction": [],
  "stashed / worktree self / darwin: id showItem": [
   "showItem <root>/run/stashed/repo/"
  ],
  "stashed / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "stashed / worktree self / win32: id copyPath": [
   "copy <root>/run/stashed/repo/"
  ],
+ "stashed / worktree self / win32: id noAction": [],
  "stashed / worktree self / win32: id showItem": [
   "showItem <root>/run/stashed/repo/"
  ],
@@ -39799,65 +39595,53 @@
  ],
  "tags / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags / worktree repo / darwin: id copyPath": [
   "copy <root>/run/tags/repo"
  ],
+ "tags / worktree repo / darwin: id noAction": [],
  "tags / worktree repo / darwin: id showItem": [
   "showItem <root>/run/tags/repo"
  ],
  "tags / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags / worktree repo / win32: id copyPath": [
   "copy <root>/run/tags/repo"
  ],
+ "tags / worktree repo / win32: id noAction": [],
  "tags / worktree repo / win32: id showItem": [
   "showItem <root>/run/tags/repo"
  ],
  "tags / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags / worktree self / darwin: id copyPath": [
   "copy <root>/run/tags/repo/"
  ],
+ "tags / worktree self / darwin: id noAction": [],
  "tags / worktree self / darwin: id showItem": [
   "showItem <root>/run/tags/repo/"
  ],
  "tags / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags / worktree self / win32: id copyPath": [
   "copy <root>/run/tags/repo/"
  ],
+ "tags / worktree self / win32: id noAction": [],
  "tags / worktree self / win32: id showItem": [
   "showItem <root>/run/tags/repo/"
  ],
@@ -43221,65 +43005,53 @@
  ],
  "tags-remote / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags-remote / worktree repo / darwin: id copyPath": [
   "copy <root>/run/tags-remote/repo"
  ],
+ "tags-remote / worktree repo / darwin: id noAction": [],
  "tags-remote / worktree repo / darwin: id showItem": [
   "showItem <root>/run/tags-remote/repo"
  ],
  "tags-remote / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags-remote / worktree repo / win32: id copyPath": [
   "copy <root>/run/tags-remote/repo"
  ],
+ "tags-remote / worktree repo / win32: id noAction": [],
  "tags-remote / worktree repo / win32: id showItem": [
   "showItem <root>/run/tags-remote/repo"
  ],
  "tags-remote / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags-remote / worktree self / darwin: id copyPath": [
   "copy <root>/run/tags-remote/repo/"
  ],
+ "tags-remote / worktree self / darwin: id noAction": [],
  "tags-remote / worktree self / darwin: id showItem": [
   "showItem <root>/run/tags-remote/repo/"
  ],
  "tags-remote / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "tags-remote / worktree self / win32: id copyPath": [
   "copy <root>/run/tags-remote/repo/"
  ],
+ "tags-remote / worktree self / win32: id noAction": [],
  "tags-remote / worktree self / win32: id showItem": [
   "showItem <root>/run/tags-remote/repo/"
  ],
@@ -44014,65 +43786,53 @@
  ],
  "unborn / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "unborn / worktree repo / darwin: id copyPath": [
   "copy <root>/run/unborn/repo"
  ],
+ "unborn / worktree repo / darwin: id noAction": [],
  "unborn / worktree repo / darwin: id showItem": [
   "showItem <root>/run/unborn/repo"
  ],
  "unborn / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "unborn / worktree repo / win32: id copyPath": [
   "copy <root>/run/unborn/repo"
  ],
+ "unborn / worktree repo / win32: id noAction": [],
  "unborn / worktree repo / win32: id showItem": [
   "showItem <root>/run/unborn/repo"
  ],
  "unborn / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "unborn / worktree self / darwin: id copyPath": [
   "copy <root>/run/unborn/repo/"
  ],
+ "unborn / worktree self / darwin: id noAction": [],
  "unborn / worktree self / darwin: id showItem": [
   "showItem <root>/run/unborn/repo/"
  ],
  "unborn / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "unborn / worktree self / win32: id copyPath": [
   "copy <root>/run/unborn/repo/"
  ],
+ "unborn / worktree self / win32: id noAction": [],
  "unborn / worktree self / win32: id showItem": [
   "showItem <root>/run/unborn/repo/"
  ],
@@ -52883,65 +52643,53 @@
  ],
  "web / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "web / worktree repo / darwin: id copyPath": [
   "copy <root>/run/web/repo"
  ],
+ "web / worktree repo / darwin: id noAction": [],
  "web / worktree repo / darwin: id showItem": [
   "showItem <root>/run/web/repo"
  ],
  "web / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "web / worktree repo / win32: id copyPath": [
   "copy <root>/run/web/repo"
  ],
+ "web / worktree repo / win32: id noAction": [],
  "web / worktree repo / win32: id showItem": [
   "showItem <root>/run/web/repo"
  ],
  "web / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "web / worktree self / darwin: id copyPath": [
   "copy <root>/run/web/repo/"
  ],
+ "web / worktree self / darwin: id noAction": [],
  "web / worktree self / darwin: id showItem": [
   "showItem <root>/run/web/repo/"
  ],
  "web / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "web / worktree self / win32: id copyPath": [
   "copy <root>/run/web/repo/"
  ],
+ "web / worktree self / win32: id noAction": [],
  "web / worktree self / win32: id showItem": [
   "showItem <root>/run/web/repo/"
  ],
@@ -55157,65 +54905,53 @@
  ],
  "worktrees / worktree repo / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "worktrees / worktree repo / darwin: id copyPath": [
   "copy <root>/run/worktrees/repo"
  ],
+ "worktrees / worktree repo / darwin: id noAction": [],
  "worktrees / worktree repo / darwin: id showItem": [
   "showItem <root>/run/worktrees/repo"
  ],
  "worktrees / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "worktrees / worktree repo / win32: id copyPath": [
   "copy <root>/run/worktrees/repo"
  ],
+ "worktrees / worktree repo / win32: id noAction": [],
  "worktrees / worktree repo / win32: id showItem": [
   "showItem <root>/run/worktrees/repo"
  ],
  "worktrees / worktree self / darwin": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "worktrees / worktree self / darwin: id copyPath": [
   "copy <root>/run/worktrees/repo/"
  ],
+ "worktrees / worktree self / darwin: id noAction": [],
  "worktrees / worktree self / darwin: id showItem": [
   "showItem <root>/run/worktrees/repo/"
  ],
  "worktrees / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "worktrees / worktree self / win32: id copyPath": [
   "copy <root>/run/worktrees/repo/"
  ],
+ "worktrees / worktree self / win32: id noAction": [],
  "worktrees / worktree self / win32: id showItem": [
   "showItem <root>/run/worktrees/repo/"
  ],
@@ -55234,17 +54970,6 @@
   {
    "label": "Lock this worktree",
    "id": "lockWorktree"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
   }
  ],
  "worktrees / worktree wt / darwin: id copyPath": [
@@ -55279,17 +55004,6 @@
   {
    "label": "Lock this worktree",
    "id": "lockWorktree"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
   }
  ],
  "worktrees / worktree wt / win32: id copyPath": [
@@ -55327,17 +55041,6 @@
   {
    "label": "Prune worktrees",
    "id": "pruneWorktrees"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
   }
  ],
  "worktrees / worktree wt-gone / darwin: id copyPath": [
@@ -55377,17 +55080,6 @@
   {
    "label": "Prune worktrees",
    "id": "pruneWorktrees"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
   }
  ],
  "worktrees / worktree wt-gone / win32: id copyPath": [
@@ -55420,17 +55112,6 @@
   {
    "label": "Unlock this worktree",
    "id": "unlockWorktree"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Finder",
-   "id": "showItem"
   }
  ],
  "worktrees / worktree wt-locked / darwin: id copyPath": [
@@ -55458,17 +55139,6 @@
   {
    "label": "Unlock this worktree",
    "id": "unlockWorktree"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
   }
  ],
  "worktrees / worktree wt-locked / win32: id copyPath": [
@@ -55520,33 +55190,27 @@
  ],
  "worktrees-win32 / worktree repo / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "worktrees-win32 / worktree repo / win32: id copyPath": [
   "copy <root>/run/worktrees-win32/repo"
  ],
+ "worktrees-win32 / worktree repo / win32: id noAction": [],
  "worktrees-win32 / worktree repo / win32: id showItem": [
   "showItem <root>/run/worktrees-win32/repo"
  ],
  "worktrees-win32 / worktree self / win32": [
   {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
+   "label": "(no actions)",
+   "id": "noAction"
   }
  ],
  "worktrees-win32 / worktree self / win32: id copyPath": [
   "copy <root>/run/worktrees-win32/repo/"
  ],
+ "worktrees-win32 / worktree self / win32: id noAction": [],
  "worktrees-win32 / worktree self / win32: id showItem": [
   "showItem <root>/run/worktrees-win32/repo/"
  ],
@@ -55565,17 +55229,6 @@
   {
    "label": "Lock this worktree",
    "id": "lockWorktree"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
   }
  ],
  "worktrees-win32 / worktree wt / win32: id copyPath": [
@@ -55613,17 +55266,6 @@
   {
    "label": "Prune worktrees",
    "id": "pruneWorktrees"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
   }
  ],
  "worktrees-win32 / worktree wt-gone / win32: id copyPath": [
@@ -55656,17 +55298,6 @@
   {
    "label": "Unlock this worktree",
    "id": "unlockWorktree"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy path",
-   "id": "copyPath"
-  },
-  {
-   "label": "Show in Explorer",
-   "id": "showItem"
   }
  ],
  "worktrees-win32 / worktree wt-locked / win32: id copyPath": [

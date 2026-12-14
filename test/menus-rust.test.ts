@@ -525,7 +525,7 @@ async function execute(s: Scenario, tag: string): Promise<number> {
         setApi(effectApi(platform, rsLog, id, true));
         M = rsMenus;
         await call.run(makeCtx(d, data, rsLog, marks));
-        assert.ok(rsLog.length > 0, `${where}: id ${id} ran nothing`);
+        assert.ok(id === "noAction" || rsLog.length > 0, `${where}: id ${id} ran nothing`);
         check(`${where}: id ${id}`, rsLog);
         checked += 1;
       }

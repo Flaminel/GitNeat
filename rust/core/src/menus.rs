@@ -158,7 +158,6 @@ struct SubmoduleArgs {
 
 #[derive(Deserialize)]
 struct WorktreeArgs {
-    platform: String,
     wt: WorktreeIn,
 }
 
@@ -381,9 +380,9 @@ fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
     ])
 }
 
-fn worktree_menu(cwd: &str, platform: &str, wt: &WorktreeIn) -> Vec<MenuSpec> {
+fn worktree_menu(cwd: &str, wt: &WorktreeIn) -> Vec<MenuSpec> {
     let is_self = paths_equal(&wt.path, cwd);
-    groups(vec![
+    let list = tidy(groups(vec![
         flat(vec![
             (!wt.locked && !wt.prunable && !is_self)
                 .then(|| item("openWorktree", "Open this worktree")),
@@ -398,11 +397,12 @@ fn worktree_menu(cwd: &str, platform: &str, wt: &WorktreeIn) -> Vec<MenuSpec> {
             wt.prunable
                 .then(|| item("pruneWorktrees", "Prune worktrees")),
         ]),
-        vec![
-            item("copyPath", "Copy path"),
-            item("showItem", reveal_label(platform)),
-        ],
-    ])
+    ]));
+    if list.is_empty() {
+        vec![item("noAction", "(no actions)")]
+    } else {
+        list
+    }
 }
 
 fn submodule_menu(sm: &actions::submodule::Submodule) -> Vec<MenuSpec> {
@@ -693,7 +693,7 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
         }
         MenuKind::Worktree => {
             let a: WorktreeArgs = actions::parse(args)?;
-            worktree_menu(cwd, &a.platform, &a.wt)
+            worktree_menu(cwd, &a.wt)
         }
         MenuKind::Submodule => {
             let a: SubmoduleArgs = actions::parse(args)?;
