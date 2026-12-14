@@ -355,6 +355,12 @@ function CommitInfo({ ctx, sha, openFile, onOpenFile, onSelectSha }: Props) {
 
   return (
     <div className="detail">
+      {ctx.data.status.length > 0 && (
+        <div className="wip-banner">
+          {ctx.data.status.length} file {ctx.data.status.length === 1 ? "change" : "changes"} in working directory
+          <button onClick={() => onSelectSha(WIP)}>View Changes</button>
+        </div>
+      )}
       <div className="detail-head">
         {stash ? "stash" : "commit"}:{" "}
         <b className="sha" onClick={() => gitneat().copy(detail.sha).then(() => setCopied(true))} title="Copy">

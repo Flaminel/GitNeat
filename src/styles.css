@@ -1098,6 +1098,26 @@ body.resizing-row * {
   color: var(--text-dim);
 }
 
+.wip-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  font-size: 12px;
+  background: rgba(77, 136, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.wip-banner button {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+  border-radius: 2px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
 .detail-head {
   display: flex;
   align-items: center;
