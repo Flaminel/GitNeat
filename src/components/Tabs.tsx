@@ -16,9 +16,7 @@ interface Props {
   onCloseOthers(i: number): void;
   onCloseRight(i: number): void;
   aliases: Record<string, string>;
-  favorites: string[];
   onRename(i: number): void;
-  onFavorite(i: number): void;
   onReopen(): void;
   onMove(from: number, to: number): void;
   onNew(): void;
@@ -72,11 +70,6 @@ export function Tabs(props: Props) {
               { label: "Close other tabs", enabled: props.tabs.length > 1, run: () => props.onCloseOthers(i) },
               { label: "Close tabs to the right", enabled: i < props.tabs.length - 1, run: () => props.onCloseRight(i) },
               { label: "Alias repository", enabled: !!tab.path, run: () => props.onRename(i) },
-              {
-                label: tab.path && props.favorites.includes(tab.path) ? "Remove from favorites" : "Add to favorites",
-                enabled: !!tab.path,
-                run: () => props.onFavorite(i),
-              },
               "-",
               { label: "Reopen Closed Tab", enabled: props.canReopen, run: props.onReopen },
             ])

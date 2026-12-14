@@ -425,9 +425,7 @@ export function App() {
           onCloseOthers={(i) => closeTabs((j) => j === i)}
           onCloseRight={(i) => closeTabs((j) => j <= i)}
           aliases={state.aliases}
-          favorites={state.favorites}
           onRename={(i) => void renameRepo(state.tabs[i].path!)}
-          onFavorite={(i) => toggleFavorite(state.tabs[i].path!)}
           onReopen={() => reopen()}
           tabsListOpen={tabsList}
           onTabsList={() => setTabsList((s) => !s)}
