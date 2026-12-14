@@ -584,60 +584,76 @@ fn file_menu(a: &FileArgs) -> Vec<MenuSpec> {
     groups(list)
 }
 
-fn drop_menu(env: &Env, source_full: &str, target: &RefIn) -> Option<Vec<MenuSpec>> {
+#[derive(Clone, Copy, PartialEq)]
+enum Rel {
+    Diverged,
+    SourceBehind,
+    TargetBehind,
+}
+
+async fn drop_rel(cwd: &str, source: &str, target: &str) -> Rel {
+    let behind = |old: String, new: String| async move {
+        actions::git(cwd, &["merge-base", "--is-ancestor", &old, &new])
+            .await
+            .is_ok()
+    };
+    if behind(source.to_string(), target.to_string()).await {
+        Rel::SourceBehind
+    } else if behind(target.to_string(), source.to_string()).await {
+        Rel::TargetBehind
+    } else {
+        Rel::Diverged
+    }
+}
+
+fn drop_menu(env: &Env, source_full: &str, target: &RefIn, rel: Rel) -> Option<Vec<MenuSpec>> {
     let source = env.refs.iter().find(|r| r.full == source_full)?;
     if source.sha == target.sha {
         return None;
     }
-    let cur = current_name(env);
-    let target_is_current = target.current == Some(true);
     let source_is_current = source.current == Some(true);
-    let fast_forward = (target.kind == RefKind::Local && !target_is_current).then(|| {
+    let local = |r: &RefIn| r.kind == RefKind::Local;
+    let (ff_id, ff_behind, ff_ahead) = match rel {
+        Rel::SourceBehind => ("ffSource", Some(source), target),
+        Rel::TargetBehind => ("ffTarget", Some(target), source),
+        Rel::Diverged => ("", None, source),
+    };
+    let fast_forward = ff_behind.filter(|b| local(b)).map(|b| {
         item(
-            "fastForward",
-            format!("Fast-forward {} to {}", target.name, source.name),
+            ff_id,
+            format!("Fast-forward {} to {}", b.name, ff_ahead.name),
         )
     });
-    let mut local = flat(vec![
-        target_is_current.then(|| item("merge", format!("Merge {} into {cur}", source.name))),
-        target_is_current.then(|| item("rebaseOnto", format!("Rebase {cur} onto {}", source.name))),
-        target_is_current.then(|| {
-            item(
-                "rebaseInteractive",
-                format!("Interactive Rebase {cur} onto {}", source.name),
-            )
-        }),
-        source_is_current.then(|| item("mergeTarget", format!("Merge {} into {cur}", target.name))),
-        source_is_current.then(|| {
-            item(
-                "rebaseOntoTarget",
-                format!("Rebase {cur} onto {}", target.name),
-            )
-        }),
-        source_is_current.then(|| {
-            item(
-                "rebaseInteractiveTarget",
-                format!("Interactive Rebase {cur} onto {}", target.name),
-            )
-        }),
-        (source.kind == RefKind::Local && target.kind == RefKind::Remote)
-            .then(|| item("pushTo", format!("Push {} to {}", source.name, target.name))),
-    ]);
-    if let Some(ff) = fast_forward {
-        if source_is_current {
-            local.insert(0, ff);
-        } else {
-            local.push(ff);
-        }
-    }
-    let reset = source_is_current
-        .then(|| branch::reset_item(env))
-        .flatten()
-        .into_iter()
-        .collect();
+    let (merge_id, merge_into, merge_from) = match rel {
+        Rel::SourceBehind => ("mergeTarget", source, target),
+        _ => ("mergeSource", target, source),
+    };
+    let merge = local(merge_into).then(|| {
+        item(
+            merge_id,
+            format!("Merge {} into {}", merge_from.name, merge_into.name),
+        )
+    });
+    let rebase = local(source).then(|| {
+        item(
+            "rebaseOntoTarget",
+            format!("Rebase {} onto {}", source.name, target.name),
+        )
+    });
+    let interactive = (source_is_current && local(source)).then(|| {
+        item(
+            "rebaseInteractiveTarget",
+            format!("Interactive Rebase {} onto {}", source.name, target.name),
+        )
+    });
+    let push = (local(source) && target.kind == RefKind::Remote)
+        .then(|| item("pushTo", format!("Push {} to {}", source.name, target.name)));
+    let reset = source_is_current.then(|| branch::reset_item(env)).flatten();
+    let first = flat(vec![fast_forward, merge, rebase, interactive]);
+    let second = flat(vec![push, reset]);
     let items = groups(vec![
-        local,
-        reset,
+        first,
+        second,
         branch::drop_pr_items(env, source, target),
     ]);
     items.iter().any(|i| !is_sep(i)).then_some(items)
@@ -728,7 +744,18 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
         }
         MenuKind::Drop => {
             let a: DropArgs = actions::parse(args)?;
-            match drop_menu(&a.env, &a.source_full, &a.target) {
+            let sha = |full: &str| {
+                a.env
+                    .refs
+                    .iter()
+                    .find(|r| r.full == full)
+                    .map(|r| r.sha.clone())
+            };
+            let rel = match sha(&a.source_full) {
+                Some(source) => drop_rel(cwd, &source, &a.target.sha).await,
+                None => Rel::Diverged,
+            };
+            match drop_menu(&a.env, &a.source_full, &a.target, rel) {
                 Some(items) => items,
                 None => return Ok(None),
             }
@@ -968,7 +995,8 @@ mod tests {
 
     fn drop_labels(env: &Env, source: &str, target: &str) -> Vec<String> {
         let target = env.refs.iter().find(|r| r.full == target).unwrap();
-        drop_menu(env, source, target).map_or_else(Vec::new, |items| labels(&tidy(items)))
+        drop_menu(env, source, target, Rel::Diverged)
+            .map_or_else(Vec::new, |items| labels(&tidy(items)))
     }
 
     #[test]
@@ -981,6 +1009,67 @@ mod tests {
         let out = drop_labels(&env, "refs/remotes/origin/feat", "refs/remotes/fork/main");
         assert_eq!(out, ["Start a pull request to fork/main from origin/feat"]);
         assert!(drop_labels(&env, "refs/heads/feat", "refs/heads/feat").is_empty());
+    }
+
+    fn rel_labels(source: &str, target: &str, rel: Rel) -> Vec<String> {
+        let env: Env = serde_json::from_value(json!({
+            "head": "1", "branch": "cur",
+            "refs": [
+                {"kind": "local", "name": "cur", "full": "refs/heads/cur", "sha": "1", "current": true},
+                {"kind": "local", "name": "old", "full": "refs/heads/old", "sha": "2"},
+                {"kind": "remote", "name": "origin/r", "full": "refs/remotes/origin/r", "sha": "3"}
+            ]
+        }))
+        .unwrap();
+        let target = env.refs.iter().find(|r| r.full == target).unwrap();
+        drop_menu(&env, source, target, rel).map_or_else(Vec::new, |items| labels(&tidy(items)))
+    }
+
+    #[test]
+    fn drop_menu_follows_the_ancestry_of_the_two_refs() {
+        assert_eq!(
+            rel_labels("refs/heads/cur", "refs/heads/old", Rel::TargetBehind),
+            [
+                "Fast-forward old to cur",
+                "Merge cur into old",
+                "Rebase cur onto old",
+                "Interactive Rebase cur onto old",
+                "-",
+                "Reset cur to this commit",
+            ]
+        );
+        assert_eq!(
+            rel_labels("refs/heads/old", "refs/heads/cur", Rel::SourceBehind),
+            [
+                "Fast-forward old to cur",
+                "Merge cur into old",
+                "Rebase old onto cur",
+            ]
+        );
+        assert_eq!(
+            rel_labels("refs/heads/cur", "refs/heads/old", Rel::Diverged),
+            [
+                "Merge cur into old",
+                "Rebase cur onto old",
+                "Interactive Rebase cur onto old",
+                "-",
+                "Reset cur to this commit",
+            ]
+        );
+        assert_eq!(
+            rel_labels("refs/heads/cur", "refs/remotes/origin/r", Rel::Diverged),
+            [
+                "Rebase cur onto origin/r",
+                "Interactive Rebase cur onto origin/r",
+                "-",
+                "Push cur to origin/r",
+                "Reset cur to this commit",
+            ]
+        );
+        assert_eq!(
+            rel_labels("refs/remotes/origin/r", "refs/heads/old", Rel::Diverged),
+            ["Merge origin/r into old"]
+        );
     }
 
     #[test]

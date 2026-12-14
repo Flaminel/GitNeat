@@ -395,6 +395,14 @@ export async function renameBranch(ctx: Ctx, name: string): Promise<void> {
 
 export const merge = (ctx: Ctx, name: string) => go(ctx, `Merge ${name}`, "merge", { name, noFf: false });
 
+const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";
+
+export const mergeInto = (ctx: Ctx, name: string, target: string) =>
+  go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back: backTo(ctx) });
+
+export const rebaseBranch = (ctx: Ctx, name: string, onto: string) =>
+  go(ctx, `Rebase ${name} onto ${onto}`, "rebaseBranch", { name, onto, back: backTo(ctx) });
+
 export const rebaseOnto = (ctx: Ctx, name: string) => go(ctx, `Rebase onto ${name}`, "rebaseOnto", { name });
 
 export function fastForward(ctx: Ctx, local: Ref, target: string) {

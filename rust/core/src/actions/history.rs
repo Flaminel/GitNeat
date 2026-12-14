@@ -32,6 +32,20 @@ struct Merge {
 }
 
 #[derive(Deserialize)]
+struct MergeInto {
+    name: String,
+    target: String,
+    back: String,
+}
+
+#[derive(Deserialize)]
+struct RebaseBranch {
+    name: String,
+    onto: String,
+    back: String,
+}
+
+#[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct Commit {
     message: String,
@@ -99,6 +113,8 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
         "revert" => revert(cwd, args).await,
         "cherryPickMany" => cherry_pick_many(cwd, args).await,
         "merge" => merge(cwd, args).await,
+        "mergeInto" => merge_into(cwd, args).await,
+        "rebaseBranch" => rebase_branch(cwd, args).await,
         "rebaseOnto" => rebase_onto(cwd, args).await,
         "commit" => commit(cwd, args).await,
         "continueOperation" => continue_operation(cwd, args).await,
@@ -270,6 +286,30 @@ async fn merge(cwd: &str, args: &Value) -> Res<Value> {
     }
     list.extend(["--no-edit", &a.name]);
     run(cwd, true, git(cwd, &list)).await
+}
+
+async fn merge_into(cwd: &str, args: &Value) -> Res<Value> {
+    let a: MergeInto = parse(args)?;
+    run(cwd, true, async {
+        git(cwd, &["checkout", &a.target]).await?;
+        git(cwd, &["merge", "--no-edit", &a.name]).await?;
+        git(cwd, &["checkout", &a.back]).await
+    })
+    .await
+}
+
+async fn rebase_branch(cwd: &str, args: &Value) -> Res<Value> {
+    let a: RebaseBranch = parse(args)?;
+    run(cwd, true, async {
+        git_env(
+            cwd,
+            &["rebase", "--autostash", &a.onto, &a.name],
+            env(&[("GIT_EDITOR", ":")]),
+        )
+        .await?;
+        git(cwd, &["checkout", &a.back]).await
+    })
+    .await
 }
 
 async fn rebase_onto(cwd: &str, args: &Value) -> Res<Value> {

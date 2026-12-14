@@ -294,13 +294,12 @@ export function dropMenu(ctx: Ctx, sourceFull: string, target: Ref): Promise<voi
   const urlOf = (ref: Ref) => ctx.data.remotes.find((r) => r.name === ref.name.split("/")[0])?.url ?? "";
   const open = (head: Ref, base: Ref) => gitneat().openExternal(compareToWebUrl(urlOf(base), baseName(base), urlOf(head), baseName(head)) as string);
   const handlers: Handlers = {
-    merge: () => A.merge(ctx, source.name),
-    rebaseOnto: () => A.rebaseOnto(ctx, source.name),
-    rebaseInteractive: () => A.startInteractiveRebase(ctx, source.name),
-    mergeTarget: () => A.merge(ctx, target.name),
-    rebaseOntoTarget: () => A.rebaseOnto(ctx, target.name),
+    ffTarget: () => A.fastForward(ctx, target, source.name),
+    ffSource: () => A.fastForward(ctx, source, target.name),
+    mergeSource: () => (target.current ? A.merge(ctx, source.name) : A.mergeInto(ctx, source.name, target.name)),
+    mergeTarget: () => (source.current ? A.merge(ctx, target.name) : A.mergeInto(ctx, target.name, source.name)),
+    rebaseOntoTarget: () => (source.current ? A.rebaseOnto(ctx, target.name) : A.rebaseBranch(ctx, source.name, target.name)),
     rebaseInteractiveTarget: () => A.startInteractiveRebase(ctx, target.name),
-    fastForward: () => A.fastForward(ctx, target, source.name),
     "reset:soft": () => A.reset(ctx, "soft", target.sha),
     "reset:mixed": () => A.reset(ctx, "mixed", target.sha),
     "reset:hard": () => A.reset(ctx, "hard", target.sha),

@@ -816,8 +816,8 @@
  ],
  "behind / drop local:main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to topic",
+   "id": "ffSource"
   },
   {
    "label": "Merge topic into main",
@@ -857,6 +857,11 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "behind / drop local:main onto local:topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "behind / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
@@ -886,6 +891,10 @@
  ],
  "behind / drop local:main onto remote:origin/main / darwin": [
   {
+   "label": "Fast-forward main to origin/main",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge origin/main into main",
    "id": "mergeTarget"
   },
@@ -898,11 +907,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/main",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/main",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -921,6 +930,11 @@
     }
    ]
   }
+ ],
+ "behind / drop local:main onto remote:origin/main / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/main\"}",
+  "refresh"
  ],
  "behind / drop local:main onto remote:origin/main / darwin: id mergeTarget": [
   "task Merge origin/main",
@@ -956,6 +970,10 @@
  ],
  "behind / drop local:main onto remote:origin/topic / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge origin/topic into main",
    "id": "mergeTarget"
   },
@@ -968,11 +986,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -991,6 +1009,11 @@
     }
    ]
   }
+ ],
+ "behind / drop local:main onto remote:origin/topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
  ],
  "behind / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
@@ -1026,19 +1049,29 @@
  ],
  "behind / drop local:topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge topic into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractive"
+   "label": "Rebase topic onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "behind / drop local:topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "behind / drop local:topic onto local:main / darwin: id merge": [
+  "task Merge topic",
+  "action merge {\"name\":\"topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "behind / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
   "refresh"
@@ -1052,7 +1085,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "behind / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "behind / drop local:topic onto remote:origin/main / darwin": [
+  {
+   "label": "Rebase topic onto origin/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to origin/main",
    "id": "pushTo"
@@ -1063,23 +1108,34 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "behind / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto origin/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "behind / drop local:topic onto remote:origin/topic / darwin": null,
  "behind / drop missing source / darwin": null,
  "behind / drop remote:origin/main onto local:main / darwin": [
   {
+   "label": "Fast-forward main to origin/main",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge origin/main into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/main",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/main",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   }
  ],
+ "behind / drop remote:origin/main onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/main\"}",
+  "refresh"
+ ],
  "behind / drop remote:origin/main onto local:main / darwin: id merge": [
+  "task Merge origin/main",
+  "action merge {\"name\":\"origin/main\",\"noFf\":false}",
+  "refresh"
+ ],
+ "behind / drop remote:origin/main onto local:main / darwin: id mergeSource": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false}",
   "refresh"
@@ -1095,8 +1151,8 @@
  ],
  "behind / drop remote:origin/main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to origin/main",
-   "id": "fastForward"
+   "label": "Merge origin/main into topic",
+   "id": "mergeSource"
   }
  ],
  "behind / drop remote:origin/main onto local:topic / darwin: id fastForward": [
@@ -1104,22 +1160,33 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"origin/main\"}",
   "refresh"
  ],
+ "behind / drop remote:origin/main onto local:topic / darwin: id mergeSource": [
+  "task Merge origin/main into topic",
+  "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "behind / drop remote:origin/main onto remote:origin/topic / darwin": null,
  "behind / drop remote:origin/topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge origin/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   }
  ],
+ "behind / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
+ ],
  "behind / drop remote:origin/topic onto local:main / darwin: id merge": [
+  "task Merge origin/topic",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "behind / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
   "refresh"
@@ -4006,19 +4073,29 @@
  ],
  "branches / drop local:feature/deep onto local:main / darwin": [
   {
+   "label": "Fast-forward main to feature/deep",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge feature/deep into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto feature/deep",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto feature/deep",
-   "id": "rebaseInteractive"
+   "label": "Rebase feature/deep onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "branches / drop local:feature/deep onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/deep\"}",
+  "refresh"
+ ],
  "branches / drop local:feature/deep onto local:main / darwin: id merge": [
+  "task Merge feature/deep",
+  "action merge {\"name\":\"feature/deep\",\"noFf\":false}",
+  "refresh"
+ ],
+ "branches / drop local:feature/deep onto local:main / darwin: id mergeSource": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":false}",
   "refresh"
@@ -4032,10 +4109,23 @@
   "action rebaseOnto {\"name\":\"feature/deep\"}",
   "refresh"
  ],
+ "branches / drop local:feature/deep onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/deep onto main",
+  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "branches / drop local:feature/deep onto local:merged / darwin": [
   {
    "label": "Fast-forward merged to feature/deep",
-   "id": "fastForward"
+   "id": "ffTarget"
+  },
+  {
+   "label": "Merge feature/deep into merged",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase feature/deep onto merged",
+   "id": "rebaseOntoTarget"
   }
  ],
  "branches / drop local:feature/deep onto local:merged / darwin: id fastForward": [
@@ -4043,10 +4133,29 @@
   "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"feature/deep\"}",
   "refresh"
  ],
+ "branches / drop local:feature/deep onto local:merged / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"feature/deep\"}",
+  "refresh"
+ ],
+ "branches / drop local:feature/deep onto local:merged / darwin: id mergeSource": [
+  "task Merge feature/deep into merged",
+  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "branches / drop local:feature/deep onto local:merged / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/deep onto merged",
+  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"merged\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "branches / drop local:feature/deep onto local:unmerged / darwin": [
   {
-   "label": "Fast-forward unmerged to feature/deep",
-   "id": "fastForward"
+   "label": "Merge feature/deep into unmerged",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase feature/deep onto unmerged",
+   "id": "rebaseOntoTarget"
   }
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin: id fastForward": [
@@ -4054,10 +4163,20 @@
   "action fastForward {\"name\":\"unmerged\",\"current\":false,\"target\":\"feature/deep\"}",
   "refresh"
  ],
+ "branches / drop local:feature/deep onto local:unmerged / darwin: id mergeSource": [
+  "task Merge feature/deep into unmerged",
+  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"unmerged\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "branches / drop local:feature/deep onto local:unmerged / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/deep onto unmerged",
+  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"unmerged\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "branches / drop local:main onto local:feature/deep / darwin": [
   {
-   "label": "Fast-forward feature/deep to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to feature/deep",
+   "id": "ffSource"
   },
   {
    "label": "Merge feature/deep into main",
@@ -4097,6 +4216,11 @@
   "action fastForward {\"name\":\"feature/deep\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "branches / drop local:main onto local:feature/deep / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/deep\"}",
+  "refresh"
+ ],
  "branches / drop local:main onto local:feature/deep / darwin: id mergeTarget": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":false}",
@@ -4127,8 +4251,8 @@
  "branches / drop local:main onto local:merged / darwin": null,
  "branches / drop local:main onto local:unmerged / darwin": [
   {
-   "label": "Fast-forward unmerged to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to unmerged",
+   "id": "ffSource"
   },
   {
    "label": "Merge unmerged into main",
@@ -4168,6 +4292,11 @@
   "action fastForward {\"name\":\"unmerged\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "branches / drop local:main onto local:unmerged / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"unmerged\"}",
+  "refresh"
+ ],
  "branches / drop local:main onto local:unmerged / darwin: id mergeTarget": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":false}",
@@ -4197,8 +4326,16 @@
  ],
  "branches / drop local:merged onto local:feature/deep / darwin": [
   {
-   "label": "Fast-forward feature/deep to merged",
-   "id": "fastForward"
+   "label": "Fast-forward merged to feature/deep",
+   "id": "ffSource"
+  },
+  {
+   "label": "Merge feature/deep into merged",
+   "id": "mergeTarget"
+  },
+  {
+   "label": "Rebase merged onto feature/deep",
+   "id": "rebaseOntoTarget"
   }
  ],
  "branches / drop local:merged onto local:feature/deep / darwin: id fastForward": [
@@ -4206,11 +4343,34 @@
   "action fastForward {\"name\":\"feature/deep\",\"current\":false,\"target\":\"merged\"}",
   "refresh"
  ],
+ "branches / drop local:merged onto local:feature/deep / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"feature/deep\"}",
+  "refresh"
+ ],
+ "branches / drop local:merged onto local:feature/deep / darwin: id mergeTarget": [
+  "task Merge feature/deep into merged",
+  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "branches / drop local:merged onto local:feature/deep / darwin: id rebaseOntoTarget": [
+  "task Rebase merged onto feature/deep",
+  "action rebaseBranch {\"name\":\"merged\",\"onto\":\"feature/deep\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "branches / drop local:merged onto local:main / darwin": null,
  "branches / drop local:merged onto local:unmerged / darwin": [
   {
-   "label": "Fast-forward unmerged to merged",
-   "id": "fastForward"
+   "label": "Fast-forward merged to unmerged",
+   "id": "ffSource"
+  },
+  {
+   "label": "Merge unmerged into merged",
+   "id": "mergeTarget"
+  },
+  {
+   "label": "Rebase merged onto unmerged",
+   "id": "rebaseOntoTarget"
   }
  ],
  "branches / drop local:merged onto local:unmerged / darwin: id fastForward": [
@@ -4218,10 +4378,29 @@
   "action fastForward {\"name\":\"unmerged\",\"current\":false,\"target\":\"merged\"}",
   "refresh"
  ],
+ "branches / drop local:merged onto local:unmerged / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"unmerged\"}",
+  "refresh"
+ ],
+ "branches / drop local:merged onto local:unmerged / darwin: id mergeTarget": [
+  "task Merge unmerged into merged",
+  "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "branches / drop local:merged onto local:unmerged / darwin: id rebaseOntoTarget": [
+  "task Rebase merged onto unmerged",
+  "action rebaseBranch {\"name\":\"merged\",\"onto\":\"unmerged\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "branches / drop local:unmerged onto local:feature/deep / darwin": [
   {
-   "label": "Fast-forward feature/deep to unmerged",
-   "id": "fastForward"
+   "label": "Merge unmerged into feature/deep",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase unmerged onto feature/deep",
+   "id": "rebaseOntoTarget"
   }
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin: id fastForward": [
@@ -4229,21 +4408,41 @@
   "action fastForward {\"name\":\"feature/deep\",\"current\":false,\"target\":\"unmerged\"}",
   "refresh"
  ],
+ "branches / drop local:unmerged onto local:feature/deep / darwin: id mergeSource": [
+  "task Merge unmerged into feature/deep",
+  "action mergeInto {\"name\":\"unmerged\",\"target\":\"feature/deep\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "branches / drop local:unmerged onto local:feature/deep / darwin: id rebaseOntoTarget": [
+  "task Rebase unmerged onto feature/deep",
+  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"feature/deep\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "branches / drop local:unmerged onto local:main / darwin": [
   {
+   "label": "Fast-forward main to unmerged",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge unmerged into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto unmerged",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto unmerged",
-   "id": "rebaseInteractive"
+   "label": "Rebase unmerged onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "branches / drop local:unmerged onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"unmerged\"}",
+  "refresh"
+ ],
  "branches / drop local:unmerged onto local:main / darwin: id merge": [
+  "task Merge unmerged",
+  "action merge {\"name\":\"unmerged\",\"noFf\":false}",
+  "refresh"
+ ],
+ "branches / drop local:unmerged onto local:main / darwin: id mergeSource": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":false}",
   "refresh"
@@ -4257,15 +4456,43 @@
   "action rebaseOnto {\"name\":\"unmerged\"}",
   "refresh"
  ],
+ "branches / drop local:unmerged onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase unmerged onto main",
+  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "branches / drop local:unmerged onto local:merged / darwin": [
   {
    "label": "Fast-forward merged to unmerged",
-   "id": "fastForward"
+   "id": "ffTarget"
+  },
+  {
+   "label": "Merge unmerged into merged",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase unmerged onto merged",
+   "id": "rebaseOntoTarget"
   }
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"unmerged\"}",
+  "refresh"
+ ],
+ "branches / drop local:unmerged onto local:merged / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"unmerged\"}",
+  "refresh"
+ ],
+ "branches / drop local:unmerged onto local:merged / darwin: id mergeSource": [
+  "task Merge unmerged into merged",
+  "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "branches / drop local:unmerged onto local:merged / darwin: id rebaseOntoTarget": [
+  "task Rebase unmerged onto merged",
+  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"merged\",\"back\":\"main\"}",
   "refresh"
  ],
  "branches / drop missing source / darwin": null,
@@ -11591,12 +11818,8 @@
  ],
  "diverged / drop local:main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
-  },
-  {
-   "label": "Merge topic into main",
-   "id": "mergeTarget"
+   "label": "Merge main into topic",
+   "id": "mergeSource"
   },
   {
    "label": "Rebase main onto topic",
@@ -11632,6 +11855,11 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "diverged / drop local:main onto local:topic / darwin: id mergeSource": [
+  "task Merge main into topic",
+  "action mergeInto {\"name\":\"main\",\"target\":\"topic\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "diverged / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
@@ -11661,10 +11889,6 @@
  ],
  "diverged / drop local:main onto remote:origin/main / darwin": [
   {
-   "label": "Merge origin/main into main",
-   "id": "mergeTarget"
-  },
-  {
    "label": "Rebase main onto origin/main",
    "id": "rebaseOntoTarget"
   },
@@ -11673,11 +11897,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/main",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/main",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -11731,10 +11955,6 @@
  ],
  "diverged / drop local:main onto remote:origin/topic / darwin": [
   {
-   "label": "Merge origin/topic into main",
-   "id": "mergeTarget"
-  },
-  {
    "label": "Rebase main onto origin/topic",
    "id": "rebaseOntoTarget"
   },
@@ -11743,11 +11963,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -11802,18 +12022,19 @@
  "diverged / drop local:topic onto local:main / darwin": [
   {
    "label": "Merge topic into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractive"
+   "label": "Rebase topic onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
  "diverged / drop local:topic onto local:main / darwin: id merge": [
+  "task Merge topic",
+  "action merge {\"name\":\"topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "diverged / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
   "refresh"
@@ -11827,7 +12048,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "diverged / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "diverged / drop local:topic onto remote:origin/main / darwin": [
+  {
+   "label": "Rebase topic onto origin/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to origin/main",
    "id": "pushTo"
@@ -11838,23 +12071,25 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "diverged / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto origin/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "diverged / drop local:topic onto remote:origin/topic / darwin": null,
  "diverged / drop missing source / darwin": null,
  "diverged / drop remote:origin/main onto local:main / darwin": [
   {
    "label": "Merge origin/main into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/main",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/main",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   }
  ],
  "diverged / drop remote:origin/main onto local:main / darwin: id merge": [
+  "task Merge origin/main",
+  "action merge {\"name\":\"origin/main\",\"noFf\":false}",
+  "refresh"
+ ],
+ "diverged / drop remote:origin/main onto local:main / darwin: id mergeSource": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false}",
   "refresh"
@@ -11870,8 +12105,8 @@
  ],
  "diverged / drop remote:origin/main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to origin/main",
-   "id": "fastForward"
+   "label": "Merge origin/main into topic",
+   "id": "mergeSource"
   }
  ],
  "diverged / drop remote:origin/main onto local:topic / darwin: id fastForward": [
@@ -11879,22 +12114,24 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"origin/main\"}",
   "refresh"
  ],
+ "diverged / drop remote:origin/main onto local:topic / darwin: id mergeSource": [
+  "task Merge origin/main into topic",
+  "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "diverged / drop remote:origin/main onto remote:origin/topic / darwin": null,
  "diverged / drop remote:origin/topic onto local:main / darwin": [
   {
    "label": "Merge origin/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   }
  ],
  "diverged / drop remote:origin/topic onto local:main / darwin: id merge": [
+  "task Merge origin/topic",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "diverged / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
   "refresh"
@@ -14632,11 +14869,11 @@
  "ff-behind / drop local:feature onto local:main / darwin": [
   {
    "label": "Fast-forward main to feature",
-   "id": "fastForward"
+   "id": "ffTarget"
   },
   {
-   "label": "Merge main into feature",
-   "id": "mergeTarget"
+   "label": "Merge feature into main",
+   "id": "mergeSource"
   },
   {
    "label": "Rebase feature onto main",
@@ -14672,6 +14909,16 @@
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
   "refresh"
  ],
+ "ff-behind / drop local:feature onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
+  "refresh"
+ ],
+ "ff-behind / drop local:feature onto local:main / darwin: id mergeSource": [
+  "task Merge feature into main",
+  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\"}",
+  "refresh"
+ ],
  "ff-behind / drop local:feature onto local:main / darwin: id mergeTarget": [
   "task Merge main",
   "action merge {\"name\":\"main\",\"noFf\":false}",
@@ -14701,21 +14948,31 @@
  ],
  "ff-behind / drop local:main onto local:feature / darwin": [
   {
-   "label": "Merge main into feature",
-   "id": "merge"
+   "label": "Fast-forward main to feature",
+   "id": "ffSource"
   },
   {
-   "label": "Rebase feature onto main",
-   "id": "rebaseOnto"
+   "label": "Merge feature into main",
+   "id": "mergeTarget"
   },
   {
-   "label": "Interactive Rebase feature onto main",
-   "id": "rebaseInteractive"
+   "label": "Rebase main onto feature",
+   "id": "rebaseOntoTarget"
   }
+ ],
+ "ff-behind / drop local:main onto local:feature / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
+  "refresh"
  ],
  "ff-behind / drop local:main onto local:feature / darwin: id merge": [
   "task Merge main",
   "action merge {\"name\":\"main\",\"noFf\":false}",
+  "refresh"
+ ],
+ "ff-behind / drop local:main onto local:feature / darwin: id mergeTarget": [
+  "task Merge feature into main",
+  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\"}",
   "refresh"
  ],
  "ff-behind / drop local:main onto local:feature / darwin: id rebaseInteractive": [
@@ -14725,6 +14982,11 @@
  "ff-behind / drop local:main onto local:feature / darwin: id rebaseOnto": [
   "task Rebase onto main",
   "action rebaseOnto {\"name\":\"main\"}",
+  "refresh"
+ ],
+ "ff-behind / drop local:main onto local:feature / darwin: id rebaseOntoTarget": [
+  "task Rebase main onto feature",
+  "action rebaseBranch {\"name\":\"main\",\"onto\":\"feature\",\"back\":\"feature\"}",
   "refresh"
  ],
  "ff-behind / drop missing source / darwin": null,
@@ -16528,19 +16790,29 @@
  ],
  "ff-head / drop local:feature onto local:main / darwin": [
   {
+   "label": "Fast-forward main to feature",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge feature into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto feature",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto feature",
-   "id": "rebaseInteractive"
+   "label": "Rebase feature onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "ff-head / drop local:feature onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature\"}",
+  "refresh"
+ ],
  "ff-head / drop local:feature onto local:main / darwin: id merge": [
+  "task Merge feature",
+  "action merge {\"name\":\"feature\",\"noFf\":false}",
+  "refresh"
+ ],
+ "ff-head / drop local:feature onto local:main / darwin: id mergeSource": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":false}",
   "refresh"
@@ -16554,10 +16826,15 @@
   "action rebaseOnto {\"name\":\"feature\"}",
   "refresh"
  ],
+ "ff-head / drop local:feature onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase feature onto main",
+  "action rebaseBranch {\"name\":\"feature\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "ff-head / drop local:main onto local:feature / darwin": [
   {
-   "label": "Fast-forward feature to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to feature",
+   "id": "ffSource"
   },
   {
    "label": "Merge feature into main",
@@ -16595,6 +16872,11 @@
  "ff-head / drop local:main onto local:feature / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feature\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "ff-head / drop local:main onto local:feature / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature\"}",
   "refresh"
  ],
  "ff-head / drop local:main onto local:feature / darwin: id mergeTarget": [
@@ -19987,21 +20269,31 @@
  ],
  "merges / drop local:feat onto local:main / darwin": [
   {
-   "label": "Merge feat into main",
-   "id": "merge"
+   "label": "Fast-forward feat to main",
+   "id": "ffSource"
   },
   {
-   "label": "Rebase main onto feat",
-   "id": "rebaseOnto"
+   "label": "Merge main into feat",
+   "id": "mergeTarget"
   },
   {
-   "label": "Interactive Rebase main onto feat",
-   "id": "rebaseInteractive"
+   "label": "Rebase feat onto main",
+   "id": "rebaseOntoTarget"
   }
+ ],
+ "merges / drop local:feat onto local:main / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
  ],
  "merges / drop local:feat onto local:main / darwin: id merge": [
   "task Merge feat",
   "action merge {\"name\":\"feat\",\"noFf\":false}",
+  "refresh"
+ ],
+ "merges / drop local:feat onto local:main / darwin: id mergeTarget": [
+  "task Merge main into feat",
+  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\"}",
   "refresh"
  ],
  "merges / drop local:feat onto local:main / darwin: id rebaseInteractive": [
@@ -20013,14 +20305,19 @@
   "action rebaseOnto {\"name\":\"feat\"}",
   "refresh"
  ],
+ "merges / drop local:feat onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase feat onto main",
+  "action rebaseBranch {\"name\":\"feat\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "merges / drop local:main onto local:feat / darwin": [
   {
    "label": "Fast-forward feat to main",
-   "id": "fastForward"
+   "id": "ffTarget"
   },
   {
-   "label": "Merge feat into main",
-   "id": "mergeTarget"
+   "label": "Merge main into feat",
+   "id": "mergeSource"
   },
   {
    "label": "Rebase main onto feat",
@@ -20054,6 +20351,16 @@
  "merges / drop local:main onto local:feat / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "merges / drop local:main onto local:feat / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "merges / drop local:main onto local:feat / darwin: id mergeSource": [
+  "task Merge main into feat",
+  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\"}",
   "refresh"
  ],
  "merges / drop local:main onto local:feat / darwin: id mergeTarget": [
@@ -21833,12 +22140,8 @@
  ],
  "merging / drop local:main onto local:side / darwin": [
   {
-   "label": "Fast-forward side to main",
-   "id": "fastForward"
-  },
-  {
-   "label": "Merge side into main",
-   "id": "mergeTarget"
+   "label": "Merge main into side",
+   "id": "mergeSource"
   },
   {
    "label": "Rebase main onto side",
@@ -21874,6 +22177,11 @@
   "action fastForward {\"name\":\"side\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "merging / drop local:main onto local:side / darwin: id mergeSource": [
+  "task Merge main into side",
+  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "merging / drop local:main onto local:side / darwin: id mergeTarget": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false}",
@@ -21904,18 +22212,19 @@
  "merging / drop local:side onto local:main / darwin": [
   {
    "label": "Merge side into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto side",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto side",
-   "id": "rebaseInteractive"
+   "label": "Rebase side onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
  "merging / drop local:side onto local:main / darwin: id merge": [
+  "task Merge side",
+  "action merge {\"name\":\"side\",\"noFf\":false}",
+  "refresh"
+ ],
+ "merging / drop local:side onto local:main / darwin: id mergeSource": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false}",
   "refresh"
@@ -21927,6 +22236,11 @@
  "merging / drop local:side onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto side",
   "action rebaseOnto {\"name\":\"side\"}",
+  "refresh"
+ ],
+ "merging / drop local:side onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase side onto main",
+  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"back\":\"main\"}",
   "refresh"
  ],
  "merging / drop missing source / darwin": null,
@@ -24877,12 +25191,8 @@
  ],
  "orphan / drop local:main onto local:other / darwin": [
   {
-   "label": "Fast-forward other to main",
-   "id": "fastForward"
-  },
-  {
-   "label": "Merge other into main",
-   "id": "mergeTarget"
+   "label": "Merge main into other",
+   "id": "mergeSource"
   },
   {
    "label": "Rebase main onto other",
@@ -24918,6 +25228,11 @@
   "action fastForward {\"name\":\"other\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "orphan / drop local:main onto local:other / darwin: id mergeSource": [
+  "task Merge main into other",
+  "action mergeInto {\"name\":\"main\",\"target\":\"other\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "orphan / drop local:main onto local:other / darwin: id mergeTarget": [
   "task Merge other",
   "action merge {\"name\":\"other\",\"noFf\":false}",
@@ -24948,18 +25263,19 @@
  "orphan / drop local:other onto local:main / darwin": [
   {
    "label": "Merge other into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto other",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto other",
-   "id": "rebaseInteractive"
+   "label": "Rebase other onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
  "orphan / drop local:other onto local:main / darwin: id merge": [
+  "task Merge other",
+  "action merge {\"name\":\"other\",\"noFf\":false}",
+  "refresh"
+ ],
+ "orphan / drop local:other onto local:main / darwin: id mergeSource": [
   "task Merge other",
   "action merge {\"name\":\"other\",\"noFf\":false}",
   "refresh"
@@ -24971,6 +25287,11 @@
  "orphan / drop local:other onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto other",
   "action rebaseOnto {\"name\":\"other\"}",
+  "refresh"
+ ],
+ "orphan / drop local:other onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase other onto main",
+  "action rebaseBranch {\"name\":\"other\",\"onto\":\"main\",\"back\":\"main\"}",
   "refresh"
  ],
  "orphan / drop missing source / darwin": null,
@@ -26733,12 +27054,8 @@
  ],
  "picking / drop local:main onto local:side / darwin": [
   {
-   "label": "Fast-forward side to main",
-   "id": "fastForward"
-  },
-  {
-   "label": "Merge side into main",
-   "id": "mergeTarget"
+   "label": "Merge main into side",
+   "id": "mergeSource"
   },
   {
    "label": "Rebase main onto side",
@@ -26774,6 +27091,11 @@
   "action fastForward {\"name\":\"side\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "picking / drop local:main onto local:side / darwin: id mergeSource": [
+  "task Merge main into side",
+  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "picking / drop local:main onto local:side / darwin: id mergeTarget": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false}",
@@ -26804,18 +27126,19 @@
  "picking / drop local:side onto local:main / darwin": [
   {
    "label": "Merge side into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto side",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto side",
-   "id": "rebaseInteractive"
+   "label": "Rebase side onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
  "picking / drop local:side onto local:main / darwin: id merge": [
+  "task Merge side",
+  "action merge {\"name\":\"side\",\"noFf\":false}",
+  "refresh"
+ ],
+ "picking / drop local:side onto local:main / darwin: id mergeSource": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false}",
   "refresh"
@@ -26827,6 +27150,11 @@
  "picking / drop local:side onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto side",
   "action rebaseOnto {\"name\":\"side\"}",
+  "refresh"
+ ],
+ "picking / drop local:side onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase side onto main",
+  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"back\":\"main\"}",
   "refresh"
  ],
  "picking / drop missing source / darwin": null,
@@ -28918,8 +29246,12 @@
  ],
  "rebasing / drop local:main onto local:side / darwin": [
   {
-   "label": "Fast-forward side to main",
-   "id": "fastForward"
+   "label": "Merge main into side",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase main onto side",
+   "id": "rebaseOntoTarget"
   }
  ],
  "rebasing / drop local:main onto local:side / darwin: id fastForward": [
@@ -28927,15 +29259,39 @@
   "action fastForward {\"name\":\"side\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "rebasing / drop local:main onto local:side / darwin: id mergeSource": [
+  "task Merge main into side",
+  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "refresh"
+ ],
+ "rebasing / drop local:main onto local:side / darwin: id rebaseOntoTarget": [
+  "task Rebase main onto side",
+  "action rebaseBranch {\"name\":\"main\",\"onto\":\"side\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "refresh"
+ ],
  "rebasing / drop local:side onto local:main / darwin": [
   {
-   "label": "Fast-forward main to side",
-   "id": "fastForward"
+   "label": "Merge side into main",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase side onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
  "rebasing / drop local:side onto local:main / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"side\"}",
+  "refresh"
+ ],
+ "rebasing / drop local:side onto local:main / darwin: id mergeSource": [
+  "task Merge side into main",
+  "action mergeInto {\"name\":\"side\",\"target\":\"main\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "refresh"
+ ],
+ "rebasing / drop local:side onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase side onto main",
+  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
   "refresh"
  ],
  "rebasing / drop missing source / darwin": null,
@@ -30880,8 +31236,8 @@
  ],
  "remote / drop local:main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to topic",
+   "id": "ffSource"
   },
   {
    "label": "Merge topic into main",
@@ -30921,6 +31277,11 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "remote / drop local:main onto local:topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "remote / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
@@ -30951,6 +31312,10 @@
  "remote / drop local:main onto remote:origin/main / darwin": null,
  "remote / drop local:main onto remote:origin/topic / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge origin/topic into main",
    "id": "mergeTarget"
   },
@@ -30963,11 +31328,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -30986,6 +31351,11 @@
     }
    ]
   }
+ ],
+ "remote / drop local:main onto remote:origin/topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
  ],
  "remote / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
@@ -31021,19 +31391,29 @@
  ],
  "remote / drop local:topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge topic into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractive"
+   "label": "Rebase topic onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "remote / drop local:topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "remote / drop local:topic onto local:main / darwin: id merge": [
+  "task Merge topic",
+  "action merge {\"name\":\"topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "remote / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
   "refresh"
@@ -31047,7 +31427,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "remote / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "remote / drop local:topic onto remote:origin/main / darwin": [
+  {
+   "label": "Rebase topic onto origin/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to origin/main",
    "id": "pushTo"
@@ -31058,15 +31450,15 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "remote / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto origin/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "remote / drop local:topic onto remote:origin/topic / darwin": null,
  "remote / drop missing source / darwin": null,
  "remote / drop remote:origin/main onto local:main / darwin": null,
- "remote / drop remote:origin/main onto local:topic / darwin": [
-  {
-   "label": "Fast-forward topic to origin/main",
-   "id": "fastForward"
-  }
- ],
+ "remote / drop remote:origin/main onto local:topic / darwin": null,
  "remote / drop remote:origin/main onto local:topic / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"origin/main\"}",
@@ -31075,19 +31467,25 @@
  "remote / drop remote:origin/main onto remote:origin/topic / darwin": null,
  "remote / drop remote:origin/topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge origin/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   }
  ],
+ "remote / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
+ ],
  "remote / drop remote:origin/topic onto local:main / darwin: id merge": [
+  "task Merge origin/topic",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "remote / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
   "refresh"
@@ -34266,19 +34664,29 @@
  ],
  "slashes / drop local:feature/x onto local:main / darwin": [
   {
+   "label": "Fast-forward main to feature/x",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge feature/x into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto feature/x",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto feature/x",
-   "id": "rebaseInteractive"
+   "label": "Rebase feature/x onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "slashes / drop local:feature/x onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/x\"}",
+  "refresh"
+ ],
  "slashes / drop local:feature/x onto local:main / darwin: id merge": [
+  "task Merge feature/x",
+  "action merge {\"name\":\"feature/x\",\"noFf\":false}",
+  "refresh"
+ ],
+ "slashes / drop local:feature/x onto local:main / darwin: id mergeSource": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":false}",
   "refresh"
@@ -34292,10 +34700,19 @@
   "action rebaseOnto {\"name\":\"feature/x\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/x onto main",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:feature/x onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to feature/x",
-   "id": "fastForward"
+   "label": "Merge feature/x into topic",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase feature/x onto topic",
+   "id": "rebaseOntoTarget"
   }
  ],
  "slashes / drop local:feature/x onto local:topic / darwin: id fastForward": [
@@ -34303,7 +34720,24 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"feature/x\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto local:topic / darwin: id mergeSource": [
+  "task Merge feature/x into topic",
+  "action mergeInto {\"name\":\"feature/x\",\"target\":\"topic\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "slashes / drop local:feature/x onto local:topic / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/x onto topic",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"topic\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:feature/x onto remote:origin/main / darwin": [
+  {
+   "label": "Rebase feature/x onto origin/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push feature/x to origin/main",
    "id": "pushTo"
@@ -34314,7 +34748,19 @@
   "action pushTo {\"local\":\"feature/x\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/x onto origin/main",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:feature/x onto remote:origin/release/v1 / darwin": [
+  {
+   "label": "Rebase feature/x onto origin/release/v1",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push feature/x to origin/release/v1",
    "id": "pushTo"
@@ -34325,7 +34771,19 @@
   "action pushTo {\"local\":\"feature/x\",\"remote\":\"origin\",\"branch\":\"release/v1\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto remote:origin/release/v1 / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/x onto origin/release/v1",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/release/v1\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:feature/x onto remote:origin/topic / darwin": [
+  {
+   "label": "Rebase feature/x onto origin/topic",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push feature/x to origin/topic",
    "id": "pushTo"
@@ -34336,10 +34794,15 @@
   "action pushTo {\"local\":\"feature/x\",\"remote\":\"origin\",\"branch\":\"topic\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto remote:origin/topic / darwin: id rebaseOntoTarget": [
+  "task Rebase feature/x onto origin/topic",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/topic\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:main onto local:feature/x / darwin": [
   {
-   "label": "Fast-forward feature/x to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to feature/x",
+   "id": "ffSource"
   },
   {
    "label": "Merge feature/x into main",
@@ -34379,6 +34842,11 @@
   "action fastForward {\"name\":\"feature/x\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "slashes / drop local:main onto local:feature/x / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/x\"}",
+  "refresh"
+ ],
  "slashes / drop local:main onto local:feature/x / darwin: id mergeTarget": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":false}",
@@ -34408,8 +34876,8 @@
  ],
  "slashes / drop local:main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to topic",
+   "id": "ffSource"
   },
   {
    "label": "Merge topic into main",
@@ -34449,6 +34917,11 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "slashes / drop local:main onto local:topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "slashes / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
@@ -34480,6 +34953,10 @@
  "slashes / drop local:main onto remote:origin/release/v1 / darwin": null,
  "slashes / drop local:main onto remote:origin/topic / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge origin/topic into main",
    "id": "mergeTarget"
   },
@@ -34492,11 +34969,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -34515,6 +34992,11 @@
     }
    ]
   }
+ ],
+ "slashes / drop local:main onto remote:origin/topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
  ],
  "slashes / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
@@ -34550,8 +35032,12 @@
  ],
  "slashes / drop local:topic onto local:feature/x / darwin": [
   {
-   "label": "Fast-forward feature/x to topic",
-   "id": "fastForward"
+   "label": "Merge topic into feature/x",
+   "id": "mergeSource"
+  },
+  {
+   "label": "Rebase topic onto feature/x",
+   "id": "rebaseOntoTarget"
   }
  ],
  "slashes / drop local:topic onto local:feature/x / darwin: id fastForward": [
@@ -34559,21 +35045,41 @@
   "action fastForward {\"name\":\"feature/x\",\"current\":false,\"target\":\"topic\"}",
   "refresh"
  ],
+ "slashes / drop local:topic onto local:feature/x / darwin: id mergeSource": [
+  "task Merge topic into feature/x",
+  "action mergeInto {\"name\":\"topic\",\"target\":\"feature/x\",\"back\":\"main\"}",
+  "refresh"
+ ],
+ "slashes / drop local:topic onto local:feature/x / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto feature/x",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"feature/x\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge topic into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractive"
+   "label": "Rebase topic onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "slashes / drop local:topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "slashes / drop local:topic onto local:main / darwin: id merge": [
+  "task Merge topic",
+  "action merge {\"name\":\"topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "slashes / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
   "refresh"
@@ -34587,7 +35093,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "slashes / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:topic onto remote:origin/main / darwin": [
+  {
+   "label": "Rebase topic onto origin/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to origin/main",
    "id": "pushTo"
@@ -34598,7 +35116,19 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "slashes / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto origin/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:topic onto remote:origin/release/v1 / darwin": [
+  {
+   "label": "Rebase topic onto origin/release/v1",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to origin/release/v1",
    "id": "pushTo"
@@ -34609,26 +35139,21 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"release/v1\"}",
   "refresh"
  ],
+ "slashes / drop local:topic onto remote:origin/release/v1 / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto origin/release/v1",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/release/v1\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop local:topic onto remote:origin/topic / darwin": null,
  "slashes / drop missing source / darwin": null,
- "slashes / drop remote:origin/main onto local:feature/x / darwin": [
-  {
-   "label": "Fast-forward feature/x to origin/main",
-   "id": "fastForward"
-  }
- ],
+ "slashes / drop remote:origin/main onto local:feature/x / darwin": null,
  "slashes / drop remote:origin/main onto local:feature/x / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feature/x\",\"current\":false,\"target\":\"origin/main\"}",
   "refresh"
  ],
  "slashes / drop remote:origin/main onto local:main / darwin": null,
- "slashes / drop remote:origin/main onto local:topic / darwin": [
-  {
-   "label": "Fast-forward topic to origin/main",
-   "id": "fastForward"
-  }
- ],
+ "slashes / drop remote:origin/main onto local:topic / darwin": null,
  "slashes / drop remote:origin/main onto local:topic / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"origin/main\"}",
@@ -34636,24 +35161,14 @@
  ],
  "slashes / drop remote:origin/main onto remote:origin/release/v1 / darwin": null,
  "slashes / drop remote:origin/main onto remote:origin/topic / darwin": null,
- "slashes / drop remote:origin/release/v1 onto local:feature/x / darwin": [
-  {
-   "label": "Fast-forward feature/x to origin/release/v1",
-   "id": "fastForward"
-  }
- ],
+ "slashes / drop remote:origin/release/v1 onto local:feature/x / darwin": null,
  "slashes / drop remote:origin/release/v1 onto local:feature/x / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feature/x\",\"current\":false,\"target\":\"origin/release/v1\"}",
   "refresh"
  ],
  "slashes / drop remote:origin/release/v1 onto local:main / darwin": null,
- "slashes / drop remote:origin/release/v1 onto local:topic / darwin": [
-  {
-   "label": "Fast-forward topic to origin/release/v1",
-   "id": "fastForward"
-  }
- ],
+ "slashes / drop remote:origin/release/v1 onto local:topic / darwin": null,
  "slashes / drop remote:origin/release/v1 onto local:topic / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"origin/release/v1\"}",
@@ -34663,8 +35178,8 @@
  "slashes / drop remote:origin/release/v1 onto remote:origin/topic / darwin": null,
  "slashes / drop remote:origin/topic onto local:feature/x / darwin": [
   {
-   "label": "Fast-forward feature/x to origin/topic",
-   "id": "fastForward"
+   "label": "Merge origin/topic into feature/x",
+   "id": "mergeSource"
   }
  ],
  "slashes / drop remote:origin/topic onto local:feature/x / darwin: id fastForward": [
@@ -34672,21 +35187,32 @@
   "action fastForward {\"name\":\"feature/x\",\"current\":false,\"target\":\"origin/topic\"}",
   "refresh"
  ],
+ "slashes / drop remote:origin/topic onto local:feature/x / darwin: id mergeSource": [
+  "task Merge origin/topic into feature/x",
+  "action mergeInto {\"name\":\"origin/topic\",\"target\":\"feature/x\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "slashes / drop remote:origin/topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge origin/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   }
  ],
+ "slashes / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
+ ],
  "slashes / drop remote:origin/topic onto local:main / darwin: id merge": [
+  "task Merge origin/topic",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "slashes / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
   "refresh"
@@ -39325,11 +39851,11 @@
  "tags / drop local:main onto local:onTag / darwin": [
   {
    "label": "Fast-forward onTag to main",
-   "id": "fastForward"
+   "id": "ffTarget"
   },
   {
-   "label": "Merge onTag into main",
-   "id": "mergeTarget"
+   "label": "Merge main into onTag",
+   "id": "mergeSource"
   },
   {
    "label": "Rebase main onto onTag",
@@ -39365,6 +39891,16 @@
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "tags / drop local:main onto local:onTag / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "tags / drop local:main onto local:onTag / darwin: id mergeSource": [
+  "task Merge main into onTag",
+  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "tags / drop local:main onto local:onTag / darwin: id mergeTarget": [
   "task Merge onTag",
   "action merge {\"name\":\"onTag\",\"noFf\":false}",
@@ -39394,21 +39930,31 @@
  ],
  "tags / drop local:onTag onto local:main / darwin": [
   {
-   "label": "Merge onTag into main",
-   "id": "merge"
+   "label": "Fast-forward onTag to main",
+   "id": "ffSource"
   },
   {
-   "label": "Rebase main onto onTag",
-   "id": "rebaseOnto"
+   "label": "Merge main into onTag",
+   "id": "mergeTarget"
   },
   {
-   "label": "Interactive Rebase main onto onTag",
-   "id": "rebaseInteractive"
+   "label": "Rebase onTag onto main",
+   "id": "rebaseOntoTarget"
   }
+ ],
+ "tags / drop local:onTag onto local:main / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
  ],
  "tags / drop local:onTag onto local:main / darwin: id merge": [
   "task Merge onTag",
   "action merge {\"name\":\"onTag\",\"noFf\":false}",
+  "refresh"
+ ],
+ "tags / drop local:onTag onto local:main / darwin: id mergeTarget": [
+  "task Merge main into onTag",
+  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\"}",
   "refresh"
  ],
  "tags / drop local:onTag onto local:main / darwin: id rebaseInteractive": [
@@ -39418,6 +39964,11 @@
  "tags / drop local:onTag onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto onTag",
   "action rebaseOnto {\"name\":\"onTag\"}",
+  "refresh"
+ ],
+ "tags / drop local:onTag onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase onTag onto main",
+  "action rebaseBranch {\"name\":\"onTag\",\"onto\":\"main\",\"back\":\"main\"}",
   "refresh"
  ],
  "tags / drop missing source / darwin": null,
@@ -42293,8 +42844,8 @@
  ],
  "tags-remote / drop local:main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to topic",
+   "id": "ffSource"
   },
   {
    "label": "Merge topic into main",
@@ -42334,6 +42885,11 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "tags-remote / drop local:main onto local:topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "tags-remote / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
@@ -42364,6 +42920,10 @@
  "tags-remote / drop local:main onto remote:origin/main / darwin": null,
  "tags-remote / drop local:main onto remote:origin/topic / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge origin/topic into main",
    "id": "mergeTarget"
   },
@@ -42376,11 +42936,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -42399,6 +42959,11 @@
     }
    ]
   }
+ ],
+ "tags-remote / drop local:main onto remote:origin/topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
  ],
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
@@ -42434,19 +42999,29 @@
  ],
  "tags-remote / drop local:topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge topic into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractive"
+   "label": "Rebase topic onto main",
+   "id": "rebaseOntoTarget"
   }
  ],
+ "tags-remote / drop local:topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "tags-remote / drop local:topic onto local:main / darwin: id merge": [
+  "task Merge topic",
+  "action merge {\"name\":\"topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "tags-remote / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
   "refresh"
@@ -42460,7 +43035,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "tags-remote / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "tags-remote / drop local:topic onto remote:origin/main / darwin": [
+  {
+   "label": "Rebase topic onto origin/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to origin/main",
    "id": "pushTo"
@@ -42471,15 +43058,15 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "tags-remote / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto origin/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "tags-remote / drop local:topic onto remote:origin/topic / darwin": null,
  "tags-remote / drop missing source / darwin": null,
  "tags-remote / drop remote:origin/main onto local:main / darwin": null,
- "tags-remote / drop remote:origin/main onto local:topic / darwin": [
-  {
-   "label": "Fast-forward topic to origin/main",
-   "id": "fastForward"
-  }
- ],
+ "tags-remote / drop remote:origin/main onto local:topic / darwin": null,
  "tags-remote / drop remote:origin/main onto local:topic / darwin: id fastForward": [
   "task Fast-forward",
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"origin/main\"}",
@@ -42488,19 +43075,25 @@
  "tags-remote / drop remote:origin/main onto remote:origin/topic / darwin": null,
  "tags-remote / drop remote:origin/topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge origin/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   }
  ],
+ "tags-remote / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
+ ],
  "tags-remote / drop remote:origin/topic onto local:main / darwin: id merge": [
+  "task Merge origin/topic",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "tags-remote / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
   "refresh"
@@ -46859,8 +47452,8 @@
  ],
  "web / drop local:main onto local:topic / darwin": [
   {
-   "label": "Fast-forward topic to main",
-   "id": "fastForward"
+   "label": "Fast-forward main to topic",
+   "id": "ffSource"
   },
   {
    "label": "Merge topic into main",
@@ -46954,6 +47547,11 @@
   "action fastForward {\"name\":\"topic\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "web / drop local:main onto local:topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "web / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
@@ -47011,6 +47609,10 @@
  "web / drop local:main onto remote:bb/main / darwin": null,
  "web / drop local:main onto remote:bb/topic / darwin": [
   {
+   "label": "Fast-forward main to bb/topic",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge bb/topic into main",
    "id": "mergeTarget"
   },
@@ -47023,11 +47625,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to bb/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to bb/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -47100,6 +47702,11 @@
     }
    ]
   }
+ ],
+ "web / drop local:main onto remote:bb/topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"bb/topic\"}",
+  "refresh"
  ],
  "web / drop local:main onto remote:bb/topic / darwin: id mergeTarget": [
   "task Merge bb/topic",
@@ -47163,6 +47770,10 @@
  "web / drop local:main onto remote:mirror/main / darwin": null,
  "web / drop local:main onto remote:mirror/topic / darwin": [
   {
+   "label": "Fast-forward main to mirror/topic",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge mirror/topic into main",
    "id": "mergeTarget"
   },
@@ -47175,11 +47786,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to mirror/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to mirror/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -47252,6 +47863,11 @@
     }
    ]
   }
+ ],
+ "web / drop local:main onto remote:mirror/topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"mirror/topic\"}",
+  "refresh"
  ],
  "web / drop local:main onto remote:mirror/topic / darwin: id mergeTarget": [
   "task Merge mirror/topic",
@@ -47315,6 +47931,10 @@
  "web / drop local:main onto remote:origin/main / darwin": null,
  "web / drop local:main onto remote:origin/topic / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffSource"
+  },
+  {
    "label": "Merge origin/topic into main",
    "id": "mergeTarget"
   },
@@ -47327,11 +47947,11 @@
    "id": "rebaseInteractiveTarget"
   },
   {
-   "label": "Push main to origin/topic",
-   "id": "pushTo"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Push main to origin/topic",
+   "id": "pushTo"
   },
   {
    "label": "Reset main to this commit",
@@ -47405,6 +48025,11 @@
    ]
   }
  ],
+ "web / drop local:main onto remote:origin/topic / darwin: id ffSource": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
+ ],
  "web / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
@@ -47466,16 +48091,16 @@
  ],
  "web / drop local:topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge topic into main",
-   "id": "merge"
+   "id": "mergeSource"
   },
   {
-   "label": "Rebase main onto topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractive"
+   "label": "Rebase topic onto main",
+   "id": "rebaseOntoTarget"
   },
   {
    "type": "separator"
@@ -47532,7 +48157,17 @@
    ]
   }
  ],
+ "web / drop local:topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
+  "refresh"
+ ],
  "web / drop local:topic onto local:main / darwin: id merge": [
+  "task Merge topic",
+  "action merge {\"name\":\"topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "web / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false}",
   "refresh"
@@ -47573,7 +48208,19 @@
   "action rebaseOnto {\"name\":\"topic\"}",
   "refresh"
  ],
+ "web / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "web / drop local:topic onto remote:bb/main / darwin": [
+  {
+   "label": "Rebase topic onto bb/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to bb/main",
    "id": "pushTo"
@@ -47665,8 +48312,20 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"bb\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "web / drop local:topic onto remote:bb/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto bb/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"bb/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "web / drop local:topic onto remote:bb/topic / darwin": null,
  "web / drop local:topic onto remote:mirror/main / darwin": [
+  {
+   "label": "Rebase topic onto mirror/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to mirror/main",
    "id": "pushTo"
@@ -47758,8 +48417,20 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"mirror\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "web / drop local:topic onto remote:mirror/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto mirror/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"mirror/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "web / drop local:topic onto remote:mirror/topic / darwin": null,
  "web / drop local:topic onto remote:origin/main / darwin": [
+  {
+   "label": "Rebase topic onto origin/main",
+   "id": "rebaseOntoTarget"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Push topic to origin/main",
    "id": "pushTo"
@@ -47851,17 +48522,15 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "web / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "task Rebase topic onto origin/main",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "refresh"
+ ],
  "web / drop local:topic onto remote:origin/topic / darwin": null,
  "web / drop missing source / darwin": null,
  "web / drop remote:bb/main onto local:main / darwin": null,
  "web / drop remote:bb/main onto local:topic / darwin": [
-  {
-   "label": "Fast-forward topic to bb/main",
-   "id": "fastForward"
-  },
-  {
-   "type": "separator"
-  },
   {
    "label": "Start a pull request to bb/topic",
    "submenu": [
@@ -48190,16 +48859,12 @@
  ],
  "web / drop remote:bb/topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to bb/topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge bb/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto bb/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto bb/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   },
   {
    "type": "separator"
@@ -48256,7 +48921,17 @@
    ]
   }
  ],
+ "web / drop remote:bb/topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"bb/topic\"}",
+  "refresh"
+ ],
  "web / drop remote:bb/topic onto local:main / darwin: id merge": [
+  "task Merge bb/topic",
+  "action merge {\"name\":\"bb/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "web / drop remote:bb/topic onto local:main / darwin: id mergeSource": [
   "task Merge bb/topic",
   "action merge {\"name\":\"bb/topic\",\"noFf\":false}",
   "refresh"
@@ -48542,13 +49217,6 @@
  "web / drop remote:bb/topic onto remote:origin/topic / darwin": null,
  "web / drop remote:mirror/main onto local:main / darwin": null,
  "web / drop remote:mirror/main onto local:topic / darwin": [
-  {
-   "label": "Fast-forward topic to mirror/main",
-   "id": "fastForward"
-  },
-  {
-   "type": "separator"
-  },
   {
    "label": "Start a pull request to bb/topic",
    "submenu": [
@@ -48877,16 +49545,12 @@
  ],
  "web / drop remote:mirror/topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to mirror/topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge mirror/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto mirror/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto mirror/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   },
   {
    "type": "separator"
@@ -48943,7 +49607,17 @@
    ]
   }
  ],
+ "web / drop remote:mirror/topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"mirror/topic\"}",
+  "refresh"
+ ],
  "web / drop remote:mirror/topic onto local:main / darwin: id merge": [
+  "task Merge mirror/topic",
+  "action merge {\"name\":\"mirror/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "web / drop remote:mirror/topic onto local:main / darwin: id mergeSource": [
   "task Merge mirror/topic",
   "action merge {\"name\":\"mirror/topic\",\"noFf\":false}",
   "refresh"
@@ -49229,13 +49903,6 @@
  "web / drop remote:mirror/topic onto remote:origin/topic / darwin": null,
  "web / drop remote:origin/main onto local:main / darwin": null,
  "web / drop remote:origin/main onto local:topic / darwin": [
-  {
-   "label": "Fast-forward topic to origin/main",
-   "id": "fastForward"
-  },
-  {
-   "type": "separator"
-  },
   {
    "label": "Start a pull request to bb/topic",
    "submenu": [
@@ -49564,16 +50231,12 @@
  ],
  "web / drop remote:origin/topic onto local:main / darwin": [
   {
+   "label": "Fast-forward main to origin/topic",
+   "id": "ffTarget"
+  },
+  {
    "label": "Merge origin/topic into main",
-   "id": "merge"
-  },
-  {
-   "label": "Rebase main onto origin/topic",
-   "id": "rebaseOnto"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractive"
+   "id": "mergeSource"
   },
   {
    "type": "separator"
@@ -49630,7 +50293,17 @@
    ]
   }
  ],
+ "web / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
+  "task Fast-forward",
+  "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
+  "refresh"
+ ],
  "web / drop remote:origin/topic onto local:main / darwin: id merge": [
+  "task Merge origin/topic",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
+  "refresh"
+ ],
+ "web / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false}",
   "refresh"
