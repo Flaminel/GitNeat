@@ -774,12 +774,19 @@ body.resizing-row * {
 
 .graph-header {
   display: flex;
-  height: 26px;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  height: 22px;
+  margin-bottom: 2px;
+  background: rgb(39, 42, 50);
+  font-family: Monaco, Menlo, Consolas, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
   color: var(--text-faint);
   flex-shrink: 0;
   overflow: hidden;
+}
+
+.col-head + .col-head {
+  border-left: 1px solid rgb(56, 59, 65);
 }
 
 .col-head {
@@ -943,8 +950,13 @@ body.resizing-row * {
 .cell.message {
   flex: 1;
   min-width: 50px;
-  padding: 0 10px 0 8px;
+  border-left: 2px solid var(--row-color);
+  padding: 0 10px 0 6px;
   gap: 8px;
+}
+
+.row:not(.selected):not(:hover) .cell.message {
+  background: var(--bg);
 }
 
 .message-body {

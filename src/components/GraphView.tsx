@@ -425,7 +425,7 @@ export function GraphView(props: Props) {
   const [scrollTop, setScrollTop] = useState(0);
   const [height, setHeight] = useState(800);
   const [width, setWidth] = useState(0);
-  const [refsWidth, setRefsWidth] = useStoredWidth("refs", 220);
+  const [refsWidth, setRefsWidth] = useStoredWidth("refs", 126);
   const [graphUser, setGraphUser] = useStoredWidth("graph", -1);
   const [authorWidth, setAuthorWidth] = useStoredWidth("author", AUTHOR_DEFAULT);
   const [dateWidth, setDateWidth] = useStoredWidth("date", 130);
