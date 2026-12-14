@@ -568,7 +568,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         favorites={favorites}
         aliases={aliases}
         onViewAll={onViewAll}
-        undoLabel={nextUndo === external && external ? `Commit "${external.subject}"` : nextUndo?.label}
+        undoLabel={nextUndo === external && external ? external.detail : nextUndo?.label}
         redoLabel={redoStack[redoStack.length - 1]?.label}
         onUndo={undo}
         onRedo={redo}

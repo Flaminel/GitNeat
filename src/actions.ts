@@ -165,7 +165,7 @@ async function confirmForce(ctx: Ctx, skippable: boolean): Promise<boolean> {
 }
 
 export interface ExternalUndo extends UndoEntry {
-  subject: string;
+  detail: string;
 }
 
 export const lastCommit = (cwd: string): Promise<ExternalUndo | null> => act<ExternalUndo | null>(cwd, "lastCommit", {});

@@ -129,26 +129,61 @@ async fn last_commit(cwd: &str) -> Res<Value> {
     let note = git(cwd, &["reflog", "-1", "--format=%gs", "HEAD"])
         .await
         .unwrap_or_default();
-    if !note.trim().starts_with("commit: ") {
-        return Ok(Value::Null);
-    }
+    let note = note.trim();
     let after = head_state(cwd).await;
     let Some(head) = after.head.clone() else {
-        return Ok(Value::Null);
-    };
-    let Ok(parent) = git(cwd, &["rev-parse", "--verify", "-q", &format!("{head}^")]).await else {
         return Ok(Value::Null);
     };
     let subject = git(cwd, &["log", "-1", "--format=%s", &head])
         .await
         .unwrap_or_default();
-    let before = HeadState {
-        head: Some(parent.trim().to_string()),
+    let subject = subject.trim();
+    let previous = git(cwd, &["rev-parse", "--verify", "-q", "HEAD@{1}"])
+        .await
+        .map(|sha| sha.trim().to_string())
+        .ok();
+    let mut before = HeadState {
+        head: previous.clone(),
         branch: after.branch.clone(),
     };
+    let (label, detail) = if note.starts_with("commit: ") {
+        let parent = git(cwd, &["rev-parse", "--verify", "-q", &format!("{head}^")]).await;
+        let Ok(parent) = parent else {
+            return Ok(Value::Null);
+        };
+        before.head = Some(parent.trim().to_string());
+        ("Commit", format!("Commit \"{subject}\""))
+    } else if note.starts_with("commit (amend): ") {
+        if previous.is_none() {
+            return Ok(Value::Null);
+        }
+        ("Commit amend", format!("Commit amend \"{subject}\""))
+    } else if let Some((from, to)) = note
+        .strip_prefix("checkout: moving from ")
+        .and_then(|rest| rest.split_once(" to "))
+    {
+        if previous.is_none() {
+            return Ok(Value::Null);
+        }
+        let is_branch = git(
+            cwd,
+            &["rev-parse", "--verify", "-q", &format!("refs/heads/{from}")],
+        )
+        .await
+        .is_ok();
+        before.branch = is_branch.then(|| from.to_string());
+        ("Checkout", format!("Checkout from \"{from}\" to \"{to}\""))
+    } else if note.starts_with("reset: moving to ") {
+        if previous.is_none() {
+            return Ok(Value::Null);
+        }
+        ("Action", format!("Action with reflog message \"{note}\""))
+    } else {
+        return Ok(Value::Null);
+    };
     Ok(json!({
-        "label": "Commit",
-        "subject": subject.trim(),
+        "label": label,
+        "detail": detail,
         "before": before,
         "after": after,
     }))
@@ -179,7 +214,7 @@ async fn undo(cwd: &str, args: &Value) -> Res<Value> {
     if let Some(d) = &e.discard {
         return super::discard::undo(cwd, d).await;
     }
-    move_to(cwd, &e.after, &e.before, e.label == "Commit").await
+    move_to(cwd, &e.after, &e.before, e.label.starts_with("Commit")).await
 }
 
 async fn redo(cwd: &str, args: &Value) -> Res<Value> {
@@ -188,7 +223,7 @@ async fn redo(cwd: &str, args: &Value) -> Res<Value> {
     if let Some(d) = &e.discard {
         return super::discard::redo(cwd, d).await;
     }
-    move_to(cwd, &e.before, &e.after, e.label == "Commit").await
+    move_to(cwd, &e.before, &e.after, e.label.starts_with("Commit")).await
 }
 
 fn number(out: &str) -> u64 {
@@ -447,6 +482,39 @@ mod tests {
         let step = skip_operation(cwd).await;
         assert_eq!(step, Ok(json!({ "record": null })));
         assert!(!rebase_conflicted(cwd).await);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn last_commit_reads_commit_amend_checkout_and_reset_from_the_reflog() {
+        let dir = std::env::temp_dir().join(format!("gitneat-reflog-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let cwd = dir.to_str().unwrap();
+        sh(&dir, &["init", "-q", "-b", "main"]);
+        write_commit(&dir, "f", "a\n", "base");
+        write_commit(&dir, "g", "a\n", "second");
+        let detail = |v: Value| v["detail"].as_str().unwrap_or_default().to_string();
+        assert_eq!(detail(last_commit(cwd).await.unwrap()), "Commit \"second\"");
+        sh(&dir, &["commit", "-q", "--amend", "-m", "second b"]);
+        assert_eq!(
+            detail(last_commit(cwd).await.unwrap()),
+            "Commit amend \"second b\""
+        );
+        sh(&dir, &["checkout", "-q", "-b", "side"]);
+        let found = last_commit(cwd).await.unwrap();
+        assert_eq!(detail(found.clone()), "Checkout from \"main\" to \"side\"");
+        assert_eq!(found["before"]["branch"], "main");
+        sh(&dir, &["reset", "-q", "--soft", "HEAD~1"]);
+        assert_eq!(
+            detail(last_commit(cwd).await.unwrap()),
+            "Action with reflog message \"reset: moving to HEAD~1\""
+        );
+        write_commit(&dir, "h", "a\n", "on side");
+        sh(&dir, &["checkout", "-q", "main"]);
+        write_commit(&dir, "i", "a\n", "on main");
+        sh(&dir, &["merge", "-q", "--no-edit", "side"]);
+        assert_eq!(last_commit(cwd).await.unwrap(), Value::Null);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
