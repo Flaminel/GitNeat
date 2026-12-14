@@ -1,7 +1,7 @@
 import * as A from "./actions";
 import { Ctx } from "./actions";
 import { gitneat } from "./api";
-import { Commit, commitWebUrl, compareToWebUrl, compareWebUrl, DiffSource, Ref, remoteWebUrl, Submodule, Worktree } from "./repo";
+import { Commit, commitWebUrl, compareToWebUrl, compareWebUrl, DiffSource, joinPath, Ref, remoteWebUrl, Submodule, Worktree } from "./repo";
 
 type MenuKind = "commit" | "ref" | "wip" | "stash" | "tag" | "remote" | "worktree" | "submodule" | "file" | "drop" | "multi" | "refs" | "folder";
 
@@ -223,7 +223,7 @@ export function submoduleMenu(ctx: Ctx, sm: Submodule): Promise<void> {
     submoduleInit: () => A.updateSubmodule(ctx, sm),
     submoduleUpdate: () => A.updateSubmodule(ctx, sm),
     submoduleEdit: () => A.editSubmodule(ctx, sm),
-    submoduleOpen: () => ctx.openTab(`${ctx.cwd}/${sm.path}`),
+    submoduleOpen: () => ctx.openTab(joinPath(ctx.cwd, sm.path)),
     submoduleRemove: () => A.removeSubmodule(ctx, sm),
   });
 }
@@ -244,7 +244,7 @@ export function fileMenu(
   view?: (view: "blame" | "history") => void,
   source?: DiffSource,
 ): Promise<void> {
-  const abs = `${ctx.cwd}/${path}`;
+  const abs = joinPath(ctx.cwd, path);
   const paths = selection?.paths ?? [path];
   const args =
     wip && selection

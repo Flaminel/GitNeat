@@ -137,6 +137,11 @@ export interface CommitDetail {
 
 export class GitError extends Error {}
 
+export function joinPath(base: string, relative: string): string {
+  const sep = base.includes("\\") ? "\\" : "/";
+  return base.replace(/[\\/]+$/, "") + sep + relative.split("/").join(sep);
+}
+
 export function samePath(a: string, b: string): boolean {
   const norm = (p: string) => {
     const s = p.replace(/\\/g, "/").replace(/\/+$/, "");

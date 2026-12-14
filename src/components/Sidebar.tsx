@@ -4,7 +4,7 @@ import { gitneat } from "../api";
 import { Ctx } from "../actions";
 import * as M from "../menus";
 import { boundedYs, limitsFor, resizableHandles, sectionHeights } from "../leftPanel";
-import { listed, Ref, RepoData, samePath, Stash, Submodule } from "../repo";
+import { joinPath, listed, Ref, RepoData, samePath, Stash, Submodule } from "../repo";
 import { cap, MenuItem, showMenu, Splitter } from "../ui";
 import { Icon } from "./icons";
 
@@ -553,7 +553,7 @@ export function Sidebar({
               className="item"
               style={{ paddingLeft: 26 }}
               title={`${sm.name}\n${submoduleStatus(sm, data.name)}`}
-              onDoubleClick={() => !sm.uninitialized && !sm.deleted && ctx.openTab(`${data.cwd}/${sm.path}`)}
+              onDoubleClick={() => !sm.uninitialized && !sm.deleted && ctx.openTab(joinPath(data.cwd, sm.path))}
               onContextMenu={() => M.submoduleMenu(ctx, sm)}
             >
               {sm.new && !sm.deleted && <span className="item-badge">+</span>}
