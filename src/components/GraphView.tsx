@@ -530,27 +530,33 @@ export function GraphView(props: Props) {
     return map;
   }, [props.refs]);
 
-  const ghost = useMemo(() => {
-    const i = props.commits.findIndex((c) => c.sha === props.selected);
-    if (i < 0 || props.commits[i].stash || props.commits[i].sha === WIP || refsBySha.has(props.commits[i].sha)) {
-      return null;
-    }
-    let tag: Pill | null = null;
-    for (let j = i - 1; j >= 0; j--) {
-      if (props.rows[j].color === props.rows[i].color && !props.commits[j].stash && refsBySha.has(props.commits[j].sha)) {
-        const pills = pillsFor(refsBySha.get(props.commits[j].sha) ?? []);
-        const branch = pills.find((p) => !p.tag);
-        if (branch) {
-          return { index: i, pill: branch };
+  const [hover, setHover] = useState(-1);
+
+  const ghosts = useMemo(() => {
+    const found = new Map<number, Pill>();
+    const selectedIndex = props.commits.findIndex((c) => c.sha === props.selected);
+    for (const i of [selectedIndex, hover]) {
+      if (i < 0 || i >= props.commits.length || props.commits[i].stash || props.commits[i].sha === WIP || refsBySha.has(props.commits[i].sha)) {
+        continue;
+      }
+      let tag: Pill | null = null;
+      for (let j = i - 1; j >= 0; j--) {
+        if (props.rows[j].color === props.rows[i].color && !props.commits[j].stash && refsBySha.has(props.commits[j].sha)) {
+          const pills = pillsFor(refsBySha.get(props.commits[j].sha) ?? []);
+          const branch = pills.find((p) => !p.tag);
+          if (branch) {
+            tag = branch;
+            break;
+          }
+          tag = tag ?? pills[0];
         }
-        tag = tag ?? pills[0];
+      }
+      if (tag) {
+        found.set(i, tag);
       }
     }
-    if (tag) {
-      return { index: i, pill: tag };
-    }
-    return null;
-  }, [props.commits, props.rows, props.selected, refsBySha]);
+    return found;
+  }, [props.commits, props.rows, props.selected, refsBySha, hover]);
 
   const autoGraphWidth = useMemo(() => {
     const lanes = props.rows.reduce((max, r) => Math.max(max, r.width), 1);
@@ -761,7 +767,11 @@ export function GraphView(props: Props) {
             props.onLoadMore();
           }
         }}>
-        <div style={{ height: props.commits.length * ROW_HEIGHT, position: "relative" }}>
+        <div
+          style={{ height: props.commits.length * ROW_HEIGHT, position: "relative" }}
+          onMouseMove={(e) => setHover(Math.floor((e.clientY - e.currentTarget.getBoundingClientRect().top) / ROW_HEIGHT))}
+          onMouseLeave={() => setHover(-1)}
+        >
           {props.commits.slice(start, end).map((commit, k) => {
             const i = start + k;
             return (
@@ -772,7 +782,7 @@ export function GraphView(props: Props) {
                 index={i}
                 stashText={stashTexts.get(commit.sha)}
                 pills={commit.stash ? [] : pillsFor(refsBySha.get(commit.sha) ?? [])}
-                ghost={ghost?.index === i ? ghost.pill : undefined}
+                ghost={ghosts.get(i)}
                 graphWidth={graphWidth}
                 refsWidth={refsWidth}
                 cols={cols}
