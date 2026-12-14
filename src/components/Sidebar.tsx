@@ -4,7 +4,7 @@ import { gitneat } from "../api";
 import { Ctx } from "../actions";
 import * as M from "../menus";
 import { boundedYs, limitsFor, resizableHandles, sectionHeights } from "../leftPanel";
-import { listed, Ref, samePath, Submodule } from "../repo";
+import { listed, Ref, RepoData, samePath, Stash, Submodule } from "../repo";
 import { cap, MenuItem, showMenu, Splitter } from "../ui";
 import { Icon } from "./icons";
 
@@ -89,6 +89,11 @@ function Section(props: {
 
 
 const STASH_REF = "refs/stash";
+
+function stashText(data: RepoData, s: Stash): string {
+  const base = data.commits.find((c) => c.sha === s.base);
+  return base ? `${s.base.slice(0, 7)} ${base.subject}` : s.message;
+}
 
 function submoduleStatus(sm: Submodule, base: string): string {
   if (sm.new && sm.uninitialized) {
@@ -529,7 +534,7 @@ export function Sidebar({
               onContextMenu={() => M.stashMenu(ctx, s.ref, s.sha)}
             >
               <span className="item-icon">{Icon.stash}</span>
-              <span className="item-name">{s.message}</span>
+              <span className="item-name">{stashText(data, s)}</span>
             </div>
           ))}
         </Section>
