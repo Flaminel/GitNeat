@@ -179,7 +179,14 @@ async fn last_commit(cwd: &str) -> Res<Value> {
         }
         ("Action", format!("Action with reflog message \"{note}\""))
     } else {
-        return Ok(Value::Null);
+        if note.is_empty() {
+            return Ok(Value::Null);
+        }
+        return Ok(json!({
+            "unsupported": format!(
+                "Cannot undo Action with reflog message \"{note}\". Only commit (with a parent), checkout, and some discard operations are currently supported."
+            ),
+        }));
     };
     Ok(json!({
         "label": label,
@@ -514,7 +521,13 @@ mod tests {
         sh(&dir, &["checkout", "-q", "main"]);
         write_commit(&dir, "i", "a\n", "on main");
         sh(&dir, &["merge", "-q", "--no-edit", "side"]);
-        assert_eq!(last_commit(cwd).await.unwrap(), Value::Null);
+        let merged = last_commit(cwd).await.unwrap();
+        assert!(
+            merged["unsupported"]
+                .as_str()
+                .unwrap()
+                .starts_with("Cannot undo Action with reflog message \"merge side")
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

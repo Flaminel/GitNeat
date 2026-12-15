@@ -13,6 +13,7 @@ interface Props {
   aliases: Record<string, string>;
   onViewAll(): void;
   undoLabel?: string;
+  undoHint?: string;
   redoLabel?: string;
   onUndo(): void;
   onRedo(): void;
@@ -123,7 +124,7 @@ function CrumbPopover({ items, footer, onClose }: { items: CrumbItem[]; footer?:
 
 const detachedText = (label: string) => `${label} is not available when in a detached HEAD state`;
 
-export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal, searchDisabled }: Props) {
+export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, undoHint, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal, searchDisabled }: Props) {
   const data = ctx.data;
   const current = data.refs.find((r) => r.current);
   const locals = data.refs.filter((r) => r.kind === "local");
@@ -188,7 +189,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
         </div>
       </div>
       <div className="tools">
-        <ToolButton label="Undo" icon={Icon.undo} onClick={onUndo} disabled={!undoLabel} title={undoLabel && `Undo ${undoLabel}`} />
+        <ToolButton label="Undo" icon={Icon.undo} onClick={onUndo} disabled={!undoLabel} title={undoLabel ? `Undo ${undoLabel}` : undoHint} />
         <ToolButton label="Redo" icon={Icon.redo} onClick={onRedo} disabled={!redoLabel} title={redoLabel && `Redo ${redoLabel}`} />
         <ToolButton
           label="Pull"

@@ -123,6 +123,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   const [undoStack, setUndoStack] = useState<UndoEntry[]>(cached?.undoStack ?? []);
   const [redoStack, setRedoStack] = useState<UndoEntry[]>(cached?.redoStack ?? []);
   const [external, setExternal] = useState<A.ExternalUndo | null>(null);
+  const [unsupported, setUnsupported] = useState<string | null>(null);
   const closed = prefs.closed ?? [];
   const openSections = prefs.openSections ?? DEFAULT_SECTIONS;
   const [leftWidth, setLeftWidth] = useStoredWidth("left", 296);
@@ -307,8 +308,18 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   useEffect(() => {
     let live = true;
     A.lastCommit(path).then(
-      (found) => live && setExternal(found),
-      () => live && setExternal(null),
+      (found) => {
+        if (live) {
+          setExternal(found && "label" in found ? found : null);
+          setUnsupported(found && "unsupported" in found ? found.unsupported : null);
+        }
+      },
+      () => {
+        if (live) {
+          setExternal(null);
+          setUnsupported(null);
+        }
+      },
     );
     return () => {
       live = false;
@@ -316,7 +327,8 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   }, [path, data?.head]);
 
   const stackTop = undoStack[undoStack.length - 1];
-  const nextUndo = external && external.after.head !== stackTop?.after.head ? external : stackTop;
+  const blocked = unsupported && stackTop?.after.head !== data?.head ? unsupported : null;
+  const nextUndo = blocked ? undefined : external && external.after.head !== stackTop?.after.head ? external : stackTop;
 
   const undo = async () => {
     const entry = nextUndo;
@@ -568,6 +580,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         favorites={favorites}
         aliases={aliases}
         onViewAll={onViewAll}
+        undoHint={blocked ?? undefined}
         undoLabel={nextUndo === external && external ? external.detail : nextUndo?.label}
         redoLabel={redoStack[redoStack.length - 1]?.label}
         onUndo={undo}

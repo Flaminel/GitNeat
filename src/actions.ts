@@ -168,7 +168,11 @@ export interface ExternalUndo extends UndoEntry {
   detail: string;
 }
 
-export const lastCommit = (cwd: string): Promise<ExternalUndo | null> => act<ExternalUndo | null>(cwd, "lastCommit", {});
+export interface UnsupportedUndo {
+  unsupported: string;
+}
+
+export const lastCommit = (cwd: string): Promise<ExternalUndo | UnsupportedUndo | null> => act<ExternalUndo | UnsupportedUndo | null>(cwd, "lastCommit", {});
 
 export async function undo(ctx: Ctx, entry: UndoEntry): Promise<boolean> {
   const ok = await ctx.ui.task(`Undo ${entry.label}`, () => act(ctx.cwd, "undo", { entry }));
