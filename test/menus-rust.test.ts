@@ -338,6 +338,10 @@ function makeCtx(d: Dirs, data: RepoData, log: string[], marks: { hidden: string
       log.push(`banner ${message}`);
       return true;
     },
+    bar: async (message) => {
+      log.push(`bar ${message}`);
+      return null;
+    },
     choose: async (message) => {
       log.push(`choose ${message}`);
       return null;

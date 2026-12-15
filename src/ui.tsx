@@ -38,6 +38,7 @@ interface DialogRequest {
   fields: Field[];
   ok: string;
   danger?: boolean;
+  panel?: boolean;
   choices?: Choice[];
   resolve: (values: Record<string, string> | null) => void;
 }
@@ -45,16 +46,17 @@ interface DialogRequest {
 interface BannerRequest {
   id: number;
   message: string;
-  ok: string;
+  choices: Choice[];
   cancel: string;
-  resolve: (ok: boolean) => void;
+  fields: Field[];
+  resolve: (values: Record<string, string> | null) => void;
 }
 
 interface Toast {
   id: number;
   title?: string;
   text: string;
-  kind: "error" | "info";
+  kind: "error" | "info" | "success";
 }
 
 export interface Choice {
@@ -64,11 +66,12 @@ export interface Choice {
 }
 
 export interface Ui {
-  prompt(title: string, fields: Field[], ok?: string, message?: string): Promise<Record<string, string> | null>;
+  prompt(title: string, fields: Field[], ok?: string, message?: string, panel?: boolean): Promise<Record<string, string> | null>;
   confirm(title: string, message: string, ok?: string, danger?: boolean): Promise<boolean>;
-  banner(message: string, ok: string, cancel: string): Promise<boolean>;
+  banner(message: string, ok: string, cancel: string, danger?: boolean): Promise<boolean>;
+  bar(message: string, choices: Choice[], fields?: Field[]): Promise<Record<string, string> | null>;
   choose(message: string, choices: Choice[], fields?: Field[]): Promise<Record<string, string> | null>;
-  toast(text: string, kind?: "error" | "info", title?: string): void;
+  toast(text: string, kind?: "error" | "info" | "success", title?: string): void;
   task(label: string, fn: () => Promise<unknown>, title?: string): Promise<boolean>;
   busy: string | null;
 }
@@ -111,17 +114,17 @@ export function UiProvider({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState<string | null>(null);
   const nextId = useRef(0);
 
-  const toast = useCallback((text: string, kind: "error" | "info" = "info", title?: string) => {
+  const toast = useCallback((text: string, kind: "error" | "info" | "success" = "info", title?: string) => {
     const id = ++nextId.current;
     setToasts((list) => [...list, { id, title, text, kind }]);
-    if (kind === "info") {
+    if (kind !== "error") {
       setTimeout(() => setToasts((list) => list.filter((t) => t.id !== id)), 3500);
     }
   }, []);
 
   const prompt = useCallback(
-    (title: string, fields: Field[], ok = "OK", message?: string) =>
-      new Promise<Record<string, string> | null>((resolve) => setDialog({ title, message, fields, ok, resolve })),
+    (title: string, fields: Field[], ok = "OK", message?: string, panel = false) =>
+      new Promise<Record<string, string> | null>((resolve) => setDialog({ title, message, fields, ok, panel, resolve })),
     [setDialog],
   );
 
@@ -134,9 +137,22 @@ export function UiProvider({ children }: { children: ReactNode }) {
   );
 
   const [banners, setBanners] = useState<BannerRequest[]>([]);
+  const bar = useCallback(
+    (message: string, choices: Choice[], fields: Field[] = []) =>
+      new Promise<Record<string, string> | null>((resolve) =>
+        setBanners((list) => [...list, { id: ++dialogId.current, message, choices, cancel: "Cancel", fields, resolve }]),
+      ),
+    [],
+  );
+
   const banner = useCallback(
-    (message: string, ok: string, cancel: string) =>
-      new Promise<boolean>((resolve) => setBanners((list) => [...list, { id: ++dialogId.current, message, ok, cancel, resolve }])),
+    (message: string, ok: string, cancel: string, danger = false) =>
+      new Promise<boolean>((resolve) =>
+        setBanners((list) => [
+          ...list,
+          { id: ++dialogId.current, message, choices: [{ label: ok, value: "ok", danger }], cancel, fields: [], resolve: (v) => resolve(v !== null) },
+        ]),
+      ),
     [],
   );
 
@@ -162,34 +178,21 @@ export function UiProvider({ children }: { children: ReactNode }) {
     [toast],
   );
 
-  const ui = useMemo(() => ({ prompt, confirm, banner, choose, toast, task, busy }), [prompt, confirm, banner, choose, toast, task, busy]);
+  const ui = useMemo(() => ({ prompt, confirm, banner, bar, choose, toast, task, busy }), [prompt, confirm, banner, bar, choose, toast, task, busy]);
 
   return (
     <UiContext.Provider value={ui}>
       {children}
       {banners[0] && (
-        <div className="confirm-banner" key={banners[0].id}>
-          <span>{banners[0].message}</span>
-          <button
-            className="banner-yes"
-            onClick={() => {
-              const [first] = banners;
-              setBanners((list) => list.slice(1));
-              first.resolve(true);
-            }}
-          >
-            {banners[0].ok}
-          </button>
-          <button
-            onClick={() => {
-              const [first] = banners;
-              setBanners((list) => list.slice(1));
-              first.resolve(false);
-            }}
-          >
-            {banners[0].cancel}
-          </button>
-        </div>
+        <BannerView
+          key={banners[0].id}
+          request={banners[0]}
+          close={(values) => {
+            const [first] = banners;
+            setBanners((list) => list.slice(1));
+            first.resolve(values);
+          }}
+        />
       )}
       {dialogs[0] && <Dialog key={dialogs[0].id} request={dialogs[0]} close={() => setDialogs((list) => list.slice(1))} />}
       <div className="toasts">
@@ -203,35 +206,71 @@ export function UiProvider({ children }: { children: ReactNode }) {
 
 const LONG_TOAST = 240;
 
+const TOAST_ICONS = { info: "i", success: "\u2713", error: "\u2715" };
+
 function ToastView({ toast, close }: { toast: Toast; close: () => void }) {
   const [open, setOpen] = useState(false);
   const long = toast.text.length > LONG_TOAST || toast.text.split("\n").length > 4;
-  if (toast.kind === "info") {
-    return (
-      <div className="toast info" onClick={close}>
-        {toast.text}
-      </div>
-    );
-  }
+  const { kind } = toast;
   return (
-    <div className="toast error">
-      <div className="toast-head">
-        <strong>{toast.title ?? "Error"}</strong>
-        <button className="toast-button" onClick={close}>
-          Close
-        </button>
+    <div className={`toast ${kind}`} role="status">
+      <div className="toast-icon">
+        <span>{TOAST_ICONS[kind]}</span>
       </div>
-      <div className={open || !long ? "toast-text" : "toast-text clamped"}>{toast.text}</div>
-      <div className="toast-actions">
-        <button className="toast-button" onClick={() => void navigator.clipboard?.writeText(toast.text)}>
-          Copy
-        </button>
+      <div className="toast-body">
+        <div className="toast-title">{toast.title ?? toast.text}</div>
+        {toast.title && toast.text && (
+          <div className={open || !long ? "toast-text" : "toast-text clamped"}>{toast.text}</div>
+        )}
         {long && (
           <button className="toast-button" onClick={() => setOpen(!open)}>
             {open ? "Collapse" : "Expand"}
           </button>
         )}
       </div>
+      <button className="toast-close" aria-label="Close" onClick={close}>
+        {"\u2715"}
+      </button>
+    </div>
+  );
+}
+
+function BannerView({ request, close }: { request: BannerRequest; close: (values: Record<string, string> | null) => void }) {
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(request.fields.map((f) => [f.name, f.value ?? (f.kind === "select" ? f.options?.[0] ?? "" : "")])),
+  );
+  const set = (name: string, value: string) => setValues({ ...values, [name]: value });
+  const inline = request.fields.filter((f) => f.kind !== "checkbox");
+  const boxes = request.fields.filter((f) => f.kind === "checkbox");
+  const field = (f: Field, i: number) =>
+    f.kind === "select" ? (
+      <select key={f.name} value={values[f.name]} onChange={(e) => set(f.name, e.target.value)}>
+        {f.options?.map((o) => (
+          <option key={o}>{o}</option>
+        ))}
+      </select>
+    ) : (
+      <span key={f.name} className="banner-field">
+        {i > 0 && <span className="banner-slash">/</span>}
+        <input value={values[f.name]} placeholder={f.placeholder} spellCheck={false} onChange={(e) => set(f.name, e.target.value)} />
+      </span>
+    );
+  return (
+    <div className="confirm-banner">
+      <span>{request.message}</span>
+      {inline.map(field)}
+      {request.choices.map((c, i) => (
+        <button key={c.value} className={c.danger ? "banner-danger" : i === 0 ? "banner-yes" : ""} onClick={() => close({ ...values, choice: c.value })}>
+          {c.label}
+        </button>
+      ))}
+      <button onClick={() => close(null)}>{request.cancel}</button>
+      {boxes.map((f) => (
+        <label key={f.name} className="banner-check">
+          <input type="checkbox" checked={values[f.name] === "true"} onChange={(e) => set(f.name, e.target.checked ? "true" : "")} />
+          {f.label}
+        </label>
+      ))}
     </div>
   );
 }
@@ -259,17 +298,28 @@ function Dialog({ request, close }: { request: DialogRequest; close: () => void 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+  const panelStyle = request.panel ? { left: Math.round(document.querySelector(".panes .pane")?.getBoundingClientRect().right ?? 300) } : undefined;
   return (
-    <div className="modal-backdrop" onMouseDown={() => finish(null)}>
+    <div className={request.panel ? "modal-backdrop panel" : "modal-backdrop"} style={panelStyle} onMouseDown={() => finish(null)}>
       <form
-        className="modal"
+        className={request.panel ? "modal panel-form" : "modal"}
         onMouseDown={(e) => e.stopPropagation()}
         onSubmit={(e) => {
           e.preventDefault();
           finish(values);
         }}
       >
-        {request.title && <h3>{request.title}</h3>}
+        {request.panel ? (
+          <div className="panel-head">
+            <span className="panel-icon">{"\u2601"}</span>
+            <h3>{request.title}</h3>
+            <button type="button" className="panel-close" aria-label="Close" onClick={() => finish(null)}>
+              {"\u2715"}
+            </button>
+          </div>
+        ) : (
+          request.title && <h3>{request.title}</h3>
+        )}
         {request.message && <p className="modal-message">{request.message}</p>}
         {request.fields.map((field, i) => (
           <label key={field.name} className={field.kind === "checkbox" ? "check" : "field"}>

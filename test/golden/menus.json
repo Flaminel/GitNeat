@@ -306,7 +306,11 @@
   "pickDirectory"
  ],
  "behind / commit remote work / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "behind / commit remote work / darwin: id fastForwardHead": [
   "task Merge origin/main",
@@ -505,7 +509,8 @@
  "behind / commit second / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "behind / commit second / darwin: id renameBranch": [
   "prompt Rename main"
@@ -534,7 +539,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "behind / commit second / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "behind / commit second / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -749,7 +754,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "behind / commit topic work / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "behind / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -772,7 +781,8 @@
  "behind / commit topic work / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "behind / commit topic work / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -806,7 +816,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "behind / commit topic work / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "behind / commit topic work / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -1547,7 +1557,8 @@
  "behind / ref local:main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "behind / ref local:main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -1576,7 +1587,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "behind / ref local:main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "behind / ref local:main panel=false / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -1699,7 +1710,8 @@
  "behind / ref local:main panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "behind / ref local:main panel=true / darwin: id renameBranch": [
   "prompt Rename main"
@@ -1723,7 +1735,7 @@
   "refresh"
  ],
  "behind / ref local:main panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "behind / ref local:main panel=true / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -1924,7 +1936,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "behind / ref local:topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "behind / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -1947,7 +1963,8 @@
  "behind / ref local:topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "behind / ref local:topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -1981,7 +1998,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "behind / ref local:topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "behind / ref local:topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -2142,7 +2159,8 @@
  "behind / ref local:topic panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "behind / ref local:topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -2171,7 +2189,7 @@
   "refresh"
  ],
  "behind / ref local:topic panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "behind / ref local:topic panel=true / darwin: id solo": [
   "toggleSolo refs/heads/topic"
@@ -2318,7 +2336,11 @@
   "pickDirectory"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id fastForwardHead": [
   "task Merge origin/main",
@@ -2475,7 +2497,11 @@
   "pickDirectory"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id fastForwardHead": [
   "task Merge origin/main",
@@ -2709,7 +2735,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -2732,7 +2762,8 @@
  "behind / ref remote:origin/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -2766,7 +2797,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -2888,7 +2919,11 @@
   "pickDirectory"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
@@ -2977,7 +3012,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "behind / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "behind / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -2988,7 +3024,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "behind / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "behind / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -3037,7 +3075,8 @@
   "copy /some/where.git"
  ],
  "behind / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "behind / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -3045,7 +3084,9 @@
   "refresh"
  ],
  "behind / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "behind / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -3094,7 +3135,8 @@
   "copy <root>/run/behind/remote.git"
  ],
  "behind / remote origin / darwin: id editRemote": [
-  "prompt Edit origin"
+  "action remotePushUrl {\"name\":\"origin\"}",
+  "prompt Edit remote"
  ],
  "behind / remote origin / darwin: id fetchRemote": [
   "task Fetch origin",
@@ -3102,7 +3144,9 @@
   "refresh"
  ],
  "behind / remote origin / darwin: id removeRemote": [
-  "confirm Remove remote | Remove origin?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"origin\"}",
+  "refresh"
  ],
  "behind / remote origin / darwin: id solo": [
   "setSolo [[\"refs/remotes/origin/\"],true]"
@@ -6096,7 +6140,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "branches / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "branches / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -6107,7 +6152,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "branches / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "branches / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -6156,7 +6203,8 @@
   "copy /some/where.git"
  ],
  "branches / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "branches / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -6164,7 +6212,9 @@
   "refresh"
  ],
  "branches / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "branches / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -7615,7 +7665,11 @@
   "pickDirectory"
  ],
  "detached / ref tag:v1 panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v1 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v1"
  ],
  "detached / ref tag:v1 panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 10d7a0a and discard all changes?"
@@ -7733,7 +7787,11 @@
   "pickDirectory"
  ],
  "detached / ref tag:v1 panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v1 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v1"
  ],
  "detached / ref tag:v1 panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 10d7a0a and discard all changes?"
@@ -7807,7 +7865,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "detached / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "detached / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -7818,7 +7877,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "detached / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "detached / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -7867,7 +7928,8 @@
   "copy /some/where.git"
  ],
  "detached / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "detached / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -7875,7 +7937,9 @@
   "refresh"
  ],
  "detached / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "detached / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -10079,7 +10143,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "dirty / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "dirty / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -10090,7 +10155,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "dirty / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "dirty / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -10139,7 +10206,8 @@
   "copy /some/where.git"
  ],
  "dirty / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "dirty / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -10147,7 +10215,9 @@
   "refresh"
  ],
  "dirty / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "dirty / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -11203,7 +11273,8 @@
  "diverged / commit local work / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "diverged / commit local work / darwin: id renameBranch": [
   "prompt Rename main"
@@ -11232,7 +11303,7 @@
   "saveFile cfd5853.patch patch"
  ],
  "diverged / commit local work / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "diverged / commit local work / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -11393,7 +11464,11 @@
   "pickDirectory"
  ],
  "diverged / commit remote work / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "diverged / commit remote work / darwin: id merge": [
   "task Merge origin/main",
@@ -11806,7 +11881,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "diverged / commit topic work / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "diverged / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -11824,7 +11903,8 @@
  "diverged / commit topic work / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "diverged / commit topic work / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -11862,7 +11942,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "diverged / commit topic work / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "diverged / commit topic work / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -12585,7 +12665,8 @@
  "diverged / ref local:main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "diverged / ref local:main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -12614,7 +12695,7 @@
   "saveFile cfd5853.patch patch"
  ],
  "diverged / ref local:main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "diverged / ref local:main panel=false / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -12737,7 +12818,8 @@
  "diverged / ref local:main panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "diverged / ref local:main panel=true / darwin: id renameBranch": [
   "prompt Rename main"
@@ -12761,7 +12843,7 @@
   "refresh"
  ],
  "diverged / ref local:main panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "diverged / ref local:main panel=true / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -12962,7 +13044,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "diverged / ref local:topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "diverged / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -12980,7 +13066,8 @@
  "diverged / ref local:topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "diverged / ref local:topic panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -13018,7 +13105,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "diverged / ref local:topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "diverged / ref local:topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -13174,7 +13261,8 @@
  "diverged / ref local:topic panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "diverged / ref local:topic panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -13207,7 +13295,7 @@
   "refresh"
  ],
  "diverged / ref local:topic panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "diverged / ref local:topic panel=true / darwin: id solo": [
   "toggleSolo refs/heads/topic"
@@ -13354,7 +13442,11 @@
   "pickDirectory"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id merge": [
   "task Merge origin/main",
@@ -13510,7 +13602,11 @@
   "pickDirectory"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id merge": [
   "task Merge origin/main",
@@ -13743,7 +13839,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -13761,7 +13861,8 @@
  "diverged / ref remote:origin/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -13799,7 +13900,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -13921,7 +14022,11 @@
   "pickDirectory"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id merge": [
   "task Merge origin/topic",
@@ -14009,7 +14114,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "diverged / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "diverged / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -14020,7 +14126,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "diverged / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "diverged / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -14069,7 +14177,8 @@
   "copy /some/where.git"
  ],
  "diverged / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "diverged / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -14077,7 +14186,9 @@
   "refresh"
  ],
  "diverged / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "diverged / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -14126,7 +14237,8 @@
   "copy <root>/run/diverged/remote.git"
  ],
  "diverged / remote origin / darwin: id editRemote": [
-  "prompt Edit origin"
+  "action remotePushUrl {\"name\":\"origin\"}",
+  "prompt Edit remote"
  ],
  "diverged / remote origin / darwin: id fetchRemote": [
   "task Fetch origin",
@@ -14134,7 +14246,9 @@
   "refresh"
  ],
  "diverged / remote origin / darwin: id removeRemote": [
-  "confirm Remove remote | Remove origin?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"origin\"}",
+  "refresh"
  ],
  "diverged / remote origin / darwin: id solo": [
   "setSolo [[\"refs/remotes/origin/\"],true]"
@@ -16080,7 +16194,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "ff-behind / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "ff-behind / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -16091,7 +16206,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "ff-behind / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "ff-behind / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -16140,7 +16257,8 @@
   "copy /some/where.git"
  ],
  "ff-behind / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "ff-behind / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -16148,7 +16266,9 @@
   "refresh"
  ],
  "ff-behind / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "ff-behind / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -17851,7 +17971,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "ff-head / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "ff-head / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -17862,7 +17983,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "ff-head / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "ff-head / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -17911,7 +18034,8 @@
   "copy /some/where.git"
  ],
  "ff-head / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "ff-head / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -17919,7 +18043,9 @@
   "refresh"
  ],
  "ff-head / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "ff-head / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -19371,7 +19497,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "linear / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "linear / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -19382,7 +19509,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "linear / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "linear / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -19431,7 +19560,8 @@
   "copy /some/where.git"
  ],
  "linear / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "linear / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -19439,7 +19569,9 @@
   "refresh"
  ],
  "linear / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "linear / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -21351,7 +21483,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "merges / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "merges / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -21362,7 +21495,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "merges / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "merges / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -21411,7 +21546,8 @@
   "copy /some/where.git"
  ],
  "merges / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "merges / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -21419,7 +21555,9 @@
   "refresh"
  ],
  "merges / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "merges / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -24129,7 +24267,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "merging / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "merging / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -24140,7 +24279,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "merging / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "merging / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -24189,7 +24330,8 @@
   "copy /some/where.git"
  ],
  "merging / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "merging / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -24197,7 +24339,9 @@
   "refresh"
  ],
  "merging / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "merging / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -26283,7 +26427,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "orphan / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "orphan / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -26294,7 +26439,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "orphan / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "orphan / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -26343,7 +26490,8 @@
   "copy /some/where.git"
  ],
  "orphan / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "orphan / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -26351,7 +26499,9 @@
   "refresh"
  ],
  "orphan / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "orphan / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -28457,7 +28607,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "picking / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "picking / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -28468,7 +28619,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "picking / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "picking / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -28517,7 +28670,8 @@
   "copy /some/where.git"
  ],
  "picking / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "picking / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -28525,7 +28679,9 @@
   "refresh"
  ],
  "picking / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "picking / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -30551,7 +30707,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "rebasing / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "rebasing / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -30562,7 +30719,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "rebasing / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "rebasing / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -30611,7 +30770,8 @@
   "copy /some/where.git"
  ],
  "rebasing / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "rebasing / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -30619,7 +30779,9 @@
   "refresh"
  ],
  "rebasing / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "rebasing / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -31023,7 +31185,11 @@
   "pickDirectory"
  ],
  "remote / commit second / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "remote / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -31046,7 +31212,8 @@
  "remote / commit second / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "remote / commit second / darwin: id renameBranch": [
   "prompt Rename main"
@@ -31075,7 +31242,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "remote / commit second / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "remote / commit second / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -31293,7 +31460,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "remote / commit topic work / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "remote / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -31316,7 +31487,8 @@
  "remote / commit topic work / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "remote / commit topic work / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -31350,7 +31522,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "remote / commit topic work / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "remote / commit topic work / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -31992,7 +32164,11 @@
   "pickDirectory"
  ],
  "remote / ref local:main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "remote / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -32015,7 +32191,8 @@
  "remote / ref local:main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "remote / ref local:main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -32044,7 +32221,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "remote / ref local:main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "remote / ref local:main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -32170,7 +32347,8 @@
  "remote / ref local:main panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "remote / ref local:main panel=true / darwin: id renameBranch": [
   "prompt Rename main"
@@ -32194,7 +32372,7 @@
   "refresh"
  ],
  "remote / ref local:main panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "remote / ref local:main panel=true / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -32395,7 +32573,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "remote / ref local:topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "remote / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -32418,7 +32600,8 @@
  "remote / ref local:topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "remote / ref local:topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -32452,7 +32635,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "remote / ref local:topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "remote / ref local:topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -32613,7 +32796,8 @@
  "remote / ref local:topic panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "remote / ref local:topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -32642,7 +32826,7 @@
   "refresh"
  ],
  "remote / ref local:topic panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "remote / ref local:topic panel=true / darwin: id solo": [
   "toggleSolo refs/heads/topic"
@@ -32807,7 +32991,11 @@
   "pickDirectory"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -32830,7 +33018,8 @@
  "remote / ref remote:origin/main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -32859,7 +33048,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -32972,7 +33161,11 @@
   "pickDirectory"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -33204,7 +33397,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -33227,7 +33424,8 @@
  "remote / ref remote:origin/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -33261,7 +33459,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -33383,7 +33581,11 @@
   "pickDirectory"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
@@ -33472,7 +33674,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "remote / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "remote / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -33483,7 +33686,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "remote / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "remote / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -33532,7 +33737,8 @@
   "copy /some/where.git"
  ],
  "remote / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "remote / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -33540,7 +33746,9 @@
   "refresh"
  ],
  "remote / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "remote / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -33589,7 +33797,8 @@
   "copy <root>/run/remote/remote.git"
  ],
  "remote / remote origin / darwin: id editRemote": [
-  "prompt Edit origin"
+  "action remotePushUrl {\"name\":\"origin\"}",
+  "prompt Edit remote"
  ],
  "remote / remote origin / darwin: id fetchRemote": [
   "task Fetch origin",
@@ -33597,7 +33806,9 @@
   "refresh"
  ],
  "remote / remote origin / darwin: id removeRemote": [
-  "confirm Remove remote | Remove origin?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"origin\"}",
+  "refresh"
  ],
  "remote / remote origin / darwin: id solo": [
   "setSolo [[\"refs/remotes/origin/\"],true]"
@@ -34187,7 +34398,11 @@
   "pickDirectory"
  ],
  "slashes / commit second / darwin: id g0:delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "slashes / commit second / darwin: id g0:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -34206,7 +34421,8 @@
  "slashes / commit second / darwin: id g0:push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "slashes / commit second / darwin: id g0:renameBranch": [
   "prompt Rename main"
@@ -34217,7 +34433,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "slashes / commit second / darwin: id g0:setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "slashes / commit second / darwin: id g0:solo:0": [
   "toggleSolo refs/heads/main"
@@ -34248,7 +34464,11 @@
   "pickDirectory"
  ],
  "slashes / commit second / darwin: id g1:delete:0": [
-  "confirm Delete remote branch | Delete origin/release/v1 on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/release/v1\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/release/v1\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/release/v1"
  ],
  "slashes / commit second / darwin: id g1:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -34501,7 +34721,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "slashes / commit topic work / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "slashes / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -34524,7 +34748,8 @@
  "slashes / commit topic work / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "slashes / commit topic work / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -34558,7 +34783,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "slashes / commit topic work / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "slashes / commit topic work / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -34757,7 +34982,7 @@
   "toast error feature/x has no upstream."
  ],
  "slashes / commit x work / darwin: id push": [
-  "prompt Push feature/x"
+  "bar What remote/branch should \"feature/x\" push to and pull from?"
  ],
  "slashes / commit x work / darwin: id rebaseOnto": [
   "task Rebase onto feature/x",
@@ -34791,7 +35016,7 @@
   "saveFile 03fff52.patch patch"
  ],
  "slashes / commit x work / darwin: id setUpstream": [
-  "prompt Set upstream for feature/x"
+  "bar What remote/branch should \"feature/x\" push to and pull from?"
  ],
  "slashes / commit x work / darwin: id solo": [
   "toggleSolo refs/heads/feature/x"
@@ -35806,7 +36031,7 @@
   "toast error feature/x has no upstream."
  ],
  "slashes / ref local:feature/x panel=false / darwin: id push": [
-  "prompt Push feature/x"
+  "bar What remote/branch should \"feature/x\" push to and pull from?"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id rebaseOnto": [
   "task Rebase onto feature/x",
@@ -35840,7 +36065,7 @@
   "saveFile 03fff52.patch patch"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for feature/x"
+  "bar What remote/branch should \"feature/x\" push to and pull from?"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id solo": [
   "toggleSolo refs/heads/feature/x"
@@ -35994,7 +36219,7 @@
   "toast error feature/x has no upstream."
  ],
  "slashes / ref local:feature/x panel=true / darwin: id push": [
-  "prompt Push feature/x"
+  "bar What remote/branch should \"feature/x\" push to and pull from?"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id rebaseOnto": [
   "task Rebase onto feature/x",
@@ -36023,7 +36248,7 @@
   "refresh"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for feature/x"
+  "bar What remote/branch should \"feature/x\" push to and pull from?"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id solo": [
   "toggleSolo refs/heads/feature/x"
@@ -36188,7 +36413,11 @@
   "pickDirectory"
  ],
  "slashes / ref local:main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "slashes / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -36211,7 +36440,8 @@
  "slashes / ref local:main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "slashes / ref local:main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -36240,7 +36470,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "slashes / ref local:main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "slashes / ref local:main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -36366,7 +36596,8 @@
  "slashes / ref local:main panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "slashes / ref local:main panel=true / darwin: id renameBranch": [
   "prompt Rename main"
@@ -36390,7 +36621,7 @@
   "refresh"
  ],
  "slashes / ref local:main panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "slashes / ref local:main panel=true / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -36591,7 +36822,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "slashes / ref local:topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "slashes / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -36614,7 +36849,8 @@
  "slashes / ref local:topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "slashes / ref local:topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -36648,7 +36884,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "slashes / ref local:topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "slashes / ref local:topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -36809,7 +37045,8 @@
  "slashes / ref local:topic panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "slashes / ref local:topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -36838,7 +37075,7 @@
   "refresh"
  ],
  "slashes / ref local:topic panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "slashes / ref local:topic panel=true / darwin: id solo": [
   "toggleSolo refs/heads/topic"
@@ -37003,7 +37240,11 @@
   "pickDirectory"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -37026,7 +37267,8 @@
  "slashes / ref remote:origin/main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -37055,7 +37297,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -37168,7 +37410,11 @@
   "pickDirectory"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -37337,7 +37583,11 @@
   "pickDirectory"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/release/v1 on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/release/v1\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/release/v1\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/release/v1"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -37483,7 +37733,11 @@
   "pickDirectory"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/release/v1 on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/release/v1\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/release/v1\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/release/v1"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -37715,7 +37969,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -37738,7 +37996,8 @@
  "slashes / ref remote:origin/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -37772,7 +38031,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -37894,7 +38153,11 @@
   "pickDirectory"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
@@ -37983,7 +38246,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "slashes / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "slashes / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -37994,7 +38258,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "slashes / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "slashes / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -38043,7 +38309,8 @@
   "copy /some/where.git"
  ],
  "slashes / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "slashes / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -38051,7 +38318,9 @@
   "refresh"
  ],
  "slashes / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "slashes / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -38100,7 +38369,8 @@
   "copy <root>/run/slashes/remote.git"
  ],
  "slashes / remote origin / darwin: id editRemote": [
-  "prompt Edit origin"
+  "action remotePushUrl {\"name\":\"origin\"}",
+  "prompt Edit remote"
  ],
  "slashes / remote origin / darwin: id fetchRemote": [
   "task Fetch origin",
@@ -38108,7 +38378,9 @@
   "refresh"
  ],
  "slashes / remote origin / darwin: id removeRemote": [
-  "confirm Remove remote | Remove origin?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"origin\"}",
+  "refresh"
  ],
  "slashes / remote origin / darwin: id solo": [
   "setSolo [[\"refs/remotes/origin/\"],true]"
@@ -39289,7 +39561,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "stashed / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "stashed / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -39300,7 +39573,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "stashed / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "stashed / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -39349,7 +39624,8 @@
   "copy /some/where.git"
  ],
  "stashed / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "stashed / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -39357,7 +39633,9 @@
   "refresh"
  ],
  "stashed / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "stashed / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -41233,7 +41511,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:annotated panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete annotated locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"annotated\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"annotated\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/annotated"
  ],
  "tags / ref tag:annotated panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"annotated\"}",
@@ -41371,7 +41653,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:annotated panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete annotated locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"annotated\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"annotated\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/annotated"
  ],
  "tags / ref tag:annotated panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"annotated\"}",
@@ -41494,7 +41780,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete head-tag locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"head-tag\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"head-tag\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/head-tag"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -41603,7 +41893,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete head-tag locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"head-tag\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"head-tag\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/head-tag"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -41737,7 +42031,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:light panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete light locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"light\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"light\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/light"
  ],
  "tags / ref tag:light panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"light\"}",
@@ -41875,7 +42173,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:light panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete light locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"light\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"light\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/light"
  ],
  "tags / ref tag:light panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"light\"}",
@@ -42018,7 +42320,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:twin panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete twin locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"twin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"twin\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/twin"
  ],
  "tags / ref tag:twin panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"twin\"}",
@@ -42156,7 +42462,11 @@
   "pickDirectory"
  ],
  "tags / ref tag:twin panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete twin locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"twin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"twin\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/twin"
  ],
  "tags / ref tag:twin panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"twin\"}",
@@ -42239,7 +42549,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "tags / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "tags / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -42250,7 +42561,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "tags / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "tags / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -42299,7 +42612,8 @@
   "copy /some/where.git"
  ],
  "tags / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "tags / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -42307,7 +42621,9 @@
   "refresh"
  ],
  "tags / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "tags / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -42711,7 +43027,11 @@
   "pickDirectory"
  ],
  "tags-remote / commit second / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "tags-remote / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -42734,7 +43054,8 @@
  "tags-remote / commit second / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "tags-remote / commit second / darwin: id renameBranch": [
   "prompt Rename main"
@@ -42763,7 +43084,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "tags-remote / commit second / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "tags-remote / commit second / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -42981,7 +43302,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "tags-remote / commit topic work / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "tags-remote / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -43004,7 +43329,8 @@
  "tags-remote / commit topic work / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "tags-remote / commit topic work / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -43038,7 +43364,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "tags-remote / commit topic work / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "tags-remote / commit topic work / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -43680,7 +44006,11 @@
   "pickDirectory"
  ],
  "tags-remote / ref local:main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "tags-remote / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -43703,7 +44033,8 @@
  "tags-remote / ref local:main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "tags-remote / ref local:main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -43732,7 +44063,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "tags-remote / ref local:main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "tags-remote / ref local:main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -43858,7 +44189,8 @@
  "tags-remote / ref local:main panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "tags-remote / ref local:main panel=true / darwin: id renameBranch": [
   "prompt Rename main"
@@ -43882,7 +44214,7 @@
   "refresh"
  ],
  "tags-remote / ref local:main panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "tags-remote / ref local:main panel=true / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -44083,7 +44415,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -44106,7 +44442,8 @@
  "tags-remote / ref local:topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -44140,7 +44477,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -44301,7 +44638,8 @@
  "tags-remote / ref local:topic panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -44330,7 +44668,7 @@
   "refresh"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id solo": [
   "toggleSolo refs/heads/topic"
@@ -44495,7 +44833,11 @@
   "pickDirectory"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -44518,7 +44860,8 @@
  "tags-remote / ref remote:origin/main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -44547,7 +44890,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -44660,7 +45003,11 @@
   "pickDirectory"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -44892,7 +45239,11 @@
   "confirm Delete branch | Delete topic?"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -44915,7 +45266,8 @@
  "tags-remote / ref remote:origin/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -44949,7 +45301,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -45071,7 +45423,11 @@
   "pickDirectory"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
@@ -45236,15 +45592,24 @@
   "pickDirectory"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v0 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v0\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v0\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v0"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v0 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v0\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v0 from origin"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v0 to origin"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"v0\"}",
@@ -45398,15 +45763,24 @@
   "pickDirectory"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v0 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v0\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v0\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v0"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v0 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v0\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v0 from origin"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v0 to origin"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"v0\"}",
@@ -45545,15 +45919,24 @@
   "pickDirectory"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v1 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v1"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v1 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v1 from origin"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to origin"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -45678,15 +46061,24 @@
   "pickDirectory"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v1 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v1"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v1 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v1 from origin"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to origin"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -45760,7 +46152,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "tags-remote / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "tags-remote / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -45771,7 +46164,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "tags-remote / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "tags-remote / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -45820,7 +46215,8 @@
   "copy /some/where.git"
  ],
  "tags-remote / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "tags-remote / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -45828,7 +46224,9 @@
   "refresh"
  ],
  "tags-remote / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "tags-remote / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -45877,7 +46275,8 @@
   "copy <root>/run/tags-remote/remote.git"
  ],
  "tags-remote / remote origin / darwin: id editRemote": [
-  "prompt Edit origin"
+  "action remotePushUrl {\"name\":\"origin\"}",
+  "prompt Edit remote"
  ],
  "tags-remote / remote origin / darwin: id fetchRemote": [
   "task Fetch origin",
@@ -45885,7 +46284,9 @@
   "refresh"
  ],
  "tags-remote / remote origin / darwin: id removeRemote": [
-  "confirm Remove remote | Remove origin?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"origin\"}",
+  "refresh"
  ],
  "tags-remote / remote origin / darwin: id solo": [
   "setSolo [[\"refs/remotes/origin/\"],true]"
@@ -46696,7 +47097,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "unborn / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "unborn / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -46707,7 +47109,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "unborn / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "unborn / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -46756,7 +47160,8 @@
   "copy /some/where.git"
  ],
  "unborn / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "unborn / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -46764,7 +47169,9 @@
   "refresh"
  ],
  "unborn / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "unborn / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -47244,13 +47651,25 @@
   "pickDirectory"
  ],
  "web / commit second / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete bb/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/main"
  ],
  "web / commit second / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete mirror/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/main"
  ],
  "web / commit second / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "web / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -47276,7 +47695,8 @@
  "web / commit second / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "web / commit second / darwin: id renameBranch": [
   "prompt Rename main"
@@ -47305,7 +47725,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "web / commit second / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "web / commit second / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -47584,13 +48004,25 @@
   "confirm Delete branch | Delete topic?"
  ],
  "web / commit topic work / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete bb/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/topic"
  ],
  "web / commit topic work / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete mirror/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/topic"
  ],
  "web / commit topic work / darwin: id delete:3": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -47616,7 +48048,8 @@
  "web / commit topic work / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "web / commit topic work / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -47650,7 +48083,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "web / commit topic work / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "web / commit topic work / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -51233,13 +51666,25 @@
   "pickDirectory"
  ],
  "web / ref local:main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete bb/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/main"
  ],
  "web / ref local:main panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete mirror/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/main"
  ],
  "web / ref local:main panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "web / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -51265,7 +51710,8 @@
  "web / ref local:main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "web / ref local:main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -51294,7 +51740,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "web / ref local:main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "web / ref local:main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -51426,7 +51872,8 @@
  "web / ref local:main panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "web / ref local:main panel=true / darwin: id renameBranch": [
   "prompt Rename main"
@@ -51450,7 +51897,7 @@
   "refresh"
  ],
  "web / ref local:main panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "web / ref local:main panel=true / darwin: id solo": [
   "toggleSolo refs/heads/main"
@@ -51706,13 +52153,25 @@
   "confirm Delete branch | Delete topic?"
  ],
  "web / ref local:topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete bb/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/topic"
  ],
  "web / ref local:topic panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete mirror/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/topic"
  ],
  "web / ref local:topic panel=false / darwin: id delete:3": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -51738,7 +52197,8 @@
  "web / ref local:topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "web / ref local:topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -51772,7 +52232,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "web / ref local:topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "web / ref local:topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -51939,7 +52399,8 @@
  "web / ref local:topic panel=true / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "web / ref local:topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -51968,7 +52429,7 @@
   "refresh"
  ],
  "web / ref local:topic panel=true / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "web / ref local:topic panel=true / darwin: id solo": [
   "toggleSolo refs/heads/topic"
@@ -52188,13 +52649,25 @@
   "pickDirectory"
  ],
  "web / ref remote:bb/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete bb/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/main"
  ],
  "web / ref remote:bb/main panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete mirror/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/main"
  ],
  "web / ref remote:bb/main panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "web / ref remote:bb/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -52220,7 +52693,8 @@
  "web / ref remote:bb/main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "web / ref remote:bb/main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -52249,7 +52723,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "web / ref remote:bb/main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "web / ref remote:bb/main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -52375,7 +52849,11 @@
   "pickDirectory"
  ],
  "web / ref remote:bb/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete bb/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/main"
  ],
  "web / ref remote:bb/main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -52665,13 +53143,25 @@
   "confirm Delete branch | Delete topic?"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete bb/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/topic"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete mirror/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/topic"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id delete:3": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -52697,7 +53187,8 @@
  "web / ref remote:bb/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -52731,7 +53222,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -52866,7 +53357,11 @@
   "pickDirectory"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete bb/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/topic"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id fastForwardHead": [
   "task Merge bb/topic",
@@ -53122,13 +53617,25 @@
   "pickDirectory"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete bb/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/main"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete mirror/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/main"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -53154,7 +53661,8 @@
  "web / ref remote:mirror/main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -53183,7 +53691,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -53309,7 +53817,11 @@
   "pickDirectory"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete mirror/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/main"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -53599,13 +54111,25 @@
   "confirm Delete branch | Delete topic?"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete bb/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/topic"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete mirror/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/topic"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id delete:3": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -53631,7 +54155,8 @@
  "web / ref remote:mirror/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -53665,7 +54190,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -53800,7 +54325,11 @@
   "pickDirectory"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete mirror/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/topic"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id fastForwardHead": [
   "task Merge mirror/topic",
@@ -54056,13 +54585,25 @@
   "pickDirectory"
  ],
  "web / ref remote:origin/main panel=false / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete bb/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/main"
  ],
  "web / ref remote:origin/main panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete mirror/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/main"
  ],
  "web / ref remote:origin/main panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "web / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -54088,7 +54629,8 @@
  "web / ref remote:origin/main panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"main\",\"upstream\":\"origin/main\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success main to origin"
  ],
  "web / ref remote:origin/main panel=false / darwin: id renameBranch": [
   "prompt Rename main"
@@ -54117,7 +54659,7 @@
   "saveFile 10d7a0a.patch patch"
  ],
  "web / ref remote:origin/main panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for main"
+  "bar What remote/branch should \"main\" push to and pull from?"
  ],
  "web / ref remote:origin/main panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/main"
@@ -54243,7 +54785,11 @@
   "pickDirectory"
  ],
  "web / ref remote:origin/main panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/main on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/main"
  ],
  "web / ref remote:origin/main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -54533,13 +55079,25 @@
   "confirm Delete branch | Delete topic?"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id delete:1": [
-  "confirm Delete remote branch | Delete bb/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/bb/topic"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id delete:2": [
-  "confirm Delete remote branch | Delete mirror/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"mirror/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/mirror/topic"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id delete:3": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -54565,7 +55123,8 @@
  "web / ref remote:origin/topic panel=false / darwin: id push": [
   "task Push",
   "action push {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"force\":false,\"hard\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic to origin"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -54599,7 +55158,7 @@
   "saveFile 79f8dde.patch patch"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id setUpstream": [
-  "prompt Set upstream for topic"
+  "bar What remote/branch should \"topic\" push to and pull from?"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id solo:0": [
   "toggleSolo refs/heads/topic"
@@ -54734,7 +55293,11 @@
   "pickDirectory"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id delete:0": [
-  "confirm Delete remote branch | Delete origin/topic on the remote?"
+  "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
+  "task Delete remote branch",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "refresh",
+  "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
@@ -54927,42 +55490,64 @@
   "pickDirectory"
  ],
  "web / ref tag:v1 panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v1 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v1"
  ],
  "web / ref tag:v1 panel=false / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v1 from bb?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"bb\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v1 from bb"
  ],
  "web / ref tag:v1 panel=false / darwin: id deleteTagRemote:1": [
-  "confirm Delete tag | Delete v1 from mirror?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"mirror\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v1 from mirror"
  ],
  "web / ref tag:v1 panel=false / darwin: id deleteTagRemote:2": [
-  "confirm Delete tag | Delete v1 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v1 from origin"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to bb"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTag:1": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to mirror"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTag:2": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to origin"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTagAll": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
   "refresh",
+  "toast success v1 to bb",
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
   "refresh",
+  "toast success v1 to mirror",
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to origin"
  ],
  "web / ref tag:v1 panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"v1\"}",
@@ -55141,42 +55726,64 @@
   "pickDirectory"
  ],
  "web / ref tag:v1 panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v1 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v1"
  ],
  "web / ref tag:v1 panel=true / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v1 from bb?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"bb\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v1 from bb"
  ],
  "web / ref tag:v1 panel=true / darwin: id deleteTagRemote:1": [
-  "confirm Delete tag | Delete v1 from mirror?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"mirror\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v1 from mirror"
  ],
  "web / ref tag:v1 panel=true / darwin: id deleteTagRemote:2": [
-  "confirm Delete tag | Delete v1 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v1 from origin"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to bb"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTag:1": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to mirror"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTag:2": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to origin"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTagAll": [
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
   "refresh",
+  "toast success v1 to bb",
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
   "refresh",
+  "toast success v1 to mirror",
   "task Push tag",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v1 to origin"
  ],
  "web / ref tag:v1 panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"v1\"}",
@@ -55340,42 +55947,64 @@
   "pickDirectory"
  ],
  "web / ref tag:v2 panel=false / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v2 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v2"
  ],
  "web / ref tag:v2 panel=false / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v2 from bb?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"bb\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v2 from bb"
  ],
  "web / ref tag:v2 panel=false / darwin: id deleteTagRemote:1": [
-  "confirm Delete tag | Delete v2 from mirror?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"mirror\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v2 from mirror"
  ],
  "web / ref tag:v2 panel=false / darwin: id deleteTagRemote:2": [
-  "confirm Delete tag | Delete v2 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v2 from origin"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to bb"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTag:1": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to mirror"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTag:2": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to origin"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTagAll": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
   "refresh",
+  "toast success v2 to bb",
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
   "refresh",
+  "toast success v2 to mirror",
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to origin"
  ],
  "web / ref tag:v2 panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -55525,42 +56154,64 @@
   "pickDirectory"
  ],
  "web / ref tag:v2 panel=true / darwin: id deleteTag": [
-  "confirm Delete tag | Delete v2 locally?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\"}",
+  "refresh",
+  "toast success Deleted: refs/tags/v2"
  ],
  "web / ref tag:v2 panel=true / darwin: id deleteTagRemote:0": [
-  "confirm Delete tag | Delete v2 from bb?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"bb\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v2 from bb"
  ],
  "web / ref tag:v2 panel=true / darwin: id deleteTagRemote:1": [
-  "confirm Delete tag | Delete v2 from mirror?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"mirror\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v2 from mirror"
  ],
  "web / ref tag:v2 panel=true / darwin: id deleteTagRemote:2": [
-  "confirm Delete tag | Delete v2 from origin?"
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"origin\"?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v2 from origin"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to bb"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTag:1": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to mirror"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTag:2": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to origin"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTagAll": [
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
   "refresh",
+  "toast success v2 to bb",
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
   "refresh",
+  "toast success v2 to mirror",
   "task Push tag",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
-  "refresh"
+  "refresh",
+  "toast success v2 to origin"
  ],
  "web / ref tag:v2 panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -55634,7 +56285,8 @@
   "copy ssh://git@bitbucket.org/team/repo.git"
  ],
  "web / remote bb / darwin: id editRemote": [
-  "prompt Edit bb"
+  "action remotePushUrl {\"name\":\"bb\"}",
+  "prompt Edit remote"
  ],
  "web / remote bb / darwin: id fetchRemote": [
   "task Fetch bb",
@@ -55645,7 +56297,9 @@
   "openExternal https://bitbucket.org/team/repo"
  ],
  "web / remote bb / darwin: id removeRemote": [
-  "confirm Remove remote | Remove bb?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"bb\"}",
+  "refresh"
  ],
  "web / remote bb / darwin: id solo": [
   "setSolo [[\"refs/remotes/bb/\"],true]"
@@ -55701,7 +56355,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "web / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "web / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -55712,7 +56367,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "web / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "web / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -55768,7 +56425,8 @@
   "copy https://gitlab.com/group/project.git"
  ],
  "web / remote mirror / darwin: id editRemote": [
-  "prompt Edit mirror"
+  "action remotePushUrl {\"name\":\"mirror\"}",
+  "prompt Edit remote"
  ],
  "web / remote mirror / darwin: id fetchRemote": [
   "task Fetch mirror",
@@ -55779,7 +56437,9 @@
   "openExternal https://gitlab.com/group/project"
  ],
  "web / remote mirror / darwin: id removeRemote": [
-  "confirm Remove remote | Remove mirror?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"mirror\"}",
+  "refresh"
  ],
  "web / remote mirror / darwin: id solo": [
   "setSolo [[\"refs/remotes/mirror/\"],true]"
@@ -55828,7 +56488,8 @@
   "copy /some/where.git"
  ],
  "web / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "web / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -55836,7 +56497,9 @@
   "refresh"
  ],
  "web / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "web / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"
@@ -55892,7 +56555,8 @@
   "copy git@github.com:owner/repo.git"
  ],
  "web / remote origin / darwin: id editRemote": [
-  "prompt Edit origin"
+  "action remotePushUrl {\"name\":\"origin\"}",
+  "prompt Edit remote"
  ],
  "web / remote origin / darwin: id fetchRemote": [
   "task Fetch origin",
@@ -55903,7 +56567,9 @@
   "openExternal https://github.com/owner/repo"
  ],
  "web / remote origin / darwin: id removeRemote": [
-  "confirm Remove remote | Remove origin?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"origin\"}",
+  "refresh"
  ],
  "web / remote origin / darwin: id solo": [
   "setSolo [[\"refs/remotes/origin/\"],true]"
@@ -58147,7 +58813,8 @@
   "copy https://Example.COM/a/b.git"
  ],
  "worktrees / remote https / darwin: id editRemote": [
-  "prompt Edit Up"
+  "action remotePushUrl {\"name\":\"Up\"}",
+  "prompt Edit remote"
  ],
  "worktrees / remote https / darwin: id fetchRemote": [
   "task Fetch Up",
@@ -58158,7 +58825,9 @@
   "openExternal https://Example.COM/a/b"
  ],
  "worktrees / remote https / darwin: id removeRemote": [
-  "confirm Remove remote | Remove Up?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"Up\"}",
+  "refresh"
  ],
  "worktrees / remote https / darwin: id solo": [
   "setSolo [[\"refs/remotes/Up/\"],true]"
@@ -58207,7 +58876,8 @@
   "copy /some/where.git"
  ],
  "worktrees / remote no web url / darwin: id editRemote": [
-  "prompt Edit local"
+  "action remotePushUrl {\"name\":\"local\"}",
+  "prompt Edit remote"
  ],
  "worktrees / remote no web url / darwin: id fetchRemote": [
   "task Fetch local",
@@ -58215,7 +58885,9 @@
   "refresh"
  ],
  "worktrees / remote no web url / darwin: id removeRemote": [
-  "confirm Remove remote | Remove local?"
+  "task Remove remote",
+  "action removeRemote {\"name\":\"local\"}",
+  "refresh"
  ],
  "worktrees / remote no web url / darwin: id solo": [
   "setSolo [[\"refs/remotes/local/\"],true]"

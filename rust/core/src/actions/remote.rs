@@ -60,7 +60,8 @@ struct PushTo {
 
 #[derive(Deserialize)]
 struct SetUpstream {
-    up: String,
+    remote: String,
+    branch: String,
     name: String,
 }
 
@@ -74,6 +75,18 @@ struct PushTag {
 struct AddRemote {
     name: String,
     url: String,
+    #[serde(default, rename = "pushUrl")]
+    push_url: String,
+}
+
+#[derive(Deserialize)]
+struct EditRemote {
+    name: String,
+    #[serde(rename = "newName")]
+    new_name: String,
+    url: String,
+    #[serde(default, rename = "pushUrl")]
+    push_url: String,
 }
 
 #[derive(Deserialize)]
@@ -92,6 +105,7 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
         "pushTag" => push_tag(cwd, args).await,
         "addRemote" => add_remote(cwd, args).await,
         "editRemote" => edit_remote(cwd, args).await,
+        "remotePushUrl" => remote_push_url(cwd, args).await,
         "removeRemote" => remove_remote(cwd, args).await,
         "fetchRemote" => fetch_remote(cwd, args).await,
         _ => return None,
@@ -107,31 +121,48 @@ async fn fast_forward(cwd: &str, args: &Value) -> Res<Value> {
     run(cwd, true, git(cwd, &["fetch", ".", &spec])).await
 }
 
-async fn pulled(cwd: &str, work: impl Future<Output = Res<String>>) -> Res<Value> {
+async fn pulled(cwd: &str, rebase: bool, work: impl Future<Output = Res<String>>) -> Res<Value> {
     let before = head_state(cwd).await;
     let result = run(cwd, true, work).await;
-    if result.is_err() {
+    if let Err(error) = &result {
         let unmerged = git(cwd, &["diff", "--name-only", "--diff-filter=U"])
             .await
             .unwrap_or_default();
         if !unmerged.trim().is_empty() {
-            return Err("Has conflicts".to_string());
+            return Err(conflict_text(rebase, error));
+        }
+        if error.contains("fast-forward") {
+            return Err("Branch cannot be fast-forwarded".to_string());
         }
     }
     let mut done = result?;
     let after = head_state(cwd).await;
-    done["notice"] = Value::from(if before.head == after.head {
-        "Already up to date"
-    } else {
-        "Pulled successfully"
-    });
+    let mut notice = "Pulled Successfully".to_string();
+    if before.head == after.head {
+        let upstream = git(cwd, &["rev-parse", "--abbrev-ref", "@{u}"])
+            .await
+            .unwrap_or_default();
+        notice.push_str(&format!(
+            "\n\nAlready Up-to-Date\nNo merge necessary. Branch {} was not moved.",
+            upstream.trim()
+        ));
+    }
+    done["notice"] = Value::from(notice);
     Ok(done)
+}
+
+fn conflict_text(rebase: bool, error: &str) -> String {
+    let applied = error.lines().find(|l| l.contains("could not apply"));
+    match applied {
+        Some(line) if rebase => line.trim().to_string(),
+        _ => "Has conflicts".to_string(),
+    }
 }
 
 async fn pull_branch(cwd: &str, args: &Value) -> Res<Value> {
     let a: PullBranch = parse(args)?;
     if a.current {
-        return pulled(cwd, git(cwd, &["pull", "--ff"])).await;
+        return pulled(cwd, false, git(cwd, &["pull", "--ff"])).await;
     }
     let Some(upstream) = a.upstream.as_deref().filter(|u| !u.is_empty()) else {
         return Err(format!("{} has no upstream.", a.name));
@@ -169,15 +200,15 @@ async fn pull(cwd: &str, args: &Value) -> Res<Value> {
         }
         PullMode::Rebase => {
             flags.extend(["--rebase", "--autostash"]);
-            pulled(cwd, git(cwd, &pull_argv(&flags))).await
+            pulled(cwd, true, git(cwd, &pull_argv(&flags))).await
         }
         PullMode::Ff => {
             flags.push("--ff");
-            pulled(cwd, git(cwd, &pull_argv(&flags))).await
+            pulled(cwd, false, git(cwd, &pull_argv(&flags))).await
         }
         PullMode::FfOnly => {
             flags.push("--ff-only");
-            pulled(cwd, git(cwd, &pull_argv(&flags))).await
+            pulled(cwd, false, git(cwd, &pull_argv(&flags))).await
         }
     }
 }
@@ -246,8 +277,14 @@ async fn push_to(cwd: &str, args: &Value) -> Res<Value> {
 
 async fn set_upstream(cwd: &str, args: &Value) -> Res<Value> {
     let a: SetUpstream = parse(args)?;
-    let flag = format!("--set-upstream-to={}", a.up);
-    run(cwd, true, git(cwd, &["branch", &flag, &a.name])).await
+    let remote_key = format!("branch.{}.remote", a.name);
+    let merge_key = format!("branch.{}.merge", a.name);
+    let merge = format!("refs/heads/{}", a.branch);
+    run(cwd, true, async {
+        git(cwd, &["config", &remote_key, &a.remote]).await?;
+        git(cwd, &["config", &merge_key, &merge]).await
+    })
+    .await
 }
 
 async fn push_tag(cwd: &str, args: &Value) -> Res<Value> {
@@ -260,14 +297,42 @@ async fn add_remote(cwd: &str, args: &Value) -> Res<Value> {
     let a: AddRemote = parse(args)?;
     run(cwd, true, async {
         git(cwd, &["remote", "add", &a.name, &a.url]).await?;
+        if !a.push_url.is_empty() && a.push_url != a.url {
+            git(cwd, &["remote", "set-url", "--push", &a.name, &a.push_url]).await?;
+        }
         git(cwd, &["fetch", &a.name]).await
     })
     .await
 }
 
 async fn edit_remote(cwd: &str, args: &Value) -> Res<Value> {
-    let a: AddRemote = parse(args)?;
-    run(cwd, true, git(cwd, &["remote", "set-url", &a.name, &a.url])).await
+    let a: EditRemote = parse(args)?;
+    run(cwd, true, async {
+        let mut name = a.name.clone();
+        if a.new_name != a.name {
+            git(cwd, &["remote", "rename", &a.name, &a.new_name]).await?;
+            name = a.new_name.clone();
+        }
+        git(cwd, &["remote", "set-url", &name, &a.url]).await?;
+        if a.push_url.is_empty() || a.push_url == a.url {
+            git(
+                cwd,
+                &["config", "--unset-all", &format!("remote.{name}.pushurl")],
+            )
+            .await
+            .ok();
+            Ok(String::new())
+        } else {
+            git(cwd, &["remote", "set-url", "--push", &name, &a.push_url]).await
+        }
+    })
+    .await
+}
+
+async fn remote_push_url(cwd: &str, args: &Value) -> Res<Value> {
+    let a: Name = parse(args)?;
+    let url = git(cwd, &["remote", "get-url", "--push", &a.name]).await?;
+    Ok(Value::from(url.trim()))
 }
 
 async fn remove_remote(cwd: &str, args: &Value) -> Res<Value> {

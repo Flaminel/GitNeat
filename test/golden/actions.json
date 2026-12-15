@@ -103,7 +103,7 @@
  "addRemote": {
   "ret": null,
   "log": [
-   "prompt Add remote [{\"name\":\"name\",\"label\":\"Name\",\"value\":\"origin\",\"ref\":true},{\"name\":\"url\",\"label\":\"URL\"}]",
+   "prompt Add Remote [{\"name\":\"name\",\"label\":\"Name\",\"ref\":true},{\"name\":\"url\",\"label\":\"Pull URL\"},{\"name\":\"pushUrl\",\"label\":\"Push URL\"}]",
    "task Add remote",
    "refresh"
   ],
@@ -125,7 +125,7 @@
  "addRemote-error": {
   "ret": null,
   "log": [
-   "prompt Add remote [{\"name\":\"name\",\"label\":\"Name\",\"value\":\"origin\",\"ref\":true},{\"name\":\"url\",\"label\":\"URL\"}]",
+   "prompt Add Remote [{\"name\":\"name\",\"label\":\"Name\",\"ref\":true},{\"name\":\"url\",\"label\":\"Pull URL\"},{\"name\":\"pushUrl\",\"label\":\"Push URL\"}]",
    "task Add remote",
    "toast error fatal: '/nowhere/else.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
    "refresh"
@@ -1227,7 +1227,7 @@
  "deleteRemoteBranch": {
   "ret": null,
   "log": [
-   "confirm Delete remote branch | Delete origin/topic on the remote? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"? | Delete | Cancel",
    "task Delete remote branch",
    "refresh"
   ],
@@ -1249,7 +1249,7 @@
  "deleteRemoteBranch-error": {
   "ret": null,
   "log": [
-   "confirm Delete remote branch | Delete origin/nope on the remote? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"origin/nope\"? | Delete | Cancel",
    "task Delete remote branch",
    "toast error error: unable to delete 'nope': remote ref does not exist\nerror: failed to push some refs to '<tmp>/<R>/<T>/deleteRemoteBranch-error/remote.git'",
    "refresh"
@@ -1272,7 +1272,7 @@
  "deleteTag-error": {
   "ret": null,
   "log": [
-   "confirm Delete tag | Delete nope locally? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"nope\"? | Delete | Cancel",
    "task Delete tag",
    "toast error error: tag 'nope' not found.",
    "refresh"
@@ -1294,7 +1294,7 @@
  "deleteTag-local": {
   "ret": null,
   "log": [
-   "confirm Delete tag | Delete v1 locally? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"v1\"? | Delete | Cancel",
    "task Delete tag",
    "refresh"
   ],
@@ -1315,7 +1315,7 @@
  "deleteTag-remote": {
   "ret": null,
   "log": [
-   "confirm Delete tag | Delete v1 from origin? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"origin\"? | Delete | Cancel",
    "task Delete tag",
    "refresh"
   ],
@@ -1610,7 +1610,7 @@
  "editRemote": {
   "ret": null,
   "log": [
-   "prompt Edit origin [{\"name\":\"url\",\"label\":\"URL\",\"value\":\"<tmp>/<R>/<T>/editRemote/remote.git\"}]",
+   "prompt Edit remote [{\"name\":\"name\",\"label\":\"Name\",\"value\":\"origin\",\"ref\":true},{\"name\":\"url\",\"label\":\"Pull URL\",\"value\":\"<tmp>/<R>/<T>/editRemote/remote.git\"},{\"name\":\"pushUrl\",\"label\":\"Push URL\",\"value\":\"<tmp>/<R>/<T>/editRemote/remote.git\",\"placeholder\":\"<tmp>/<R>/<T>/editRemote/remote.git\"}]",
    "task Edit remote",
    "refresh"
   ],
@@ -2030,7 +2030,7 @@
   "ret": false,
   "log": [
    "task Pull",
-   "toast error hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
+   "toast error Branch cannot be fast-forwarded",
    "refresh"
   ],
   "state": {
@@ -2159,7 +2159,7 @@
   "log": [
    "task Push",
    "refresh",
-   "choose 'main' is behind 'origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []"
+   "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []"
   ],
   "state": {
    "refs": "refs/heads/main cfd5853029db57cc46bef1b3f64ba22dd98caa4e refs/remotes/origin/main local work\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
@@ -2181,8 +2181,8 @@
   "log": [
    "task Push",
    "refresh",
-   "choose 'main' is behind 'origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
-   "choose Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]",
+   "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
+   "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]",
    "task Push",
    "refresh"
   ],
@@ -2206,8 +2206,8 @@
   "log": [
    "task Push",
    "refresh",
-   "choose 'main' is behind 'origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
-   "choose Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]"
+   "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
+   "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]"
   ],
   "state": {
    "refs": "refs/heads/main cfd5853029db57cc46bef1b3f64ba22dd98caa4e refs/remotes/origin/main local work\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
@@ -2229,8 +2229,8 @@
   "log": [
    "task Push",
    "refresh",
-   "choose 'main' is behind 'origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
-   "choose Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]",
+   "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
+   "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]",
    "task Push",
    "refresh"
   ],
@@ -2254,7 +2254,7 @@
   "log": [
    "task Push",
    "refresh",
-   "choose 'main' is behind 'origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
+   "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
    "task Pull",
    "record {\"label\":\"Pull\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"branch\":\"main\"}}",
    "refresh",
@@ -2302,7 +2302,7 @@
   "log": [
    "task Push",
    "refresh",
-   "choose WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []"
+   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []"
   ],
   "state": {
    "refs": "refs/heads/main cfd5853029db57cc46bef1b3f64ba22dd98caa4e refs/remotes/origin/main local work\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
@@ -2324,7 +2324,7 @@
   "log": [
    "task Push",
    "refresh",
-   "choose WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
+   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
    "task Fetch",
    "refresh"
   ],
@@ -2348,8 +2348,8 @@
   "log": [
    "task Push",
    "refresh",
-   "choose WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
-   "choose Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []",
+   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
+   "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []",
    "task Push",
    "refresh"
   ],
@@ -2373,8 +2373,8 @@
   "log": [
    "task Push",
    "refresh",
-   "choose WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
-   "choose Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []"
+   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
+   "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []"
   ],
   "state": {
    "refs": "refs/heads/main cfd5853029db57cc46bef1b3f64ba22dd98caa4e refs/remotes/origin/main local work\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
@@ -2453,7 +2453,7 @@
  "push-prompt": {
   "ret": null,
   "log": [
-   "prompt Push fresh [{\"name\":\"remote\",\"label\":\"Remote\",\"kind\":\"select\",\"options\":[\"origin\"]},{\"name\":\"branch\",\"label\":\"Remote branch\",\"ref\":true,\"value\":\"fresh\"}]",
+   "bar What remote/branch should \"fresh\" push to and pull from? | Submit | [{\"name\":\"remote\",\"label\":\"Remote\",\"kind\":\"select\",\"options\":[\"origin\"]},{\"name\":\"branch\",\"label\":\"Branch\",\"placeholder\":\"fresh\"}]",
    "task Push",
    "refresh"
   ],
@@ -2475,7 +2475,7 @@
  "push-prompt-cancel": {
   "ret": null,
   "log": [
-   "prompt Push fresh [{\"name\":\"remote\",\"label\":\"Remote\",\"kind\":\"select\",\"options\":[\"origin\"]},{\"name\":\"branch\",\"label\":\"Remote branch\",\"ref\":true,\"value\":\"fresh\"}]"
+   "bar What remote/branch should \"fresh\" push to and pull from? | Submit | [{\"name\":\"remote\",\"label\":\"Remote\",\"kind\":\"select\",\"options\":[\"origin\"]},{\"name\":\"branch\",\"label\":\"Branch\",\"placeholder\":\"fresh\"}]"
   ],
   "state": {
    "refs": "refs/heads/fresh 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba refs/remotes/origin/main second\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
@@ -2788,7 +2788,6 @@
  "removeRemote": {
   "ret": null,
   "log": [
-   "confirm Remove remote | Remove origin? | Remove | true",
    "task Remove remote",
    "refresh"
   ],
@@ -2810,7 +2809,6 @@
  "removeRemote-error": {
   "ret": null,
   "log": [
-   "confirm Remove remote | Remove origin? | Remove | true",
    "task Remove remote",
    "toast error error: No such remote: 'origin'",
    "refresh"
@@ -3371,7 +3369,7 @@
  "setUpstream": {
   "ret": null,
   "log": [
-   "prompt Set upstream for other [{\"name\":\"up\",\"label\":\"Upstream\",\"kind\":\"select\",\"options\":[\"origin/main\",\"origin/topic\"]}]",
+   "bar What remote/branch should \"other\" push to and pull from? | Submit | [{\"name\":\"remote\",\"label\":\"Remote\",\"kind\":\"select\",\"options\":[\"origin\"]},{\"name\":\"branch\",\"label\":\"Branch\",\"placeholder\":\"other\"}]",
    "task Set upstream",
    "refresh"
   ],

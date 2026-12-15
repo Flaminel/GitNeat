@@ -366,11 +366,11 @@ S("push-behind-pull", behind, (ctx) => A.push(ctx), { answers: [{ choice: "pull"
 S("push-behind-force", (d) => diverged(d, true), (ctx) => A.push(ctx), { answers: [{ choice: "force" }, { choice: "force", skip: "false" }] });
 S("push-behind-force-skip", (d) => diverged(d, true), (ctx) => A.push(ctx), { answers: [{ choice: "force" }, { choice: "force", skip: "true" }] });
 S("push-behind-force-declined", (d) => diverged(d, true), (ctx) => A.push(ctx), { answers: [{ choice: "force" }] });
-S("push-behind-cancel", (d) => diverged(d, true), (ctx) => A.push(ctx), { expect: /choose/ });
+S("push-behind-cancel", (d) => diverged(d, true), (ctx) => A.push(ctx), { expect: /bar/ });
 S("push-changed-force", (d) => diverged(d, false), (ctx) => A.push(ctx), { answers: [{ choice: "force" }, { choice: "force" }] });
 S("push-changed-force-declined", (d) => diverged(d, false), (ctx) => A.push(ctx), { answers: [{ choice: "force" }] });
 S("push-changed-fetch", (d) => diverged(d, false), (ctx) => A.push(ctx), { answers: [{ choice: "fetch" }] });
-S("push-changed-cancel", (d) => diverged(d, false), (ctx) => A.push(ctx), { expect: /choose/ });
+S("push-changed-cancel", (d) => diverged(d, false), (ctx) => A.push(ctx), { expect: /bar/ });
 S("push-error", (d) => {
   remote(d);
   commit(d.repo, "l.txt", "l\n", "local work");
@@ -397,13 +397,13 @@ S("deleteTag-error", base, (ctx) => A.deleteTag(ctx, "nope"), { expect: /toast e
 S("setUpstream", (d) => {
   remote(d);
   g(d.repo, "branch", "other", "main");
-}, (ctx) => A.setUpstream(ctx, lref(ctx, "other")), { prompt: { up: "origin/main" } });
+}, (ctx) => A.setUpstream(ctx, lref(ctx, "other")), { prompt: { remote: "origin", branch: "main" } });
 S("addRemote", (d) => {
   base(d);
   g(d.root, "clone", "-q", "--bare", d.repo, d.remote);
-}, (ctx) => A.addRemote(ctx), { prompt: (d) => ({ name: "origin", url: d.remote }) });
-S("addRemote-error", base, (ctx) => A.addRemote(ctx), { prompt: { name: "origin", url: "/nowhere/else.git" }, expect: /toast error/ });
-S("editRemote", remote, (ctx, d) => A.editRemote(ctx, "origin", d.remote), { prompt: { url: "/nowhere/else.git" } });
+}, (ctx) => A.addRemote(ctx), { prompt: (d) => ({ name: "origin", url: d.remote, pushUrl: "" }) });
+S("addRemote-error", base, (ctx) => A.addRemote(ctx), { prompt: { name: "origin", url: "/nowhere/else.git", pushUrl: "" }, expect: /toast error/ });
+S("editRemote", remote, (ctx, d) => A.editRemote(ctx, "origin", d.remote), { prompt: { name: "origin", url: "/nowhere/else.git", pushUrl: "" } });
 S("removeRemote", remote, (ctx) => A.removeRemote(ctx, "origin"));
 S("removeRemote-error", base, (ctx) => A.removeRemote(ctx, "origin"), { expect: /toast error/ });
 S("fetchRemote", behind, (ctx) => A.fetchRemote(ctx, "origin"));
@@ -652,6 +652,15 @@ function makeUi(s: Scenario, d: Dirs, h: Harness): Ctx["ui"] {
     banner: async (message, ok, cancel) => {
       h.log.push(`banner ${message} | ${ok} | ${cancel}`);
       return true;
+    },
+    bar: async (message, choices, fields) => {
+      h.log.push(`bar ${message} | ${choices.map((c) => c.label).join(",")} | ${JSON.stringify(fields ?? [])}`);
+      if (fields?.some((f) => f.name === "remote")) {
+        const given = typeof s.prompt === "function" ? s.prompt(d) : s.prompt;
+        return given ? { ...given, choice: "submit" } : null;
+      }
+      const answer = h.answers.shift();
+      return answer ? { ...answer } : null;
     },
     choose: async (message, choices, fields) => {
       h.log.push(`choose ${message} | ${choices.map((c) => c.label).join(",")} | ${JSON.stringify(fields ?? [])}`);

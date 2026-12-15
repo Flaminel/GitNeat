@@ -98,7 +98,10 @@ async function runNative(ctx: Ctx, label: string, fn: () => Promise<Done>): Prom
     ctx.record({ label, ...box.done.record });
   }
   if (ok && box.done?.notice) {
-    ctx.ui.toast(box.done.notice);
+    for (const note of box.done.notice.split("\n\n")) {
+      const [title, ...text] = note.split("\n");
+      ctx.ui.toast(text.join("\n"), title.startsWith("Already") ? "info" : "success", title);
+    }
   }
   if (ok && !/submodule/i.test(label) && (box.done?.record || SUBMODULE_SYNC.test(label))) {
     await syncSubmodules(ctx);
@@ -161,7 +164,7 @@ async function confirmForce(ctx: Ctx, skippable: boolean): Promise<boolean> {
     return true;
   }
   const fields: Field[] = skippable ? [{ name: "skip", label: "Don't ask again", kind: "checkbox" }] : [];
-  const answer = await ctx.ui.choose(FORCE_WARNING, [{ label: "Force Push", value: "force", danger: true }], fields);
+  const answer = await ctx.ui.bar(FORCE_WARNING, [{ label: "Force Push", value: "force", danger: true }], fields);
   if (!answer) {
     return false;
   }
@@ -387,16 +390,16 @@ export async function deleteBranches(ctx: Ctx, refs: Ref[], folder?: string): Pr
     failTitle("Delete branches"),
   );
   if (ok && deleted.length) {
-    ctx.ui.toast(deleted.length === 1 ? `Deleted: ${deleted[0]}` : `Deleted ${deleted.length} branches`);
+    ctx.ui.toast(deleted.length === 1 ? `Deleted: ${deleted[0]}` : `Deleted ${deleted.length} branches`, "success");
   }
   ctx.refresh();
   return true;
 }
 
 export async function deleteRemoteBranch(ctx: Ctx, remoteBranch: string): Promise<void> {
-  const ok = await ctx.ui.confirm("Delete remote branch", `Delete ${remoteBranch} on the remote?`, "Delete", true);
-  if (ok) {
-    await go(ctx, "Delete remote branch", "deleteRemoteBranch", { remoteBranch });
+  const ok = await ctx.ui.banner(`This is a destructive operation, are you sure you want to delete "${remoteBranch}"?`, "Delete", "Cancel", true);
+  if (ok && (await go(ctx, "Delete remote branch", "deleteRemoteBranch", { remoteBranch }))) {
+    ctx.ui.toast(`Deleted: refs/remotes/${remoteBranch}`, "success");
   }
 }
 
@@ -457,6 +460,23 @@ export function pull(ctx: Ctx, mode: PullMode = "ff") {
   return go(ctx, "Pull", "pull", { mode, prune: ctx.prune });
 }
 
+const upstreamRemote = (upstream: string) => upstream.split("/")[0];
+
+async function askUpstream(ctx: Ctx, name: string, remote?: string): Promise<{ remote: string; branch: string } | null> {
+  const remotes = ctx.data.remotes.map((r) => r.name);
+  const first = remote && remotes.includes(remote) ? remote : remotes.includes("origin") ? "origin" : remotes[0];
+  const options = [first, ...remotes.filter((r) => r !== first)];
+  const v = await ctx.ui.bar(
+    `What remote/branch should "${name}" push to and pull from?`,
+    [{ label: "Submit", value: "submit" }],
+    [
+      { name: "remote", label: "Remote", kind: "select", options },
+      { name: "branch", label: "Branch", placeholder: name },
+    ],
+  );
+  return v ? { remote: v.remote, branch: v.branch.trim() || name } : null;
+}
+
 export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<void> {
   const name = branch ?? ctx.data.branch;
   if (!name) {
@@ -466,29 +486,22 @@ export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<
   const ref = ctx.data.refs.find((r) => r.kind === "local" && r.name === name);
   let answer: { remote: string; branch: string } | undefined;
   if (!remote && !ref?.upstream) {
-    const remotes = ctx.data.remotes.map((r) => r.name);
-    if (remotes.length === 0) {
+    if (ctx.data.remotes.length === 0) {
       ctx.ui.toast("This repository has no remotes.", "error");
       return;
     }
-    const v = await ctx.ui.prompt(
-      `Push ${name}`,
-      [
-        { name: "remote", label: "Remote", kind: "select", options: remotes.includes("origin") ? ["origin", ...remotes.filter((r) => r !== "origin")] : remotes },
-        { name: "branch", label: "Remote branch", ref: true, value: name },
-      ],
-      "Push",
-    );
+    const v = await askUpstream(ctx, name);
     if (!v) {
       return;
     }
-    answer = { remote: v.remote, branch: v.branch };
+    answer = v;
   }
   const upstream = ref?.upstream ?? (remote ? `${remote}/${name}` : answer ? `${answer.remote}/${answer.branch}` : name);
+  const target = remote ?? answer?.remote ?? upstreamRemote(upstream);
   let mode: "plain" | "lease" | "hard" = "plain";
   for (let attempt = 0; attempt < PUSH_RETRIES; attempt += 1) {
     const box: { pending: "push-behind" | "push-remote-changed" | null } = { pending: null };
-    await runNative(ctx, "Push", async () => {
+    const ok = await runNative(ctx, "Push", async () => {
       try {
         return await act(ctx.cwd, "push", { name, remote, upstream: ref?.upstream, answer, force: mode === "lease", hard: mode === "hard" });
       } catch (error) {
@@ -503,11 +516,14 @@ export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<
       }
     });
     if (!box.pending) {
+      if (ok) {
+        ctx.ui.toast(`${name} to ${target}`, "success", "Pushed Successfully");
+      }
       return;
     }
     if (box.pending === "push-behind") {
       const pullMode = pullDefault(ctx);
-      const answerBehind = await ctx.ui.choose(`'${name}' is behind '${upstream}'. Update your branch by doing a Pull.`, [
+      const answerBehind = await ctx.ui.bar(`'refs/heads/${name}' is behind 'refs/remotes/${upstream}'. Update your branch by doing a Pull.`, [
         { label: pullMode === "fetch" ? "Pull" : (PULL_OPTIONS.find((o) => o.mode === pullMode)?.label ?? "Pull"), value: "pull" },
         { label: "Force Push", value: "force", danger: true },
       ]);
@@ -525,7 +541,7 @@ export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<
         return;
       }
     } else {
-      const answerChanged = await ctx.ui.choose(`WARNING! '${name}' has changed on the remote since the last fetch.`, [
+      const answerChanged = await ctx.ui.bar(`WARNING! '${name}' has changed on the remote since the last fetch.`, [
         { label: "Fetch", value: "fetch" },
         { label: "Force Push Anyway", value: "force", danger: true },
       ]);
@@ -548,19 +564,13 @@ export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<
 export const pushTo = (ctx: Ctx, local: string, remote: string, branch: string) => go(ctx, "Push", "pushTo", { local, remote, branch });
 
 export async function setUpstream(ctx: Ctx, ref: Ref): Promise<void> {
-  const options = ctx.data.refs.filter((r) => r.kind === "remote").map((r) => r.name);
-  if (options.length === 0) {
-    ctx.ui.toast("No remote branches.", "error");
+  if (ctx.data.remotes.length === 0) {
+    ctx.ui.toast("This repository has no remotes.", "error");
     return;
   }
-  const preferred = options.find((o) => o.endsWith(`/${ref.name}`));
-  const v = await ctx.ui.prompt(
-    `Set upstream for ${ref.name}`,
-    [{ name: "up", label: "Upstream", kind: "select", options: preferred ? [preferred, ...options.filter((o) => o !== preferred)] : options }],
-    "Set upstream",
-  );
+  const v = await askUpstream(ctx, ref.name, ref.upstream ? upstreamRemote(ref.upstream) : undefined);
   if (v) {
-    await go(ctx, "Set upstream", "setUpstream", { up: v.up, name: ref.name });
+    await go(ctx, "Set upstream", "setUpstream", { remote: v.remote, branch: v.branch, name: ref.name });
   }
 }
 
@@ -621,7 +631,13 @@ export async function editStash(ctx: Ctx, ref: string, text?: string): Promise<b
   return false;
 }
 
-export const pushTag = (ctx: Ctx, tag: string, remote: string) => go(ctx, "Push tag", "pushTag", { tag, remote });
+export async function pushTag(ctx: Ctx, tag: string, remote: string): Promise<boolean> {
+  const ok = await go(ctx, "Push tag", "pushTag", { tag, remote });
+  if (ok) {
+    ctx.ui.toast(`${tag} to ${remote}`, "success", "Pushed Successfully");
+  }
+  return ok;
+}
 
 export async function pushTagAll(ctx: Ctx, tag: string): Promise<void> {
   for (const remote of ctx.data.remotes) {
@@ -630,41 +646,57 @@ export async function pushTagAll(ctx: Ctx, tag: string): Promise<void> {
 }
 
 export async function deleteTag(ctx: Ctx, tag: string, remote?: string): Promise<void> {
-  if (!(await ctx.ui.confirm("Delete tag", `Delete ${tag}${remote ? ` from ${remote}` : " locally"}?`, "Delete", true))) {
+  const question = `This is a destructive operation, are you sure you want to delete "${tag}"${remote ? ` from "${remote}"` : ""}?`;
+  if (!(await ctx.ui.banner(question, "Delete", "Cancel", true))) {
     return;
   }
   const ok = await go(ctx, "Delete tag", "deleteTag", { tag, remote });
-  if (ok && !remote && ctx.data.remotes.length) {
-    const message = `The tag was deleted locally. Would you also like to delete tags named "${tag}" from your remote repos?`;
-    if (await ctx.ui.confirm("Delete tag from remotes", message, "Delete", true)) {
-      for (const r of ctx.data.remotes) {
-        await go(ctx, "Delete tag", "deleteTag", { tag, remote: r.name });
-      }
-    }
+  if (ok) {
+    ctx.ui.toast(remote ? `Deleted: ${tag} from ${remote}` : `Deleted: refs/tags/${tag}`, "success");
   }
 }
 
 export async function addRemote(ctx: Ctx): Promise<void> {
-  const v = await ctx.ui.prompt("Add remote", [
-    { name: "name", label: "Name", value: ctx.data.remotes.length ? "" : "origin", ref: true },
-    { name: "url", label: "URL" },
-  ], "Add remote");
-  if (v?.name && v.url) {
-    await go(ctx, "Add remote", "addRemote", { name: v.name, url: v.url });
+  const v = await ctx.ui.prompt(
+    "Add Remote",
+    [
+      { name: "name", label: "Name", ref: true },
+      { name: "url", label: "Pull URL" },
+      { name: "pushUrl", label: "Push URL" },
+    ],
+    "Add Remote",
+    undefined,
+    true,
+  );
+  if (v?.name.trim() && v.url.trim()) {
+    await go(ctx, "Add remote", "addRemote", { name: v.name.trim(), url: v.url.trim(), pushUrl: v.pushUrl.trim() });
   }
 }
 
 export async function editRemote(ctx: Ctx, name: string, url: string): Promise<void> {
-  const v = await ctx.ui.prompt(`Edit ${name}`, [{ name: "url", label: "URL", value: url }], "Save");
-  if (v?.url && v.url !== url) {
-    await go(ctx, "Edit remote", "editRemote", { name, url: v.url });
+  const pushUrl = await act<string>(ctx.cwd, "remotePushUrl", { name }).catch(() => url);
+  const v = await ctx.ui.prompt(
+    "Edit remote",
+    [
+      { name: "name", label: "Name", value: name, ref: true },
+      { name: "url", label: "Pull URL", value: url },
+      { name: "pushUrl", label: "Push URL", value: pushUrl, placeholder: url },
+    ],
+    "Edit Remote",
+    undefined,
+    true,
+  );
+  if (!v?.name.trim() || !v.url.trim()) {
+    return;
+  }
+  const next = { name, newName: v.name.trim(), url: v.url.trim(), pushUrl: v.pushUrl.trim() };
+  if (next.newName !== name || next.url !== url || next.pushUrl !== pushUrl) {
+    await go(ctx, "Edit remote", "editRemote", next);
   }
 }
 
 export async function removeRemote(ctx: Ctx, name: string): Promise<void> {
-  if (await ctx.ui.confirm("Remove remote", `Remove ${name}?`, "Remove", true)) {
-    await go(ctx, "Remove remote", "removeRemote", { name });
-  }
+  await go(ctx, "Remove remote", "removeRemote", { name });
 }
 
 export const fetchRemote = (ctx: Ctx, name: string) => go(ctx, `Fetch ${name}`, "fetchRemote", { name, prune: ctx.prune });
@@ -701,7 +733,7 @@ export async function addSubmodule(ctx: Ctx): Promise<void> {
     return;
   }
   if (await go(ctx, "Adding submodule", "submoduleAdd", { url, path })) {
-    ctx.ui.toast(path, "info", "Submodule Added");
+    ctx.ui.toast(path, "success", "Submodule Added");
   }
 }
 
@@ -1023,7 +1055,7 @@ export async function openAndApplyPatch(ctx: Ctx): Promise<void> {
   const ok = await ctx.ui.task("Apply patch", () => act(ctx.cwd, "applyPatch", { patch, action: "apply" }), "Failed to apply patch");
   ctx.refresh();
   if (ok) {
-    ctx.ui.toast("Patch applied successfully");
+    ctx.ui.toast("Patch applied successfully", "success");
   }
 }
 
@@ -1040,7 +1072,7 @@ export async function deleteFile(ctx: Ctx, path: string): Promise<boolean> {
   const ok = await ctx.ui.task("Delete file", () => act(ctx.cwd, "deleteFile", { path }), `Delete file at path failed: ${path}.`);
   ctx.refresh();
   if (ok) {
-    ctx.ui.toast(`Deleted '${path}'`);
+    ctx.ui.toast(`Deleted '${path}'`, "success");
   }
   return ok;
 }
@@ -1048,7 +1080,7 @@ export async function deleteFile(ctx: Ctx, path: string): Promise<boolean> {
 export async function runMaintenance(ctx: Ctx): Promise<void> {
   const ok = await ctx.ui.task("Repository maintenance", () => act(ctx.cwd, "maintenance", {}), "Repository Maintenance Failed");
   if (ok) {
-    ctx.ui.toast("Repository Maintenance Finished");
+    ctx.ui.toast("Repository Maintenance Finished", "success");
   }
 }
 
