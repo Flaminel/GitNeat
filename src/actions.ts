@@ -411,8 +411,13 @@ export const merge = (ctx: Ctx, name: string) => go(ctx, `Merge ${name}`, "merge
 
 const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";
 
-export const mergeInto = (ctx: Ctx, name: string, target: string) =>
-  go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back: backTo(ctx) });
+export async function mergeInto(ctx: Ctx, name: string, target: string): Promise<boolean> {
+  const ok = await go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back: backTo(ctx), stash: ctx.data.status.length > 0 });
+  if (!ok && (await act<boolean>(ctx.cwd, "mergeInProgress", {}))) {
+    void ctx.ui.banner(`Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch ${target}. Do you want to do this now?`, "Yes", "No");
+  }
+  return ok;
+}
 
 const rebaseQuestion = (name: string, stash: boolean) =>
   `To start the rebase, you must ${stash ? "stash any changes and " : ""}checkout branch "${name}". Do you want to do this now?`;

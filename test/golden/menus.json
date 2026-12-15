@@ -1168,7 +1168,7 @@
  ],
  "behind / drop remote:origin/main onto local:topic / darwin: id mergeSource": [
   "task Merge origin/main into topic",
-  "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "behind / drop remote:origin/main onto remote:origin/topic / darwin": null,
@@ -4159,7 +4159,7 @@
  ],
  "branches / drop local:feature/deep onto local:merged / darwin: id mergeSource": [
   "task Merge feature/deep into merged",
-  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:feature/deep onto local:merged / darwin: id rebaseInteractiveTarget": [
@@ -4193,7 +4193,7 @@
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin: id mergeSource": [
   "task Merge feature/deep into unmerged",
-  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"unmerged\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"unmerged\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin: id rebaseInteractiveTarget": [
@@ -4375,7 +4375,7 @@
  ],
  "branches / drop local:merged onto local:feature/deep / darwin: id mergeTarget": [
   "task Merge feature/deep into merged",
-  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:merged onto local:feature/deep / darwin: id rebaseOntoTarget": [
@@ -4411,7 +4411,7 @@
  ],
  "branches / drop local:merged onto local:unmerged / darwin: id mergeTarget": [
   "task Merge unmerged into merged",
-  "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:merged onto local:unmerged / darwin: id rebaseOntoTarget": [
@@ -4441,7 +4441,7 @@
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin: id mergeSource": [
   "task Merge unmerged into feature/deep",
-  "action mergeInto {\"name\":\"unmerged\",\"target\":\"feature/deep\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"unmerged\",\"target\":\"feature/deep\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin: id rebaseInteractiveTarget": [
@@ -4536,7 +4536,7 @@
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id mergeSource": [
   "task Merge unmerged into merged",
-  "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id rebaseInteractiveTarget": [
@@ -11911,7 +11911,7 @@
  ],
  "diverged / drop local:main onto local:topic / darwin: id mergeSource": [
   "task Merge main into topic",
-  "action mergeInto {\"name\":\"main\",\"target\":\"topic\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "diverged / drop local:main onto local:topic / darwin: id mergeTarget": [
@@ -12188,7 +12188,7 @@
  ],
  "diverged / drop remote:origin/main onto local:topic / darwin: id mergeSource": [
   "task Merge origin/main into topic",
-  "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "diverged / drop remote:origin/main onto remote:origin/topic / darwin": null,
@@ -14988,7 +14988,7 @@
  ],
  "ff-behind / drop local:feature onto local:main / darwin: id mergeSource": [
   "task Merge feature into main",
-  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\"}",
+  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false}",
   "refresh"
  ],
  "ff-behind / drop local:feature onto local:main / darwin: id mergeTarget": [
@@ -15044,7 +15044,7 @@
  ],
  "ff-behind / drop local:main onto local:feature / darwin: id mergeTarget": [
   "task Merge feature into main",
-  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\"}",
+  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false}",
   "refresh"
  ],
  "ff-behind / drop local:main onto local:feature / darwin: id rebaseInteractive": [
@@ -20371,7 +20371,7 @@
  ],
  "merges / drop local:feat onto local:main / darwin: id mergeTarget": [
   "task Merge main into feat",
-  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "merges / drop local:feat onto local:main / darwin: id rebaseInteractive": [
@@ -20439,7 +20439,7 @@
  ],
  "merges / drop local:main onto local:feat / darwin: id mergeSource": [
   "task Merge main into feat",
-  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "merges / drop local:main onto local:feat / darwin: id mergeTarget": [
@@ -22258,7 +22258,7 @@
  ],
  "merging / drop local:main onto local:side / darwin: id mergeSource": [
   "task Merge main into side",
-  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\",\"stash\":true}",
   "refresh"
  ],
  "merging / drop local:main onto local:side / darwin: id mergeTarget": [
@@ -25318,7 +25318,7 @@
  ],
  "orphan / drop local:main onto local:other / darwin: id mergeSource": [
   "task Merge main into other",
-  "action mergeInto {\"name\":\"main\",\"target\":\"other\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"other\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "orphan / drop local:main onto local:other / darwin: id mergeTarget": [
@@ -27190,7 +27190,7 @@
  ],
  "picking / drop local:main onto local:side / darwin: id mergeSource": [
   "task Merge main into side",
-  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\",\"stash\":true}",
   "refresh"
  ],
  "picking / drop local:main onto local:side / darwin: id mergeTarget": [
@@ -29371,7 +29371,7 @@
  ],
  "rebasing / drop local:main onto local:side / darwin: id mergeSource": [
   "task Merge main into side",
-  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\",\"stash\":true}",
   "refresh"
  ],
  "rebasing / drop local:main onto local:side / darwin: id rebaseInteractiveTarget": [
@@ -29405,7 +29405,7 @@
  ],
  "rebasing / drop local:side onto local:main / darwin: id mergeSource": [
   "task Merge side into main",
-  "action mergeInto {\"name\":\"side\",\"target\":\"main\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "action mergeInto {\"name\":\"side\",\"target\":\"main\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\",\"stash\":true}",
   "refresh"
  ],
  "rebasing / drop local:side onto local:main / darwin: id rebaseInteractiveTarget": [
@@ -34869,7 +34869,7 @@
  ],
  "slashes / drop local:feature/x onto local:topic / darwin: id mergeSource": [
   "task Merge feature/x into topic",
-  "action mergeInto {\"name\":\"feature/x\",\"target\":\"topic\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"feature/x\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:feature/x onto local:topic / darwin: id rebaseInteractiveTarget": [
@@ -35218,7 +35218,7 @@
  ],
  "slashes / drop local:topic onto local:feature/x / darwin: id mergeSource": [
   "task Merge topic into feature/x",
-  "action mergeInto {\"name\":\"topic\",\"target\":\"feature/x\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"topic\",\"target\":\"feature/x\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:topic onto local:feature/x / darwin: id rebaseInteractiveTarget": [
@@ -35392,7 +35392,7 @@
  ],
  "slashes / drop remote:origin/topic onto local:feature/x / darwin: id mergeSource": [
   "task Merge origin/topic into feature/x",
-  "action mergeInto {\"name\":\"origin/topic\",\"target\":\"feature/x\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"origin/topic\",\"target\":\"feature/x\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop remote:origin/topic onto local:main / darwin": [
@@ -40101,7 +40101,7 @@
  ],
  "tags / drop local:main onto local:onTag / darwin: id mergeSource": [
   "task Merge main into onTag",
-  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "tags / drop local:main onto local:onTag / darwin: id mergeTarget": [
@@ -40157,7 +40157,7 @@
  ],
  "tags / drop local:onTag onto local:main / darwin: id mergeTarget": [
   "task Merge main into onTag",
-  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\"}",
+  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "tags / drop local:onTag onto local:main / darwin: id rebaseInteractive": [

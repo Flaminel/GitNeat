@@ -36,6 +36,8 @@ struct MergeInto {
     name: String,
     target: String,
     back: String,
+    #[serde(default)]
+    stash: bool,
 }
 
 #[derive(Deserialize)]
@@ -115,6 +117,17 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
         "cherryPickMany" => cherry_pick_many(cwd, args).await,
         "merge" => merge(cwd, args).await,
         "mergeInto" => merge_into(cwd, args).await,
+        "mergeInProgress" => Ok(json!(
+            raw(
+                cwd,
+                &["rev-parse", "-q", "--verify", "MERGE_HEAD"],
+                None,
+                None
+            )
+            .await
+            .code
+                == 0
+        )),
         "rebaseBranch" => rebase_branch(cwd, args).await,
         "rebaseOnto" => rebase_onto(cwd, args).await,
         "commit" => commit(cwd, args).await,
@@ -334,6 +347,13 @@ async fn merge(cwd: &str, args: &Value) -> Res<Value> {
 async fn merge_into(cwd: &str, args: &Value) -> Res<Value> {
     let a: MergeInto = parse(args)?;
     run(cwd, true, async {
+        if a.stash {
+            let message = format!(
+                "Auto stash before merge of \"{}\" and \"{}\"",
+                a.target, a.name
+            );
+            git(cwd, &["stash", "push", "-u", "-m", &message]).await?;
+        }
         git(cwd, &["checkout", &a.target]).await?;
         git(cwd, &["merge", "--no-edit", &a.name]).await?;
         git(cwd, &["checkout", &a.back]).await
