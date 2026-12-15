@@ -92,6 +92,7 @@ GitNeat has one frontend, one Rust core and two hosts (D108).
 | `src/paletteCommands.ts` | Palette command list and the domain item loaders. `RepoView` registers the open repository with `setRepoApi`. |
 | `src/components/Palette.tsx` | Command palette dialog (D95) |
 | `test/palette.test.ts` | Tests for `src/palette.ts` |
+| `src/relativeTime.ts`, `test/relative-time.test.ts` | Relative time labels for the graph date pills and the blame view (D129) |
 | `src/commitLimit.ts` | Page size, load more rule and footer rule for the commit settings (D84) |
 | `src/leftPanel.ts` | Left panel section sizes: bounds, push rule and handle rules (D67) |
 | `src/styles.css` | Theme colors and all styles |

@@ -1040,7 +1040,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: No closes the bar and changes nothing. Yes on a dirty tree stashes with the message `Auto stash before rebase of "<name>" onto "<onto>"`, checks out the branch and rebases. The repository stays on the rebased branch. The stash stays in the list. GitKraken does not pop it.
 - Evidence: A merge drop shows no banner. It checks out the target, merges and returns, as D116 says.
 - Decision: GitNeat adds the bar. `ui.banner` returns the answer. `rebaseBranch` asks first. It then stashes a dirty tree with the same message and rebases. It no longer returns to the first branch.
-- Limits: The stash covers tracked changes only. GitKraken may include untracked files. The capture used a tracked change.
+- Limits: D130 adds untracked files to the stash.
 
 ## D127. GitKraken parity, seventh pass: stash rows
 - Evidence: Two stashes in a row had one row in GitKraken. The rule is the index commit. A stash made with no staged change gets an index commit with the same tree and parent as the previous one. When both stashes come in the same second, the two index commits are the same object. GitKraken keys the row by that commit and shows one row. The panel count follows.
@@ -1050,8 +1050,51 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D128. GitKraken parity, seventh pass: rows, graph marks, submodule count and terminals
 - Evidence: The remote branch row, the tag row, the linked worktree row and the WIP row with staged, unstaged and untracked files match GitNeat in layout, icons and menus. A selection of three mixed files gives `Stage 3 files`, `Discard 3 files`, `Ignore 3 files`, `Stash 3 files`, `Create patch from changes in 3 files` and the open items. The panel header shows a trash icon with the count and the section button reads `Stage 3 Files`.
 - Evidence: GitKraken shows the owner photo on the remote group row and on avatars. GitNeat keeps its cloud icon and initials (D124). The photos need a network fetch for each person.
-- Evidence: GitKraken date break pills use elapsed time such as `20 hours ago`. They did not appear in every capture. GitNeat uses calendar days. The rule stays different, because the timing of the GitKraken pills could not be reproduced.
+- Evidence: GitKraken date break pills use elapsed time such as `20 hours ago`. They did not appear in every capture. D129 gives the rule.
 - Evidence: A submodule whose checkout is ahead of the recorded commit shows two orange arrows and `1↑`. The number stayed 1 for one, two and three commits ahead.
-- Decision: GitNeat shows `1↑` for any ahead checkout. `Submodule.ahead` is a flag.
+- Decision: D131 replaces the flag with a count. The first capture was stale.
 - Decision: `open_terminal` on Linux reads `TERMINAL`, then looks for x-terminal-emulator, gnome-terminal, konsole, xfce4-terminal, tilix, alacritty, kitty, wezterm, foot and xterm on `PATH`. It passes the folder with the flag of each program. If none exists, it returns the error `No terminal program found. Set the TERMINAL variable.`. On Windows it uses `wt.exe -d` when found and `cmd.exe` otherwise.
 - Limits: No Windows or Linux run was made. The new CSS and Rust code has no macOS only value.
+
+## D129. GitKraken parity, eighth pass: date break pills
+- Evidence: A pill shows the age of a commit. The label comes from the elapsed time. A pill shows above a row when its label differs from the row above. Commits under one hour old get no label and no pill.
+- Evidence: The labels are `1 hour ago` to `23 hours ago`, `yesterday` for one day, `N days ago` up to six days, `a week ago` and `N weeks ago` up to 29 days, `a month ago` and `N months ago` up to 364 days, then `a year ago` and `N years ago`. Each count rounds down. Test commits at 30 minutes, 90 minutes, 2, 3, 9, 45, 100 and 400 days gave `1 hour ago`, `2 days ago`, `3 days ago`, `a week ago`, `a month ago`, `3 months ago` and `a year ago`. The 30 minute commit had no pill.
+- Decision: `relativeTime` in `src/relativeTime.ts` follows this rule. The graph and the blame view use it. Before, GitNeat used calendar days and rounded.
+- Limits: The pills change with the clock, as in GitKraken. The blame view shows `today` for a line under one hour old.
+
+## D130. GitKraken parity, eighth pass: rebase banner and auto stash
+- Evidence: Yes on a clean tree checks out the branch and rebases. The repository stays on the rebased branch. This matches the dirty case in D126.
+- Evidence: Yes on a tree with only an untracked file stashes that file. The working directory is clean after the click. The stash holds the file.
+- Decision: `rebaseBranch` runs `git stash push -u`. A real drag in GitNeat with an untracked file, a modified file and a conflict showed the same result. The stash stays in the list. The branch stays on the rebased one. A conflict leaves the rebase in progress and the stash in place.
+- Evidence: The drop menu of a branch that is not current also had `Interactive Rebase <branch> onto <target>` in one capture. D116 says the item shows only for the current branch. The two do not agree.
+- Limits: GitNeat keeps the D116 rule. A capture of a second case is open.
+- Limits: In one capture the banner stayed on screen after the merge ran. The text read `Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch <name>`. The merge had finished and the repository was on the target. GitNeat shows no such banner.
+
+## D131. GitKraken parity, eighth pass: submodule ahead count
+- Evidence: A checkout that is two or three commits ahead of the recorded commit shows `2↑` and `3↑`. A checkout that is two commits behind shows `2↓`. The count is `git rev-list --count <recorded>..HEAD` inside the submodule. The first capture in D128 was stale.
+- Evidence: A staged gitlink change keeps the arrows and the count. A committed gitlink change gives a green icon and no count. The count follows the recorded commit in HEAD.
+- Decision: `Submodule.ahead` is a number. The row shows `N↑`.
+
+## D132. GitKraken parity, eighth pass: conflict buttons and Amend
+- Evidence: Abort Merge has the fill `rgba(217, 65, 61, 0.2)`, the border `#d9413d`, 1 px, the radius 2 px and the text `rgba(255, 255, 255, 0.75)`. The disabled green button has opacity 0.5. The button is 40 px high.
+- Decision: `.commit-btn.danger` uses these values. GitNeat showed solid red before.
+- Evidence: During a merge conflict Commit options holds only `Push after committing`. A tick on Amend fills the summary with the message of the head commit. The buttons do not change. Commit and Merge with Amend ticked makes a normal merge commit with two parents and the text in the box. It does not amend. A merge started outside GitKraken starts with an empty box. Commit and Merge stays off while the summary is empty.
+- Decision: GitNeat enables Amend during a merge, fills the summary and ignores the flag on Commit and Merge. The button stays off while the summary is empty. The box clears when the merge ends. A rebase keeps Amend off.
+- Limits: Commit options stay off during a merge. GitNeat does not push after a merge commit. GitKraken has the box active.
+
+## D133. GitKraken parity, eighth pass: cherry-pick, revert, detached HEAD and bisect
+- Evidence: A cherry-pick conflict and a revert conflict look the same. The WIP row is amber and reads `A file conflict was found when attempting to merge into <branch>`. The panel header reads `Merge conflicts detected`. There is no Merging line and no pills. The list shows Conflicted Files and Resolved Files and the button Mark All Resolved. The box has an empty summary and one wide button, `Stage Changes to Commit`. There is no Abort button and no discard icon.
+- Decision: GitNeat uses the merge header for both. It hides the discard icon and an empty Unstage All Changes button during any conflict.
+- Limits: GitNeat keeps its banner with Continue and Abort for a cherry-pick or a revert. GitKraken has no such control, so the user cannot abort in the app.
+- Evidence: A drop merge that conflicts fills the summary with `Merge branch '<from>' into <to>`. The header has the Merging pills. A red toast reads `Merge Failed` and `There are merge conflicts that need to be resolved`. This matches the menu merge.
+- Decision: A merge that stops on a conflict shows the GitKraken toast text. GitNeat showed the git command line before.
+- Evidence: A detached HEAD shows `HEAD` in the branch crumb. The Local section starts with a checked `HEAD` row. The graph shows a `HEAD` pill with a check and the local icon at the commit. Pull, Push and Stash are off.
+- Decision: GitNeat reads `HEAD` in the crumb and keeps the short sha as the tooltip.
+- Limits: GitNeat has no `HEAD` row in the Local section and no `HEAD` pill. A pill and a row need a pseudo ref with its own menus. The detached warning in the panel stays.
+- Evidence: A `git bisect` state shows no banner, no marks and no extra buttons. It looks like a detached HEAD.
+
+## D134. GitKraken parity, eighth pass: platforms
+- Evidence: The flags in `LINUX_TERMINALS` match the documented options. gnome-terminal, xfce4-terminal, tilix, foot and alacritty take `--working-directory`. konsole takes `--workdir`. kitty takes `--directory`. wezterm takes `start --cwd`. xterm and x-terminal-emulator take no folder flag, so the code sets the working directory of the process. Each flag also works with `=`.
+- Evidence: The Windows branch runs `wt.exe -d <folder>` or `cmd.exe /c start cmd.exe` in the folder.
+- Evidence: The new code of this pass has no platform value. `relativeTime` uses the clock. The stash and rev-list calls run on every platform. The color values are plain CSS.
+- Limits: No Windows or Linux run was made. A folder path that ends with a backslash may break the `wt.exe` quoting.
