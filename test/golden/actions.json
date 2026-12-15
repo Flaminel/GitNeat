@@ -1761,7 +1761,7 @@
   "ret": false,
   "log": [
    "task Merge side",
-   "toast error Command failed: git merge --no-edit side",
+   "toast error There are merge conflicts that need to be resolved",
    "refresh"
   ],
   "state": {
