@@ -58,6 +58,7 @@ export interface Submodule {
   outOfSync: boolean;
   dirty: boolean;
   behind: number;
+  ahead: boolean;
 }
 
 export interface Remote {

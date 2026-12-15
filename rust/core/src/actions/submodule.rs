@@ -23,6 +23,8 @@ pub struct Submodule {
     pub dirty: bool,
     #[serde(default)]
     pub behind: u32,
+    #[serde(default)]
+    pub ahead: bool,
 }
 
 pub struct Available {
@@ -162,6 +164,20 @@ pub async fn load(cwd: &str) -> Vec<Submodule> {
             .await;
             counted.stdout.trim().parse().unwrap_or(0)
         };
+        let ahead = if uninitialized || deleted || !matches!(marker, Some('+')) {
+            false
+        } else {
+            let recorded = tree.stdout.split_whitespace().nth(2).unwrap_or("");
+            let range = format!("{recorded}..HEAD");
+            let counted = raw(
+                &folder.to_string_lossy(),
+                &["rev-list", "--count", &range],
+                None,
+                None,
+            )
+            .await;
+            counted.stdout.trim().parse::<u32>().unwrap_or(0) > 0
+        };
         out.push(Submodule {
             name,
             path,
@@ -172,6 +188,7 @@ pub async fn load(cwd: &str) -> Vec<Submodule> {
             out_of_sync: matches!(marker, Some('+') | Some('U')),
             dirty,
             behind,
+            ahead,
         });
     }
     out
