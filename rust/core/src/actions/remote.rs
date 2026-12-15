@@ -109,7 +109,16 @@ async fn fast_forward(cwd: &str, args: &Value) -> Res<Value> {
 
 async fn pulled(cwd: &str, work: impl Future<Output = Res<String>>) -> Res<Value> {
     let before = head_state(cwd).await;
-    let mut done = run(cwd, true, work).await?;
+    let result = run(cwd, true, work).await;
+    if result.is_err() {
+        let unmerged = git(cwd, &["diff", "--name-only", "--diff-filter=U"])
+            .await
+            .unwrap_or_default();
+        if !unmerged.trim().is_empty() {
+            return Err("Has conflicts".to_string());
+        }
+    }
+    let mut done = result?;
     let after = head_state(cwd).await;
     done["notice"] = Value::from(if before.head == after.head {
         "Already up to date"
