@@ -170,7 +170,19 @@ async fn stash_paths(cwd: &str, args: &Value) -> Res<Value> {
 
 async fn stash(cwd: &str, verb: &str, args: &Value) -> Res<Value> {
     let a: Ref = parse(args)?;
-    run(cwd, true, git(cwd, &["stash", verb, &a.name])).await
+    run(cwd, true, async {
+        let result = git(cwd, &["stash", verb, &a.name]).await;
+        if result.is_err() && (verb == "apply" || verb == "pop") {
+            let unmerged = git(cwd, &["diff", "--name-only", "--diff-filter=U"])
+                .await
+                .unwrap_or_default();
+            if !unmerged.trim().is_empty() {
+                return Err("There are merge conflicts that need to be resolved".to_string());
+            }
+        }
+        result
+    })
+    .await
 }
 
 async fn stash_edit(cwd: &str, args: &Value) -> Res<Value> {

@@ -68,7 +68,7 @@ async function act<T = Done>(cwd: string, name: string, args: unknown): Promise<
   }
 }
 
-const failTitle = (label: string) => `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase onto|Cherry pick|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
+const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase onto|Cherry pick|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
 
 const SUBMODULE_SYNC = /^(Pull|Checkout|Merge|Rebase|Reset|Cherry|Revert|Apply|Pop|Continue|Skip|Abort)/;
 
