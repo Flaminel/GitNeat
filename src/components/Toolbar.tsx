@@ -177,7 +177,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
         <div className="crumb-wrap">
           <button className={`crumb${popover === "branch" ? " open" : ""}`} onClick={() => setPopover(popover === "branch" ? null : "branch")}>
             <small>branch</small>
-            <b>{data.branch ?? `${data.head?.slice(0, 7) ?? "no commits"} (detached)`}</b>
+            <b title={data.branch ? undefined : data.head ?? undefined}>{data.branch ?? (data.head ? "HEAD" : "no commits")}</b>
             <span className="crumb-caret">{popover === "branch" ? "▴" : "▾"}</span>
           </button>
           {popover === "branch" && (
