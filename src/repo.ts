@@ -34,6 +34,11 @@ export interface Stash {
   message: string;
 }
 
+export function stashParts(message: string): { text: string; branch: string } {
+  const m = /^(?:WIP on|On) ([^:]*): (.*)$/s.exec(message);
+  return m ? { text: m[2], branch: m[1] } : { text: message, branch: "" };
+}
+
 export interface Worktree {
   path: string;
   branch?: string;

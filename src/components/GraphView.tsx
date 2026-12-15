@@ -1,7 +1,7 @@
 import { memo, MouseEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { topologicalStep } from "../graphNav";
-import { Commit, GraphRow, Ref, Segment } from "../repo";
+import { Commit, GraphRow, Ref, Segment, stashParts } from "../repo";
 import { cap, showMenu, Splitter, useStored, useStoredWidth } from "../ui";
 import { Icon } from "./icons";
 
@@ -520,12 +520,10 @@ export function GraphView(props: Props) {
   }, []);
 
   const stashTexts = useMemo(() => {
-    const bySha = new Map(props.commits.map((c) => [c.sha, c]));
     const map = new Map<string, string>();
     for (const c of props.commits) {
-      const base = c.stash ? bySha.get(c.parents[0]) : undefined;
-      if (base) {
-        map.set(c.sha, `${base.sha.slice(0, 7)} ${base.subject}`);
+      if (c.stash) {
+        map.set(c.sha, stashParts(c.subject).text);
       }
     }
     return map;
