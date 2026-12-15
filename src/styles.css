@@ -1526,6 +1526,8 @@ a.sha {
 }
 
 .detached-icon {
+  display: inline-flex;
+  vertical-align: middle;
   margin-right: 6px;
   color: var(--orange);
 }
@@ -2651,10 +2653,42 @@ a.sha {
   color: var(--red);
 }
 
+.file-status.conflict {
+  color: var(--orange);
+}
+
 .conflicts-header {
-  margin: 4px 8px 8px;
+  margin: 8px 8px 8px;
   text-align: center;
   font-size: 12px;
+}
+
+.branch-badge.from {
+  background: #1f3c7a;
+}
+
+.branch-badge.rebase-from {
+  background: #4b1c6e;
+}
+
+.conflict-btn {
+  background: rgba(222, 155, 67, 0.2);
+  border-color: var(--orange);
+}
+
+.row.wip-conflicted .cell.message {
+  background: #906938;
+  color: #fff;
+}
+
+.wip-conflict {
+  display: inline-flex;
+  align-items: center;
+}
+
+.wip-conflict .detached-icon {
+  display: inline-flex;
+  color: #fff;
 }
 
 .commit-btn.danger {

@@ -67,6 +67,7 @@ interface Props {
   onRefDrop(source: string, target: Ref): void;
   wipCount: number;
   wipSummary: { modified: number; added: number; deleted: number };
+  wipConflict: string | null;
   hasMore: boolean;
   footerCount: number | null;
   onPreferences(): void;
@@ -207,6 +208,7 @@ const RowView = memo(function RowView(props: {
   dateLabel: string | null;
   wipCount: number;
   wipSummary: { modified: number; added: number; deleted: number };
+  wipConflict: string | null;
   onSelect(sha: string, mode?: SelectMode): void;
   onCommitMenu(commit: Commit, e: MouseEvent): void;
   onRefMenu(ref: Ref, e: MouseEvent): void;
@@ -284,7 +286,7 @@ const RowView = memo(function RowView(props: {
   };
   return (
     <div
-      className={`row${props.selected || props.inMulti ? " selected" : ""}${isWip ? " wip" : ""}${commit.stash ? " stash" : ""}${props.isHead ? " head" : ""}${props.dim ? " dim" : ""}${props.dateLabel ? " date-break" : ""}`}
+      className={`row${props.selected || props.inMulti ? " selected" : ""}${isWip ? " wip" : ""}${isWip && props.wipConflict ? " wip-conflicted" : ""}${commit.stash ? " stash" : ""}${props.isHead ? " head" : ""}${props.dim ? " dim" : ""}${props.dateLabel ? " date-break" : ""}`}
       style={{ top: props.index * ROW_HEIGHT, ["--row-color" as string]: color,
         ["--row-bg25" as string]: `var(${lane}-bg25)`,
         ["--row-bg45" as string]: `var(${lane}-bg45)`,
@@ -393,7 +395,12 @@ const RowView = memo(function RowView(props: {
       )}
       {cols.message ? (
       <div className="cell message">
-        {isWip ? (
+        {isWip && props.wipConflict ? (
+          <span className="wip-conflict">
+            <span className="detached-icon">⚠</span>
+            {props.wipConflict}
+          </span>
+        ) : isWip ? (
           <span className="wip-label">
             // WIP
             <span className="wip-counts">
@@ -797,6 +804,7 @@ export function GraphView(props: Props) {
                 dateLabel={dateLabels[i]}
                 wipCount={props.wipCount}
                 wipSummary={props.wipSummary}
+                wipConflict={props.wipConflict}
                 onSelect={props.onSelect}
                 onCommitMenu={props.onCommitMenu}
                 onRefMenu={props.onRefMenu}

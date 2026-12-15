@@ -67,6 +67,8 @@ export interface StatusEntry {
   work: string;
 }
 
+export const isConflicted = (e: StatusEntry) => e.index === "U" || e.work === "U" || (e.index === "A" && e.work === "A") || (e.index === "D" && e.work === "D");
+
 export type Operation = "merge" | "rebase" | "cherry-pick" | "revert" | null;
 
 export interface RepoData {

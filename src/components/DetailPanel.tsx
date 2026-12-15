@@ -4,7 +4,7 @@ import { Ctx } from "../actions";
 import { gitneat } from "../api";
 import * as M from "../menus";
 import { showMenu, Splitter, useStoredWidth } from "../ui";
-import { Commit, CommitDetail, CompareFile, DiffSource, FileChange, hasCommitHook, loadAllFiles, loadCommit, loadCompare, loadHeadMessage, loadOperation, OperationInfo, StatusEntry } from "../repo";
+import { Commit, CommitDetail, CompareFile, DiffSource, FileChange, hasCommitHook, loadAllFiles, loadCommit, loadCompare, loadHeadMessage, loadOperation, isConflicted, OperationInfo, StatusEntry } from "../repo";
 import { WIP } from "./GraphView";
 import { Icon } from "./icons";
 import { setPending, usePending } from "../pendingMessage";
@@ -30,7 +30,10 @@ interface Props {
 const STATUS_CLASS: Record<string, string> = { A: "added", D: "deleted", R: "renamed", C: "renamed", "?": "added", U: "conflict" };
 
 export function StatusIcon({ status }: { status: string }) {
-  const symbol = status === "A" || status === "?" ? "+" : status === "D" ? "−" : status === "R" || status === "C" ? "→" : status === "U" ? "!" : "✎";
+  if (status === "U") {
+    return <span className="file-status conflict">{Icon.warn}</span>;
+  }
+  const symbol = status === "A" || status === "?" ? "+" : status === "D" ? "−" : status === "R" || status === "C" ? "→" : "✎";
   return <span className={`file-status ${STATUS_CLASS[status] ?? "modified"}`}>{symbol}</span>;
 }
 
@@ -522,7 +525,7 @@ function statusCode(e: StatusEntry, staged: boolean): string {
   if (e.index === "?") {
     return "?";
   }
-  if (e.index === "U" || e.work === "U" || (e.index === "A" && e.work === "A") || (e.index === "D" && e.work === "D")) {
+  if (isConflicted(e)) {
     return "U";
   }
   return staged ? e.index : e.work;
@@ -679,7 +682,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
         </button>
         {operation && conflicted.length > 0 ? (
           <span>
-            <span className="detached-icon">⚠</span>
+            <span className="detached-icon">{Icon.warn}</span>
             {operation === "rebase" ? "Rebase conflicts detected" : "Merge conflicts detected"}
           </span>
         ) : (
@@ -688,12 +691,12 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           </span>
         )}
       </div>
-      <FileToolbar desc={desc} setDesc={setDesc} tree={tree} setTree={setTree} />
       {operation && conflicted.length > 0 && opInfo && opInfo.from && opInfo.to && (
         <div className="conflicts-header">
-          {operation === "rebase" ? `Rebasing ${opInfo.from} onto ${opInfo.to}` : `Merging ${opInfo.from} into ${opInfo.to}`}
+          {operation === "rebase" ? "Rebasing" : "Merging"} <b className={`branch-badge ${operation === "rebase" ? "rebase-from" : "from"}`}>{opInfo.from}</b> {operation === "rebase" ? "onto" : "into"} <b className="branch-badge">{opInfo.to}</b>
         </div>
       )}
+      <FileToolbar desc={desc} setDesc={setDesc} tree={tree} setTree={setTree} />
       {!ctx.data.branch && ctx.data.head && ctx.data.operation !== "rebase" && (
         <div className="detached-warning" title="If you checkout another branch or commit, you might lose any commits created in a detached HEAD state">
           <span className="detached-icon">⚠</span>
@@ -704,8 +707,8 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
         <div className="stage-section">
           <div className="stage-head">
             <span>Conflicted Files ({conflicted.length})</span>
-            <button className="stage-btn" onClick={() => A.markResolved(ctx, conflicted.map((e) => e.path))}>
-              Mark all resolved
+            <button className="stage-btn conflict-btn" onClick={() => A.markResolved(ctx, conflicted.map((e) => e.path))}>
+              Mark All Resolved
             </button>
           </div>
           <div className="files">
@@ -725,6 +728,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           </div>
         </div>
       )}
+      {!(operation && conflicted.length > 0 && !unstaged.length) && (
       <div className="stage-section">
         <div className="stage-head">
           <span><span className="stage-caret">▾</span> Unstaged Files ({unstaged.length})</span>
@@ -749,6 +753,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           />
         </div>
       </div>
+      )}
       <div className="stage-section">
         <div className="stage-head">
           <span><span className="stage-caret">▾</span> {ctx.data.operation ? "Resolved Files" : "Staged Files"} ({staged.length})</span>

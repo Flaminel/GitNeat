@@ -100,7 +100,7 @@ function submoduleMark(sm: Submodule) {
     return <span className="item-badge sub-red">{Icon.subRemoved}</span>;
   }
   if (sm.uninitialized && !sm.new) {
-    return <span className="item-badge sub-orange">{Icon.subWarn}</span>;
+    return <span className="item-badge sub-orange">{Icon.warn}</span>;
   }
   if (sm.new) {
     return <span className="item-badge sub-green">+</span>;

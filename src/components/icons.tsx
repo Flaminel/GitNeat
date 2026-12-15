@@ -55,7 +55,7 @@ export const Icon = {
     12,
   ),
   subSync: svg(<path d="M13 6A5 5 0 0 0 4 4.5 M3 2.5v2.5h2.5 M3 10a5 5 0 0 0 9 1.5 M13 13.5V11h-2.5" />, 12),
-  subWarn: svg(
+  warn: svg(
     <>
       <path d="M8 2l6.5 11.5h-13z" fill="currentColor" />
       <path d="M8 6.5v3 M8 11.6v.1" stroke="#2a2d34" strokeWidth="1.6" />

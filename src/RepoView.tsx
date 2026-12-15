@@ -11,7 +11,7 @@ import { Sidebar } from "./components/Sidebar";
 import { Toolbar } from "./components/Toolbar";
 import * as M from "./menus";
 import { setRepoApi } from "./paletteCommands";
-import { Commit, Lanes, loadCommits, loadRepo, RepoData, samePath } from "./repo";
+import { Commit, isConflicted, Lanes, loadCommits, loadRepo, RepoData, samePath } from "./repo";
 import { canLoadMore, pageSize, showsFooter } from "./commitLimit";
 import { TerminalPanel } from "./components/TerminalPanel";
 import { closeSession, terminalPaths, TERMINAL_EVENT } from "./terminalSessions";
@@ -645,6 +645,11 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
                 added: data.status.filter((e) => e.index === "?" || e.index === "A").length,
                 deleted: data.status.filter((e) => e.index === "D" || e.work === "D").length,
               }}
+              wipConflict={
+                data.operation && data.status.some(isConflicted)
+                  ? `A file conflict was found when attempting to merge into ${data.branch ?? "HEAD"}`
+                  : null
+              }
               hasMore={hasMore}
               footerCount={showsFooter(settings.lazyLoad) ? data.commits.filter((c) => !c.stash).length : null}
               onPreferences={onPreferences}
