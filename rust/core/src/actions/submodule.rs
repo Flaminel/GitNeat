@@ -21,6 +21,8 @@ pub struct Submodule {
     pub out_of_sync: bool,
     #[serde(default)]
     pub dirty: bool,
+    #[serde(default)]
+    pub behind: u32,
 }
 
 pub struct Available {
@@ -36,7 +38,10 @@ impl Submodule {
             commit: false,
             reset: false,
         };
-        if self.uninitialized && !self.deleted {
+        if self.deleted && !self.new {
+            out.commit = true;
+            out.reset = true;
+        } else if self.uninitialized && !self.deleted {
             out.initialize = true;
         } else if self.new {
             out.commit = true;
@@ -143,6 +148,20 @@ pub async fn load(cwd: &str) -> Vec<Submodule> {
             .await;
             inner.code == 0 && !inner.stdout.trim().is_empty()
         };
+        let behind = if uninitialized || deleted || !matches!(marker, Some('+')) {
+            0
+        } else {
+            let recorded = tree.stdout.split_whitespace().nth(2).unwrap_or("");
+            let range = format!("HEAD..{recorded}");
+            let counted = raw(
+                &folder.to_string_lossy(),
+                &["rev-list", "--count", &range],
+                None,
+                None,
+            )
+            .await;
+            counted.stdout.trim().parse().unwrap_or(0)
+        };
         out.push(Submodule {
             name,
             path,
@@ -152,6 +171,7 @@ pub async fn load(cwd: &str) -> Vec<Submodule> {
             new,
             out_of_sync: matches!(marker, Some('+') | Some('U')),
             dirty,
+            behind,
         });
     }
     out
@@ -451,6 +471,7 @@ mod tests {
             ..base.clone()
         };
         assert!(!deleted.available().initialize);
+        assert!(deleted.available().reset && deleted.available().commit);
         let new = Submodule {
             new: true,
             dirty: true,

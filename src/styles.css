@@ -736,11 +736,25 @@ body.resizing-row * {
 }
 
 .item-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 12px;
   margin-left: -16px;
-  color: var(--green);
   font-weight: 700;
   text-align: center;
+}
+
+.sub-green {
+  color: var(--green);
+}
+
+.sub-orange {
+  color: var(--orange);
+}
+
+.sub-red {
+  color: var(--red);
 }
 
 .item-sub {

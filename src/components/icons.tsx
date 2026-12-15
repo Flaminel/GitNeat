@@ -47,6 +47,21 @@ export const Icon = {
   ),
   worktree: svg(<path d="M8 1.5l3 4h-1.8l2.8 3.5h-2.2l2.7 3.5H3.5L6.2 9H4l2.8-3.5H5z M8 12.5v2" />, 13),
   stash: svg(<path d="M2 4h12v3H2z M3 7v6h10V7 M6.5 9.5h3" />),
+  subRemoved: svg(
+    <>
+      <circle cx="8" cy="8" r="6.5" fill="currentColor" stroke="none" />
+      <path d="M5 8h6" stroke="#fff" strokeWidth="1.6" />
+    </>,
+    12,
+  ),
+  subSync: svg(<path d="M13 6A5 5 0 0 0 4 4.5 M3 2.5v2.5h2.5 M3 10a5 5 0 0 0 9 1.5 M13 13.5V11h-2.5" />, 12),
+  subWarn: svg(
+    <>
+      <path d="M8 2l6.5 11.5h-13z" fill="currentColor" />
+      <path d="M8 6.5v3 M8 11.6v.1" stroke="#2a2d34" strokeWidth="1.6" />
+    </>,
+    12,
+  ),
   submodule: svg(<path d="M8 2l6 3-6 3-6-3z M2 8l6 3 6-3 M2 11l6 3 6-3" />),
   search: svg(<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />),
   undo: svg(<path d="M5 3.5L2.5 6 5 8.5 M2.5 6h7a4 4 0 0 1 0 8H6" />, 20),

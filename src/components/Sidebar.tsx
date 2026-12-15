@@ -95,6 +95,22 @@ function stashText(data: RepoData, s: Stash): string {
   return base ? `${s.base.slice(0, 7)} ${base.subject}` : s.message;
 }
 
+function submoduleMark(sm: Submodule) {
+  if (sm.deleted) {
+    return <span className="item-badge sub-red">{Icon.subRemoved}</span>;
+  }
+  if (sm.uninitialized && !sm.new) {
+    return <span className="item-badge sub-orange">{Icon.subWarn}</span>;
+  }
+  if (sm.new) {
+    return <span className="item-badge sub-green">+</span>;
+  }
+  if (sm.outOfSync || sm.dirty) {
+    return <span className="item-badge sub-orange">{Icon.subSync}</span>;
+  }
+  return null;
+}
+
 function submoduleStatus(sm: Submodule, base: string): string {
   if (sm.new && sm.uninitialized) {
     return "Your submodule has been added but needs to be initialized.";
@@ -547,7 +563,7 @@ export function Sidebar({
             </button>
           }
         >
-          {submodules.map((sm) => (
+          {[...submodules].sort((a, b) => a.name.localeCompare(b.name)).map((sm) => (
             <div
               key={sm.path}
               className="item"
@@ -556,10 +572,10 @@ export function Sidebar({
               onDoubleClick={() => !sm.uninitialized && !sm.deleted && ctx.openTab(joinPath(data.cwd, sm.path))}
               onContextMenu={() => M.submoduleMenu(ctx, sm)}
             >
-              {sm.new && !sm.deleted && <span className="item-badge">+</span>}
+              {submoduleMark(sm)}
               <span className="item-icon">{Icon.submodule}</span>
               <span className="item-name">{sm.name}</span>
-              {(sm.deleted || sm.uninitialized || sm.outOfSync || sm.dirty) && !sm.new && <span className="item-sub">{sm.deleted ? "deleted" : sm.uninitialized ? "not initialized" : sm.outOfSync ? "out of sync" : "modified"}</span>}
+              {sm.behind > 0 && !sm.deleted && !sm.uninitialized && <span className="item-sub">{sm.behind}↓</span>}
             </div>
           ))}
         </Section>

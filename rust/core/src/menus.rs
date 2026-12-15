@@ -843,7 +843,10 @@ mod tests {
             deleted: true,
             ..base
         };
-        assert!(labels(&tidy(submodule_menu(&gone))).is_empty());
+        assert_eq!(
+            labels(&tidy(submodule_menu(&gone))),
+            ["Discard Submodule Changes", "Commit Changes"]
+        );
     }
 
     #[test]
