@@ -431,21 +431,24 @@ function CommitInfo({ ctx, sha, openFile, onOpenFile, onSelectSha }: Props) {
           <div className="author-date">authored {formatDate(detail.authorTime)}</div>
         </div>
         <div className="parents">
-          {(stash ? detail.parents.slice(0, 1) : detail.parents).map((p) => (
-            <div key={p}>
-              parent:{" "}
-              <a
-                className="sha"
-                onClick={() => onSelectSha(p)}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  void showMenu([{ label: "Copy sha", run: () => gitneat().copy(p) }]);
-                }}
-              >
-                {p.slice(0, 6)}
-              </a>
-            </div>
-          ))}
+          <div>
+            parent:{" "}
+            {(stash ? detail.parents.slice(0, 1) : detail.parents).map((p, i) => (
+              <span key={p}>
+                {i > 0 && ","}
+                <a
+                  className="sha"
+                  onClick={() => onSelectSha(p)}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    void showMenu([{ label: "Copy sha", run: () => gitneat().copy(p) }]);
+                  }}
+                >
+                  {p.slice(0, 6)}
+                </a>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       {(detail.committer !== detail.author || detail.committerEmail !== detail.email) && (
