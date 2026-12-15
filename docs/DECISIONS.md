@@ -961,7 +961,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 
 ## D116. GitKraken parity, fifth pass: drag and drop
 - Evidence: GitKraken builds the drop menu from the ancestry of the two refs, not from which one is current. The older ref gets `Fast-forward <old> to <new>` and `Merge <new> into <old>`. Two diverged refs get no Fast-forward. The merge then runs `Merge <dragged> into <target>`. A merge drop shows no banner (D126).
-- Evidence: `Rebase <dragged> onto <target>` shows when the dragged ref is a local branch. `Interactive Rebase` shows only when the dragged ref is the current branch. `Reset <branch> to this commit` shows only for the current branch.
+- Evidence: `Rebase <dragged> onto <target>` shows when the dragged ref is a local branch. `Interactive Rebase` shows only when the dragged ref is the current branch. D136 replaces this rule. `Reset <branch> to this commit` shows only for the current branch.
 - Evidence: A drop on a remote branch has no Fast-forward and no Merge. It lists the rebase items, then `Push <branch> to <remote branch>` and Reset in one group, then the pull request items. A drop of a remote branch on a local branch lists Fast-forward and Merge only.
 - Evidence: Picking `Merge parity into tmp-div` in GitKraken checks out the target, merges the dragged branch and checks out the first branch again. The target branch moves. A target that another worktree holds does nothing.
 - Decision: `drop_menu` takes the ancestry from `git merge-base --is-ancestor`. The ids are `ffSource`, `ffTarget`, `mergeSource`, `mergeTarget` and `rebaseOntoTarget`. The new actions `mergeInto` and `rebaseBranch` check out the other branch, run the operation and check out the first branch again. If the operation stops on a conflict, the repository stays on the other branch.
@@ -1038,7 +1038,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D126. GitKraken parity, seventh pass: rebase confirm banner
 - Evidence: A drop of a branch that is not current, with the Rebase item, shows a bar above the window. A clean tree gives `To start the rebase, you must checkout branch "<name>". Do you want to do this now?`. A dirty tree gives `To start the rebase, you must stash any changes and checkout branch "<name>". Do you want to do this now?`. The buttons are Yes, Start Rebase and No.
 - Evidence: No closes the bar and changes nothing. Yes on a dirty tree stashes with the message `Auto stash before rebase of "<name>" onto "<onto>"`, checks out the branch and rebases. The repository stays on the rebased branch. The stash stays in the list. GitKraken does not pop it.
-- Evidence: A merge drop shows no banner. It checks out the target, merges and returns, as D116 says.
+- Evidence: A merge drop shows no banner. It checks out the target, merges and returns, as D116 says. D137 adds the banner for a merge that conflicts.
 - Decision: GitNeat adds the bar. `ui.banner` returns the answer. `rebaseBranch` asks first. It then stashes a dirty tree with the same message and rebases. It no longer returns to the first branch.
 - Limits: D130 adds untracked files to the stash.
 
@@ -1067,8 +1067,8 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: Yes on a tree with only an untracked file stashes that file. The working directory is clean after the click. The stash holds the file.
 - Decision: `rebaseBranch` runs `git stash push -u`. A real drag in GitNeat with an untracked file, a modified file and a conflict showed the same result. The stash stays in the list. The branch stays on the rebased one. A conflict leaves the rebase in progress and the stash in place.
 - Evidence: The drop menu of a branch that is not current also had `Interactive Rebase <branch> onto <target>` in one capture. D116 says the item shows only for the current branch. The two do not agree.
-- Limits: GitNeat keeps the D116 rule. A capture of a second case is open.
-- Limits: In one capture the banner stayed on screen after the merge ran. The text read `Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch <name>`. The merge had finished and the repository was on the target. GitNeat shows no such banner.
+- Decision: D136 replaces the D116 rule for Interactive Rebase.
+- Evidence: The banner `Merge conflicts detected. To proceed with the merge...` is a live question, not a stale bar. D137 gives the rule.
 
 ## D131. GitKraken parity, eighth pass: submodule ahead count
 - Evidence: A checkout that is two or three commits ahead of the recorded commit shows `2↑` and `3↑`. A checkout that is two commits behind shows `2↓`. The count is `git rev-list --count <recorded>..HEAD` inside the submodule. The first capture in D128 was stale.
@@ -1080,7 +1080,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: `.commit-btn.danger` uses these values. GitNeat showed solid red before.
 - Evidence: During a merge conflict Commit options holds only `Push after committing`. A tick on Amend fills the summary with the message of the head commit. The buttons do not change. Commit and Merge with Amend ticked makes a normal merge commit with two parents and the text in the box. It does not amend. A merge started outside GitKraken starts with an empty box. Commit and Merge stays off while the summary is empty.
 - Decision: GitNeat enables Amend during a merge, fills the summary and ignores the flag on Commit and Merge. The button stays off while the summary is empty. The box clears when the merge ends. A rebase keeps Amend off.
-- Limits: Commit options stay off during a merge. GitNeat does not push after a merge commit. GitKraken has the box active.
+- Limits: D139 enables Push after committing during a merge.
 
 ## D133. GitKraken parity, eighth pass: cherry-pick, revert, detached HEAD and bisect
 - Evidence: A cherry-pick conflict and a revert conflict look the same. The WIP row is amber and reads `A file conflict was found when attempting to merge into <branch>`. The panel header reads `Merge conflicts detected`. There is no Merging line and no pills. The list shows Conflicted Files and Resolved Files and the button Mark All Resolved. The box has an empty summary and one wide button, `Stage Changes to Commit`. There is no Abort button and no discard icon.
@@ -1090,7 +1090,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: A merge that stops on a conflict shows the GitKraken toast text. GitNeat showed the git command line before.
 - Evidence: A detached HEAD shows `HEAD` in the branch crumb. The Local section starts with a checked `HEAD` row. The graph shows a `HEAD` pill with a check and the local icon at the commit. Pull, Push and Stash are off.
 - Decision: GitNeat reads `HEAD` in the crumb and keeps the short sha as the tooltip.
-- Limits: GitNeat has no `HEAD` row in the Local section and no `HEAD` pill. A pill and a row need a pseudo ref with its own menus. The detached warning in the panel stays.
+- Limits: D135 adds the `HEAD` row and the `HEAD` pill. The detached warning in the panel stays.
 - Evidence: A `git bisect` state shows no banner, no marks and no extra buttons. It looks like a detached HEAD.
 
 ## D134. GitKraken parity, eighth pass: platforms
@@ -1098,3 +1098,48 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The Windows branch runs `wt.exe -d <folder>` or `cmd.exe /c start cmd.exe` in the folder.
 - Evidence: The new code of this pass has no platform value. `relativeTime` uses the clock. The stash and rev-list calls run on every platform. The color values are plain CSS.
 - Limits: No Windows or Linux run was made. A folder path that ends with a backslash may break the `wt.exe` quoting.
+
+## D135. GitKraken parity, ninth pass: detached HEAD row and pill
+- Evidence: A detached HEAD adds a checked `HEAD` row at the top of Local. The section count includes it. The row has a commit dot icon and a green check box. A left click on the row or on the `HEAD` pill selects the HEAD commit. The toolbar shows Pull, Push and Stash off. Pop is off when no stash exists.
+- Evidence: The `HEAD` pill menu has Create branch here, Cherry pick commit, Reset HEAD to this commit, Edit commit message, Revert commit, Drop commit, Move commit down, Solo, Copy commit sha, Create patch from commit and the two tag items. The row menu is the same with a Hide checkbox after Solo and without the patch item.
+- Evidence: A right click on the commit row in the graph gives the full branch menu of a branch named `HEAD`, with Pull, Push, Set Upstream, Rename HEAD and Delete HEAD. These items cannot work on a detached HEAD.
+- Decision: `detachedRef` in `src/repo.ts` builds a pseudo ref named `HEAD`. The graph adds it as a current pill with the local icon. The Local section draws a checked row with its own icon. `detached_menu` in `rust/core/src/menus/branch.rs` builds the menu for both. Cherry pick shows for the head commit here. A double click on the pill does nothing. The pill is not draggable.
+- Limits: The graph commit row keeps the normal commit menu. GitNeat does not offer Rename HEAD, Delete HEAD, Pull or Push for a detached HEAD. The Soloing counter does not count the pseudo ref.
+- Limits: The Pop button follows the stash count in GitNeat. No case with Pop on and no stash was found.
+
+## D136. GitKraken parity, ninth pass: Interactive Rebase in the drop menu
+- Evidence: Four drags with a current branch, a branch that is not current, a remote branch and a current target gave one rule. The item `Interactive Rebase <dragged> onto <target>` shows when the dragged ref is a local branch and the dragged branch is not an ancestor of the target. It does not depend on the current branch. A dragged branch that is an ancestor of the target has no item. A dragged remote branch has no item.
+- Evidence: The item opens the Interactive Rebase view with the commits of the dragged branch that the target lacks. The header reads `Rebasing <dragged> onto <target>`. Start Rebase on a branch that is not current shows the banner `To start the rebase, you must checkout branch "<name>". Do you want to do this now?`. Yes checks out the branch and rebases. A dirty tree adds `stash any changes and`.
+- Decision: `drop_menu` shows the item for `Rel::TargetBehind` and `Rel::Diverged`. `rebaseRange` and `runTodo` take an optional `branch`. With a branch, `runTodo` asks the banner question, stashes with `stash push -u` and the message `Auto stash before rebase of "<name>" onto "<onto>"`, then runs `git rebase -i <onto> <branch>`. This replaces the rule in D116.
+
+## D137. GitKraken parity, ninth pass: drop merge on a branch that is not current
+- Evidence: A drop merge on a dirty tree stashes first with the message `Auto stash before merge of "<target>" and "<dragged>"`. The stash includes untracked files. It stays in the list, also after a clean merge. A clean merge returns to the first branch.
+- Evidence: A merge that conflicts stays on the target branch. A banner shows `Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch <target>. Do you want to do this now?` with Yes and No. The text has `stash any changes and` also for a clean tree.
+- Evidence: Yes keeps the conflict state. No aborts the merge and checks out the first branch. The auto stash stays. The banner stays until the user answers, also after other actions. The bar in one earlier capture was this banner, not a stale one.
+- Decision: `mergeInto` takes `stash`. It stashes with `-u` and the message above. After a conflict it shows the banner. No runs `abortMergeInto`, which runs `git merge --abort` and checks out the first branch.
+
+## D138. GitKraken parity, ninth pass: queued banners
+- Evidence: Two drops in a row queue two banners in GitKraken. The first one shows. The second one shows after the user answers the first. Each answer runs one action.
+- Evidence: GitNeat does the same. `banners[0]` in `src/ui.tsx` is the only banner in the page. Yes on the second banner ran one rebase.
+- Decision: No change.
+
+## D139. GitKraken parity, ninth pass: Commit options during a merge
+- Evidence: Commit options and Push after committing stay active during a merge conflict and after Mark All Resolved. The label of the button stays `Commit and Merge` with the box ticked.
+- Limits: No capture of the push itself. A push from the test repository would write to a remote, so the click was not made.
+- Decision: GitNeat enables Push after committing during a merge. A rebase keeps it off. After Commit and Merge succeeds, GitNeat pushes the branch. A run against a local bare remote pushed the merge commit.
+
+## D140. GitKraken parity, ninth pass: conflict editor
+- Evidence: A click on a conflicted file opens the editor over the whole window. The left panel and the right panel are hidden. The top bar reads the path and `(1 conflict)`. It ends with UTF-8, a wrap icon, `Auto-resolve with AI`, `Open in external merge tool`, `Save` and a close button.
+- Evidence: Each pane starts with a check box for the whole side, a letter badge and `Commit <sha> on <branch>`. The branch name is bold and italic in the side color. Lines have a check box in the gutter. A taken line shows a green check. The Output pane has the title, `conflict 1 of 1`, two chevron buttons and a Reset button after a pick. Output lines carry the A or B tag in the gutter, in click order.
+- Evidence: Save writes the output, stages the file and closes the editor. The panel then shows `1 file change on <branch>`, the staged file and a green Commit and Merge button.
+- Decision: GitNeat hides both side panels while the editor is open. The top bar has the conflict count, UTF-8, the external tool button, Save and Close. The pane head has the check box, the badge and `Commit <sha> on <branch>`. `load_merge` returns `aSha` and `bSha`. Save moved out of the Output header.
+- Limits: AI items stay out (D11). GitNeat keeps its two gutter boxes for a hunk and a line, the Unresolved conflict placeholder and the Save Output menu for unresolved conflicts.
+
+## D141. GitKraken parity, ninth pass: stash apply and pull conflicts
+- Evidence: A stash apply or pop that conflicts shows the red toast `Error Applying Stash` with the text `There are merge conflicts that need to be resolved`. Pop uses the same title. The stash stays in the list. The WIP row turns amber. The header reads `Merge conflicts detected`. The list shows Conflicted Files and Resolved Files. The commit box has one wide button, `Stage Changes to Commit`.
+- Evidence: A pull that conflicts shows the red toast `Pull Failed` with the text `Has conflicts`. The panel reads `Merging <remote>/<branch> into <branch>`. The summary holds `Merge remote-tracking branch '<remote>/<branch>' into <branch>`. The buttons are `No Changes to Merge` and `Abort Merge`. A pull with a local branch as upstream fails with an internal error in GitKraken, so the test used a second remote on a local folder.
+- Decision: `stash` returns the GitKraken text when unmerged files exist. `failTitle` gives `Error Applying Stash` for apply and pop. `pulled` returns `Has conflicts` when unmerged files exist. The WIP row, the header and the list use any conflicted file, not only a running merge or rebase.
+
+## D142. GitKraken parity, ninth pass: platforms
+- Evidence: The new CSS has no platform value. The new Rust code calls `git rev-parse`, `git stash`, `git diff --diff-filter=U` and `git merge --abort`. It builds no path. The new menu code uses ids and labels only. The glyphs in the editor bar are plain text.
+- Limits: No Windows or Linux run was made.
