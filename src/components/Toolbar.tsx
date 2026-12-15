@@ -133,13 +133,13 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
   const favs = favorites.slice(0, 9);
   const worktreeOf = (name: string) => data.worktrees.find((w) => w.branch === name);
   const branchItems: CrumbItem[] = [...locals]
-    .sort((a, b) => Number(Boolean(b.current)) - Number(Boolean(a.current)) || Number(Boolean(worktreeOf(b.name))) - Number(Boolean(worktreeOf(a.name))))
+    .sort((a, b) => a.name.localeCompare(b.name))
     .map((r) => {
       const wt = worktreeOf(r.name);
       return {
         label: r.name,
         active: r.current,
-        icon: wt ? Icon.worktree : Icon.branchTool,
+        icon: Icon.branchTool,
         run: () => (r.current ? undefined : wt ? ctx.openTab(wt.path) : void A.checkoutRef(ctx, r.name)),
       };
     });
