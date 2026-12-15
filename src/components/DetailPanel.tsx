@@ -580,6 +580,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
     if (wasOperation.current && !operation) {
       setSummary("");
       setDescription("");
+      setAmend(false);
     }
     wasOperation.current = !!operation;
   }, [operation, opInfo]);
@@ -799,7 +800,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       </div>
       <div className="commit-box">
         <label className="check amend-row">
-          <input type="checkbox" checked={operation ? false : amend} disabled={!!operation || !ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend previous commit
+          <input type="checkbox" checked={operation === "rebase" ? false : amend} disabled={operation === "rebase" || !ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend previous commit
         </label>
         {operation === "rebase" ? (
           <div className="message-box rebase-message">
@@ -835,7 +836,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           <div className="commit-actions">
             <button
               className="commit-btn"
-              disabled={operation === "merge" && !staged.length}
+              disabled={operation === "merge" && (!staged.length || !summary.trim())}
               onClick={() => (staged.length ? A.continueOperation(ctx, operation, operation === "merge" ? commitMessage() : undefined) : A.skipOperation(ctx))}
             >
               {operation === "merge" ? (staged.length ? "Commit and Merge" : "No Changes to Merge") : staged.length ? "Continue Rebase" : "Skip Commit"}
