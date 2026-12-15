@@ -687,7 +687,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           </span>
         ) : (
           <span>
-            {ctx.data.status.length} file changes on <b className="branch-badge">{ctx.data.branch ?? "detached HEAD"}</b>
+            {ctx.data.status.length} file {ctx.data.status.length === 1 ? "change" : "changes"} on <b className="branch-badge">{ctx.data.branch ?? "detached HEAD"}</b>
           </span>
         )}
       </div>

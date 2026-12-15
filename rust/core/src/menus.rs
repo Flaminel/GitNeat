@@ -82,6 +82,8 @@ struct WipIn {
     panel: bool,
     #[serde(default)]
     ignore: bool,
+    #[serde(default)]
+    untracked: bool,
     conflict: Option<ConflictIn>,
 }
 
@@ -559,9 +561,10 @@ fn file_menu(a: &FileArgs) -> Vec<MenuSpec> {
     } else {
         "Stash file".to_string()
     };
+    let removable = w.untracked && !many;
     let changes = flat(vec![
         Some(item(if w.staged { "unstage" } else { "stage" }, stage)),
-        Some(item("discard", discard)),
+        (!removable).then(|| item("discard", discard)),
     ]);
     let mut changes = changes;
     if w.ignore {
@@ -580,6 +583,9 @@ fn file_menu(a: &FileArgs) -> Vec<MenuSpec> {
         last.push(item("copyFilePath", "Copy file path"));
     }
     last.push(item("exportPatch", patch));
+    if removable {
+        last.push(item("deleteFile", "Delete file"));
+    }
     groups(vec![
         changes,
         if many { Vec::new() } else { history },
@@ -917,6 +923,18 @@ mod tests {
             ]
         );
         assert_eq!(file_labels(args, false, false)[0], "Open in merge tool");
+    }
+
+    #[test]
+    fn untracked_panel_file_menu_has_delete_file_and_no_discard() {
+        let args = serde_json::json!({
+            "platform": "darwin",
+            "path": "a.txt",
+            "wip": {"staged": false, "panel": true, "count": 1, "untracked": true}
+        });
+        let out = file_labels(args, false, false);
+        assert!(!out.contains(&"Discard changes".to_string()));
+        assert_eq!(out.last().unwrap(), "Delete file");
     }
 
     #[test]

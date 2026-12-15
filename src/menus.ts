@@ -261,6 +261,7 @@ export function fileMenu(
     stage: () => (selection ? finish(A.stageFiles(ctx, paths)) : A.stageFile(ctx, path)),
     unstage: () => (selection ? finish(A.unstageFiles(ctx, paths)) : A.unstageFile(ctx, path)),
     discard: () => (selection ? finish(A.discardFiles(ctx, paths, !!wip?.staged)) : A.discardFile(ctx, path, !!wip?.untracked)),
+    deleteFile: () => A.deleteFile(ctx, path),
     stashFile: () => finish(A.stashPaths(ctx, paths, selection?.message)),
     ignoreFile: () => finish(A.ignoreFiles(ctx, paths)),
     ignoreExtension: () => finish(A.ignoreExtension(ctx, path)),
