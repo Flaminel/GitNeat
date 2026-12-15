@@ -826,7 +826,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
         {optionsOpen && (
           <div className="commit-options">
             <label className="check">
-              <input type="checkbox" checked={pushAfter} disabled={!!operation} onChange={(e) => setPendingPush(e.target.checked)} /> Push after committing
+              <input type="checkbox" checked={pushAfter} disabled={operation === "rebase"} onChange={(e) => setPendingPush(e.target.checked)} /> Push after committing
             </label>
             {hook && (
               <label className="check">
@@ -840,7 +840,16 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
             <button
               className="commit-btn"
               disabled={operation === "merge" && (!staged.length || !summary.trim())}
-              onClick={() => (staged.length ? A.continueOperation(ctx, operation, operation === "merge" ? commitMessage() : undefined) : A.skipOperation(ctx))}
+              onClick={() => {
+                if (!staged.length) {
+                  return A.skipOperation(ctx);
+                }
+                return A.continueOperation(ctx, operation, operation === "merge" ? commitMessage() : undefined).then(async (ok) => {
+                  if (ok && operation === "merge" && pushAfter) {
+                    await A.push(ctx);
+                  }
+                });
+              }}
             >
               {operation === "merge" ? (staged.length ? "Commit and Merge" : "No Changes to Merge") : staged.length ? "Continue Rebase" : "Skip Commit"}
             </button>
