@@ -971,24 +971,58 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D117. GitKraken parity, fifth pass: WIP file menu
 - Evidence: The WIP file menu has the groups change items, File History and File Blame, the open items, then `Copy file path` and `Create patch from file changes` together. An untracked file has no Discard changes and no history items.
 - Decision: GitNeat moves Create patch below Copy file path. The panel menu now follows this order.
-- Limits: GitKraken adds Edit file and Delete file at the end. GitNeat omits both (D113). GitKraken has no Discard changes for an untracked file. GitNeat keeps it, because Delete file is not offered.
+- Limits: GitKraken adds Edit file and Delete file at the end. GitNeat omits Edit file (D113). D122 replaces Discard changes with Delete file for one untracked file.
 
 ## D118. GitKraken parity, fifth pass: Undo from the reflog
 - Evidence: GitKraken reads the newest HEAD reflog entry. A commit gives `Undo Commit "<subject>"`. An amend gives `Undo Commit amend "<subject>"`. A checkout gives `Undo Checkout from "<from>" to "<to>"`. A reset gives `Undo Action with reflog message "reset: moving to <target>"`.
 - Evidence: A merge is not supported. The button is off and the tooltip reads `Cannot undo Action with reflog message "<message>". Only commit (with a parent), checkout, and some discard operations are currently supported.`
 - Evidence: Undo of an amend, a checkout and a reset moves HEAD back to the previous reflog position. Changes in the working directory stay.
 - Decision: `lastCommit` handles commit, amend, checkout and reset. The result carries a `detail` text for the tooltip. Amend and commit undo with `reset --soft`. Checkout and reset undo with `reset --keep` or a checkout. Merge entries give no Undo, as in GitKraken.
-- Limits: GitKraken shows the long unsupported text as a tooltip on a disabled button. GitNeat disables the button without a tooltip.
+- Limits: GitKraken shows the long unsupported text as a tooltip on a disabled button. D123 adds the tooltip.
 
 ## D119. GitKraken parity, fifth pass: graph and submodules
 - Evidence: A worktree branch pill carries a pine tree icon in place of the local icon. The main worktree branch keeps the local icon. A tag pill uses the branch pill style with a tag icon after the name.
 - Decision: GitNeat draws its own tree icon for worktree pills and for the Worktrees section. A pill shows it for a branch that a linked worktree holds. The icon on the ghost pill follows.
 - Evidence: A new submodule row shows a green plus before a layers icon. The row has no status text. The submodule menu is Commit Changes, Update, Edit, Open this submodule and Delete this submodule. The section menu is Maximize this section and the section checklist.
 - Decision: GitNeat draws a layers icon and a green plus for a new submodule. Other states keep their status text. The submodule menu already matched.
-- Limits: Only the new state was captured. GitKraken marks for the other states were not compared.
+- Limits: Only the new state was captured. D121 covers the other states.
 - Limits: GitKraken shows an avatar on the remote part of a pill. GitNeat shows a cloud icon.
 
 ## D120. Path separators in menu handlers
 - Decision: `joinPath` in `src/repo.ts` joins a repository path and a relative path with the separator of the repository path. The file menu and the submodule menu use it. Before, the code joined with `/`. On Windows this gave `C:\repo/dir/file`. Electron reveals such a path in the wrong folder.
 - Evidence: The new CSS and Rust code of this pass has no macOS only value. The macOS code stays behind `cfg(target_os = "macos")` or the `mac` class. The editor launch code already checks the platform.
 - Limits: No Windows or Linux run was made. `test/join-path.test.ts` covers the function.
+
+## D121. GitKraken parity, sixth pass: submodule states
+- Evidence: The Submodules section lists rows by name. A deleted folder has a red circle with a minus. A modified or out of sync submodule has two orange arrows. An uninitialized one has an orange warning triangle. An out of sync row also shows `1↓`, the count of commits that the recorded commit is ahead of the checkout.
+- Evidence: The menu of a deleted row has Discard Submodule Changes and Commit Changes. A modified row has Discard Submodule Changes, Update, Edit, Open and Delete, with no Commit Changes. An out of sync row adds Commit Changes. An uninitialized row has Initialize, Update, Edit and Delete.
+- Decision: GitNeat draws its own circle, arrow and triangle icons. It sorts the rows by name. The loader reads `behind` with `git rev-list --count HEAD..<recorded>` inside the submodule. A deleted row now offers Discard and Commit.
+- Limits: A submodule that is ahead of the recorded commit showed no count in GitKraken, and the capture may have been stale. GitNeat shows no ahead count.
+- Limits: GitKraken refreshes on focus. A right click on a row can show the menu of the previous row. The captures used a second right click.
+
+## D122. GitKraken parity, sixth pass: merge and rebase conflicts
+- Evidence: A drop of `tmp-c1` on `tmp-c2` with Merge checks out `tmp-c2` and merges. The conflict leaves the repository on `tmp-c2`. A rebase of a branch that is not current asks first: `To start the rebase, you must checkout branch "<name>". Do you want to do this now?` with Yes, Start Rebase and No. A dirty working directory adds `stash any changes and`.
+- Evidence: The WIP row turns amber and reads `A file conflict was found when attempting to merge into <branch>`. A rebase uses the same words and the name HEAD. The right panel shows `Merge conflicts detected` or `Rebase conflicts detected`, then `Merging <from> into <to>` with a blue and a teal pill. A rebase uses a purple first pill and `onto`.
+- Evidence: Only Conflicted Files and Resolved Files show while no unstaged file exists. The button reads Mark All Resolved in amber. The conflict icon is an orange triangle. Undo is off.
+- Decision: GitNeat follows the WIP row, the header, the pills, the button and the icon. It hides the empty Unstaged section during a conflict. `isConflicted` in `src/repo.ts` is the one conflict test.
+- Limits: GitKraken fills the commit box with the git message and keeps Amend. GitNeat shows only the two buttons. GitNeat has no confirm banner for a rebase of another branch. It checks out and runs at once (D116).
+- Evidence: An untracked file in the WIP list has Stage, Ignore, Stash file, the open items, Copy file path, Create patch, Edit file and Delete file. It has no Discard changes.
+- Decision: GitNeat shows Delete file in place of Discard changes for one untracked file. The item uses the existing delete action with its confirm. A selection of several files keeps Discard.
+- Decision: The WIP header reads `1 file change` for one file.
+
+## D123. GitKraken parity, sixth pass: undo, stash, parents, popover and diff header
+- Decision: `lastCommit` returns `unsupported` for any other reflog entry, such as a merge. The Undo button stays off and its tooltip reads the GitKraken text. An in-app entry for the current head still wins.
+- Evidence: A stash row and its left panel entry show the stash message without the `WIP on <branch>: ` or `On <branch>: ` prefix. The panel row adds a faded `on: <branch>`. A default message gives the base sha and subject. A custom message gives the custom text.
+- Decision: `stashParts` in `src/repo.ts` splits the message. The graph and the panel use it. This replaces the base commit lookup of D114 and D115.
+- Evidence: A merge commit shows its parents on one line as `parent: 387546,f1cd39`. GitNeat now does the same.
+- Evidence: The branch breadcrumb popover lists local branches alphabetically with one branch icon. The current branch is highlighted in place. GitNeat follows. A branch with a worktree still opens that worktree. This changes D115, which saw the current branch first.
+- Evidence: The diff header of a WIP file has a Stage File or Unstage File button next to the close button. The second row starts with a Staged or Unstaged tag. D114 missed both.
+- Decision: GitNeat adds both. A click on the button closes the diff after the move.
+- Evidence: The section menus of Worktrees, Submodules and Tags match. Cloud Patches, Pull Requests, Issues, Teams and GitHub Actions stay out (D11).
+
+## D124. GitKraken parity, sixth pass: pill remote part and platforms
+- Evidence: The remote part of a pill is a 14 px rounded square with the remote owner photo, right of the local icon. GitNeat shows a cloud icon of the same size.
+- Decision: GitNeat keeps the cloud icon. A photo needs a network fetch for each remote and a stand-in image when the fetch fails. The position and size already match.
+- Evidence: The new CSS and Rust code of this pass has no platform value. The menu bar, the window controls, `joinPath` and the shortcut labels check the platform already. No change was needed.
+- Limits: `open_terminal` on Linux calls `x-terminal-emulator`. Systems without it get an error. No Windows or Linux run was made.
+- Limits: Not changed: the GitKraken commit box in a conflict, the avatar photos in the graph, and the rule that hides the second stash in the GitKraken capture.
