@@ -960,7 +960,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: Not compared: submodule row (the repository has none), drag and drop onto a remote branch, and Windows or Linux runs. The new CSS uses no macOS value. The traffic light position applies on macOS only.
 
 ## D116. GitKraken parity, fifth pass: drag and drop
-- Evidence: GitKraken builds the drop menu from the ancestry of the two refs, not from which one is current. The older ref gets `Fast-forward <old> to <new>` and `Merge <new> into <old>`. Two diverged refs get no Fast-forward. The merge then runs `Merge <dragged> into <target>`.
+- Evidence: GitKraken builds the drop menu from the ancestry of the two refs, not from which one is current. The older ref gets `Fast-forward <old> to <new>` and `Merge <new> into <old>`. Two diverged refs get no Fast-forward. The merge then runs `Merge <dragged> into <target>`. A merge drop shows no banner (D126).
 - Evidence: `Rebase <dragged> onto <target>` shows when the dragged ref is a local branch. `Interactive Rebase` shows only when the dragged ref is the current branch. `Reset <branch> to this commit` shows only for the current branch.
 - Evidence: A drop on a remote branch has no Fast-forward and no Merge. It lists the rebase items, then `Push <branch> to <remote branch>` and Reset in one group, then the pull request items. A drop of a remote branch on a local branch lists Fast-forward and Merge only.
 - Evidence: Picking `Merge parity into tmp-div` in GitKraken checks out the target, merges the dragged branch and checks out the first branch again. The target branch moves. A target that another worktree holds does nothing.
@@ -1005,7 +1005,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The WIP row turns amber and reads `A file conflict was found when attempting to merge into <branch>`. A rebase uses the same words and the name HEAD. The right panel shows `Merge conflicts detected` or `Rebase conflicts detected`, then `Merging <from> into <to>` with a blue and a teal pill. A rebase uses a purple first pill and `onto`.
 - Evidence: Only Conflicted Files and Resolved Files show while no unstaged file exists. The button reads Mark All Resolved in amber. The conflict icon is an orange triangle. Undo is off.
 - Decision: GitNeat follows the WIP row, the header, the pills, the button and the icon. It hides the empty Unstaged section during a conflict. `isConflicted` in `src/repo.ts` is the one conflict test.
-- Limits: GitKraken fills the commit box with the git message and keeps Amend. GitNeat shows only the two buttons. GitNeat has no confirm banner for a rebase of another branch. It checks out and runs at once (D116).
+- Limits: D125 replaces the two button commit box. D126 adds the confirm banner for a rebase of another branch.
 - Evidence: An untracked file in the WIP list has Stage, Ignore, Stash file, the open items, Copy file path, Create patch, Edit file and Delete file. It has no Discard changes.
 - Decision: GitNeat shows Delete file in place of Discard changes for one untracked file. The item uses the existing delete action with its confirm. A selection of several files keeps Discard.
 - Decision: The WIP header reads `1 file change` for one file.
@@ -1024,5 +1024,34 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The remote part of a pill is a 14 px rounded square with the remote owner photo, right of the local icon. GitNeat shows a cloud icon of the same size.
 - Decision: GitNeat keeps the cloud icon. A photo needs a network fetch for each remote and a stand-in image when the fetch fails. The position and size already match.
 - Evidence: The new CSS and Rust code of this pass has no platform value. The menu bar, the window controls, `joinPath` and the shortcut labels check the platform already. No change was needed.
-- Limits: `open_terminal` on Linux calls `x-terminal-emulator`. Systems without it get an error. No Windows or Linux run was made.
-- Limits: Not changed: the GitKraken commit box in a conflict, the avatar photos in the graph, and the rule that hides the second stash in the GitKraken capture.
+- Limits: D128 replaces the `x-terminal-emulator` call. D125 and D127 cover the commit box and the hidden stash. The avatar photos stay different (D128).
+
+## D125. GitKraken parity, seventh pass: commit box during a conflict
+- Evidence: A merge that GitKraken starts fills the summary with `Merge branch '<from>' into <to>`. The counter shows the characters left. The description stays empty. GitKraken drops the `# Conflicts:` lines. A merge that another program starts leaves the box empty.
+- Evidence: A merge shows Amend previous commit, the summary and description, Commit options and two buttons. The left button reads `No Changes to Merge` and stays off until a file is staged. Then it reads `Commit and Merge`. The right button reads `Abort Merge`. After Mark All Resolved the panel shows Unstaged Files and Staged Files with the header `1 file change on <branch>`.
+- Evidence: Commit and Merge commits the text in the box. The commit has two parents and the message holds the summary only. Abort Merge needs no confirm and selects the head commit.
+- Evidence: A rebase shows the same box with read-only text. Line one reads `Rebasing commit <n> out of <total>`. Line two is the subject. Then follow a blank line and the `# Conflicts:` lines. The left button reads `Skip Commit`. After Mark All Resolved it reads `Continue Rebase`. The panel keeps the Rebase conflicts header and Conflicted Files (0).
+- Evidence: Continue Rebase commits with the git message and strips the comment lines. Skip Commit drops the commit. Abort Rebase restores the branch. None of the three asks for a confirm.
+- Decision: `load_operation` returns `summary`, `description`, `step` and `total`. A merge fills the box once, and the box clears when the merge ends. The merge button sends the text from the box to `continueOperation`. The rebase box is read-only. The two buttons sit side by side. The merge pill and the rebase pill show a branch name in place of a tag or a short sha.
+- Limits: GitKraken keeps Amend and Commit options active during a conflict. GitNeat shows both and turns them off. Amend has no clear meaning while a merge waits for its commit.
+
+## D126. GitKraken parity, seventh pass: rebase confirm banner
+- Evidence: A drop of a branch that is not current, with the Rebase item, shows a bar above the window. A clean tree gives `To start the rebase, you must checkout branch "<name>". Do you want to do this now?`. A dirty tree gives `To start the rebase, you must stash any changes and checkout branch "<name>". Do you want to do this now?`. The buttons are Yes, Start Rebase and No.
+- Evidence: No closes the bar and changes nothing. Yes on a dirty tree stashes with the message `Auto stash before rebase of "<name>" onto "<onto>"`, checks out the branch and rebases. The repository stays on the rebased branch. The stash stays in the list. GitKraken does not pop it.
+- Evidence: A merge drop shows no banner. It checks out the target, merges and returns, as D116 says.
+- Decision: GitNeat adds the bar. `ui.banner` returns the answer. `rebaseBranch` asks first. It then stashes a dirty tree with the same message and rebases. It no longer returns to the first branch.
+- Limits: The stash covers tracked changes only. GitKraken may include untracked files. The capture used a tracked change.
+
+## D127. GitKraken parity, seventh pass: stash rows
+- Evidence: Two stashes in a row had one row in GitKraken. The rule is the index commit. A stash made with no staged change gets an index commit with the same tree and parent as the previous one. When both stashes come in the same second, the two index commits are the same object. GitKraken keys the row by that commit and shows one row. The panel count follows.
+- Evidence: Stashes with untracked files, stashes made with `-u` and stashes with staged files show as normal when their index commits differ. The stash row menu has Apply Stash, Pop Stash, Delete Stash, Edit stash message and Hide. It matches `stash_menu`. Cloud Patch stays out (D11).
+- Decision: GitNeat keeps one row for each stash. A hidden stash loses user data in the view. The cause is a clash in the object name, which GitKraken has as a defect.
+
+## D128. GitKraken parity, seventh pass: rows, graph marks, submodule count and terminals
+- Evidence: The remote branch row, the tag row, the linked worktree row and the WIP row with staged, unstaged and untracked files match GitNeat in layout, icons and menus. A selection of three mixed files gives `Stage 3 files`, `Discard 3 files`, `Ignore 3 files`, `Stash 3 files`, `Create patch from changes in 3 files` and the open items. The panel header shows a trash icon with the count and the section button reads `Stage 3 Files`.
+- Evidence: GitKraken shows the owner photo on the remote group row and on avatars. GitNeat keeps its cloud icon and initials (D124). The photos need a network fetch for each person.
+- Evidence: GitKraken date break pills use elapsed time such as `20 hours ago`. They did not appear in every capture. GitNeat uses calendar days. The rule stays different, because the timing of the GitKraken pills could not be reproduced.
+- Evidence: A submodule whose checkout is ahead of the recorded commit shows two orange arrows and `1↑`. The number stayed 1 for one, two and three commits ahead.
+- Decision: GitNeat shows `1↑` for any ahead checkout. `Submodule.ahead` is a flag.
+- Decision: `open_terminal` on Linux reads `TERMINAL`, then looks for x-terminal-emulator, gnome-terminal, konsole, xfce4-terminal, tilix, alacritty, kitty, wezterm, foot and xterm on `PATH`. It passes the folder with the flag of each program. If none exists, it returns the error `No terminal program found. Set the TERMINAL variable.`. On Windows it uses `wt.exe -d` when found and `cmd.exe` otherwise.
+- Limits: No Windows or Linux run was made. The new CSS and Rust code has no macOS only value.
