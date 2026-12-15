@@ -1934,6 +1934,7 @@ a.sha {
 .tb-region.tb-center {
   flex: 0 0 auto;
   justify-content: center;
+  gap: 8px;
 }
 
 .tb-region.tb-right {
@@ -3759,4 +3760,15 @@ a.sha {
   color: var(--accent);
   font-size: 13px;
   text-align: left;
+}
+
+.diff-path-bar .stage-btn {
+  margin-left: 8px;
+  background: none;
+}
+
+.tb-tag {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
 }

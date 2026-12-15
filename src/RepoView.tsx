@@ -632,6 +632,9 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
               refreshKey={refreshKey}
               syntaxHighlighting={settings.syntaxHighlighting}
               onClose={() => setOpenFile(null)}
+              onStage={(p, staged) => {
+                void (staged ? A.unstageFile(ctx, p) : A.stageFile(ctx, p)).then(() => setOpenFile(null));
+              }}
               onPatch={(patch, action) => A.applyPatch(ctx, patch, action)}
               onShowCommit={(sha) => {
                 setOpenFile(null);

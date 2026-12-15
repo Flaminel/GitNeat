@@ -17,6 +17,7 @@ interface Props {
   refreshKey: number;
   syntaxHighlighting?: boolean;
   onClose(): void;
+  onStage?(path: string, staged: boolean): void;
   onPatch(patch: string, action: PatchAction): Promise<unknown>;
   onShowCommit(sha: string): void;
   onOpenInCommit(commit: Commit, path: string): void;
@@ -820,6 +821,11 @@ export function DiffView(props: Props) {
           {file.orig && file.orig !== file.path && <span className="dir"> (renamed from {file.orig})</span>}
         </span>
         {!binary && <span className="diff-encoding">UTF-8</span>}
+        {(kind === "staged" || kind === "unstaged") && props.onStage && (
+          <button className={`stage-btn${kind === "staged" ? " unstage" : ""}`} onClick={() => props.onStage?.(file.path, kind === "staged")}>
+            {kind === "staged" ? "Unstage File" : "Stage File"}
+          </button>
+        )}
         <button className="icon-btn diff-close" title="Close" onClick={onClose}>
           ×
         </button>
@@ -846,6 +852,11 @@ export function DiffView(props: Props) {
           )}
         </div>
         <div className="tb-region tb-center">
+          {(kind === "staged" || kind === "unstaged") && (
+            <span className="tb-group">
+              <span className="tb-btn on tb-tag">{kind === "staged" ? "Staged" : "Unstaged"}</span>
+            </span>
+          )}
           <span className="tb-group">
             <button className={`tb-btn${view === "file" ? " on" : ""}`} disabled={binary || (editing && view !== "file")} onClick={() => setView("file")}>
               File View
