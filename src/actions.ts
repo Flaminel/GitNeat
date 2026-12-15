@@ -1,5 +1,5 @@
 import { gitneat } from "./api";
-import { Commit, DiffSource, GitError, Operation, pullRequestUrl, Ref, RepoData, remoteWebUrl, samePath, Submodule } from "./repo";
+import { Commit, DETACHED_REF, DiffSource, GitError, Operation, pullRequestUrl, Ref, RepoData, remoteWebUrl, samePath, Submodule } from "./repo";
 import { Field, Layout, Ui } from "./ui";
 import { pendingText, resetPending } from "./pendingMessage";
 
@@ -278,6 +278,9 @@ export async function checkoutRemote(ctx: Ctx, remoteBranch: string): Promise<vo
 }
 
 export function openRef(ctx: Ctx, ref: Ref): Promise<unknown> | void {
+  if (ref.full === DETACHED_REF) {
+    return;
+  }
   if (ref.kind === "remote") {
     return checkoutRemote(ctx, ref.name);
   }

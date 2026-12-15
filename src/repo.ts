@@ -15,6 +15,8 @@ export interface Commit {
 
 export type RefKind = "local" | "remote" | "tag";
 
+export const DETACHED_REF = "HEAD";
+
 export interface Ref {
   kind: RefKind;
   name: string;
@@ -25,6 +27,10 @@ export interface Ref {
   behind?: number;
   current?: boolean;
   worktree?: string;
+}
+
+export function detachedRef(data: { branch: string | null; head: string | null }): Ref | null {
+  return data.branch || !data.head ? null : { kind: "local", name: DETACHED_REF, full: DETACHED_REF, sha: data.head, current: true };
 }
 
 export interface Stash {

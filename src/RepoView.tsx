@@ -11,7 +11,7 @@ import { Sidebar } from "./components/Sidebar";
 import { Toolbar } from "./components/Toolbar";
 import * as M from "./menus";
 import { setRepoApi } from "./paletteCommands";
-import { Commit, isConflicted, Lanes, loadCommits, loadRepo, RepoData, samePath } from "./repo";
+import { Commit, detachedRef, isConflicted, Lanes, loadCommits, loadRepo, Ref, RepoData, samePath } from "./repo";
 import { canLoadMore, pageSize, showsFooter } from "./commitLimit";
 import { TerminalPanel } from "./components/TerminalPanel";
 import { closeSession, terminalPaths, TERMINAL_EVENT } from "./terminalSessions";
@@ -650,7 +650,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
             <GraphView
               commits={commits}
               rows={rows}
-              refs={data.refs.filter((r) => (prefs.solo.length ? prefs.solo.includes(r.full) : !prefs.hidden.includes(r.full)))}
+              refs={[...data.refs.filter((r) => (prefs.solo.length ? prefs.solo.includes(r.full) : !prefs.hidden.includes(r.full))), ...(detachedRef(data) ? [detachedRef(data) as Ref] : [])]}
               linked={data.worktrees.filter((w) => !w.main && w.branch).map((w) => w.branch as string)}
               head={data.head}
               selected={selected}

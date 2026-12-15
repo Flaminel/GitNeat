@@ -10,6 +10,7 @@ use repo::port::{commit_url, compare_url};
 enum Variant {
     Commit,
     Branch,
+    Detached,
 }
 
 fn parents_of(env: &Env, sha: &str) -> usize {
@@ -38,12 +39,13 @@ fn commit_actions(env: &Env, info: &RangeInfo, variant: Variant) -> Vec<MenuSpec
         .then(|| item("editHeadMessage", "Edit commit message"));
     let revert = Some(item("revert", "Revert commit"));
     let (first, second) = match variant {
-        Variant::Branch => (edit_head, revert),
+        Variant::Branch | Variant::Detached => (edit_head, revert),
         Variant::Commit => (revert, edit_head),
     };
     flat(vec![
         Some(item("createBranch", "Create branch here")),
-        (!info.is_head).then(|| item("cherryPick", "Cherry pick commit")),
+        (!info.is_head || variant == Variant::Detached)
+            .then(|| item("cherryPick", "Cherry pick commit")),
         reset_item(env),
         first,
         second,
@@ -407,6 +409,23 @@ pub(super) async fn commit_menu(
     ]))
 }
 
+fn detached_menu(env: &Env, reference: &RefIn, info: &RangeInfo, panel: bool) -> Vec<MenuSpec> {
+    let parents = parents_of(env, &reference.sha);
+    groups(vec![
+        commit_actions(env, info, Variant::Detached),
+        rebase_actions(env, &reference.sha, parents, info),
+        flat(vec![
+            Some(check("solo", "Solo", env.solo.contains(&reference.full))),
+            panel.then(|| check("toggleHidden", "Hide", env.hidden.contains(&reference.full))),
+        ]),
+        flat(vec![
+            Some(item("copySha", "Copy commit sha")),
+            (!panel).then(|| item("savePatch", "Create patch from commit")),
+        ]),
+        tag_actions(),
+    ])
+}
+
 pub(super) async fn ref_menu(
     cwd: &str,
     env: &Env,
@@ -414,6 +433,9 @@ pub(super) async fn ref_menu(
     panel: bool,
 ) -> Res<Vec<MenuSpec>> {
     let info = range_info(cwd, &reference.sha).await?;
+    if reference.full == "HEAD" {
+        return Ok(detached_menu(env, reference, &info, panel));
+    }
     let group = if panel {
         vec![reference.clone()]
     } else {

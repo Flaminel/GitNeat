@@ -1,7 +1,7 @@
 import { memo, MouseEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { topologicalStep } from "../graphNav";
-import { Commit, GraphRow, Ref, Segment, stashParts } from "../repo";
+import { Commit, DETACHED_REF, GraphRow, Ref, Segment, stashParts } from "../repo";
 import { cap, showMenu, Splitter, useStored, useStoredWidth } from "../ui";
 import { relativeTime } from "../relativeTime";
 import { Icon } from "./icons";
@@ -221,7 +221,7 @@ const RowView = memo(function RowView(props: {
           props.onRefMenu(ref, e);
         }}
         onDoubleClick={() => props.onRefOpen(ref)}
-        draggable={!p.tag}
+        draggable={!p.tag && ref.full !== DETACHED_REF}
         onDragStart={(e) => e.dataTransfer.setData("text/gitneat-ref", ref.full)}
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes("text/gitneat-ref")) {

@@ -4,7 +4,7 @@ import { gitneat } from "../api";
 import { Ctx } from "../actions";
 import * as M from "../menus";
 import { boundedYs, limitsFor, resizableHandles, sectionHeights } from "../leftPanel";
-import { joinPath, listed, Ref, RepoData, samePath, stashParts, Submodule } from "../repo";
+import { detachedRef, joinPath, listed, Ref, RepoData, samePath, stashParts, Submodule } from "../repo";
 import { cap, MenuItem, showMenu, Splitter } from "../ui";
 import { Icon } from "./icons";
 
@@ -246,6 +246,7 @@ export function Sidebar({
     };
   }, [data]);
   const match = (name: string) => name.toLowerCase().includes(filter.toLowerCase());
+  const detached = detachedRef(data);
   const locals = data.refs.filter((r) => r.kind === "local" && match(r.name));
   const remotes = data.refs.filter((r) => r.kind === "remote" && match(r.name));
   const tags = data.refs.filter((r) => r.kind === "tag" && match(r.name));
@@ -407,7 +408,7 @@ export function Sidebar({
 
   if (collapsed) {
     const railItems = [
-      { title: "LOCAL", icon: Icon.local, count: data.refs.filter((r) => r.kind === "local").length },
+      { title: "LOCAL", icon: Icon.local, count: data.refs.filter((r) => r.kind === "local").length + (detached ? 1 : 0) },
       { title: "REMOTE", icon: Icon.remote, count: data.refs.filter((r) => r.kind === "remote").length },
       { title: "WORKTREES", icon: Icon.worktree, count: data.worktrees.length },
       { title: "STASHES", icon: Icon.stash, count: data.stashes.length },
@@ -475,10 +476,24 @@ export function Sidebar({
           count={
             filtered
               ? `${locals.filter((r) => (ctx.solo.length ? listed(ctx.solo, r.full) : !listed(ctx.hidden, r.full))).length}/${locals.length}`
-              : locals.length
+              : locals.length + (detached ? 1 : 0)
           }
           onMenu={groupMenu("LOCAL", "local", "local branches")}
         >
+          {detached && match("HEAD") && (
+            <div
+              className="item current"
+              style={{ paddingLeft: 26 }}
+              onClick={() => askSelect(detached.sha)}
+              onContextMenu={() => M.refMenu(ctx, detached, true)}
+            >
+              <span className="gutter checked">
+                <span className="checkbox">{Icon.check}</span>
+              </span>
+              <span className="item-icon">{Icon.detached}</span>
+              <span className="item-name">HEAD</span>
+            </div>
+          )}
           {renderTree(buildTree(locals), 0, "local")}
         </Section>
         <Section

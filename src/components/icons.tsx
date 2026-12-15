@@ -7,6 +7,7 @@ const svg = (body: ReactElement, size = 14) => (
 );
 
 export const Icon = {
+  detached: svg(<g><circle cx="8" cy="8" r="2.5" /><path d="M1 8h4.5 M10.5 8H15" /></g>, 13),
   local: svg(<path d="M3 3.5h10v6.5H3z M1.5 12.5h13" />, 13),
   remote: svg(<path d="M4.5 12.5h7a3 3 0 0 0 .3-6 4 4 0 0 0-7.6-1A3.5 3.5 0 0 0 4.5 12.5z" />, 13),
   tag: svg(
