@@ -19,7 +19,7 @@ export interface Ctx {
   refresh(): void;
   openTab(path: string): void;
   openInEditor(path: string): void;
-  openRebase(base: string | null, entries: TodoEntry[]): void;
+  openRebase(base: string | null, entries: TodoEntry[], branch?: string): void;
   compareWip(sha: string): void;
   toggleHidden(full: string): void;
   setHidden(fulls: string[], hide: boolean): void;
@@ -414,10 +414,12 @@ const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";
 export const mergeInto = (ctx: Ctx, name: string, target: string) =>
   go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back: backTo(ctx) });
 
+const rebaseQuestion = (name: string, stash: boolean) =>
+  `To start the rebase, you must ${stash ? "stash any changes and " : ""}checkout branch "${name}". Do you want to do this now?`;
+
 export async function rebaseBranch(ctx: Ctx, name: string, onto: string): Promise<void> {
   const stash = ctx.data.status.length > 0;
-  const question = `To start the rebase, you must ${stash ? "stash any changes and " : ""}checkout branch "${name}". Do you want to do this now?`;
-  if (await ctx.ui.banner(question, "Yes, Start Rebase", "No")) {
+  if (await ctx.ui.banner(rebaseQuestion(name, stash), "Yes, Start Rebase", "No")) {
     await go(ctx, `Rebase ${name} onto ${onto}`, "rebaseBranch", { name, onto, stash });
   }
 }
@@ -744,8 +746,12 @@ export async function savePatches(ctx: Ctx, shas: string[]): Promise<void> {
   });
 }
 
-export function runTodo(ctx: Ctx, base: string | null, entries: TodoEntry[]): Promise<boolean> {
-  return go(ctx, "Rebase", "runTodo", { base, entries });
+export async function runTodo(ctx: Ctx, base: string | null, entries: TodoEntry[], branch?: string): Promise<boolean> {
+  const stash = !!branch && ctx.data.status.length > 0;
+  if (branch && !(await ctx.ui.banner(rebaseQuestion(branch, stash), "Yes, Start Rebase", "No"))) {
+    return false;
+  }
+  return go(ctx, "Rebase", "runTodo", { base, entries, branch, stash });
 }
 
 export async function dropCommit(ctx: Ctx, sha: string): Promise<void> {
@@ -833,8 +839,8 @@ export async function rewriteMany(ctx: Ctx, shas: string[], action: "drop" | "sq
   });
 }
 
-export async function startInteractiveRebase(ctx: Ctx, base: string): Promise<void> {
-  ctx.openRebase(base, await act<TodoEntry[]>(ctx.cwd, "rebaseRange", { base }));
+export async function startInteractiveRebase(ctx: Ctx, base: string, branch?: string): Promise<void> {
+  ctx.openRebase(base, await act<TodoEntry[]>(ctx.cwd, "rebaseRange", { base, branch }), branch);
 }
 
 export const stageFile = (ctx: Ctx, path: string) => go(ctx, "Stage", "stageFile", { path });

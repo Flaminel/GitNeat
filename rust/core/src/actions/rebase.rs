@@ -37,12 +37,16 @@ struct TodoEntry {
 #[derive(Deserialize)]
 struct Base {
     base: Option<String>,
+    branch: Option<String>,
 }
 
 #[derive(Deserialize)]
 struct Todo {
     base: Option<String>,
     entries: Vec<TodoEntry>,
+    branch: Option<String>,
+    #[serde(default)]
+    stash: bool,
 }
 
 #[derive(Deserialize)]
@@ -108,10 +112,11 @@ fn nonempty(base: Option<&str>) -> Option<&str> {
     base.filter(|b| !b.is_empty())
 }
 
-async fn rebase_range(cwd: &str, base: Option<&str>) -> Res<Vec<TodoEntry>> {
+async fn rebase_range(cwd: &str, base: Option<&str>, branch: Option<&str>) -> Res<Vec<TodoEntry>> {
+    let tip = nonempty(branch).unwrap_or("HEAD");
     let range = match nonempty(base) {
-        Some(b) => format!("{b}..HEAD"),
-        None => "HEAD".to_string(),
+        Some(b) => format!("{b}..{tip}"),
+        None => tip.to_string(),
     };
     let out = git(cwd, &["log", "--reverse", "--format=%H%x1f%s", &range]).await?;
     Ok(out
@@ -135,7 +140,9 @@ async fn parent_of(cwd: &str, sha: &str) -> Option<String> {
     (result.code == 0).then(|| result.stdout.trim().to_string())
 }
 
-async fn run_todo(cwd: &str, base: Option<&str>, entries: &[TodoEntry]) -> Res<()> {
+async fn run_todo(a: &Todo, cwd: &str) -> Res<()> {
+    let base = a.base.as_deref();
+    let entries = &a.entries;
     let mut lines: Vec<String> = Vec::new();
     for entry in entries {
         match (&entry.action, &entry.message) {
@@ -150,8 +157,21 @@ async fn run_todo(cwd: &str, base: Option<&str>, entries: &[TodoEntry]) -> Res<(
         }
     }
     let todo = write_temp(lines.join("\n") + "\n").await?;
-    let mut list = vec!["rebase", "-i", "--autostash"];
+    let branch = nonempty(a.branch.as_deref());
+    if a.stash {
+        let message = format!(
+            "Auto stash before rebase of \"{}\" onto \"{}\"",
+            branch.unwrap_or("HEAD"),
+            nonempty(base).unwrap_or("--root")
+        );
+        git(cwd, &["stash", "push", "-u", "-m", &message]).await?;
+    }
+    let mut list = vec!["rebase", "-i"];
+    if branch.is_none() {
+        list.push("--autostash");
+    }
     list.push(nonempty(base).unwrap_or("--root"));
+    list.extend(branch);
     let env = [
         ("GIT_SEQUENCE_EDITOR".to_string(), format!("cp \"{todo}\"")),
         ("GIT_EDITOR".to_string(), ":".to_string()),
@@ -164,12 +184,14 @@ async fn run_todo(cwd: &str, base: Option<&str>, entries: &[TodoEntry]) -> Res<(
 
 async fn rebase_range_action(cwd: &str, args: &Value) -> Res<Value> {
     let a: Base = parse(args)?;
-    Ok(json!(rebase_range(cwd, a.base.as_deref()).await?))
+    Ok(json!(
+        rebase_range(cwd, a.base.as_deref(), a.branch.as_deref()).await?
+    ))
 }
 
 async fn run_todo_action(cwd: &str, args: &Value) -> Res<Value> {
     let a: Todo = parse(args)?;
-    run(cwd, true, run_todo(cwd, a.base.as_deref(), &a.entries)).await
+    run(cwd, true, run_todo(&a, cwd)).await
 }
 
 async fn plan(base: Option<String>, entries: Vec<TodoEntry>) -> Res<Value> {
@@ -179,7 +201,7 @@ async fn plan(base: Option<String>, entries: Vec<TodoEntry>) -> Res<Value> {
 async fn drop_plan(cwd: &str, args: &Value) -> Res<Value> {
     let a: Sha = parse(args)?;
     let base = parent_of(cwd, &a.sha).await;
-    let mut entries = rebase_range(cwd, base.as_deref()).await?;
+    let mut entries = rebase_range(cwd, base.as_deref(), None).await?;
     for entry in entries.iter_mut().filter(|e| e.sha == a.sha) {
         entry.action = TodoAction::Drop;
     }
@@ -197,7 +219,7 @@ async fn move_plan(cwd: &str, args: &Value) -> Res<Value> {
         return Ok(Value::Null);
     };
     let base = parent_of(cwd, &target).await;
-    let mut entries = rebase_range(cwd, base.as_deref()).await?;
+    let mut entries = rebase_range(cwd, base.as_deref(), None).await?;
     let Some(i) = entries.iter().position(|e| e.sha == target) else {
         return Ok(Value::Null);
     };
@@ -237,7 +259,7 @@ async fn amend_message(cwd: &str, args: &Value) -> Res<Value> {
 async fn reword_plan(cwd: &str, args: &Value) -> Res<Value> {
     let a: Reword = parse(args)?;
     let base = parent_of(cwd, &a.sha).await;
-    let mut entries = rebase_range(cwd, base.as_deref()).await?;
+    let mut entries = rebase_range(cwd, base.as_deref(), None).await?;
     for entry in entries.iter_mut().filter(|e| e.sha == a.sha) {
         entry.action = TodoAction::Reword;
         entry.message = Some(a.message.clone());
@@ -257,7 +279,7 @@ async fn rewrite_many(cwd: &str, args: &Value) -> Res<Value> {
     };
     let oldest = a.shas[index].clone();
     let base = parent_of(cwd, &oldest).await;
-    let mut entries = rebase_range(cwd, base.as_deref()).await?;
+    let mut entries = rebase_range(cwd, base.as_deref(), None).await?;
     let picked = entries.iter().filter(|e| a.shas.contains(&e.sha)).count();
     if picked != a.shas.len() {
         return Ok(json!({
@@ -287,7 +309,13 @@ async fn rewrite_many(cwd: &str, args: &Value) -> Res<Value> {
             };
         }
     }
-    run(cwd, true, run_todo(cwd, base.as_deref(), &entries)).await
+    let todo = Todo {
+        base,
+        entries,
+        branch: None,
+        stash: false,
+    };
+    run(cwd, true, run_todo(&todo, cwd)).await
 }
 
 async fn format_patch(cwd: &str, args: &Value) -> Res<Value> {

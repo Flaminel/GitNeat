@@ -120,7 +120,7 @@
  "behind / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "behind / commit first / darwin: id rebaseInteractiveCommit": [
@@ -494,7 +494,7 @@
  "behind / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "behind / commit second / darwin: id pull": [
@@ -828,10 +828,6 @@
    "id": "rebaseOntoTarget"
   },
   {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractiveTarget"
-  },
-  {
    "type": "separator"
   },
   {
@@ -901,10 +897,6 @@
   {
    "label": "Rebase main onto origin/main",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/main",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -982,10 +974,6 @@
    "id": "rebaseOntoTarget"
   },
   {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractiveTarget"
-  },
-  {
    "type": "separator"
   },
   {
@@ -1059,6 +1047,10 @@
   {
    "label": "Rebase topic onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "behind / drop local:topic onto local:main / darwin: id ffTarget": [
@@ -1080,6 +1072,10 @@
   "action rebaseRange {\"base\":\"topic\"}",
   "openRebase [\"topic\",[]]"
  ],
+ "behind / drop local:topic onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"topic\"}",
+  "openRebase [\"main\",[]]"
+ ],
  "behind / drop local:topic onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto topic",
   "action rebaseOnto {\"name\":\"topic\"}",
@@ -1097,6 +1093,10 @@
    "id": "rebaseOntoTarget"
   },
   {
+   "label": "Interactive Rebase topic onto origin/main",
+   "id": "rebaseInteractiveTarget"
+  },
+  {
    "type": "separator"
   },
   {
@@ -1108,6 +1108,10 @@
   "task Push",
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
+ ],
+ "behind / drop local:topic onto remote:origin/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/main\",\"branch\":\"topic\"}",
+  "openRebase [\"origin/main\",[]]"
  ],
  "behind / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -1532,7 +1536,7 @@
  "behind / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "behind / ref local:main panel=false / darwin: id pull": [
@@ -1684,7 +1688,7 @@
  "behind / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "behind / ref local:main panel=true / darwin: id pull": [
@@ -3298,7 +3302,7 @@
  "branches / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / commit first / darwin: id rebaseInteractiveCommit": [
@@ -3578,7 +3582,7 @@
  "branches / commit second / darwin: id g0:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / commit second / darwin: id g0:renameBranch": [
@@ -3623,7 +3627,7 @@
  "branches / commit second / darwin: id g1:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / commit second / darwin: id g1:renameBranch": [
@@ -3640,7 +3644,7 @@
  "branches / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / commit second / darwin: id reset:hard": [
@@ -4085,6 +4089,10 @@
   {
    "label": "Rebase feature/deep onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/deep onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "branches / drop local:feature/deep onto local:main / darwin: id ffTarget": [
@@ -4105,6 +4113,10 @@
  "branches / drop local:feature/deep onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feature/deep\"}",
   "openRebase [\"feature/deep\",[]]"
+ ],
+ "branches / drop local:feature/deep onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"feature/deep\"}",
+  "openRebase [\"main\",[]]"
  ],
  "branches / drop local:feature/deep onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto feature/deep",
@@ -4129,6 +4141,10 @@
   {
    "label": "Rebase feature/deep onto merged",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/deep onto merged",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "branches / drop local:feature/deep onto local:merged / darwin: id fastForward": [
@@ -4146,6 +4162,10 @@
   "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\"}",
   "refresh"
  ],
+ "branches / drop local:feature/deep onto local:merged / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"merged\",\"branch\":\"feature/deep\"}",
+  "openRebase [\"merged\",[]]"
+ ],
  "branches / drop local:feature/deep onto local:merged / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"feature/deep\". Do you want to do this now?",
   "task Rebase feature/deep onto merged",
@@ -4160,6 +4180,10 @@
   {
    "label": "Rebase feature/deep onto unmerged",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/deep onto unmerged",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin: id fastForward": [
@@ -4171,6 +4195,10 @@
   "task Merge feature/deep into unmerged",
   "action mergeInto {\"name\":\"feature/deep\",\"target\":\"unmerged\",\"back\":\"main\"}",
   "refresh"
+ ],
+ "branches / drop local:feature/deep onto local:unmerged / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"unmerged\",\"branch\":\"feature/deep\"}",
+  "openRebase [\"unmerged\",[]]"
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"feature/deep\". Do you want to do this now?",
@@ -4190,10 +4218,6 @@
   {
    "label": "Rebase main onto feature/deep",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto feature/deep",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -4266,10 +4290,6 @@
   {
    "label": "Rebase main onto unmerged",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto unmerged",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -4408,6 +4428,10 @@
   {
    "label": "Rebase unmerged onto feature/deep",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase unmerged onto feature/deep",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin: id fastForward": [
@@ -4419,6 +4443,10 @@
   "task Merge unmerged into feature/deep",
   "action mergeInto {\"name\":\"unmerged\",\"target\":\"feature/deep\",\"back\":\"main\"}",
   "refresh"
+ ],
+ "branches / drop local:unmerged onto local:feature/deep / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"feature/deep\",\"branch\":\"unmerged\"}",
+  "openRebase [\"feature/deep\",[]]"
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"unmerged\". Do you want to do this now?",
@@ -4438,6 +4466,10 @@
   {
    "label": "Rebase unmerged onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase unmerged onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "branches / drop local:unmerged onto local:main / darwin: id ffTarget": [
@@ -4458,6 +4490,10 @@
  "branches / drop local:unmerged onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"unmerged\"}",
   "openRebase [\"unmerged\",[]]"
+ ],
+ "branches / drop local:unmerged onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"unmerged\"}",
+  "openRebase [\"main\",[]]"
  ],
  "branches / drop local:unmerged onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto unmerged",
@@ -4482,6 +4518,10 @@
   {
    "label": "Rebase unmerged onto merged",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase unmerged onto merged",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id fastForward": [
@@ -4498,6 +4538,10 @@
   "task Merge unmerged into merged",
   "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\"}",
   "refresh"
+ ],
+ "branches / drop local:unmerged onto local:merged / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"merged\",\"branch\":\"unmerged\"}",
+  "openRebase [\"merged\",[]]"
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"unmerged\". Do you want to do this now?",
@@ -5170,7 +5214,7 @@
  "branches / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / ref local:main panel=false / darwin: id renameBranch": [
@@ -5294,7 +5338,7 @@
  "branches / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / ref local:main panel=true / darwin: id renameBranch": [
@@ -5470,7 +5514,7 @@
  "branches / ref local:merged panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / ref local:merged panel=false / darwin: id renameBranch": [
@@ -5623,7 +5667,7 @@
  "branches / ref local:merged panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "branches / ref local:merged panel=true / darwin: id renameBranch": [
@@ -6496,7 +6540,7 @@
  "detached / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "detached / commit first / darwin: id rebaseInteractiveCommit": [
@@ -6634,7 +6678,7 @@
  "detached / commit fourth / darwin: id moveDown": [
   "action movePlan {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "detached / commit fourth / darwin: id reset:hard": [
@@ -6785,13 +6829,13 @@
  "detached / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "detached / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "detached / commit second / darwin: id rebaseInteractiveCommit": [
@@ -6946,13 +6990,13 @@
  "detached / commit third / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "detached / commit third / darwin: id moveUp": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "detached / commit third / darwin: id rebaseInteractiveCommit": [
@@ -8041,7 +8085,7 @@
  "dirty / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "dirty / commit first / darwin: id rebaseInteractiveCommit": [
@@ -8211,7 +8255,7 @@
  "dirty / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "dirty / commit second / darwin: id renameBranch": [
@@ -9833,7 +9877,7 @@
  "dirty / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "dirty / ref local:main panel=false / darwin: id renameBranch": [
@@ -9957,7 +10001,7 @@
  "dirty / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "dirty / ref local:main panel=true / darwin: id renameBranch": [
@@ -10973,7 +11017,7 @@
  "diverged / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "diverged / commit first / darwin: id rebaseInteractiveCommit": [
@@ -11148,7 +11192,7 @@
  "diverged / commit local work / darwin: id moveDown": [
   "action movePlan {\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "diverged / commit local work / darwin: id pull": [
@@ -11516,13 +11560,13 @@
  "diverged / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "diverged / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "diverged / commit second / darwin: id rebaseInteractiveCommit": [
@@ -12037,6 +12081,10 @@
   {
    "label": "Rebase topic onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "diverged / drop local:topic onto local:main / darwin: id merge": [
@@ -12052,6 +12100,10 @@
  "diverged / drop local:topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
   "openRebase [\"topic\",[]]"
+ ],
+ "diverged / drop local:topic onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"topic\"}",
+  "openRebase [\"main\",[]]"
  ],
  "diverged / drop local:topic onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto topic",
@@ -12070,6 +12122,10 @@
    "id": "rebaseOntoTarget"
   },
   {
+   "label": "Interactive Rebase topic onto origin/main",
+   "id": "rebaseInteractiveTarget"
+  },
+  {
    "type": "separator"
   },
   {
@@ -12081,6 +12137,10 @@
   "task Push",
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
+ ],
+ "diverged / drop local:topic onto remote:origin/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/main\",\"branch\":\"topic\"}",
+  "openRebase [\"origin/main\",[]]"
  ],
  "diverged / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -12514,7 +12574,7 @@
  "diverged / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "diverged / ref local:main panel=false / darwin: id pull": [
@@ -12666,7 +12726,7 @@
  "diverged / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "diverged / ref local:main panel=true / darwin: id pull": [
@@ -14278,13 +14338,13 @@
  "ff-behind / commit feature one / darwin: id moveDown": [
   "action movePlan {\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / commit feature one / darwin: id moveUp": [
   "action movePlan {\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / commit feature one / darwin: id rebaseInteractiveCommit": [
@@ -14444,7 +14504,7 @@
  "ff-behind / commit feature two / darwin: id moveDown": [
   "action movePlan {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / commit feature two / darwin: id renameBranch": [
@@ -14597,7 +14657,7 @@
  "ff-behind / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / commit first / darwin: id rebaseInteractiveCommit": [
@@ -14827,13 +14887,13 @@
  "ff-behind / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / commit second / darwin: id rebaseInteractive": [
@@ -15377,7 +15437,7 @@
  "ff-behind / ref local:feature panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id renameBranch": [
@@ -15501,7 +15561,7 @@
  "ff-behind / ref local:feature panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id renameBranch": [
@@ -15714,13 +15774,13 @@
  "ff-behind / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:main panel=false / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:main panel=false / darwin: id rebaseInteractive": [
@@ -15923,13 +15983,13 @@
  "ff-behind / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:main panel=true / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:main panel=true / darwin: id rebaseInteractive": [
@@ -16609,7 +16669,7 @@
  "ff-head / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-head / commit first / darwin: id rebaseInteractiveCommit": [
@@ -16769,7 +16829,7 @@
  "ff-head / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-head / commit second / darwin: id renameBranch": [
@@ -16813,6 +16873,10 @@
   {
    "label": "Rebase feature onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "ff-head / drop local:feature onto local:main / darwin: id ffTarget": [
@@ -16833,6 +16897,10 @@
  "ff-head / drop local:feature onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feature\"}",
   "openRebase [\"feature\",[]]"
+ ],
+ "ff-head / drop local:feature onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"feature\"}",
+  "openRebase [\"main\",[]]"
  ],
  "ff-head / drop local:feature onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto feature",
@@ -16857,10 +16925,6 @@
   {
    "label": "Rebase main onto feature",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto feature",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -17585,7 +17649,7 @@
  "ff-head / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-head / ref local:main panel=false / darwin: id renameBranch": [
@@ -17709,7 +17773,7 @@
  "ff-head / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "ff-head / ref local:main panel=true / darwin: id renameBranch": [
@@ -18064,7 +18128,7 @@
  "linear / commit fifth / darwin: id moveDown": [
   "action movePlan {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit fifth / darwin: id renameBranch": [
@@ -18217,7 +18281,7 @@
  "linear / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit first / darwin: id rebaseInteractiveCommit": [
@@ -18372,13 +18436,13 @@
  "linear / commit fourth / darwin: id moveDown": [
   "action movePlan {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit fourth / darwin: id moveUp": [
   "action movePlan {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit fourth / darwin: id rebaseInteractiveCommit": [
@@ -18533,13 +18597,13 @@
  "linear / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit second / darwin: id rebaseInteractiveCommit": [
@@ -18694,13 +18758,13 @@
  "linear / commit third / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit third / darwin: id moveUp": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / commit third / darwin: id rebaseInteractiveCommit": [
@@ -19105,7 +19169,7 @@
  "linear / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / ref local:main panel=false / darwin: id renameBranch": [
@@ -19229,7 +19293,7 @@
  "linear / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "linear / ref local:main panel=true / darwin: id renameBranch": [
@@ -19584,7 +19648,7 @@
  "merges / commit after merge / darwin: id moveDown": [
   "action movePlan {\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merges / commit after merge / darwin: id renameBranch": [
@@ -21085,7 +21149,7 @@
  "merges / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merges / ref local:main panel=false / darwin: id renameBranch": [
@@ -21209,7 +21273,7 @@
  "merges / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merges / ref local:main panel=true / darwin: id renameBranch": [
@@ -21565,7 +21629,7 @@
  "merging / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merging / commit first / darwin: id rebaseInteractiveCommit": [
@@ -21735,7 +21799,7 @@
  "merging / commit main change / darwin: id moveDown": [
   "action movePlan {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merging / commit main change / darwin: id renameBranch": [
@@ -21902,13 +21966,13 @@
  "merging / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merging / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merging / commit second / darwin: id rebaseInteractiveCommit": [
@@ -22232,6 +22296,10 @@
   {
    "label": "Rebase side onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase side onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "merging / drop local:side onto local:main / darwin: id merge": [
@@ -22247,6 +22315,10 @@
  "merging / drop local:side onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
   "openRebase [\"side\",[]]"
+ ],
+ "merging / drop local:side onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"side\"}",
+  "openRebase [\"main\",[]]"
  ],
  "merging / drop local:side onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto side",
@@ -23506,7 +23578,7 @@
  "merging / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merging / ref local:main panel=false / darwin: id renameBranch": [
@@ -23630,7 +23702,7 @@
  "merging / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "merging / ref local:main panel=true / darwin: id renameBranch": [
@@ -24334,7 +24406,7 @@
  "orphan / commit fifth / darwin: id moveDown": [
   "action movePlan {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit fifth / darwin: id renameBranch": [
@@ -24487,7 +24559,7 @@
  "orphan / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit first / darwin: id rebaseInteractiveCommit": [
@@ -24642,13 +24714,13 @@
  "orphan / commit fourth / darwin: id moveDown": [
   "action movePlan {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit fourth / darwin: id moveUp": [
   "action movePlan {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit fourth / darwin: id rebaseInteractiveCommit": [
@@ -25008,13 +25080,13 @@
  "orphan / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit second / darwin: id rebaseInteractiveCommit": [
@@ -25169,13 +25241,13 @@
  "orphan / commit third / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit third / darwin: id moveUp": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / commit third / darwin: id rebaseInteractiveCommit": [
@@ -25284,6 +25356,10 @@
   {
    "label": "Rebase other onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase other onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "orphan / drop local:other onto local:main / darwin: id merge": [
@@ -25299,6 +25375,10 @@
  "orphan / drop local:other onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"other\"}",
   "openRebase [\"other\",[]]"
+ ],
+ "orphan / drop local:other onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"other\"}",
+  "openRebase [\"main\",[]]"
  ],
  "orphan / drop local:other onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto other",
@@ -25652,7 +25732,7 @@
  "orphan / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / ref local:main panel=false / darwin: id renameBranch": [
@@ -25776,7 +25856,7 @@
  "orphan / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "orphan / ref local:main panel=true / darwin: id renameBranch": [
@@ -26481,7 +26561,7 @@
  "picking / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "picking / commit first / darwin: id rebaseInteractiveCommit": [
@@ -26651,7 +26731,7 @@
  "picking / commit main change / darwin: id moveDown": [
   "action movePlan {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "picking / commit main change / darwin: id renameBranch": [
@@ -26818,13 +26898,13 @@
  "picking / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "picking / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "picking / commit second / darwin: id rebaseInteractiveCommit": [
@@ -27148,6 +27228,10 @@
   {
    "label": "Rebase side onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase side onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "picking / drop local:side onto local:main / darwin: id merge": [
@@ -27163,6 +27247,10 @@
  "picking / drop local:side onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
   "openRebase [\"side\",[]]"
+ ],
+ "picking / drop local:side onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"side\"}",
+  "openRebase [\"main\",[]]"
  ],
  "picking / drop local:side onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto side",
@@ -27818,7 +27906,7 @@
  "picking / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "picking / ref local:main panel=false / darwin: id renameBranch": [
@@ -27942,7 +28030,7 @@
  "picking / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "picking / ref local:main panel=true / darwin: id renameBranch": [
@@ -29270,6 +29358,10 @@
   {
    "label": "Rebase main onto side",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase main onto side",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "rebasing / drop local:main onto local:side / darwin: id fastForward": [
@@ -29281,6 +29373,10 @@
   "task Merge main into side",
   "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
   "refresh"
+ ],
+ "rebasing / drop local:main onto local:side / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"side\",\"branch\":\"main\"}",
+  "openRebase [\"side\",[]]"
  ],
  "rebasing / drop local:main onto local:side / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must stash any changes and checkout branch \"main\". Do you want to do this now?",
@@ -29296,6 +29392,10 @@
   {
    "label": "Rebase side onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase side onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "rebasing / drop local:side onto local:main / darwin: id fastForward": [
@@ -29307,6 +29407,10 @@
   "task Merge side into main",
   "action mergeInto {\"name\":\"side\",\"target\":\"main\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
   "refresh"
+ ],
+ "rebasing / drop local:side onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"side\"}",
+  "openRebase [\"main\",[]]"
  ],
  "rebasing / drop local:side onto local:main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must stash any changes and checkout branch \"side\". Do you want to do this now?",
@@ -30715,7 +30819,7 @@
  "remote / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "remote / commit first / darwin: id rebaseInteractiveCommit": [
@@ -30931,7 +31035,7 @@
  "remote / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "remote / commit second / darwin: id pull": [
@@ -31268,10 +31372,6 @@
    "id": "rebaseOntoTarget"
   },
   {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractiveTarget"
-  },
-  {
    "type": "separator"
   },
   {
@@ -31342,10 +31442,6 @@
   {
    "label": "Rebase main onto origin/topic",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -31421,6 +31517,10 @@
   {
    "label": "Rebase topic onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "remote / drop local:topic onto local:main / darwin: id ffTarget": [
@@ -31442,6 +31542,10 @@
   "action rebaseRange {\"base\":\"topic\"}",
   "openRebase [\"topic\",[]]"
  ],
+ "remote / drop local:topic onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"topic\"}",
+  "openRebase [\"main\",[]]"
+ ],
  "remote / drop local:topic onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto topic",
   "action rebaseOnto {\"name\":\"topic\"}",
@@ -31459,6 +31563,10 @@
    "id": "rebaseOntoTarget"
   },
   {
+   "label": "Interactive Rebase topic onto origin/main",
+   "id": "rebaseInteractiveTarget"
+  },
+  {
    "type": "separator"
   },
   {
@@ -31470,6 +31578,10 @@
   "task Push",
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
+ ],
+ "remote / drop local:topic onto remote:origin/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/main\",\"branch\":\"topic\"}",
+  "openRebase [\"origin/main\",[]]"
  ],
  "remote / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -31892,7 +32004,7 @@
  "remote / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "remote / ref local:main panel=false / darwin: id pull": [
@@ -32047,7 +32159,7 @@
  "remote / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "remote / ref local:main panel=true / darwin: id pull": [
@@ -32707,7 +32819,7 @@
  "remote / ref remote:origin/main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id pull": [
@@ -32872,7 +32984,7 @@
  "remote / ref remote:origin/main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id reset:hard": [
@@ -33751,7 +33863,7 @@
  "slashes / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / commit first / darwin: id rebaseInteractiveCommit": [
@@ -34083,7 +34195,7 @@
  "slashes / commit second / darwin: id g0:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / commit second / darwin: id g0:pull": [
@@ -34144,7 +34256,7 @@
  "slashes / commit second / darwin: id g1:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / commit second / darwin: id g1:savePatch": [
@@ -34158,7 +34270,7 @@
  "slashes / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / commit second / darwin: id reset:hard": [
@@ -34696,6 +34808,10 @@
   {
    "label": "Rebase feature/x onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/x onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "slashes / drop local:feature/x onto local:main / darwin: id ffTarget": [
@@ -34717,6 +34833,10 @@
   "action rebaseRange {\"base\":\"feature/x\"}",
   "openRebase [\"feature/x\",[]]"
  ],
+ "slashes / drop local:feature/x onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"feature/x\"}",
+  "openRebase [\"main\",[]]"
+ ],
  "slashes / drop local:feature/x onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto feature/x",
   "action rebaseOnto {\"name\":\"feature/x\"}",
@@ -34736,6 +34856,10 @@
   {
    "label": "Rebase feature/x onto topic",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/x onto topic",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "slashes / drop local:feature/x onto local:topic / darwin: id fastForward": [
@@ -34748,6 +34872,10 @@
   "action mergeInto {\"name\":\"feature/x\",\"target\":\"topic\",\"back\":\"main\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto local:topic / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"topic\",\"branch\":\"feature/x\"}",
+  "openRebase [\"topic\",[]]"
+ ],
  "slashes / drop local:feature/x onto local:topic / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto topic",
@@ -34758,6 +34886,10 @@
   {
    "label": "Rebase feature/x onto origin/main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/x onto origin/main",
+   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -34772,6 +34904,10 @@
   "action pushTo {\"local\":\"feature/x\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto remote:origin/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/main\",\"branch\":\"feature/x\"}",
+  "openRebase [\"origin/main\",[]]"
+ ],
  "slashes / drop local:feature/x onto remote:origin/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto origin/main",
@@ -34782,6 +34918,10 @@
   {
    "label": "Rebase feature/x onto origin/release/v1",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/x onto origin/release/v1",
+   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -34796,6 +34936,10 @@
   "action pushTo {\"local\":\"feature/x\",\"remote\":\"origin\",\"branch\":\"release/v1\"}",
   "refresh"
  ],
+ "slashes / drop local:feature/x onto remote:origin/release/v1 / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/release/v1\",\"branch\":\"feature/x\"}",
+  "openRebase [\"origin/release/v1\",[]]"
+ ],
  "slashes / drop local:feature/x onto remote:origin/release/v1 / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto origin/release/v1",
@@ -34806,6 +34950,10 @@
   {
    "label": "Rebase feature/x onto origin/topic",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase feature/x onto origin/topic",
+   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -34819,6 +34967,10 @@
   "task Push",
   "action pushTo {\"local\":\"feature/x\",\"remote\":\"origin\",\"branch\":\"topic\"}",
   "refresh"
+ ],
+ "slashes / drop local:feature/x onto remote:origin/topic / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/topic\",\"branch\":\"feature/x\"}",
+  "openRebase [\"origin/topic\",[]]"
  ],
  "slashes / drop local:feature/x onto remote:origin/topic / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
@@ -34838,10 +34990,6 @@
   {
    "label": "Rebase main onto feature/x",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto feature/x",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -34913,10 +35061,6 @@
   {
    "label": "Rebase main onto topic",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -34992,10 +35136,6 @@
    "id": "rebaseOntoTarget"
   },
   {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractiveTarget"
-  },
-  {
    "type": "separator"
   },
   {
@@ -35065,6 +35205,10 @@
   {
    "label": "Rebase topic onto feature/x",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto feature/x",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "slashes / drop local:topic onto local:feature/x / darwin: id fastForward": [
@@ -35076,6 +35220,10 @@
   "task Merge topic into feature/x",
   "action mergeInto {\"name\":\"topic\",\"target\":\"feature/x\",\"back\":\"main\"}",
   "refresh"
+ ],
+ "slashes / drop local:topic onto local:feature/x / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"feature/x\",\"branch\":\"topic\"}",
+  "openRebase [\"feature/x\",[]]"
  ],
  "slashes / drop local:topic onto local:feature/x / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -35095,6 +35243,10 @@
   {
    "label": "Rebase topic onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "slashes / drop local:topic onto local:main / darwin: id ffTarget": [
@@ -35116,6 +35268,10 @@
   "action rebaseRange {\"base\":\"topic\"}",
   "openRebase [\"topic\",[]]"
  ],
+ "slashes / drop local:topic onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"topic\"}",
+  "openRebase [\"main\",[]]"
+ ],
  "slashes / drop local:topic onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto topic",
   "action rebaseOnto {\"name\":\"topic\"}",
@@ -35133,6 +35289,10 @@
    "id": "rebaseOntoTarget"
   },
   {
+   "label": "Interactive Rebase topic onto origin/main",
+   "id": "rebaseInteractiveTarget"
+  },
+  {
    "type": "separator"
   },
   {
@@ -35144,6 +35304,10 @@
   "task Push",
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
+ ],
+ "slashes / drop local:topic onto remote:origin/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/main\",\"branch\":\"topic\"}",
+  "openRebase [\"origin/main\",[]]"
  ],
  "slashes / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -35157,6 +35321,10 @@
    "id": "rebaseOntoTarget"
   },
   {
+   "label": "Interactive Rebase topic onto origin/release/v1",
+   "id": "rebaseInteractiveTarget"
+  },
+  {
    "type": "separator"
   },
   {
@@ -35168,6 +35336,10 @@
   "task Push",
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"release/v1\"}",
   "refresh"
+ ],
+ "slashes / drop local:topic onto remote:origin/release/v1 / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/release/v1\",\"branch\":\"topic\"}",
+  "openRebase [\"origin/release/v1\",[]]"
  ],
  "slashes / drop local:topic onto remote:origin/release/v1 / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -36028,7 +36200,7 @@
  "slashes / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / ref local:main panel=false / darwin: id pull": [
@@ -36183,7 +36355,7 @@
  "slashes / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / ref local:main panel=true / darwin: id pull": [
@@ -36843,7 +37015,7 @@
  "slashes / ref remote:origin/main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id pull": [
@@ -37008,7 +37180,7 @@
  "slashes / ref remote:origin/main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id reset:hard": [
@@ -37177,7 +37349,7 @@
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id reset:hard": [
@@ -37323,7 +37495,7 @@
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id reset:hard": [
@@ -38187,7 +38359,7 @@
  "stashed / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "stashed / commit first / darwin: id rebaseInteractiveCommit": [
@@ -38342,13 +38514,13 @@
  "stashed / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "stashed / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "stashed / commit second / darwin: id rebaseInteractiveCommit": [
@@ -38508,7 +38680,7 @@
  "stashed / commit third / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "stashed / commit third / darwin: id renameBranch": [
@@ -38915,7 +39087,7 @@
  "stashed / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "stashed / ref local:main panel=false / darwin: id renameBranch": [
@@ -39039,7 +39211,7 @@
  "stashed / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "stashed / ref local:main panel=true / darwin: id renameBranch": [
@@ -39511,7 +39683,7 @@
  "tags / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / commit first / darwin: id rebaseInteractive": [
@@ -39681,13 +39853,13 @@
  "tags / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / commit second / darwin: id moveUp": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / commit second / darwin: id rebaseInteractiveCommit": [
@@ -39847,7 +40019,7 @@
  "tags / commit third / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / commit third / darwin: id renameBranch": [
@@ -40378,7 +40550,7 @@
  "tags / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / ref local:main panel=false / darwin: id renameBranch": [
@@ -40502,7 +40674,7 @@
  "tags / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / ref local:main panel=true / darwin: id renameBranch": [
@@ -40711,7 +40883,7 @@
  "tags / ref local:onTag panel=false / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / ref local:onTag panel=false / darwin: id rebaseInteractive": [
@@ -40910,7 +41082,7 @@
  "tags / ref local:onTag panel=true / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags / ref local:onTag panel=true / darwin: id rebaseInteractive": [
@@ -42335,7 +42507,7 @@
  "tags-remote / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags-remote / commit first / darwin: id rebaseInteractiveCommit": [
@@ -42551,7 +42723,7 @@
  "tags-remote / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags-remote / commit second / darwin: id pull": [
@@ -42888,10 +43060,6 @@
    "id": "rebaseOntoTarget"
   },
   {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractiveTarget"
-  },
-  {
    "type": "separator"
   },
   {
@@ -42962,10 +43130,6 @@
   {
    "label": "Rebase main onto origin/topic",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -43041,6 +43205,10 @@
   {
    "label": "Rebase topic onto main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto main",
+   "id": "rebaseInteractiveTarget"
   }
  ],
  "tags-remote / drop local:topic onto local:main / darwin: id ffTarget": [
@@ -43062,6 +43230,10 @@
   "action rebaseRange {\"base\":\"topic\"}",
   "openRebase [\"topic\",[]]"
  ],
+ "tags-remote / drop local:topic onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"topic\"}",
+  "openRebase [\"main\",[]]"
+ ],
  "tags-remote / drop local:topic onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto topic",
   "action rebaseOnto {\"name\":\"topic\"}",
@@ -43079,6 +43251,10 @@
    "id": "rebaseOntoTarget"
   },
   {
+   "label": "Interactive Rebase topic onto origin/main",
+   "id": "rebaseInteractiveTarget"
+  },
+  {
    "type": "separator"
   },
   {
@@ -43090,6 +43266,10 @@
   "task Push",
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
+ ],
+ "tags-remote / drop local:topic onto remote:origin/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/main\",\"branch\":\"topic\"}",
+  "openRebase [\"origin/main\",[]]"
  ],
  "tags-remote / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -43512,7 +43692,7 @@
  "tags-remote / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags-remote / ref local:main panel=false / darwin: id pull": [
@@ -43667,7 +43847,7 @@
  "tags-remote / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags-remote / ref local:main panel=true / darwin: id pull": [
@@ -44327,7 +44507,7 @@
  "tags-remote / ref remote:origin/main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id pull": [
@@ -44492,7 +44672,7 @@
  "tags-remote / ref remote:origin/main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id reset:hard": [
@@ -46805,7 +46985,7 @@
  "web / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / commit first / darwin: id rebaseInteractiveCommit": [
@@ -47082,7 +47262,7 @@
  "web / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / commit second / darwin: id pull": [
@@ -47498,10 +47678,6 @@
    "id": "rebaseOntoTarget"
   },
   {
-   "label": "Interactive Rebase main onto topic",
-   "id": "rebaseInteractiveTarget"
-  },
-  {
    "type": "separator"
   },
   {
@@ -47653,10 +47829,6 @@
   {
    "label": "Rebase main onto bb/topic",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto bb/topic",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -47816,10 +47988,6 @@
    "id": "rebaseOntoTarget"
   },
   {
-   "label": "Interactive Rebase main onto mirror/topic",
-   "id": "rebaseInteractiveTarget"
-  },
-  {
    "type": "separator"
   },
   {
@@ -47975,10 +48143,6 @@
   {
    "label": "Rebase main onto origin/topic",
    "id": "rebaseOntoTarget"
-  },
-  {
-   "label": "Interactive Rebase main onto origin/topic",
-   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -48137,6 +48301,10 @@
    "id": "rebaseOntoTarget"
   },
   {
+   "label": "Interactive Rebase topic onto main",
+   "id": "rebaseInteractiveTarget"
+  },
+  {
    "type": "separator"
   },
   {
@@ -48237,6 +48405,10 @@
   "action rebaseRange {\"base\":\"topic\"}",
   "openRebase [\"topic\",[]]"
  ],
+ "web / drop local:topic onto local:main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"main\",\"branch\":\"topic\"}",
+  "openRebase [\"main\",[]]"
+ ],
  "web / drop local:topic onto local:main / darwin: id rebaseOnto": [
   "task Rebase onto topic",
   "action rebaseOnto {\"name\":\"topic\"}",
@@ -48252,6 +48424,10 @@
   {
    "label": "Rebase topic onto bb/main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto bb/main",
+   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -48347,6 +48523,10 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"bb\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "web / drop local:topic onto remote:bb/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"bb/main\",\"branch\":\"topic\"}",
+  "openRebase [\"bb/main\",[]]"
+ ],
  "web / drop local:topic onto remote:bb/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto bb/main",
@@ -48358,6 +48538,10 @@
   {
    "label": "Rebase topic onto mirror/main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto mirror/main",
+   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -48453,6 +48637,10 @@
   "action pushTo {\"local\":\"topic\",\"remote\":\"mirror\",\"branch\":\"main\"}",
   "refresh"
  ],
+ "web / drop local:topic onto remote:mirror/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"mirror/main\",\"branch\":\"topic\"}",
+  "openRebase [\"mirror/main\",[]]"
+ ],
  "web / drop local:topic onto remote:mirror/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto mirror/main",
@@ -48464,6 +48652,10 @@
   {
    "label": "Rebase topic onto origin/main",
    "id": "rebaseOntoTarget"
+  },
+  {
+   "label": "Interactive Rebase topic onto origin/main",
+   "id": "rebaseInteractiveTarget"
   },
   {
    "type": "separator"
@@ -48558,6 +48750,10 @@
   "task Push",
   "action pushTo {\"local\":\"topic\",\"remote\":\"origin\",\"branch\":\"main\"}",
   "refresh"
+ ],
+ "web / drop local:topic onto remote:origin/main / darwin: id rebaseInteractiveTarget": [
+  "action rebaseRange {\"base\":\"origin/main\",\"branch\":\"topic\"}",
+  "openRebase [\"origin/main\",[]]"
  ],
  "web / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
@@ -51055,7 +51251,7 @@
  "web / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref local:main panel=false / darwin: id pull": [
@@ -51219,7 +51415,7 @@
  "web / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref local:main panel=true / darwin: id pull": [
@@ -52010,7 +52206,7 @@
  "web / ref remote:bb/main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref remote:bb/main panel=false / darwin: id pull": [
@@ -52191,7 +52387,7 @@
  "web / ref remote:bb/main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref remote:bb/main panel=true / darwin: id pullRequest": [
@@ -52944,7 +53140,7 @@
  "web / ref remote:mirror/main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id pull": [
@@ -53125,7 +53321,7 @@
  "web / ref remote:mirror/main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id pullRequest": [
@@ -53878,7 +54074,7 @@
  "web / ref remote:origin/main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref remote:origin/main panel=false / darwin: id pull": [
@@ -54059,7 +54255,7 @@
  "web / ref remote:origin/main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "web / ref remote:origin/main panel=true / darwin: id pullRequest": [
@@ -55907,7 +56103,7 @@
  "worktrees / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / commit first / darwin: id rebaseInteractiveCommit": [
@@ -56303,7 +56499,7 @@
  "worktrees / commit second / darwin: id g0:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / commit second / darwin: id g0:renameBranch": [
@@ -56340,7 +56536,7 @@
  "worktrees / commit second / darwin: id g1:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / commit second / darwin: id g1:openWorktree:0": [
@@ -56380,7 +56576,7 @@
  "worktrees / commit second / darwin: id g2:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / commit second / darwin: id g2:openWorktree:0": [
@@ -56420,7 +56616,7 @@
  "worktrees / commit second / darwin: id g3:moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / commit second / darwin: id g3:openWorktree:0": [
@@ -56440,7 +56636,7 @@
  "worktrees / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / commit second / darwin: id reset:hard": [
@@ -56855,7 +57051,7 @@
  "worktrees / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:main panel=false / darwin: id renameBranch": [
@@ -56979,7 +57175,7 @@
  "worktrees / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:main panel=true / darwin: id renameBranch": [
@@ -57133,7 +57329,7 @@
  "worktrees / ref local:wtb panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id openWorktree:0": [
@@ -57274,7 +57470,7 @@
  "worktrees / ref local:wtb panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id openWorktree:0": [
@@ -57431,7 +57627,7 @@
  "worktrees / ref local:wtg panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id openWorktree:0": [
@@ -57572,7 +57768,7 @@
  "worktrees / ref local:wtg panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id openWorktree:0": [
@@ -57729,7 +57925,7 @@
  "worktrees / ref local:wtl panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id openWorktree:0": [
@@ -57870,7 +58066,7 @@
  "worktrees / ref local:wtl panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
   "task Rebase",
-  "action runTodo {}",
+  "action runTodo {\"stash\":false}",
   "refresh"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id openWorktree:0": [

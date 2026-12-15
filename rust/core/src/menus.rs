@@ -650,7 +650,7 @@ fn drop_menu(env: &Env, source_full: &str, target: &RefIn, rel: Rel) -> Option<V
             format!("Rebase {} onto {}", source.name, target.name),
         )
     });
-    let interactive = (source_is_current && local(source)).then(|| {
+    let interactive = (local(source) && rel != Rel::SourceBehind).then(|| {
         item(
             "rebaseInteractiveTarget",
             format!("Interactive Rebase {} onto {}", source.name, target.name),
@@ -1069,6 +1069,14 @@ mod tests {
                 "Fast-forward old to cur",
                 "Merge cur into old",
                 "Rebase old onto cur",
+            ]
+        );
+        assert_eq!(
+            rel_labels("refs/heads/old", "refs/heads/cur", Rel::Diverged),
+            [
+                "Merge old into cur",
+                "Rebase old onto cur",
+                "Interactive Rebase old onto cur",
             ]
         );
         assert_eq!(

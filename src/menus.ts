@@ -306,7 +306,7 @@ export function dropMenu(ctx: Ctx, sourceFull: string, target: Ref): Promise<voi
     mergeSource: () => (target.current ? A.merge(ctx, source.name) : A.mergeInto(ctx, source.name, target.name)),
     mergeTarget: () => (source.current ? A.merge(ctx, target.name) : A.mergeInto(ctx, target.name, source.name)),
     rebaseOntoTarget: () => (source.current ? A.rebaseOnto(ctx, target.name) : A.rebaseBranch(ctx, source.name, target.name)),
-    rebaseInteractiveTarget: () => A.startInteractiveRebase(ctx, target.name),
+    rebaseInteractiveTarget: () => A.startInteractiveRebase(ctx, target.name, source.current ? undefined : source.name),
     "reset:soft": () => A.reset(ctx, "soft", target.sha),
     "reset:mixed": () => A.reset(ctx, "mixed", target.sha),
     "reset:hard": () => A.reset(ctx, "hard", target.sha),

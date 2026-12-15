@@ -118,7 +118,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   const [selected, setSelected] = useState<string | null>(cached?.selected ?? null);
   const [multi, setMulti] = useState<string[]>(cached?.multi ?? []);
   const [openFile, setOpenFile] = useState<OpenFile | null>(null);
-  const [rebase, setRebase] = useState<{ base: string | null; entries: TodoEntry[] } | null>(null);
+  const [rebase, setRebase] = useState<{ base: string | null; entries: TodoEntry[]; branch?: string } | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [undoStack, setUndoStack] = useState<UndoEntry[]>(cached?.undoStack ?? []);
   const [redoStack, setRedoStack] = useState<UndoEntry[]>(cached?.redoStack ?? []);
@@ -272,7 +272,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         refresh: () => void load(),
         openTab,
         openInEditor,
-        openRebase: (base, entries) => setRebase({ base, entries }),
+        openRebase: (base, entries, branch) => setRebase({ base, entries, branch }),
         compareWip: (sha) => {
           setSelected(sha);
           setMulti([sha, WIP]);
@@ -706,7 +706,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
           onCancel={() => setRebase(null)}
           onStart={(entries) => {
             setRebase(null);
-            void A.runTodo(ctx, rebase.base, entries);
+            void A.runTodo(ctx, rebase.base, entries, rebase.branch);
           }}
         />
       )}
