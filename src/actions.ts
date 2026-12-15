@@ -83,7 +83,14 @@ async function runNative(ctx: Ctx, label: string, fn: () => Promise<Done>): Prom
   const ok = await ctx.ui.task(
     label,
     async () => {
-      box.done = await fn();
+      try {
+        box.done = await fn();
+      } catch (error) {
+        if (/^Merge /.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|^Command failed: git merge/.test(error.message)) {
+          throw new GitError("There are merge conflicts that need to be resolved");
+        }
+        throw error;
+      }
     },
     failTitle(label),
   );
