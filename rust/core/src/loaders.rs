@@ -585,6 +585,10 @@ pub enum MergeLoad {
         segments: Vec<Value>,
         #[serde(rename = "bName")]
         b_name: String,
+        #[serde(rename = "aSha")]
+        a_sha: String,
+        #[serde(rename = "bSha")]
+        b_sha: String,
     },
     Binary,
     Delete {
@@ -743,6 +747,21 @@ pub async fn load_operation(cwd: &str, op: Option<Operation>) -> OperationInfo {
     }
 }
 
+async fn short_sha(cwd: &str, rev: &str) -> String {
+    let r = raw(
+        cwd,
+        &["rev-parse", "--short=6", "--verify", "-q", rev],
+        None,
+        None,
+    )
+    .await;
+    if r.code == 0 {
+        js_trim(&r.stdout).to_string()
+    } else {
+        String::new()
+    }
+}
+
 async fn b_label(cwd: &str, op: Option<Operation>) -> String {
     let Some(op) = op else {
         return "B".to_string();
@@ -824,9 +843,18 @@ pub async fn load_merge(cwd: &str, path: &str, op: Option<Operation>) -> Res<Mer
         .iter()
         .map(|s| s.to_value())
         .collect();
+    let b_head = match op {
+        Some(Operation::Merge) => "MERGE_HEAD",
+        Some(Operation::CherryPick) => "CHERRY_PICK_HEAD",
+        Some(Operation::Revert) => "REVERT_HEAD",
+        Some(Operation::Rebase) => "REBASE_HEAD",
+        None => "HEAD",
+    };
     Ok(MergeLoad::Text {
         segments,
         b_name: b_label(cwd, op).await,
+        a_sha: short_sha(cwd, "HEAD").await,
+        b_sha: short_sha(cwd, b_head).await,
     })
 }
 

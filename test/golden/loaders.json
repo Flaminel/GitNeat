@@ -1022,7 +1022,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "conflict / loadMerge / {\"file\":\"a.txt\",\"operation\":\"merge\"}": {
@@ -1042,7 +1044,9 @@
      ]
     }
    ],
-   "bName": "side"
+   "bName": "side",
+   "aSha": "4b73f8",
+   "bSha": "914963"
   }
  },
  "conflict / loadMerge / {\"file\":\"a.txt\",\"operation\":\"rebase\"}": {
@@ -1062,7 +1066,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "conflict / loadMerge / {\"file\":\"a.txt\",\"operation\":\"revert\"}": {
@@ -1082,7 +1088,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "conflict / loadMerge / {\"file\":\"a.txt\",\"operation\":null}": {
@@ -1102,7 +1110,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": "4b73f8"
   }
  },
  "conflict / loadMerge / {\"file\":\"missing.txt\",\"operation\":\"merge\"}": {
@@ -4470,7 +4480,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"both.txt\",\"operation\":\"merge\"}": {
@@ -4488,7 +4500,9 @@
      ]
     }
    ],
-   "bName": "side"
+   "bName": "side",
+   "aSha": "176500",
+   "bSha": "d347e5"
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"both.txt\",\"operation\":\"rebase\"}": {
@@ -4506,7 +4520,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"both.txt\",\"operation\":\"revert\"}": {
@@ -4524,7 +4540,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"both.txt\",\"operation\":null}": {
@@ -4542,7 +4560,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": "176500"
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"gone.txt\",\"operation\":\"cherry-pick\"}": {
@@ -4666,7 +4686,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"mod.txt\",\"operation\":\"merge\"}": {
@@ -4699,7 +4721,9 @@
      ]
     }
    ],
-   "bName": "side"
+   "bName": "side",
+   "aSha": "176500",
+   "bSha": "d347e5"
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"mod.txt\",\"operation\":\"rebase\"}": {
@@ -4732,7 +4756,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"mod.txt\",\"operation\":\"revert\"}": {
@@ -4765,7 +4791,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"mod.txt\",\"operation\":null}": {
@@ -4798,7 +4826,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": "176500"
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"win.txt\",\"operation\":\"cherry-pick\"}": {
@@ -4812,7 +4842,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"win.txt\",\"operation\":\"merge\"}": {
@@ -4826,7 +4858,9 @@
      ]
     }
    ],
-   "bName": "side"
+   "bName": "side",
+   "aSha": "176500",
+   "bSha": "d347e5"
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"win.txt\",\"operation\":\"rebase\"}": {
@@ -4840,7 +4874,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"win.txt\",\"operation\":\"revert\"}": {
@@ -4854,7 +4890,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": ""
   }
  },
  "conflictkinds / loadMerge / {\"file\":\"win.txt\",\"operation\":null}": {
@@ -4868,7 +4906,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "176500",
+   "bSha": "176500"
   }
  },
  "conflictkinds / loadSides / {\"source\":{\"kind\":\"commit\",\"sha\":\"0841dba1406eed00a3382a7d356812fc427b1f69\",\"parent\":\"fa1cbf791c44db7093a03cb81513f32f2f7f388c\"},\"file\":\"mod.txt\"}": {
@@ -82888,7 +82928,9 @@
      ]
     }
    ],
-   "bName": "9149630"
+   "bName": "9149630",
+   "aSha": "4b73f8",
+   "bSha": "914963"
   }
  },
  "picking / loadMerge / {\"file\":\"a.txt\",\"operation\":\"merge\"}": {
@@ -82908,7 +82950,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "picking / loadMerge / {\"file\":\"a.txt\",\"operation\":\"rebase\"}": {
@@ -82928,7 +82972,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "picking / loadMerge / {\"file\":\"a.txt\",\"operation\":\"revert\"}": {
@@ -82948,7 +82994,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "picking / loadMerge / {\"file\":\"a.txt\",\"operation\":null}": {
@@ -82968,7 +83016,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": "4b73f8"
   }
  },
  "picking / loadMerge / {\"file\":\"missing.txt\",\"operation\":\"merge\"}": {
@@ -83581,7 +83631,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "914963",
+   "bSha": ""
   }
  },
  "rebasing / loadMerge / {\"file\":\"a.txt\",\"operation\":\"merge\"}": {
@@ -83601,7 +83653,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "914963",
+   "bSha": ""
   }
  },
  "rebasing / loadMerge / {\"file\":\"a.txt\",\"operation\":\"rebase\"}": {
@@ -83621,7 +83675,9 @@
      ]
     }
    ],
-   "bName": "4b73f8c"
+   "bName": "4b73f8c",
+   "aSha": "914963",
+   "bSha": "4b73f8"
   }
  },
  "rebasing / loadMerge / {\"file\":\"a.txt\",\"operation\":\"revert\"}": {
@@ -83641,7 +83697,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "914963",
+   "bSha": ""
   }
  },
  "rebasing / loadMerge / {\"file\":\"a.txt\",\"operation\":null}": {
@@ -83661,7 +83719,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "914963",
+   "bSha": "914963"
   }
  },
  "rebasing / loadMerge / {\"file\":\"missing.txt\",\"operation\":\"merge\"}": {
@@ -84274,7 +84334,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "remotemerge / loadMerge / {\"file\":\"a.txt\",\"operation\":\"merge\"}": {
@@ -84294,7 +84356,9 @@
      ]
     }
    ],
-   "bName": "origin/feature"
+   "bName": "origin/feature",
+   "aSha": "4b73f8",
+   "bSha": "914963"
   }
  },
  "remotemerge / loadMerge / {\"file\":\"a.txt\",\"operation\":\"rebase\"}": {
@@ -84314,7 +84378,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "remotemerge / loadMerge / {\"file\":\"a.txt\",\"operation\":\"revert\"}": {
@@ -84334,7 +84400,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": ""
   }
  },
  "remotemerge / loadMerge / {\"file\":\"a.txt\",\"operation\":null}": {
@@ -84354,7 +84422,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "4b73f8",
+   "bSha": "4b73f8"
   }
  },
  "remotemerge / loadMerge / {\"file\":\"missing.txt\",\"operation\":\"merge\"}": {
@@ -85781,7 +85851,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "e57eaf",
+   "bSha": ""
   }
  },
  "reverting / loadMerge / {\"file\":\"a.txt\",\"operation\":\"merge\"}": {
@@ -85801,7 +85873,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "e57eaf",
+   "bSha": ""
   }
  },
  "reverting / loadMerge / {\"file\":\"a.txt\",\"operation\":\"rebase\"}": {
@@ -85821,7 +85895,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "e57eaf",
+   "bSha": ""
   }
  },
  "reverting / loadMerge / {\"file\":\"a.txt\",\"operation\":\"revert\"}": {
@@ -85841,7 +85917,9 @@
      ]
     }
    ],
-   "bName": "d57569e"
+   "bName": "d57569e",
+   "aSha": "e57eaf",
+   "bSha": "d57569"
   }
  },
  "reverting / loadMerge / {\"file\":\"a.txt\",\"operation\":null}": {
@@ -85861,7 +85939,9 @@
      ]
     }
    ],
-   "bName": "B"
+   "bName": "B",
+   "aSha": "e57eaf",
+   "bSha": "e57eaf"
   }
  },
  "reverting / loadMerge / {\"file\":\"missing.txt\",\"operation\":\"merge\"}": {

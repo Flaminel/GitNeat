@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import * as A from "../actions";
 import { Ctx } from "../actions";
 import { allTaken, buildOutput, Segment, Selection, sideLines, sideTaken, takeAll, togglePick, toggleSide } from "../merge";
@@ -12,7 +12,16 @@ type Conflict = Extract<Segment, { kind: "conflict" }>;
 
 const COLORS = { a: "merge-a", b: "merge-b" };
 
-function Editors(props: { ctx: Ctx; path: string; segments: Segment[]; bName: string; onClose(): void }) {
+function Editors(props: {
+  ctx: Ctx;
+  path: string;
+  segments: Segment[];
+  bName: string;
+  aSha: string;
+  bSha: string;
+  bar(count: number, actions: ReactNode): ReactNode;
+  onClose(): void;
+}) {
   const { ctx, path, segments } = props;
   const [sels, setSels] = useState<Selection[]>(() => segments.flatMap((s) => (s.kind === "conflict" ? [undefined] : [])));
   const [cur, setCur] = useState(0);
@@ -207,31 +216,46 @@ function Editors(props: { ctx: Ctx; path: string; segments: Segment[]; bName: st
   };
   save.current = () => void finish();
 
-  const head = (side: "a" | "b", name: string) => {
+  const head = (side: "a" | "b", name: string, sha: string) => {
     const on = allTaken(segments, sels, side);
+    const label = sha && sha !== name ? `Commit ${sha} on ` : "Commit ";
     return (
       <div className="merge-head">
-        <span className={`merge-badge ${side}`}>{side.toUpperCase()}</span>
-        <span className="merge-name" title={name}>
-          {name}
-        </span>
         <label className="merge-take" title={on ? "Untake all" : "Take all"}>
           <input type="checkbox" checked={on} onChange={() => setSels(takeAll(segments, sels, side))} />
-          {on ? "Untake all" : "Take all"}
         </label>
+        <span className={`merge-badge ${side}`}>{side.toUpperCase()}</span>
+        <span className="merge-name" title={name}>
+          {label}
+          <em className={`merge-branch ${side}`}>{name}</em>
+        </span>
       </div>
     );
   };
 
+  const actions = (
+    <>
+      <span className="merge-encoding">UTF-8</span>
+      <button className="btn-xs merge-tool" onClick={() => void A.openMergeTool(ctx, path)}>
+        Open in external merge tool ↗
+      </button>
+      <button className="success btn-xs" onClick={finish}>
+        Save
+      </button>
+    </>
+  );
+
   return (
+    <>
+    {props.bar(conflicts.length, actions)}
     <div className="merge-body">
       <div className="merge-top">
         <div className="merge-pane">
-          {head("a", ctx.data.branch ?? "A")}
+          {head("a", ctx.data.branch ?? "HEAD", props.aSha)}
           <div className="merge-host" ref={hosts.a} />
         </div>
         <div className="merge-pane merge-right">
-          {head("b", props.bName)}
+          {head("b", props.bName, props.bSha)}
           <div className="merge-host" ref={hosts.b} />
         </div>
       </div>
@@ -253,13 +277,11 @@ function Editors(props: { ctx: Ctx; path: string; segments: Segment[]; bName: st
               Reset
             </button>
           )}
-          <button className="success btn-xs" onClick={finish}>
-            Save Output
-          </button>
         </div>
         <div className="merge-host" ref={hosts.out} />
       </div>
     </div>
+    </>
   );
 }
 
@@ -287,13 +309,29 @@ export function MergeView(props: { ctx: Ctx; path: string; onClose(): void }) {
     }
   };
 
+  const bar = (count: number | null, actions?: ReactNode) => (
+    <div className="diff-path-bar">
+      <StatusIcon status="U" />
+      <span className="diff-path">
+        {slash >= 0 && <span className="dir">{path.slice(0, slash + 1)}</span>}
+        {path.slice(slash + 1)}
+      </span>
+      {count !== null && <span className="merge-conflicts">({count} conflict{count === 1 ? "" : "s"})</span>}
+      <span className="merge-spacer" />
+      {actions}
+      <button className="icon-btn diff-close" title="Close" onClick={onClose}>
+        ×
+      </button>
+    </div>
+  );
+
   let body;
   if (error) {
     body = <div className="merge-center">{error}</div>;
   } else if (!loaded) {
     body = <div className="merge-center">Loading…</div>;
   } else if (loaded.kind === "text") {
-    body = <Editors ctx={ctx} path={path} segments={loaded.segments} bName={loaded.bName} onClose={onClose} />;
+    body = <Editors ctx={ctx} path={path} segments={loaded.segments} bName={loaded.bName} aSha={loaded.aSha} bSha={loaded.bSha} bar={bar} onClose={onClose} />;
   } else if (loaded.kind === "binary") {
     body = (
       <div className="merge-center">
@@ -327,16 +365,7 @@ export function MergeView(props: { ctx: Ctx; path: string; onClose(): void }) {
 
   return (
     <div className="diff-view merge-view">
-      <div className="diff-path-bar">
-        <StatusIcon status="U" />
-        <span className="diff-path">
-          {slash >= 0 && <span className="dir">{path.slice(0, slash + 1)}</span>}
-          {path.slice(slash + 1)}
-        </span>
-        <button className="icon-btn diff-close" title="Close" onClick={onClose}>
-          ×
-        </button>
-      </div>
+      {loaded?.kind !== "text" && bar(null)}
       {body}
     </div>
   );

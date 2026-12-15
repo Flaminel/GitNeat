@@ -605,7 +605,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         </div>
       )}
       <div className="panes">
-        <div className="pane" style={{ width: leftRail ? 36 : leftWidth }}>
+        <div className="pane" style={{ width: openFile?.merge ? 0 : leftRail ? 36 : leftWidth, display: openFile?.merge ? "none" : undefined }}>
           <Sidebar
             ctx={ctx}
             onSelectSha={select}
@@ -621,7 +621,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
             selectedSha={selected}
           />
         </div>
-        {!leftRail && <Splitter value={leftWidth} set={setLeftWidth} min={180} max={600} />}
+        {!leftRail && !openFile?.merge && <Splitter value={leftWidth} set={setLeftWidth} min={180} max={600} />}
         <main className="center">
           {openFile?.merge ? (
             <MergeView ctx={ctx} path={openFile.path} onClose={() => setOpenFile(null)} />
@@ -690,7 +690,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
             </>
           )}
         </main>
-        {selected && !rightCollapsed && (
+        {selected && !rightCollapsed && !openFile?.merge && (
           <>
             <Splitter value={rightWidth} set={setRightWidth} min={260} max={900} invert />
             <div className="pane" style={{ width: rightWidth }}>

@@ -287,7 +287,7 @@ export interface FileHistoryPage {
 
 export const loadFileHistoryPage = (cwd: string, file: string, pages: number): Promise<FileHistoryPage> => gitneat().loadFileHistoryPage(cwd, file, pages);
 
-export type MergeLoad = { kind: "text"; segments: MergeSegment[]; bName: string } | { kind: "binary" } | { kind: "delete"; missing: "a" | "b" };
+export type MergeLoad = { kind: "text"; segments: MergeSegment[]; bName: string; aSha: string; bSha: string } | { kind: "binary" } | { kind: "delete"; missing: "a" | "b" };
 
 export const loadMerge = (cwd: string, path: string, operation: Operation): Promise<MergeLoad> => gitneat().loadMerge(cwd, path, operation);
 

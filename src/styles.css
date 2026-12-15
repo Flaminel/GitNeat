@@ -1859,6 +1859,45 @@ a.sha {
   color: #fff;
 }
 
+.merge-view .diff-path {
+  flex: 0 1 auto;
+}
+
+.merge-conflicts {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.merge-encoding {
+  margin-right: 6px;
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.merge-view .diff-path-bar button.btn-xs {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.merge-view .diff-path-bar button.success {
+  background: #2c5a34;
+  border-color: #2c5a34;
+  color: #fff;
+}
+
+.merge-branch {
+  font-style: italic;
+  font-weight: 700;
+}
+
+.merge-branch.a {
+  color: #15a0bf;
+}
+
+.merge-branch.b {
+  color: #f2ca33;
+}
+
 .merge-host {
   flex: 1;
   min-height: 0;
