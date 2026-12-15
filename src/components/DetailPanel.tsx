@@ -558,7 +558,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   const stagedPaths = staged.map((e) => e.path);
 
   const operation = ctx.data.operation === "merge" || ctx.data.operation === "rebase" ? ctx.data.operation : null;
-  const inConflict = (!!operation || ctx.data.operation === "cherry-pick" || ctx.data.operation === "revert") && conflicted.length > 0;
+  const inConflict = conflicted.length > 0;
   const [opInfo, setOpInfo] = useState<OperationInfo | null>(null);
   useEffect(() => {
     setOpInfo(null);
@@ -777,7 +777,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       )}
       <div className="stage-section">
         <div className="stage-head">
-          <span><span className="stage-caret">▾</span> {ctx.data.operation && (operation === "rebase" || conflicted.length > 0) ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
+          <span><span className="stage-caret">▾</span> {operation === "rebase" || conflicted.length > 0 ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
           {(staged.length > 0 || !(operation || inConflict)) && (
             <button className="stage-btn unstage" disabled={!staged.length} onClick={() => A.unstageAll(ctx)}>
               Unstage All Changes

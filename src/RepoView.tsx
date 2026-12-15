@@ -662,7 +662,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
                 deleted: data.status.filter((e) => e.index === "D" || e.work === "D").length,
               }}
               wipConflict={
-                data.operation && data.status.some(isConflicted)
+                data.status.some(isConflicted)
                   ? `A file conflict was found when attempting to merge into ${data.branch ?? "HEAD"}`
                   : null
               }
