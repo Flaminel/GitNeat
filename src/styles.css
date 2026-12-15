@@ -1701,6 +1701,21 @@ a.sha {
   font-size: 12px;
   font-weight: 600;
   padding: 0 7px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.commit-btn:disabled {
+  opacity: 0.5;
+}
+
+.commit-btn.danger {
+  background: rgba(217, 65, 61, 0.2);
+  border-color: #d9413d;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.commit-btn.danger:hover:not(:disabled) {
+  background: rgba(217, 65, 61, 0.3);
 }
 
 .diff-view {
