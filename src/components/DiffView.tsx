@@ -5,7 +5,7 @@ import { languageFor, monaco } from "../monaco";
 import { BlameLine, Commit, DiffSides, FileHistoryPage, ImageData, ImageSides, isImagePath, loadBlame, loadDiff, loadImages, loadFileHistoryPage, loadSides } from "../repo";
 import { showMenu, useStored } from "../ui";
 import { OpenFile, StatusIcon } from "./DetailPanel";
-import { relativeTime } from "./GraphView";
+import { relativeTime } from "../relativeTime";
 
 export type DiffMode = "hunk" | "inline" | "split";
 type View = "diff" | "file" | "blame" | "history";

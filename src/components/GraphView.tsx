@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { topologicalStep } from "../graphNav";
 import { Commit, GraphRow, Ref, Segment, stashParts } from "../repo";
 import { cap, showMenu, Splitter, useStored, useStoredWidth } from "../ui";
+import { relativeTime } from "../relativeTime";
 import { Icon } from "./icons";
 
 export const ROW_HEIGHT = 28;
@@ -110,38 +111,6 @@ function authorColor(email: string, name: string): string {
     hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
   }
   return `var(--lane-${hash % LANE_COLORS}-bg50)`;
-}
-
-export function relativeTime(seconds: number): string | null {
-  const then = new Date(seconds * 1000);
-  const now = new Date();
-  const startOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const days = Math.round((startOf(now) - startOf(then)) / 86400000);
-  if (days <= 0) {
-    return null;
-  }
-  if (days === 1) {
-    return "yesterday";
-  }
-  if (days < 7) {
-    return `${days} days ago`;
-  }
-  if (days < 11) {
-    return "a week ago";
-  }
-  if (days < 26) {
-    return `${Math.round(days / 7)} weeks ago`;
-  }
-  if (days < 46) {
-    return "a month ago";
-  }
-  if (days < 320) {
-    return `${Math.round(days / 30.4)} months ago`;
-  }
-  if (days < 548) {
-    return "a year ago";
-  }
-  return `${Math.round(days / 365)} years ago`;
 }
 
 interface Pill {
