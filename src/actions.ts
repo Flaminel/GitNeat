@@ -939,9 +939,9 @@ export async function commit(ctx: Ctx, message: string, amend: boolean, options:
   return true;
 }
 
-export function continueOperation(ctx: Ctx, op: Operation) {
+export function continueOperation(ctx: Ctx, op: Operation, message?: string) {
   if (op === "merge") {
-    return go(ctx, "Commit merge", "continueOperation", { op });
+    return go(ctx, "Commit merge", "continueOperation", { op, message });
   }
   return go(ctx, `Continue ${op}`, "continueOperation", { op });
 }

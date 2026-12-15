@@ -295,6 +295,10 @@ export const loadHeadMessage = (cwd: string): Promise<HeadMessage> => gitneat().
 export interface OperationInfo {
   from: string;
   to: string;
+  summary: string;
+  description: string;
+  step: number;
+  total: number;
 }
 
 export const loadOperation = (cwd: string, operation: Operation): Promise<OperationInfo> => gitneat().loadOperation(cwd, operation);

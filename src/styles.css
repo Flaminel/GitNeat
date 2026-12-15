@@ -1625,6 +1625,30 @@ a.sha {
   padding: 10px;
 }
 
+.commit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.commit-actions .commit-btn {
+  flex: 1;
+}
+
+.rebase-message {
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.rebase-message .rebase-subject {
+  font-size: 1.15em;
+}
+
+.rebase-message pre {
+  margin: 4px 0 0;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
 .summary-row {
   display: flex;
   align-items: center;
@@ -2690,10 +2714,6 @@ a.sha {
 .wip-conflict .detached-icon {
   display: inline-flex;
   color: #fff;
-}
-
-.commit-btn.danger {
-  margin-top: 6px;
 }
 
 .graph-footer {

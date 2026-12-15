@@ -618,6 +618,41 @@ fn short_name(text: &str) -> String {
 pub struct OperationInfo {
     pub from: String,
     pub to: String,
+    pub summary: String,
+    pub description: String,
+    pub step: usize,
+    pub total: usize,
+}
+
+fn message_parts(text: &str) -> (String, String) {
+    let lines: Vec<&str> = text.lines().collect();
+    let summary = lines.first().copied().unwrap_or_default().to_string();
+    let body: Vec<&str> = lines
+        .iter()
+        .skip(1)
+        .copied()
+        .filter(|l| !l.starts_with('#'))
+        .collect();
+    (summary, body.join("\n").trim().to_string())
+}
+
+async fn rebase_steps(cwd: &str) -> (usize, usize) {
+    let count = |text: Option<String>| {
+        text.map_or(0, |t| {
+            t.lines()
+                .filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
+                .count()
+        })
+    };
+    let mut done = 0;
+    let mut todo = 0;
+    for dir in ["rebase-merge", "rebase-apply"] {
+        done = done.max(count(git_path_text(cwd, &format!("{dir}/done")).await));
+        todo = todo.max(count(
+            git_path_text(cwd, &format!("{dir}/git-rebase-todo")).await,
+        ));
+    }
+    (done, done + todo)
 }
 
 async fn git_path_text(cwd: &str, rel: &str) -> Option<String> {
@@ -657,14 +692,54 @@ pub async fn load_operation(cwd: &str, op: Option<Operation>) -> OperationInfo {
             None => current_branch(cwd).await,
         };
         let to = match onto {
-            Some(sha) => sha.chars().take(6).collect(),
+            Some(sha) => {
+                let r = raw(
+                    cwd,
+                    &["name-rev", "--name-only", "--refs=refs/heads/*", &sha],
+                    None,
+                    None,
+                )
+                .await;
+                let name = js_trim(&r.stdout);
+                if r.code == 0 && !name.is_empty() && name != "undefined" {
+                    short_name(name)
+                } else {
+                    sha.chars().take(6).collect()
+                }
+            }
             None => String::new(),
         };
-        return OperationInfo { from, to };
+        let message = git_path_text(cwd, "rebase-merge/message").await;
+        let (step, total) = rebase_steps(cwd).await;
+        let (summary, _) = message_parts(&message.clone().unwrap_or_default());
+        let description = message
+            .map(|m| {
+                m.lines()
+                    .skip(1)
+                    .collect::<Vec<_>>()
+                    .join("\n")
+                    .trim()
+                    .to_string()
+            })
+            .unwrap_or_default();
+        return OperationInfo {
+            from,
+            to,
+            summary,
+            description,
+            step,
+            total,
+        };
     }
+    let message = git_path_text(cwd, "MERGE_MSG").await.unwrap_or_default();
+    let (summary, description) = message_parts(&message);
     OperationInfo {
         from: b_label(cwd, op).await,
         to: current_branch(cwd).await,
+        summary,
+        description,
+        step: 0,
+        total: 0,
     }
 }
 
@@ -678,13 +753,22 @@ async fn b_label(cwd: &str, op: Option<Operation>) -> String {
         Operation::Revert => (["rev-parse", "--short"], "REVERT_HEAD"),
         Operation::Rebase => (["rev-parse", "--short"], "REBASE_HEAD"),
     };
-    let r = raw(cwd, &[args[0], args[1], head], None, None).await;
-    let out = js_trim(&r.stdout);
-    if r.code == 0 && !out.is_empty() {
-        short_name(out)
+    let tries: &[&[&str]] = if let Operation::Merge = op {
+        &[&["--refs=refs/heads/*"], &["--refs=refs/remotes/*"], &[]]
     } else {
-        "B".to_string()
+        &[&[]]
+    };
+    for extra in tries {
+        let mut full = vec![args[0]];
+        full.extend_from_slice(extra);
+        full.extend([args[1], head]);
+        let r = raw(cwd, &full, None, None).await;
+        let out = js_trim(&r.stdout);
+        if r.code == 0 && !out.is_empty() && out != "undefined" {
+            return short_name(out);
+        }
     }
+    "B".to_string()
 }
 
 pub async fn load_merge(cwd: &str, path: &str, op: Option<Operation>) -> Res<MergeLoad> {
@@ -831,17 +915,10 @@ mod tests {
         sh(&dir, &["merge", "--abort"]);
         sh(&dir, &["checkout", "-q", "side"]);
         sh(&dir, &["rebase", "main"]);
-        let onto = std::process::Command::new("git")
-            .args(["rev-parse", "--short=6", "main"])
-            .current_dir(&dir)
-            .output()
-            .unwrap();
-        let onto = String::from_utf8(onto.stdout).unwrap();
         let info = load_operation(cwd, Some(Operation::Rebase)).await;
-        assert_eq!(
-            (info.from.as_str(), info.to.as_str()),
-            ("side", onto.trim())
-        );
+        assert_eq!((info.from.as_str(), info.to.as_str()), ("side", "main"));
+        assert_eq!((info.step, info.total), (1, 1));
+        assert_eq!(info.summary, "side");
         sh(&dir, &["rebase", "--abort"]);
         let _ = std::fs::remove_dir_all(&dir);
     }

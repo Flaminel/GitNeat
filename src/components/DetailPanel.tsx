@@ -571,6 +571,19 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
     };
   }, [operation, ctx.cwd, ctx.data.head]);
 
+  const wasOperation = useRef(false);
+  useEffect(() => {
+    if (operation === "merge" && opInfo && !summary && !description) {
+      setSummary(opInfo.summary);
+      setDescription(opInfo.description);
+    }
+    if (wasOperation.current && !operation) {
+      setSummary("");
+      setDescription("");
+    }
+    wasOperation.current = !!operation;
+  }, [operation, opInfo]);
+
   useEffect(() => {
     if (amend && !summary && ctx.data.head) {
       loadHeadMessage(ctx.cwd).then((m) => {
@@ -589,8 +602,9 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   }, [ctx.cwd, ctx.data.head]);
 
   const skip = hook && skipHooks;
+  const commitMessage = () => (description.trim() ? `${summary.trim()}\n\n${description.trim()}` : summary.trim());
   const doCommit = async () => {
-    const message = description.trim() ? `${summary.trim()}\n\n${description.trim()}` : summary.trim();
+    const message = commitMessage();
     if (await A.commit(ctx, message, amend, { push: pushAfter, noVerify: skip })) {
       setSummary("");
       setDescription("");
@@ -759,10 +773,12 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       )}
       <div className="stage-section">
         <div className="stage-head">
-          <span><span className="stage-caret">▾</span> {ctx.data.operation ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
-          <button className="stage-btn unstage" disabled={!staged.length} onClick={() => A.unstageAll(ctx)}>
-            Unstage All Changes
-          </button>
+          <span><span className="stage-caret">▾</span> {ctx.data.operation && (operation === "rebase" || conflicted.length > 0) ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
+          {(staged.length > 0 || !operation) && (
+            <button className="stage-btn unstage" disabled={!staged.length} onClick={() => A.unstageAll(ctx)}>
+              Unstage All Changes
+            </button>
+          )}
         </div>
         <div className="files">
           <FileList
@@ -781,30 +797,17 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           />
         </div>
       </div>
-      {operation ? (
-        <div className="commit-box">
-          <button
-            className="commit-btn"
-            disabled={operation === "merge" && !staged.length}
-            onClick={() => (staged.length ? A.continueOperation(ctx, operation) : A.skipOperation(ctx))}
-          >
-            {operation === "merge"
-              ? staged.length
-                ? "Commit and Merge"
-                : "No Changes to Merge"
-              : staged.length
-                ? "Continue Rebase"
-                : "Skip Commit"}
-          </button>
-          <button className="commit-btn danger" onClick={() => A.abortOperation(ctx, operation)}>
-            {operation === "merge" ? "Abort Merge" : "Abort Rebase"}
-          </button>
-        </div>
-      ) : (
-        <div className="commit-box">
-          <label className="check amend-row">
-            <input type="checkbox" checked={amend} disabled={!ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend previous commit
-          </label>
+      <div className="commit-box">
+        <label className="check amend-row">
+          <input type="checkbox" checked={operation ? false : amend} disabled={!!operation || !ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend previous commit
+        </label>
+        {operation === "rebase" ? (
+          <div className="message-box rebase-message">
+            <div>{opInfo ? `Rebasing commit ${opInfo.step} out of ${opInfo.total}` : ""}</div>
+            <div className="rebase-subject">{opInfo?.summary}</div>
+            <pre>{opInfo?.description}</pre>
+          </div>
+        ) : (
           <div className="message-box">
             <div className="summary-row">
               <input className="summary" placeholder="Commit summary" maxLength={200} value={summary} onChange={(e) => setSummary(e.target.value)} onKeyDown={commitKey} />
@@ -812,26 +815,41 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
             </div>
             <textarea className="description" placeholder="Description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} onKeyDown={commitKey} />
           </div>
-          <button className="commit-options-toggle" onClick={() => setOptionsOpen(!optionsOpen)}>
-            {optionsOpen ? "▾" : "›"} Commit options
-          </button>
-          {optionsOpen && (
-            <div className="commit-options">
+        )}
+        <button className="commit-options-toggle" onClick={() => setOptionsOpen(!optionsOpen)}>
+          {optionsOpen ? "▾" : "›"} Commit options
+        </button>
+        {optionsOpen && (
+          <div className="commit-options">
+            <label className="check">
+              <input type="checkbox" checked={pushAfter} disabled={!!operation} onChange={(e) => setPendingPush(e.target.checked)} /> Push after committing
+            </label>
+            {hook && (
               <label className="check">
-                <input type="checkbox" checked={pushAfter} onChange={(e) => setPendingPush(e.target.checked)} /> Push after committing
+                <input type="checkbox" checked={skipHooks} disabled={!!operation} onChange={(e) => setPendingSkip(e.target.checked)} /> Skip Git hooks
               </label>
-              {hook && (
-                <label className="check">
-                  <input type="checkbox" checked={skipHooks} onChange={(e) => setPendingSkip(e.target.checked)} /> Skip Git hooks
-                </label>
-              )}
-            </div>
-          )}
+            )}
+          </div>
+        )}
+        {operation ? (
+          <div className="commit-actions">
+            <button
+              className="commit-btn"
+              disabled={operation === "merge" && !staged.length}
+              onClick={() => (staged.length ? A.continueOperation(ctx, operation, operation === "merge" ? commitMessage() : undefined) : A.skipOperation(ctx))}
+            >
+              {operation === "merge" ? (staged.length ? "Commit and Merge" : "No Changes to Merge") : staged.length ? "Continue Rebase" : "Skip Commit"}
+            </button>
+            <button className="commit-btn danger" onClick={() => A.abortOperation(ctx, operation)}>
+              {operation === "merge" ? "Abort Merge" : "Abort Rebase"}
+            </button>
+          </div>
+        ) : (
           <button className="commit-btn" disabled={!canCommit} onClick={doCommit}>
             {commitLabel}
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

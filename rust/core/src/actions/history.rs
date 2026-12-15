@@ -77,6 +77,7 @@ impl Operation {
 #[derive(Deserialize)]
 struct Op {
     op: Operation,
+    message: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -385,7 +386,16 @@ async fn continue_operation(cwd: &str, args: &Value) -> Res<Value> {
     let a: Op = parse(args)?;
     let editor = env(&[("GIT_EDITOR", ":")]);
     if let Operation::Merge = a.op {
-        return run(cwd, true, git_env(cwd, &["commit", "--no-edit"], editor)).await;
+        let message = a
+            .message
+            .as_deref()
+            .map(str::trim)
+            .filter(|m| !m.is_empty());
+        let args: Vec<&str> = match message {
+            Some(m) => vec!["commit", "-m", m],
+            None => vec!["commit", "--no-edit"],
+        };
+        return run(cwd, true, git_env(cwd, &args, editor)).await;
     }
     if let Operation::Rebase = a.op {
         return run(cwd, false, rebase_step(cwd, "--continue")).await;
