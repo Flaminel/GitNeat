@@ -1086,8 +1086,9 @@
   "refresh"
  ],
  "behind / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "behind / drop local:topic onto remote:origin/main / darwin": [
@@ -1109,8 +1110,9 @@
   "refresh"
  ],
  "behind / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto origin/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"stash\":false}",
   "refresh"
  ],
  "behind / drop local:topic onto remote:origin/topic / darwin": null,
@@ -4110,8 +4112,9 @@
   "refresh"
  ],
  "branches / drop local:feature/deep onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/deep\". Do you want to do this now?",
   "task Rebase feature/deep onto main",
-  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:feature/deep onto local:merged / darwin": [
@@ -4144,8 +4147,9 @@
   "refresh"
  ],
  "branches / drop local:feature/deep onto local:merged / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/deep\". Do you want to do this now?",
   "task Rebase feature/deep onto merged",
-  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"merged\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"merged\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin": [
@@ -4169,8 +4173,9 @@
   "refresh"
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/deep\". Do you want to do this now?",
   "task Rebase feature/deep onto unmerged",
-  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"unmerged\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/deep\",\"onto\":\"unmerged\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:main onto local:feature/deep / darwin": [
@@ -4354,8 +4359,9 @@
   "refresh"
  ],
  "branches / drop local:merged onto local:feature/deep / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"merged\". Do you want to do this now?",
   "task Rebase merged onto feature/deep",
-  "action rebaseBranch {\"name\":\"merged\",\"onto\":\"feature/deep\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"merged\",\"onto\":\"feature/deep\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:merged onto local:main / darwin": null,
@@ -4389,8 +4395,9 @@
   "refresh"
  ],
  "branches / drop local:merged onto local:unmerged / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"merged\". Do you want to do this now?",
   "task Rebase merged onto unmerged",
-  "action rebaseBranch {\"name\":\"merged\",\"onto\":\"unmerged\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"merged\",\"onto\":\"unmerged\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin": [
@@ -4414,8 +4421,9 @@
   "refresh"
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"unmerged\". Do you want to do this now?",
   "task Rebase unmerged onto feature/deep",
-  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"feature/deep\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"feature/deep\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:unmerged onto local:main / darwin": [
@@ -4457,8 +4465,9 @@
   "refresh"
  ],
  "branches / drop local:unmerged onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"unmerged\". Do you want to do this now?",
   "task Rebase unmerged onto main",
-  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop local:unmerged onto local:merged / darwin": [
@@ -4491,8 +4500,9 @@
   "refresh"
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"unmerged\". Do you want to do this now?",
   "task Rebase unmerged onto merged",
-  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"merged\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"unmerged\",\"onto\":\"merged\",\"stash\":false}",
   "refresh"
  ],
  "branches / drop missing source / darwin": null,
@@ -12049,8 +12059,9 @@
   "refresh"
  ],
  "diverged / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "diverged / drop local:topic onto remote:origin/main / darwin": [
@@ -12072,8 +12083,9 @@
   "refresh"
  ],
  "diverged / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto origin/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"stash\":false}",
   "refresh"
  ],
  "diverged / drop local:topic onto remote:origin/topic / darwin": null,
@@ -14985,8 +14997,9 @@
   "refresh"
  ],
  "ff-behind / drop local:main onto local:feature / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"main\". Do you want to do this now?",
   "task Rebase main onto feature",
-  "action rebaseBranch {\"name\":\"main\",\"onto\":\"feature\",\"back\":\"feature\"}",
+  "action rebaseBranch {\"name\":\"main\",\"onto\":\"feature\",\"stash\":false}",
   "refresh"
  ],
  "ff-behind / drop missing source / darwin": null,
@@ -16827,8 +16840,9 @@
   "refresh"
  ],
  "ff-head / drop local:feature onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature\". Do you want to do this now?",
   "task Rebase feature onto main",
-  "action rebaseBranch {\"name\":\"feature\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "ff-head / drop local:main onto local:feature / darwin": [
@@ -20306,8 +20320,9 @@
   "refresh"
  ],
  "merges / drop local:feat onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feat\". Do you want to do this now?",
   "task Rebase feat onto main",
-  "action rebaseBranch {\"name\":\"feat\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feat\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "merges / drop local:main onto local:feat / darwin": [
@@ -22239,8 +22254,9 @@
   "refresh"
  ],
  "merging / drop local:side onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must stash any changes and checkout branch \"side\". Do you want to do this now?",
   "task Rebase side onto main",
-  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"stash\":true}",
   "refresh"
  ],
  "merging / drop missing source / darwin": null,
@@ -25290,8 +25306,9 @@
   "refresh"
  ],
  "orphan / drop local:other onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"other\". Do you want to do this now?",
   "task Rebase other onto main",
-  "action rebaseBranch {\"name\":\"other\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"other\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "orphan / drop missing source / darwin": null,
@@ -27153,8 +27170,9 @@
   "refresh"
  ],
  "picking / drop local:side onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must stash any changes and checkout branch \"side\". Do you want to do this now?",
   "task Rebase side onto main",
-  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"stash\":true}",
   "refresh"
  ],
  "picking / drop missing source / darwin": null,
@@ -29265,8 +29283,9 @@
   "refresh"
  ],
  "rebasing / drop local:main onto local:side / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must stash any changes and checkout branch \"main\". Do you want to do this now?",
   "task Rebase main onto side",
-  "action rebaseBranch {\"name\":\"main\",\"onto\":\"side\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "action rebaseBranch {\"name\":\"main\",\"onto\":\"side\",\"stash\":true}",
   "refresh"
  ],
  "rebasing / drop local:side onto local:main / darwin": [
@@ -29290,8 +29309,9 @@
   "refresh"
  ],
  "rebasing / drop local:side onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must stash any changes and checkout branch \"side\". Do you want to do this now?",
   "task Rebase side onto main",
-  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "action rebaseBranch {\"name\":\"side\",\"onto\":\"main\",\"stash\":true}",
   "refresh"
  ],
  "rebasing / drop missing source / darwin": null,
@@ -31428,8 +31448,9 @@
   "refresh"
  ],
  "remote / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "remote / drop local:topic onto remote:origin/main / darwin": [
@@ -31451,8 +31472,9 @@
   "refresh"
  ],
  "remote / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto origin/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"stash\":false}",
   "refresh"
  ],
  "remote / drop local:topic onto remote:origin/topic / darwin": null,
@@ -34701,8 +34723,9 @@
   "refresh"
  ],
  "slashes / drop local:feature/x onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto main",
-  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:feature/x onto local:topic / darwin": [
@@ -34726,8 +34749,9 @@
   "refresh"
  ],
  "slashes / drop local:feature/x onto local:topic / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto topic",
-  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"topic\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"topic\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:feature/x onto remote:origin/main / darwin": [
@@ -34749,8 +34773,9 @@
   "refresh"
  ],
  "slashes / drop local:feature/x onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto origin/main",
-  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/main\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:feature/x onto remote:origin/release/v1 / darwin": [
@@ -34772,8 +34797,9 @@
   "refresh"
  ],
  "slashes / drop local:feature/x onto remote:origin/release/v1 / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto origin/release/v1",
-  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/release/v1\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/release/v1\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:feature/x onto remote:origin/topic / darwin": [
@@ -34795,8 +34821,9 @@
   "refresh"
  ],
  "slashes / drop local:feature/x onto remote:origin/topic / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"feature/x\". Do you want to do this now?",
   "task Rebase feature/x onto origin/topic",
-  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/topic\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"feature/x\",\"onto\":\"origin/topic\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:main onto local:feature/x / darwin": [
@@ -35051,8 +35078,9 @@
   "refresh"
  ],
  "slashes / drop local:topic onto local:feature/x / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto feature/x",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"feature/x\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"feature/x\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:topic onto local:main / darwin": [
@@ -35094,8 +35122,9 @@
   "refresh"
  ],
  "slashes / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:topic onto remote:origin/main / darwin": [
@@ -35117,8 +35146,9 @@
   "refresh"
  ],
  "slashes / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto origin/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:topic onto remote:origin/release/v1 / darwin": [
@@ -35140,8 +35170,9 @@
   "refresh"
  ],
  "slashes / drop local:topic onto remote:origin/release/v1 / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto origin/release/v1",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/release/v1\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/release/v1\",\"stash\":false}",
   "refresh"
  ],
  "slashes / drop local:topic onto remote:origin/topic / darwin": null,
@@ -39967,8 +39998,9 @@
   "refresh"
  ],
  "tags / drop local:onTag onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"onTag\". Do you want to do this now?",
   "task Rebase onTag onto main",
-  "action rebaseBranch {\"name\":\"onTag\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"onTag\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "tags / drop missing source / darwin": null,
@@ -43036,8 +43068,9 @@
   "refresh"
  ],
  "tags-remote / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "tags-remote / drop local:topic onto remote:origin/main / darwin": [
@@ -43059,8 +43092,9 @@
   "refresh"
  ],
  "tags-remote / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto origin/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"stash\":false}",
   "refresh"
  ],
  "tags-remote / drop local:topic onto remote:origin/topic / darwin": null,
@@ -48209,8 +48243,9 @@
   "refresh"
  ],
  "web / drop local:topic onto local:main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"main\",\"stash\":false}",
   "refresh"
  ],
  "web / drop local:topic onto remote:bb/main / darwin": [
@@ -48313,8 +48348,9 @@
   "refresh"
  ],
  "web / drop local:topic onto remote:bb/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto bb/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"bb/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"bb/main\",\"stash\":false}",
   "refresh"
  ],
  "web / drop local:topic onto remote:bb/topic / darwin": null,
@@ -48418,8 +48454,9 @@
   "refresh"
  ],
  "web / drop local:topic onto remote:mirror/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto mirror/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"mirror/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"mirror/main\",\"stash\":false}",
   "refresh"
  ],
  "web / drop local:topic onto remote:mirror/topic / darwin": null,
@@ -48523,8 +48560,9 @@
   "refresh"
  ],
  "web / drop local:topic onto remote:origin/main / darwin: id rebaseOntoTarget": [
+  "banner To start the rebase, you must checkout branch \"topic\". Do you want to do this now?",
   "task Rebase topic onto origin/main",
-  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"back\":\"main\"}",
+  "action rebaseBranch {\"name\":\"topic\",\"onto\":\"origin/main\",\"stash\":false}",
   "refresh"
  ],
  "web / drop local:topic onto remote:origin/topic / darwin": null,

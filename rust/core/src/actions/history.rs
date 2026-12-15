@@ -42,7 +42,7 @@ struct MergeInto {
 struct RebaseBranch {
     name: String,
     onto: String,
-    back: String,
+    stash: bool,
 }
 
 #[derive(Deserialize)]
@@ -344,13 +344,19 @@ async fn merge_into(cwd: &str, args: &Value) -> Res<Value> {
 async fn rebase_branch(cwd: &str, args: &Value) -> Res<Value> {
     let a: RebaseBranch = parse(args)?;
     run(cwd, true, async {
+        if a.stash {
+            let message = format!(
+                "Auto stash before rebase of \"{}\" onto \"{}\"",
+                a.name, a.onto
+            );
+            git(cwd, &["stash", "push", "-m", &message]).await?;
+        }
         git_env(
             cwd,
-            &["rebase", "--autostash", &a.onto, &a.name],
+            &["rebase", &a.onto, &a.name],
             env(&[("GIT_EDITOR", ":")]),
         )
-        .await?;
-        git(cwd, &["checkout", &a.back]).await
+        .await
     })
     .await
 }

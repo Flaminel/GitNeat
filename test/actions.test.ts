@@ -649,6 +649,10 @@ function makeUi(s: Scenario, d: Dirs, h: Harness): Ctx["ui"] {
       h.log.push(`confirm ${title} | ${message} | ${ok} | ${danger}`);
       return typeof s.confirm === "function" ? s.confirm(title) : (s.confirm ?? true);
     },
+    banner: async (message, ok, cancel) => {
+      h.log.push(`banner ${message} | ${ok} | ${cancel}`);
+      return true;
+    },
     choose: async (message, choices, fields) => {
       h.log.push(`choose ${message} | ${choices.map((c) => c.label).join(",")} | ${JSON.stringify(fields ?? [])}`);
       const answer = h.answers.shift();

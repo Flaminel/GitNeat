@@ -42,6 +42,14 @@ interface DialogRequest {
   resolve: (values: Record<string, string> | null) => void;
 }
 
+interface BannerRequest {
+  id: number;
+  message: string;
+  ok: string;
+  cancel: string;
+  resolve: (ok: boolean) => void;
+}
+
 interface Toast {
   id: number;
   title?: string;
@@ -58,6 +66,7 @@ export interface Choice {
 export interface Ui {
   prompt(title: string, fields: Field[], ok?: string, message?: string): Promise<Record<string, string> | null>;
   confirm(title: string, message: string, ok?: string, danger?: boolean): Promise<boolean>;
+  banner(message: string, ok: string, cancel: string): Promise<boolean>;
   choose(message: string, choices: Choice[], fields?: Field[]): Promise<Record<string, string> | null>;
   toast(text: string, kind?: "error" | "info", title?: string): void;
   task(label: string, fn: () => Promise<unknown>, title?: string): Promise<boolean>;
@@ -124,6 +133,13 @@ export function UiProvider({ children }: { children: ReactNode }) {
     [setDialog],
   );
 
+  const [banners, setBanners] = useState<BannerRequest[]>([]);
+  const banner = useCallback(
+    (message: string, ok: string, cancel: string) =>
+      new Promise<boolean>((resolve) => setBanners((list) => [...list, { id: ++dialogId.current, message, ok, cancel, resolve }])),
+    [],
+  );
+
   const choose = useCallback(
     (message: string, choices: Choice[], fields: Field[] = []) =>
       new Promise<Record<string, string> | null>((resolve) => setDialog({ title: "", message, fields, ok: "", choices, resolve })),
@@ -146,11 +162,35 @@ export function UiProvider({ children }: { children: ReactNode }) {
     [toast],
   );
 
-  const ui = useMemo(() => ({ prompt, confirm, choose, toast, task, busy }), [prompt, confirm, choose, toast, task, busy]);
+  const ui = useMemo(() => ({ prompt, confirm, banner, choose, toast, task, busy }), [prompt, confirm, banner, choose, toast, task, busy]);
 
   return (
     <UiContext.Provider value={ui}>
       {children}
+      {banners[0] && (
+        <div className="confirm-banner" key={banners[0].id}>
+          <span>{banners[0].message}</span>
+          <button
+            className="banner-yes"
+            onClick={() => {
+              const [first] = banners;
+              setBanners((list) => list.slice(1));
+              first.resolve(true);
+            }}
+          >
+            {banners[0].ok}
+          </button>
+          <button
+            onClick={() => {
+              const [first] = banners;
+              setBanners((list) => list.slice(1));
+              first.resolve(false);
+            }}
+          >
+            {banners[0].cancel}
+          </button>
+        </div>
+      )}
       {dialogs[0] && <Dialog key={dialogs[0].id} request={dialogs[0]} close={() => setDialogs((list) => list.slice(1))} />}
       <div className="toasts">
         {toasts.map((t) => (

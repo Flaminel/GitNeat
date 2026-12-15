@@ -404,8 +404,13 @@ const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";
 export const mergeInto = (ctx: Ctx, name: string, target: string) =>
   go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back: backTo(ctx) });
 
-export const rebaseBranch = (ctx: Ctx, name: string, onto: string) =>
-  go(ctx, `Rebase ${name} onto ${onto}`, "rebaseBranch", { name, onto, back: backTo(ctx) });
+export async function rebaseBranch(ctx: Ctx, name: string, onto: string): Promise<void> {
+  const stash = ctx.data.status.length > 0;
+  const question = `To start the rebase, you must ${stash ? "stash any changes and " : ""}checkout branch "${name}". Do you want to do this now?`;
+  if (await ctx.ui.banner(question, "Yes, Start Rebase", "No")) {
+    await go(ctx, `Rebase ${name} onto ${onto}`, "rebaseBranch", { name, onto, stash });
+  }
+}
 
 export const rebaseOnto = (ctx: Ctx, name: string) => go(ctx, `Rebase onto ${name}`, "rebaseOnto", { name });
 
