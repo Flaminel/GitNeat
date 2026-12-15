@@ -574,7 +574,7 @@ export function Sidebar({
               <span className="item-icon">{Icon.submodule}</span>
               <span className="item-name">{sm.name}</span>
               {sm.behind > 0 && !sm.deleted && !sm.uninitialized && <span className="item-sub">{sm.behind}↓</span>}
-              {sm.ahead && !sm.deleted && !sm.uninitialized && <span className="item-sub">1↑</span>}
+              {sm.ahead > 0 && !sm.deleted && !sm.uninitialized && <span className="item-sub">{sm.ahead}↑</span>}
             </div>
           ))}
         </Section>

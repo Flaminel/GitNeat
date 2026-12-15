@@ -24,7 +24,7 @@ pub struct Submodule {
     #[serde(default)]
     pub behind: u32,
     #[serde(default)]
-    pub ahead: bool,
+    pub ahead: u32,
 }
 
 pub struct Available {
@@ -165,7 +165,7 @@ pub async fn load(cwd: &str) -> Vec<Submodule> {
             counted.stdout.trim().parse().unwrap_or(0)
         };
         let ahead = if uninitialized || deleted || !matches!(marker, Some('+')) {
-            false
+            0
         } else {
             let recorded = tree.stdout.split_whitespace().nth(2).unwrap_or("");
             let range = format!("{recorded}..HEAD");
@@ -176,7 +176,7 @@ pub async fn load(cwd: &str) -> Vec<Submodule> {
                 None,
             )
             .await;
-            counted.stdout.trim().parse::<u32>().unwrap_or(0) > 0
+            counted.stdout.trim().parse().unwrap_or(0)
         };
         out.push(Submodule {
             name,
