@@ -83,17 +83,78 @@ async fn write_file(cwd: String, rel: String, content: String) -> Res<bool> {
     Ok(true)
 }
 
+const LINUX_TERMINALS: &[(&str, &[&str])] = &[
+    ("x-terminal-emulator", &[]),
+    ("gnome-terminal", &["--working-directory"]),
+    ("konsole", &["--workdir"]),
+    ("xfce4-terminal", &["--working-directory"]),
+    ("tilix", &["--working-directory"]),
+    ("alacritty", &["--working-directory"]),
+    ("kitty", &["--directory"]),
+    ("wezterm", &["start", "--cwd"]),
+    ("foot", &["--working-directory"]),
+    ("xterm", &[]),
+];
+
+fn on_path(name: &str) -> bool {
+    let Some(path) = std::env::var_os("PATH") else {
+        return false;
+    };
+    std::env::split_paths(&path).any(|dir| {
+        let file = dir.join(name);
+        let exe = dir.join(format!("{name}.exe"));
+        file.is_file() || exe.is_file()
+    })
+}
+
+fn pick_terminal(
+    preferred: Option<String>,
+    found: impl Fn(&str) -> bool,
+) -> Option<(String, Vec<String>)> {
+    if let Some(name) = preferred.filter(|n| !n.trim().is_empty()) {
+        return Some((name, Vec::new()));
+    }
+    LINUX_TERMINALS
+        .iter()
+        .find(|(name, _)| found(name))
+        .map(|(name, flags)| {
+            (
+                name.to_string(),
+                flags.iter().map(|f| f.to_string()).collect(),
+            )
+        })
+}
+
 fn open_terminal(cwd: &str) -> Res<()> {
     let mut cmd = if cfg!(target_os = "macos") {
         let mut c = std::process::Command::new("open");
         c.args(["-a", "Terminal", cwd]);
         c
     } else if cfg!(windows) {
-        let mut c = std::process::Command::new("cmd.exe");
-        c.args(["/c", "start", "cmd.exe"]).current_dir(cwd);
-        c
+        if on_path("wt") {
+            let mut c = std::process::Command::new("wt.exe");
+            c.args(["-d", cwd]);
+            c
+        } else {
+            let mut c = std::process::Command::new("cmd.exe");
+            c.args(["/c", "start", "cmd.exe"]).current_dir(cwd);
+            c
+        }
     } else {
-        let mut c = std::process::Command::new("x-terminal-emulator");
+        let Some((name, flags)) = pick_terminal(std::env::var("TERMINAL").ok(), on_path) else {
+            return Err("No terminal program found. Set the TERMINAL variable.".to_string());
+        };
+        let mut c = std::process::Command::new(&name);
+        match flags.as_slice() {
+            [] => {}
+            [flag] => {
+                c.arg(format!("{flag}={cwd}"));
+            }
+            [first, second] => {
+                c.args([first.as_str(), second.as_str(), cwd]);
+            }
+            _ => {}
+        }
         c.current_dir(cwd);
         c
     };
@@ -370,5 +431,30 @@ pub async fn invoke(name: &str, args: Value) -> Res<Value> {
     match handler(name) {
         Some(run) => run(args).await,
         None => Err(format!("Unknown command {name}")),
+    }
+}
+
+#[cfg(test)]
+mod terminal_tests {
+    use super::pick_terminal;
+
+    #[test]
+    fn picks_the_first_installed_terminal() {
+        let found = |name: &str| name == "konsole" || name == "xterm";
+        let (name, flags) = pick_terminal(None, found).unwrap();
+        assert_eq!(name, "konsole");
+        assert_eq!(flags, vec!["--workdir".to_string()]);
+    }
+
+    #[test]
+    fn prefers_the_terminal_variable() {
+        let (name, flags) = pick_terminal(Some("foot".to_string()), |_| false).unwrap();
+        assert_eq!(name, "foot");
+        assert!(flags.is_empty());
+    }
+
+    #[test]
+    fn reports_no_terminal() {
+        assert!(pick_terminal(Some(" ".to_string()), |_| false).is_none());
     }
 }
