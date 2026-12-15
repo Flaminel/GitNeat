@@ -412,9 +412,11 @@ export const merge = (ctx: Ctx, name: string) => go(ctx, `Merge ${name}`, "merge
 const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";
 
 export async function mergeInto(ctx: Ctx, name: string, target: string): Promise<boolean> {
-  const ok = await go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back: backTo(ctx), stash: ctx.data.status.length > 0 });
+  const back = backTo(ctx);
+  const ok = await go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back, stash: ctx.data.status.length > 0 });
   if (!ok && (await act<boolean>(ctx.cwd, "mergeInProgress", {}))) {
-    void ctx.ui.banner(`Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch ${target}. Do you want to do this now?`, "Yes", "No");
+    const question = `Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch ${target}. Do you want to do this now?`;
+    void ctx.ui.banner(question, "Yes", "No").then((yes) => (yes ? undefined : go(ctx, "Abort merge", "abortMergeInto", { back })));
   }
   return ok;
 }

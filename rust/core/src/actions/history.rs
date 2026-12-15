@@ -32,6 +32,11 @@ struct Merge {
 }
 
 #[derive(Deserialize)]
+struct Back {
+    back: String,
+}
+
+#[derive(Deserialize)]
 struct MergeInto {
     name: String,
     target: String,
@@ -117,6 +122,7 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
         "cherryPickMany" => cherry_pick_many(cwd, args).await,
         "merge" => merge(cwd, args).await,
         "mergeInto" => merge_into(cwd, args).await,
+        "abortMergeInto" => abort_merge_into(cwd, args).await,
         "mergeInProgress" => Ok(json!(
             raw(
                 cwd,
@@ -356,6 +362,15 @@ async fn merge_into(cwd: &str, args: &Value) -> Res<Value> {
         }
         git(cwd, &["checkout", &a.target]).await?;
         git(cwd, &["merge", "--no-edit", &a.name]).await?;
+        git(cwd, &["checkout", &a.back]).await
+    })
+    .await
+}
+
+async fn abort_merge_into(cwd: &str, args: &Value) -> Res<Value> {
+    let a: Back = parse(args)?;
+    run(cwd, true, async {
+        git(cwd, &["merge", "--abort"]).await?;
         git(cwd, &["checkout", &a.back]).await
     })
     .await
