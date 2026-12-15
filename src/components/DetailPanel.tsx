@@ -558,6 +558,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   const stagedPaths = staged.map((e) => e.path);
 
   const operation = ctx.data.operation === "merge" || ctx.data.operation === "rebase" ? ctx.data.operation : null;
+  const inConflict = (!!operation || ctx.data.operation === "cherry-pick" || ctx.data.operation === "revert") && conflicted.length > 0;
   const [opInfo, setOpInfo] = useState<OperationInfo | null>(null);
   useEffect(() => {
     setOpInfo(null);
@@ -695,10 +696,12 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   return (
     <div className="detail wip-detail">
       <div className="detail-head wip-head">
-        <button className="discard-all" title="Discard all changes" disabled={!status.length} onClick={() => A.discardAll(ctx)}>
-          {Icon.trash}
-        </button>
-        {operation && conflicted.length > 0 ? (
+        {!inConflict && (
+          <button className="discard-all" title="Discard all changes" disabled={!status.length} onClick={() => A.discardAll(ctx)}>
+            {Icon.trash}
+          </button>
+        )}
+        {inConflict ? (
           <span>
             <span className="detached-icon">{Icon.warn}</span>
             {operation === "rebase" ? "Rebase conflicts detected" : "Merge conflicts detected"}
@@ -746,7 +749,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           </div>
         </div>
       )}
-      {!(operation && conflicted.length > 0 && !unstaged.length) && (
+      {!(inConflict && !unstaged.length) && (
       <div className="stage-section">
         <div className="stage-head">
           <span><span className="stage-caret">▾</span> Unstaged Files ({unstaged.length})</span>
@@ -775,7 +778,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       <div className="stage-section">
         <div className="stage-head">
           <span><span className="stage-caret">▾</span> {ctx.data.operation && (operation === "rebase" || conflicted.length > 0) ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
-          {(staged.length > 0 || !operation) && (
+          {(staged.length > 0 || !(operation || inConflict)) && (
             <button className="stage-btn unstage" disabled={!staged.length} onClick={() => A.unstageAll(ctx)}>
               Unstage All Changes
             </button>
