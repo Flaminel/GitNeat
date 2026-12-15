@@ -349,7 +349,7 @@ async fn rebase_branch(cwd: &str, args: &Value) -> Res<Value> {
                 "Auto stash before rebase of \"{}\" onto \"{}\"",
                 a.name, a.onto
             );
-            git(cwd, &["stash", "push", "-m", &message]).await?;
+            git(cwd, &["stash", "push", "-u", "-m", &message]).await?;
         }
         git_env(
             cwd,
