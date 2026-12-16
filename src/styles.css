@@ -1341,7 +1341,9 @@ a.sha {
 }
 
 .multi-commits {
-  border: 1px solid var(--section-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   max-height: 200px;
   overflow-y: auto;
 }
@@ -1350,11 +1352,11 @@ a.sha {
   display: flex;
   gap: 10px;
   padding: 6px 8px;
-  border-bottom: 1px solid var(--section-border);
+  background: var(--hover);
 }
 
-.multi-commit:last-child {
-  border-bottom: 0;
+.multi-commit-sha {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
 }
 
 .multi-commit .avatar {

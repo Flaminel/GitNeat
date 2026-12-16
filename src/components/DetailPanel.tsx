@@ -237,12 +237,12 @@ function CompareInfo({ ctx, multi, openFile, onOpenFile }: Props) {
             <div key={c.sha} className="multi-commit">
               <Avatar name={c.author} />
               <div className="multi-commit-text">
-                <div className="author-name" title={c.email || undefined}>{c.author}</div>
-                <div className="author-date">
-                  {formatDate(c.time)} <b className="sha">{c.sha.slice(0, 6)}</b>
-                </div>
                 <div className="multi-commit-subject" title={c.subject}>{c.subject}</div>
+                <div className="author-date" title={c.email || undefined}>
+                  {formatDate(c.time)} by {c.author}
+                </div>
               </div>
+              <b className="sha multi-commit-sha">{c.sha.slice(0, 6)}</b>
             </div>
             ),
           )}
