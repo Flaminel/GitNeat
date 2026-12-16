@@ -640,29 +640,19 @@ export function GraphView(props: Props) {
         }
         return;
       }
-      const letter = { KeyJ: "ArrowDown", KeyK: "ArrowUp" }[e.code];
-      if (letter) {
-        const i = props.commits.findIndex((c) => c.sha === props.selected);
-        const next = e.shiftKey
-          ? topologicalStep(props.commits, props.selected, letter === "ArrowUp")
-          : props.commits[Math.max(0, Math.min(props.commits.length - 1, i + (letter === "ArrowDown" ? 1 : -1)))];
-        if (next) {
-          e.preventDefault();
-          cursor.current = next.sha;
-          props.onSelect(next.sha);
-        }
+      const down = e.code === "KeyJ" || e.key === "ArrowDown";
+      const up = e.code === "KeyK" || e.key === "ArrowUp";
+      if (!down && !up) {
         return;
       }
-      if (!["ArrowUp", "ArrowDown"].includes(e.key)) {
-        return;
-      }
-      const extend = e.shiftKey && props.multi.length > 1 && cursor.current !== null && props.multi.includes(cursor.current);
-      const i = props.commits.findIndex((c) => c.sha === (extend ? cursor.current : props.selected));
-      const next = props.commits[Math.max(0, Math.min(props.commits.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))];
+      const i = props.commits.findIndex((c) => c.sha === props.selected);
+      const next = e.shiftKey
+        ? topologicalStep(props.commits, props.selected, down)
+        : props.commits[Math.max(0, Math.min(props.commits.length - 1, i + (down ? 1 : -1)))];
       if (next) {
         e.preventDefault();
         cursor.current = next.sha;
-        props.onSelect(next.sha, e.shiftKey ? "range" : undefined);
+        props.onSelect(next.sha);
       }
     };
     window.addEventListener("keydown", onKey);

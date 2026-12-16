@@ -10,14 +10,14 @@ const commits = [
   { sha: "c", parents: [] },
 ];
 
-test("up follows the first parent", () => {
+test("toward the parent follows the first parent", () => {
   assert.equal(topologicalStep(commits, "m", true)?.sha, "a");
   assert.equal(topologicalStep(commits, "a", true)?.sha, "b");
   assert.equal(topologicalStep(commits, "c", true), undefined);
 });
 
-test("down follows the nearest child that has the commit as first parent", () => {
-  assert.equal(topologicalStep(commits, "b", false)?.sha, "a");
+test("toward the child picks the topmost child that has the commit as first parent", () => {
+  assert.equal(topologicalStep(commits, "b", false)?.sha, "f");
   assert.equal(topologicalStep(commits, "a", false)?.sha, "m");
   assert.equal(topologicalStep(commits, "f", false)?.sha, "m");
   assert.equal(topologicalStep(commits, "m", false), undefined);
