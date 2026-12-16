@@ -4,9 +4,22 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct Branch {
     kind: String,
     name: String,
+    #[serde(default)]
+    rebase: bool,
+    #[serde(default = "yes")]
+    delete_branch: bool,
+    #[serde(default)]
+    tag_message: String,
+    #[serde(default)]
+    start_at_head: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 struct Flow {
@@ -121,7 +134,8 @@ async fn start(cwd: &str, args: &Value) -> Res<Value> {
         return Err(format!("{base} branch is required to start {}", a.kind));
     }
     let branch = format!("{}{}", flow.prefix(&a.kind)?, a.name);
-    run(cwd, true, git(cwd, &["checkout", "-b", &branch, base])).await
+    let from = if a.start_at_head { "HEAD" } else { base };
+    run(cwd, true, git(cwd, &["checkout", "-b", &branch, from])).await
 }
 
 async fn merge(cwd: &str, into: &str, branch: &str) -> Res<()> {
@@ -139,14 +153,26 @@ async fn finish(cwd: &str, args: &Value) -> Res<Value> {
     }
     run(cwd, true, async {
         if a.kind == "feature" {
+            if a.rebase {
+                git(cwd, &["checkout", &branch]).await?;
+                git(cwd, &["rebase", &flow.develop]).await?;
+            }
             merge(cwd, &flow.develop, &branch).await?;
         } else {
             merge(cwd, &flow.master, &branch).await?;
             let tag = format!("{}{}", flow.version_tag, a.name);
-            git(cwd, &["tag", "-a", "-m", &tag, &tag]).await?;
+            let message = if a.tag_message.is_empty() {
+                &tag
+            } else {
+                &a.tag_message
+            };
+            git(cwd, &["tag", "-a", "-m", message, &tag]).await?;
             merge(cwd, &flow.develop, &tag).await?;
         }
-        git(cwd, &["branch", "-d", &branch]).await
+        if a.delete_branch {
+            git(cwd, &["branch", "-d", &branch]).await?;
+        }
+        Ok(())
     })
     .await
 }
@@ -229,5 +255,46 @@ mod tests {
         let develop = git(cwd, &["log", "--format=%s", "develop"]).await.unwrap();
         assert!(main.contains("bump"));
         assert!(develop.contains("bump"));
+    }
+}
+
+#[cfg(test)]
+mod option_tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn keeps_the_branch_when_delete_is_off() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = dir.path().to_str().unwrap();
+        git(cwd, &["init", "-q", "-b", "main"]).await.unwrap();
+        git(cwd, &["config", "user.email", "t@example.com"])
+            .await
+            .unwrap();
+        git(cwd, &["config", "user.name", "T"]).await.unwrap();
+        git(cwd, &["commit", "-q", "--allow-empty", "-m", "base"])
+            .await
+            .unwrap();
+        let values = json!({"values": {
+            "gitflow.branch.master": "main",
+            "gitflow.branch.develop": "develop",
+            "gitflow.prefix.feature": "feature/",
+            "gitflow.prefix.release": "release/",
+            "gitflow.prefix.hotfix": "hotfix/",
+            "gitflow.prefix.versiontag": "",
+        }});
+        init(cwd, &values).await.unwrap();
+        start(
+            cwd,
+            &json!({"kind": "feature", "name": "a", "startAtHead": true}),
+        )
+        .await
+        .unwrap();
+        finish(
+            cwd,
+            &json!({"kind": "feature", "name": "a", "deleteBranch": false}),
+        )
+        .await
+        .unwrap();
+        assert!(exists(cwd, "feature/a").await);
     }
 }

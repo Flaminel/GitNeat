@@ -284,6 +284,7 @@ fn branch_groups(
     info: &RangeInfo,
     submenu: bool,
     panel: bool,
+    flow: bool,
 ) -> Vec<MenuSpec> {
     let head = &group[0];
     let local = group.iter().find(|r| r.kind == RefKind::Local);
@@ -300,6 +301,11 @@ fn branch_groups(
     } else {
         Vec::new()
     };
+    let finish: Vec<MenuSpec> = local
+        .filter(|_| flow)
+        .map(|l| item("gitflowFinish", format!("Finish {}", l.name)))
+        .into_iter()
+        .collect();
     let merge = if !in_group && has(&env.branch) {
         merge_items(env, head, info)
     } else {
@@ -324,6 +330,7 @@ fn branch_groups(
     rename_delete.extend(delete_items(group, local));
     groups(vec![
         pull,
+        finish,
         merge,
         checkout_items(group, panel),
         worktree_items(group, panel),
@@ -370,7 +377,7 @@ pub(super) async fn commit_menu(
     let info = range_info(cwd, &commit.sha).await?;
     let found = same_sha_groups(env, &commit.sha);
     if let [only] = found.as_slice() {
-        let mut out = branch_groups(env, only, &info, false, false);
+        let mut out = branch_groups(env, only, &info, false, false, false);
         let compare = compare_actions(wip);
         if !compare.is_empty() {
             out.push(sep());
@@ -386,7 +393,10 @@ pub(super) async fn commit_menu(
         .map(|(i, g)| {
             sub(
                 g[0].name.clone(),
-                scoped(branch_groups(env, g, &info, true, false), &format!("g{i}:")),
+                scoped(
+                    branch_groups(env, g, &info, true, false, false),
+                    &format!("g{i}:"),
+                ),
             )
         })
         .collect();
@@ -426,6 +436,24 @@ fn detached_menu(env: &Env, reference: &RefIn, info: &RangeInfo, panel: bool) ->
     ])
 }
 
+async fn flow_branch(cwd: &str, group: &[RefIn]) -> bool {
+    let Some(local) = group.iter().find(|r| r.kind == RefKind::Local) else {
+        return false;
+    };
+    for key in [
+        "gitflow.prefix.feature",
+        "gitflow.prefix.release",
+        "gitflow.prefix.hotfix",
+    ] {
+        if let Some(prefix) = crate::actions::config::read(cwd, key).await
+            && local.name.starts_with(&prefix)
+        {
+            return true;
+        }
+    }
+    false
+}
+
 pub(super) async fn ref_menu(
     cwd: &str,
     env: &Env,
@@ -444,7 +472,8 @@ pub(super) async fn ref_menu(
             .find(|g| g.iter().any(|r| r.full == reference.full))
             .unwrap_or_else(|| vec![reference.clone()])
     };
-    Ok(branch_groups(env, &group, &info, false, panel))
+    let flow = flow_branch(cwd, &group).await;
+    Ok(branch_groups(env, &group, &info, false, panel, flow))
 }
 
 pub(super) fn refs_menu(env: &Env, fulls: &[String]) -> Vec<MenuSpec> {
