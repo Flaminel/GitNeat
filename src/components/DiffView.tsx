@@ -20,7 +20,6 @@ interface Props {
   onStage?(path: string, staged: boolean): void;
   onPatch(patch: string, action: PatchAction): Promise<unknown>;
   onShowCommit(sha: string): void;
-  onOpenInCommit(commit: Commit, path: string): void;
 }
 
 const I = {
@@ -542,45 +541,66 @@ function MonacoDiff(props: {
   return <div className="monaco-host" ref={host} />;
 }
 
-function BlameView(props: { cwd: string; file: OpenFile; language: string; onShowCommit(sha: string): void }) {
+function shaColor(sha: string): string {
+  let h = 0;
+  for (let i = 0; i < 7; i++) {
+    h = (h * 31 + sha.charCodeAt(i)) >>> 0;
+  }
+  return `hsl(${h % 360} 55% 55%)`;
+}
+
+function initialsOf(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+function BlameTable(props: { cwd: string; path: string; rev?: string; language: string; blame: boolean; wrap: boolean; onShowCommit(sha: string): void }) {
   const [lines, setLines] = useState<BlameLine[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const rev = props.file.source.kind === "commit" ? props.file.source.sha : undefined;
   useEffect(() => {
     let live = true;
-    loadBlame(props.cwd, props.file.path, rev).then(
+    setLines(null);
+    setError(null);
+    loadBlame(props.cwd, props.path, props.rev).then(
       (l) => live && setLines(l),
       (e) => live && setError(e instanceof Error ? e.message : String(e)),
     );
     return () => {
       live = false;
     };
-  }, [props.cwd, props.file.path, rev]);
+  }, [props.cwd, props.path, props.rev]);
   const html = useColorized(lines?.map((l) => l.text) ?? [], props.language);
   if (error) {
     return <div className="diff-empty">{error}</div>;
   }
   if (!lines) {
-    return <div className="diff-empty">Loading blame…</div>;
+    return <div className="diff-empty">Loading…</div>;
   }
   return (
-    <table className="diff-table blame-table">
+    <table className={`diff-table blame-table${props.wrap ? " wrap" : ""}`}>
       <tbody>
         {lines.map((l, i) => {
           const first = i === 0 || lines[i - 1].sha !== l.sha;
           return (
-            <tr key={i} className={first ? "blame-start" : undefined}>
-              <td className="blame-info" onClick={() => props.onShowCommit(l.sha)}>
-                {first && (
-                  <>
-                    <span className="blame-author">{l.author}</span>
-                    <span className="blame-date">{relativeTime(l.time) ?? "today"}</span>
-                    <span className="blame-summary">{l.summary}</span>
-                  </>
-                )}
-              </td>
-              <td className="ln">{i + 1}</td>
-              {html ? <td className="code" dangerouslySetInnerHTML={{ __html: html[i] ?? "" }} /> : <td className="code">{l.text}</td>}
+            <tr key={i}>
+              {props.blame && (
+                <>
+                  <td className="blame-avatar">{first && <span title={l.author}>{initialsOf(l.author)}</span>}</td>
+                  <td className="ln">{i + 1}</td>
+                  <td className="blame-info" onClick={() => props.onShowCommit(l.sha)}>
+                    {first && l.summary}
+                  </td>
+                  <td className="blame-date">{first && new Date(l.time * 1000).toLocaleDateString("en-US")}</td>
+                </>
+              )}
+              {!props.blame && <td className="ln">{i + 1}</td>}
+              {html ? (
+                <td className="code" style={props.blame ? { borderLeft: `3px solid ${shaColor(l.sha)}` } : undefined} dangerouslySetInnerHTML={{ __html: html[i] ?? "" }} />
+              ) : (
+                <td className="code" style={props.blame ? { borderLeft: `3px solid ${shaColor(l.sha)}` } : undefined}>
+                  {l.text}
+                </td>
+              )}
             </tr>
           );
         })}
@@ -589,11 +609,42 @@ function BlameView(props: { cwd: string; file: OpenFile; language: string; onSho
   );
 }
 
-function HistoryView(props: { cwd: string; file: OpenFile; onOpenInCommit(commit: Commit, path: string): void }) {
+function CommitDiff(props: { cwd: string; commit: Commit; path: string; language: string; wrap: boolean }) {
+  const [data, setData] = useState<[ParsedDiff, DiffSides] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    setData(null);
+    setError(null);
+    const source = { kind: "commit" as const, sha: props.commit.sha, parent: props.commit.parents[0] };
+    Promise.all([loadDiff(props.cwd, source, props.path), loadSides(props.cwd, source, props.path)]).then(
+      (r) => live && setData(r),
+      (e) => live && setError(e instanceof Error ? e.message : String(e)),
+    );
+    return () => {
+      live = false;
+    };
+  }, [props.cwd, props.commit.sha, props.path]);
+  if (error) {
+    return <div className="diff-empty">{error}</div>;
+  }
+  if (!data) {
+    return <div className="diff-empty">Loading…</div>;
+  }
+  if (data[0].hunks.length === 0) {
+    return <div className="diff-empty">File contents are unchanged</div>;
+  }
+  return <HunkView diff={data[0]} sides={data[1]} language={props.language} kind="commit" wrap={props.wrap} canStage={false} canRevert={false} onPatch={() => Promise.resolve()} />;
+}
+
+function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; language: string; onClose(): void; onShowCommit(sha: string): void }) {
   const [history, setHistory] = useState<FileHistoryPage | null>(null);
   const [pages, setPages] = useState(1);
   const [loading, setLoading] = useState(true);
-  const current = props.file.source.kind === "commit" ? props.file.source.sha : null;
+  const [picked, setPicked] = useState<string | null>(props.file.source.kind === "commit" ? props.file.source.sha : null);
+  const [mode, setMode] = useState<"file" | "diff">("file");
+  const [blame, setBlame] = useState(props.blame);
+  const [wrap, setWrap] = useStored<boolean>("diff.wordWrap", false);
   useEffect(() => {
     setPages(1);
     setHistory(null);
@@ -609,13 +660,11 @@ function HistoryView(props: { cwd: string; file: OpenFile; onOpenInCommit(commit
       live = false;
     };
   }, [props.cwd, props.file.path, pages]);
-  if (!history) {
-    return <div className="diff-empty">Loading history…</div>;
-  }
+  const commit = history?.commits.find((c) => c.sha === picked) ?? history?.commits[0] ?? null;
   let footer;
   if (loading) {
     footer = <div className="file-history-end">Loading…</div>;
-  } else if (history.end || !history.next) {
+  } else if (!history || history.end || !history.next) {
     footer = <div className="file-history-end">End of History</div>;
   } else {
     footer = (
@@ -629,18 +678,60 @@ function HistoryView(props: { cwd: string; file: OpenFile; onOpenInCommit(commit
       </div>
     );
   }
+  let body: ReactNode;
+  if (!commit) {
+    body = <div className="diff-empty">{loading ? "Loading…" : "No history"}</div>;
+  } else if (mode === "diff") {
+    body = <CommitDiff cwd={props.cwd} commit={commit} path={props.file.path} language={props.language} wrap={wrap} />;
+  } else {
+    body = <BlameTable cwd={props.cwd} path={props.file.path} rev={commit.sha} language={props.language} blame={blame} wrap={wrap} onShowCommit={props.onShowCommit} />;
+  }
   return (
-    <div className="file-history">
-      <div className="file-history-title">File History</div>
-      {history.commits.map((c) => (
-        <div key={c.sha} className={`history-row${c.sha === current ? " active" : ""}`} onClick={() => props.onOpenInCommit(c, props.file.path)}>
-          <span className="history-sha">{c.sha.slice(0, 6)}</span>
-          <span className="history-subject">{c.subject}</span>
-          <span className="history-author">{c.author}</span>
-          <span className="history-date">{new Date(c.time * 1000).toLocaleDateString()}</span>
+    <div className="diff-view file-history-view">
+      <div className="diff-path-bar">
+        <span className="diff-path">File History: {props.file.path}</span>
+        <span className="diff-encoding">UTF-8</span>
+        <button className="icon-btn diff-close" title="Close" onClick={props.onClose}>
+          ×
+        </button>
+      </div>
+      <div className="fh-split">
+        <div className="fh-list">
+          {history?.commits.map((c) => (
+            <div key={c.sha} className={`fh-row${c.sha === commit?.sha ? " active" : ""}`} onClick={() => setPicked(c.sha)}>
+              <span className="fh-avatar">{initialsOf(c.author)}</span>
+              <span className="fh-subject">{c.subject}</span>
+              <span className="fh-sha">{c.sha.slice(0, 6)}</span>
+              <span className="fh-meta">
+                {relativeTime(c.time) ?? "just now"} by {c.author}
+              </span>
+            </div>
+          ))}
+          {footer}
         </div>
-      ))}
-      {footer}
+        <div className="fh-right">
+          <div className="diff-toolbar">
+            <div className="tb-region" />
+            <div className="tb-region tb-center">
+              <span className="tb-group">
+                <button className={`tb-btn${mode === "file" ? " on" : ""}`} onClick={() => setMode("file")}>
+                  File View
+                </button>
+                <button className={`tb-btn${mode === "diff" ? " on" : ""}`} onClick={() => setMode("diff")}>
+                  Diff View
+                </button>
+              </span>
+            </div>
+            <div className="tb-region tb-right">
+              <TbButton icon={I.wrap} title="Word Wrap" on={wrap} onClick={() => setWrap(!wrap)} />
+              <button className={`tb-btn${blame && mode === "file" ? " on" : ""}`} disabled={mode === "diff"} onClick={() => setBlame(!blame)}>
+                Blame
+              </button>
+            </div>
+          </div>
+          <div className="diff-body">{body}</div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -760,10 +851,6 @@ export function DiffView(props: Props) {
   let body: ReactNode;
   if (error) {
     body = <div className="diff-empty">{error}</div>;
-  } else if (view === "blame") {
-    body = <BlameView cwd={cwd} file={file} language={language} onShowCommit={props.onShowCommit} />;
-  } else if (view === "history") {
-    body = <HistoryView cwd={cwd} file={file} onOpenInCommit={props.onOpenInCommit} />;
   } else if (!diff || !sides) {
     body = <div className="diff-empty">Loading diff...</div>;
   } else if (images && (images.original || images.modified)) {
@@ -806,6 +893,9 @@ export function DiffView(props: Props) {
   }
 
   const disabled = binary || view !== "diff";
+  if (view === "blame" || view === "history") {
+    return <FileHistory key={file.path} cwd={cwd} file={file} blame={view === "blame"} language={language} onClose={onClose} onShowCommit={props.onShowCommit} />;
+  }
   return (
     <div className="diff-view">
       <div className="diff-path-bar">
@@ -827,7 +917,7 @@ export function DiffView(props: Props) {
       </div>
       <div className="diff-toolbar">
         <div className="tb-region tb-left">
-          {!binary && !editing && view !== "blame" && view !== "history" && status !== "D" && (
+          {!binary && !editing && status !== "D" && (
             <button className="tb-btn edit" onClick={editWorking}>
               <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
                 {I.edit}
@@ -862,14 +952,6 @@ export function DiffView(props: Props) {
           </span>
         </div>
         <div className="tb-region tb-right" data-testid="diff-options">
-          <span className="tb-group">
-            <button className={`tb-btn${view === "blame" ? " on" : ""}`} disabled={editing} onClick={() => setView(view === "blame" ? "diff" : "blame")}>
-              Blame
-            </button>
-            <button className={`tb-btn${view === "history" ? " on" : ""}`} disabled={editing} onClick={() => setView(view === "history" ? "diff" : "history")}>
-              History
-            </button>
-          </span>
           <span className="tb-group">
             <TbButton icon={I.up} title="Previous Change" disabled={disabled} onClick={() => jump(-1)} />
             <TbButton icon={I.down} title="Next Change" disabled={disabled} onClick={() => jump(1)} />

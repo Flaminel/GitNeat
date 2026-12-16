@@ -144,7 +144,8 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
       setExpandedInDiff(false);
     }
   }, [openFile]);
-  const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
+  const fullView = !!openFile && (!!openFile.merge || openFile.view === "blame" || openFile.view === "history");
+const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
   const [rightCollapsed, setRightCollapsed] = useStoredFlag("right.collapsed", false);
   const [terminalOpen, setTerminalOpen] = useStoredFlag("terminal.open", false);
   const [terminalHeight, setTerminalHeight] = useStoredWidth("terminal", 260);
@@ -616,7 +617,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
         </div>
       )}
       <div className="panes">
-        <div className="pane" style={{ width: openFile?.merge ? 0 : leftRail ? 36 : leftWidth, display: openFile?.merge ? "none" : undefined }}>
+        <div className="pane" style={{ width: fullView ? 0 : leftRail ? 36 : leftWidth, display: fullView ? "none" : undefined }}>
           <Sidebar
             ctx={ctx}
             onSelectSha={select}
@@ -632,7 +633,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
             selectedSha={selected}
           />
         </div>
-        {!leftRail && !openFile?.merge && <Splitter value={leftWidth} set={setLeftWidth} min={180} max={600} />}
+        {!leftRail && !fullView && <Splitter value={leftWidth} set={setLeftWidth} min={180} max={600} />}
         <main className="center">
           {openFile?.merge ? (
             <MergeView ctx={ctx} path={openFile.path} onClose={() => setOpenFile(null)} />
@@ -650,11 +651,6 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
               onShowCommit={(sha) => {
                 setOpenFile(null);
                 select(sha);
-              }}
-              onOpenInCommit={(c, file) => {
-                setSelected(c.sha);
-                setMulti([]);
-                setOpenFile({ source: { kind: "commit", sha: c.sha, parent: c.parents[0] }, path: file });
               }}
             />
           ) : (
@@ -701,7 +697,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
             </>
           )}
         </main>
-        {selected && !rightCollapsed && !openFile?.merge && (
+        {selected && !rightCollapsed && !fullView && (
           <>
             <Splitter value={rightWidth} set={setRightWidth} min={260} max={900} invert />
             <div className="pane" style={{ width: rightWidth }}>
