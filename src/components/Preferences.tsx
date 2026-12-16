@@ -237,6 +237,14 @@ export function Preferences(props: Props) {
       <>
         <Check label="Push after each commit" checked={commit.push} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, push: v } })} />
         <Check label="Skip git hooks by default when committing" checked={commit.skipHooks} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, skipHooks: v } })} />
+        <h4 className="prefs-heading">Commit Template</h4>
+        <Check label="Apply this template to commit messages" checked={s.templateApply} onChange={(v) => set({ templateApply: v })} />
+        <Row label="Summary">
+          <input className="prefs-input" value={s.templateSummary} placeholder="72" onChange={(e) => set({ templateSummary: e.target.value })} />
+        </Row>
+        <Row label="Description">
+          <textarea className="prefs-input" rows={6} value={s.templateDescription} onChange={(e) => set({ templateDescription: e.target.value })} />
+        </Row>
         <h4 className="prefs-heading">Submodules</h4>
         <Row label="Keep submodules up to date">
           <select className="prefs-input" value={auto} onChange={(e) => props.setRepoPrefs({ autoUpdateSubmodules: e.target.value as SubmoduleAutoUpdate })}>
