@@ -250,6 +250,7 @@ export function Preferences(props: Props) {
         <Check label="Skip git hooks by default when committing" checked={commit.skipHooks} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, skipHooks: v } })} />
         <h4 className="prefs-heading">Commit Template</h4>
         <Check label="Apply this template to commit messages" checked={s.templateApply} onChange={(v) => set({ templateApply: v })} />
+        <Check label="Remove comments from commit messages" checked={s.templateStripComments} onChange={(v) => set({ templateStripComments: v })} />
         <Row label="Summary">
           <input className="prefs-input" value={s.templateSummary} placeholder="72" onChange={(e) => set({ templateSummary: e.target.value })} />
         </Row>

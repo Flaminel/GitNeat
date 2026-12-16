@@ -1,4 +1,4 @@
-import { setTemplate } from "./pendingMessage";
+import { setStripComments, setTemplate } from "./pendingMessage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AskpassReply, AskpassRequest, ExternalEditor, gitneat } from "./api";
 import { ActivityLog } from "./components/ActivityLog";
@@ -125,6 +125,9 @@ export function App() {
     const { templateApply, templateSummary, templateDescription } = state?.settings ?? DEFAULT_SETTINGS;
     setTemplate(templateApply ? { summary: templateSummary, description: templateDescription } : null);
   }, [state?.settings.templateApply, state?.settings.templateSummary, state?.settings.templateDescription]);
+  useEffect(() => {
+    setStripComments(state?.settings.templateStripComments ?? false);
+  }, [state?.settings.templateStripComments]);
   useEffect(() => {
     setEditorLook({ font: editorFont, fontSize: editorFontSize, tabSize: editorTabSize, lineNumbers: editorLineNumbers });
   }, [editorFont, editorFontSize, editorTabSize, editorLineNumbers]);

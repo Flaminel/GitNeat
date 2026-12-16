@@ -10,6 +10,23 @@ let template: Pending = EMPTY;
 const store = new Map<string, Pending>();
 const listeners = new Set<() => void>();
 
+let strip = false;
+
+export function setStripComments(value: boolean): void {
+  strip = value;
+}
+
+export function joinMessage(summary: string, description: string): string {
+  const text = description.trim() ? `${summary.trim()}\n\n${description.trim()}` : summary.trim();
+  return strip
+    ? text
+        .split("\n")
+        .filter((line) => !line.startsWith("#"))
+        .join("\n")
+        .trim()
+    : text;
+}
+
 export const getPending = (cwd: string): Pending => store.get(cwd) ?? template;
 
 export function setTemplate(value: Pending | null): void {
@@ -29,7 +46,7 @@ export function resetPending(cwd: string): void {
 
 export function pendingText(cwd: string): string {
   const { summary, description } = getPending(cwd);
-  return description.trim() ? `${summary.trim()}\n\n${description.trim()}` : summary.trim();
+  return joinMessage(summary, description);
 }
 
 export function usePending(cwd: string): Pending {

@@ -7,7 +7,7 @@ import { showMenu, Splitter, useStoredWidth } from "../ui";
 import { Commit, CommitDetail, CompareFile, DiffSource, FileChange, hasCommitHook, loadAllFiles, loadCommit, loadCompare, loadHeadMessage, loadOperation, isConflicted, OperationInfo, StatusEntry } from "../repo";
 import { WIP } from "./GraphView";
 import { Icon } from "./icons";
-import { setPending, usePending } from "../pendingMessage";
+import { joinMessage, setPending, usePending } from "../pendingMessage";
 
 export interface OpenFile {
   source: DiffSource;
@@ -605,7 +605,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   }, [ctx.cwd, ctx.data.head]);
 
   const skip = hook && skipHooks;
-  const commitMessage = () => (description.trim() ? `${summary.trim()}\n\n${description.trim()}` : summary.trim());
+  const commitMessage = () => joinMessage(summary, description);
   const doCommit = async () => {
     const message = commitMessage();
     if (await A.commit(ctx, message, amend, { push: pushAfter, noVerify: skip })) {
@@ -672,7 +672,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
     return {
       stash: ctx.data.operation !== "merge",
       paths: chosen.length > 1 && chosen.includes(p) ? chosen : [p],
-      message: description.trim() ? `${summary.trim()}\n\n${description.trim()}` : summary.trim(),
+      message: joinMessage(summary, description),
       done: () => {
         setSummary("");
         setDescription("");
