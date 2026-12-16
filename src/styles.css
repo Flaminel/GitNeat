@@ -4359,3 +4359,13 @@ body[data-notify$="Right"] .toasts {
 .ref-input.invalid {
   border-color: var(--red);
 }
+
+.field-row {
+  display: flex;
+  gap: 6px;
+}
+
+.field-row input {
+  flex: 1;
+  min-width: 0;
+}

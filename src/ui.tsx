@@ -12,6 +12,7 @@ export interface Field {
   kind?: "text" | "password" | "textarea" | "checkbox" | "select";
   options?: string[];
   ref?: boolean;
+  browse?: boolean;
 }
 
 export type MenuItem = "-" | "" | false | null | undefined | { label: string; id?: string; run?: () => unknown; enabled?: boolean; submenu?: MenuItem[]; accelerator?: string; checked?: boolean };
@@ -350,14 +351,30 @@ function Dialog({ request, close }: { request: DialogRequest; close: () => void 
                 ))}
               </select>
             ) : (
-              <input
-                autoFocus={i === 0}
-                type={field.kind === "password" ? "password" : "text"}
-                value={values[field.name]}
-                placeholder={field.placeholder}
-                spellCheck={false}
-                onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-              />
+              <span className="field-row">
+                <input
+                  autoFocus={i === 0}
+                  type={field.kind === "password" ? "password" : "text"}
+                  value={values[field.name]}
+                  placeholder={field.placeholder}
+                  spellCheck={false}
+                  onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
+                />
+                {field.browse && (
+                  <button
+                    type="button"
+                    onClick={async (e) => {
+                      e.preventDefault();
+                      const dir = await gitneat().pickDirectory();
+                      if (dir) {
+                        setValues((v) => ({ ...v, [field.name]: dir }));
+                      }
+                    }}
+                  >
+                    Browse
+                  </button>
+                )}
+              </span>
             )}
           </label>
         ))}

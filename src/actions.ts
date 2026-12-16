@@ -325,7 +325,7 @@ export async function addWorktree(ctx: Ctx): Promise<void> {
     [
       { name: "ref", label: "Reference to checkout" },
       { name: "name", label: "Worktree branch to create", ref: true },
-      { name: "dir", label: "Working directory" },
+      { name: "dir", label: "Working directory", browse: true },
     ],
     "Create Worktree",
     undefined,
