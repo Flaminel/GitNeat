@@ -1203,6 +1203,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: GitNeat adds the controls that it can run. General gets Show All Commits in Graph and Delete ".orig" files after merging, with the warning lines. Delete ".orig" runs the merge tool with `mergetool.keepBackup=false`. External Tools gets the merge tool, diff tool and terminal selects. FileMerge shows on macOS only and runs `opendiff`. Git Config Default runs the configured tool. UI Customization gets Notification Location and the ghost pill switch. Editor gets font, size, tab size, line numbers and word wrap. The terminal font size default is 12.
 - Decision: The External Terminal select has System Terminal and GitNeat Integrated Terminal. GitKraken has `<None>` as default. GitNeat has no unset terminal, so the first entry opens the system terminal.
 - Limits: Not built: Profiles, SSH, Integrations, GitKraken AI, Notifications and Experimental (accounts and D11), Commit Signing, Gitflow, LFS, Git Hooks, Encoding and Conflict Prevention (each needs its own feature), the date and time formats, theme, spell check, the avatar switch, the graph column switches (the column menu does that), extended logging, Forget All and the end of line select. The nav list has no icons.
+- Limits (fourteenth pass): Gitflow, Git Hooks, Commit Signing and LFS now have pages (D177 to D179). Still not built: Encoding and Conflict Prevention, because they need their own features. The Gitflow page lacks the success toast of GitKraken.
 - Skipped: no setting was toggled in GitKraken. The captures read the page only.
 
 ## D152. GitKraken parity, eleventh pass: Repo Management
@@ -1221,6 +1222,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The empty palette lists 62 commands in one alphabetical list without groups. The text `No results found` shows for a query without a match. The query `stash` ranks Stash: Pop, Stash: Apply and Stash: Create first.
 - Decision: GitNeat adds `No results found`, the command `Keyboard Shortcuts`, and the labels `Open in file manager` and `Open in External Editor`. The ranking was close already.
 - Limits: Not built: Activity Logs, Configure Commit Signing, Gitflow and LFS, Manage Account, Switch Theme, Switch to Profile and the log views. They need the features behind them.
+- Limits (fourteenth pass): Configure Gitflow and Configure Commit Signing are rows now (D180). The rows Gitflow (open panel), Manage Account, Switch Theme, Switch to Profile and the log views stay out.
 
 ## D155. GitKraken parity, eleventh pass: terminal panel
 - Evidence: The header is 30 px with the prompt icon, the title Terminal and a close button. The body is black. The panel has no tab strip. The right click menu is Copy, Paste, Select All, a line, Delete Line, Clear, a line and Close Terminal.
@@ -1334,3 +1336,27 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: No Windows machine or runner exists. No Linux desktop exists. A Linux container runs on the Mac. The GitHub repository has no self hosted runner.
 - Decision: The Rust core tests ran in a `rust:1` Linux container (aarch64). Result: 78 tests passed and 1 failed. The failing test `file_history_page_windows_the_scan` needs a history of more than one commit. The container copy had one commit. The failure comes from the test input, not from the platform.
 - Limits: The container has no display. The UI, the Electron app and the Tauri bundle did not run on Linux. Windows did not run at all. The gap stays open.
+
+## D177. GitKraken parity, fourteenth pass: Gitflow
+- Evidence: GitKraken shows the GITFLOW section in the left panel only when Gitflow is initialized in the repository. The Preferences page Gitflow (repo specific) has Branches (Main/Master, Develop), Prefixes (Feature, Release, Hotfix, Version Tag) and one button. The button reads Initialize Gitflow, or Update Gitflow Config after the first run. The defaults are main, develop, feature/, release/, hotfix/ and an empty Version Tag. The values live in `gitflow.branch.*` and `gitflow.prefix.*` of the git config. A local Gitflow branch has the menu item Finish {branch} after the Pull group. The Start Feature form has the name and the choice Latest {develop} or Current branch. The Finish Feature form has Rebase on {develop} and Delete branch. The Finish Release and Hotfix forms have a tag message and Delete branch.
+- Decision: The actions `getConfig`, `setConfig`, `gitflowInit`, `gitflowStart` and `gitflowFinish` are in the Rust core. Gitflow is initialized when master, develop and the three prefixes are set. Init creates the develop branch from master if it is missing. Start checks out `prefix + name` from develop, from master for a hotfix, or from HEAD. Finish merges with `--no-ff`. A release or hotfix also tags the merge and merges it into develop. Delete branch is on by default. The code does not call the git-flow program.
+- Decision: The GITFLOW section is the first section of the left panel and shows only after init. It lists main, develop and the branches with a Gitflow prefix. The add button opens a menu with Start Feature, Start Release and Start Hotfix. The row menu is the branch menu.
+- Decision: The Rust branch menu adds Finish {branch} for a local branch that has a Gitflow prefix.
+- Skipped: A click on Initialize Gitflow in GitKraken writes to the repository. The section, the start forms and the finish forms were not captured. They follow the bundle strings and the bundle code.
+- Limits: GitKraken starts and finishes through its own Gitflow library. GitNeat uses plain git commands. A conflict in a finish leaves the merge open and shows the git error. GitKraken has a finish conflict banner. The section lists the branches flat, not in folders. The Gitflow section has no own panel with a Start and Finish button list.
+
+## D178. GitKraken parity, fourteenth pass: Git Hooks page
+- Evidence: The page Git Hooks (repo specific) has a text, a field Git Hooks directory with a Browse button and the check Skip git hooks by default when committing. The directory is the hooks path for the repository and its linked worktrees.
+- Decision: GitNeat has the same page. The directory field reads and writes `core.hooksPath` and saves on blur. The check shares the value of the Commit page.
+
+## D179. GitKraken parity, fourteenth pass: Commit Signing and LFS pages
+- Evidence: Commit Signing has GPG Format (OPENPGP or SSH), GPG Program with Browse, Signing Key, a Generate button, Sign Commits by Default and Sign Tags by Default. The LFS page (repo specific) shows Initialize LFS, the line LFS has not been initialized on {repo} and the button Initialize LFS on This Repo.
+- Decision: Commit Signing writes `gpg.format`, `gpg.program`, `user.signingkey`, `commit.gpgsign` and `tag.gpgsign` to the repository config. GitNeat has no profiles, so the page is not global. LFS is initialized when `filter.lfs.clean` is set. The button runs `git lfs install --local`.
+- Limits: Browse for the GPG Program and the Generate button for a new key are not built. LFS needs the git-lfs program: without it the button shows the git error. GitKraken ships its own copy.
+- Skipped: The click on Initialize LFS on This Repo writes to the repository. It was not run in GitKraken.
+
+## D180. GitKraken parity, fourteenth pass: palette and platform
+- Decision: The palette has Configure Gitflow and Configure Commit Signing. Each opens its Preferences page.
+- Evidence: The Rust core tests ran again in the `rust:1` Linux container with a history of three commits. Result: 84 tests passed, 0 failed. This closes the failure of D176.
+- Limits: The Linux UI and Windows did not run. No machine exists for them. The gap stays open.
+- Skipped: The Encoding page and the Conflict Prevention page were read only. GitNeat has no feature behind them.
