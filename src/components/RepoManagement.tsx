@@ -231,13 +231,11 @@ export function RepoManagement(props: Props) {
       { label: "Hide", run: () => setGroup(g.id, { hidden: true }) },
       g.id !== ALL && { label: "Select All", enabled: total > 0, run: () => setChecked((c) => ({ ...c, [g.id]: [...g.repos] })) },
       g.id !== ALL && { label: "Unselect All", enabled: total > 0, run: () => setChecked((c) => ({ ...c, [g.id]: [] })) },
-      g.id !== OPEN && {
+      g.id !== OPEN && g.id !== RECENT && {
         label: countCaption(usable.length, total, "Open repository", "Open all repos in new tabs", "Open {0} repositories"),
         enabled: usable.length > 0,
         run: () => openAll(g.id, usable),
       },
-      g.id === OPEN && { label: countCaption(n, total, "Close repository", "Close all tabs", "Close {0} repositories"), enabled: n > 0, run: () => props.onCloseRepos(selected) },
-      g.id === RECENT && { label: countCaption(n, total, "Remove repository", "Remove all", "Remove {0} repositories"), enabled: n > 0, run: () => props.onRemoveRecent(selected) },
       w && "-",
       w && { label: "Add repositories", enabled: !w.syncPath, run: () => void addToWorkspace(w) },
       w && { label: countCaption(n, total, "Remove repository", "Remove all repositories", "Remove {0} repositories"), enabled: n > 0 && !w.syncPath, run: () => removeFromWorkspace(w, selected) },
@@ -372,25 +370,35 @@ export function RepoManagement(props: Props) {
           {g.workspace?.syncPath && <span className="rm-sync" title={g.workspace.syncPath}>Local - synced</span>}
           <span className="rm-fill" />
           <span className="rm-tools" onClick={(e) => e.stopPropagation()}>
+            {g.id === OPEN && (
+              <button className="rm-text" disabled={!mine.length && !g.repos.length} onClick={() => props.onCloseRepos(selected)}>
+                {Icon.close} {countCaption(selected.length, g.repos.length, "Close repository", "Close all tabs", "Close {0} repositories")}
+              </button>
+            )}
+            {g.id === RECENT && (
+              <button className="rm-text" disabled={!g.repos.length} onClick={() => props.onRemoveRecent(selected)}>
+                {Icon.close} {countCaption(selected.length, g.repos.length, "Remove repository", "Remove all", "Remove {0} repositories")}
+              </button>
+            )}
+            <button className="rm-icon" disabled={!usable.length || !!ui.busy} title={fetchCaption} onClick={() => void runBatch("fetch", usable)}>
+              {Icon.fetch}
+            </button>
+            <span className="rm-split">
+              <button className="rm-icon" disabled={!usable.length || !!ui.busy} title={pullCaption} onClick={() => void runBatch("pull", usable, defaultPull())}>
+                {Icon.pull}
+              </button>
+              <button className="rm-icon rm-caret-btn" disabled={!usable.length || !!ui.busy} title="Select a default pull/fetch operation to execute when clicking this button" onClick={() => void pullMenu(usable)}>
+                ▾
+              </button>
+            </span>
             <button
               className="rm-icon"
               disabled={!usable.length}
               title={editorCaption(usable.length, g.repos.length, props.editorName)}
               onClick={() => openInEditor(usable)}
             >
-              {Icon.editor}
+              {Icon.external}
             </button>
-            <button disabled={!usable.length || !!ui.busy} title={fetchCaption} onClick={() => void runBatch("fetch", usable)}>
-              Fetch
-            </button>
-            <span className="rm-split">
-              <button disabled={!usable.length || !!ui.busy} title={pullCaption} onClick={() => void runBatch("pull", usable, defaultPull())}>
-                {Icon.pull} Pull
-              </button>
-              <button className="rm-caret-btn" disabled={!usable.length || !!ui.busy} title="Select a default pull/fetch operation to execute when clicking this button" onClick={() => void pullMenu(usable)}>
-                ▾
-              </button>
-            </span>
             <button className="rm-icon" title="More options" onClick={() => groupMenu(g, mine)}>
               {Icon.more}
             </button>
@@ -398,7 +406,7 @@ export function RepoManagement(props: Props) {
         </header>
         {!collapsed && (
           <div className="rm-rows">
-            {shown.length === 0 && <div className="rm-empty">{g.workspace && !g.workspace.syncPath ? "No repositories. Use Add repositories in the menu." : "No repositories"}</div>}
+            {shown.length === 0 && <div className="rm-empty">{g.workspace && !g.workspace.syncPath ? "No repositories. Use Add repositories in the menu." : "No matches"}</div>}
             {shown.map((p) => {
               const s = summaries[p];
               const broken = !!s?.error;
@@ -431,18 +439,17 @@ export function RepoManagement(props: Props) {
                     {s?.remote ? remoteOwner(s.remoteUrl) || s.remote : ""}
                   </span>
                   <span className="rm-branch">{branchCell(s)}</span>
-                  {g.id === OPEN && (
-                    <button
-                      className="rm-icon"
-                      title="Close repository"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        props.onCloseRepos([p]);
-                      }}
-                    >
-                      ×
-                    </button>
-                  )}
+                  <button
+                    className="rm-icon"
+                    title={editorCaption(1, 1, props.editorName)}
+                    disabled={broken}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openInEditor([p]);
+                    }}
+                  >
+                    {Icon.external}
+                  </button>
                   <button
                     className="rm-icon"
                     title="Open repository details"
@@ -453,27 +460,25 @@ export function RepoManagement(props: Props) {
                   >
                     {Icon.list}
                   </button>
-                  <button
-                    className="rm-icon"
-                    title={editorCaption(1, 1, props.editorName)}
-                    disabled={broken}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openInEditor([p]);
-                    }}
-                  >
-                    {Icon.editor}
-                  </button>
-                  <button
-                    className="rm-icon"
-                    title="More options"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      rowMenu(g, p);
-                    }}
-                  >
-                    {Icon.more}
-                  </button>
+                  {(g.id === OPEN || g.id === RECENT || g.workspace) && (
+                    <button
+                      className="rm-icon"
+                      title={g.id === OPEN ? "Close repository" : "Remove repository"}
+                      disabled={!!g.workspace?.syncPath}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (g.id === OPEN) {
+                          props.onCloseRepos([p]);
+                        } else if (g.id === RECENT) {
+                          props.onRemoveRecent([p]);
+                        } else if (g.workspace) {
+                          removeFromWorkspace(g.workspace, [p]);
+                        }
+                      }}
+                    >
+                      {Icon.close}
+                    </button>
+                  )}
                 </div>
               );
             })}
@@ -512,13 +517,12 @@ export function RepoManagement(props: Props) {
           >
             Expand
           </button>
-          <input className="rm-search" placeholder="Search repositories" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQuery("")} />
+          <input className="rm-search" autoFocus placeholder="Search repositories" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQuery("")} />
           <label className="check" title="Display WIP summary for all repos. Note: large repos may take longer to load this data.">
             <input type="checkbox" checked={wip} onChange={(e) => setLayout(WIP_KEY, e.target.checked)} />
             WIP summary
           </label>
-        <button
-          disabled={!hiddenGroups.length}
+        {hiddenGroups.length > 0 && <button
           title={hiddenGroups.length === 1 ? "1 group is hidden" : `${hiddenGroups.length} groups are hidden`}
           onClick={() =>
             void showMenu([
@@ -529,7 +533,7 @@ export function RepoManagement(props: Props) {
           }
         >
           {Icon.eyeOff} {hiddenGroups.length}
-        </button>
+        </button>}
         <button
           className="rm-icon"
           title="More options"

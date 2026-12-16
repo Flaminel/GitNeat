@@ -67,6 +67,9 @@ export const Icon = {
   search: svg(<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />),
   undo: svg(<path d="M5 3.5L2.5 6 5 8.5 M2.5 6h7a4 4 0 0 1 0 8H6" />, 20),
   redo: svg(<path d="M11 3.5L13.5 6 11 8.5 M13.5 6h-7a4 4 0 0 0 0 8H10" />, 20),
+  close: svg(<path d="M4 4l8 8 M12 4l-8 8" />),
+  external: svg(<path d="M9 2.5h4.5V7 M13.5 2.5L7 9 M11.5 9.5v4h-9v-9h4" />),
+  fetch: svg(<path d="M13 8a5 5 0 1 1-1.5-3.5 M13 2.5v3h-3" />, 20),
   pull: svg(<path d="M8 2v9 M4.5 7.5L8 11l3.5-3.5 M3 14h10" />, 20),
   push: svg(<path d="M8 11V2 M4.5 5.5L8 2l3.5 3.5 M3 14h10" />, 20),
   branchTool: svg(
