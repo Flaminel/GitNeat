@@ -4356,6 +4356,17 @@ body[data-notify$="Right"] .toasts {
   font-size: 13px;
 }
 
+.ref-input-float {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  z-index: 3;
+}
+
 .ref-input.invalid {
   border-color: var(--red);
 }

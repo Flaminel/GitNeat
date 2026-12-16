@@ -344,6 +344,11 @@ const RowView = memo(function RowView(props: {
         props.onCommitMenu(commit, e);
       }}
     >
+      {!cols.ref && props.refInput && (
+        <div className="ref-input-float">
+          <RefNameInput input={props.refInput} />
+        </div>
+      )}
       {cols.ref && (
       <div
         className="cell refs"
