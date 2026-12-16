@@ -113,6 +113,7 @@ function branchHandlers(ctx: Ctx, group: Ref[]): Handlers {
     pull: () => local && A.pullBranch(ctx, local),
     push: () => local && A.push(ctx, local.name),
     setUpstream: () => local && A.setUpstream(ctx, local),
+    gitflowFinish: () => local && A.gitflowFinish(ctx, local.name),
     rebaseOnto: () => A.rebaseOnto(ctx, ref.name),
     rebaseInteractive: () => A.startInteractiveRebase(ctx, ref.name),
     fastForwardHead: () => A.merge(ctx, ref.name),

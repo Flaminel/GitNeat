@@ -1,6 +1,7 @@
 import { MouseEvent, ReactNode, useEffect, useRef, useState } from "react";
 import * as A from "../actions";
 import { gitneat } from "../api";
+import { GitflowConfig, loadGitflow } from "../gitflow";
 import { Ctx } from "../actions";
 import * as M from "../menus";
 import { boundedYs, limitsFor, resizableHandles, sectionHeights } from "../leftPanel";
@@ -165,7 +166,8 @@ export function Sidebar({
   const [submodules, setSubmodules] = useState<Submodule[]>([]);
   const closed = new Set(closedList);
   const [hiddenSections, setHiddenSections] = useState<string[]>(readHiddenSections);
-  const sections = SECTIONS.filter((s) => !hiddenSections.includes(s));
+  const [flow, setFlow] = useState<GitflowConfig | null>(null);
+  const sections = (flow ? ["GITFLOW", ...SECTIONS] : SECTIONS).filter((s) => !hiddenSections.includes(s));
   const lastOpen = sections.filter((s) => openSections.includes(s)).pop();
   const [drag, setDrag] = useState<Record<string, number> | null>(null);
   const [panelHeight, setPanelHeight] = useState(0);
@@ -175,13 +177,13 @@ export function Sidebar({
   const heights = ys ? sectionHeights(sections, ys) : null;
   const handles = resizableHandles(limits);
   const sectionMenu = (title: string, lead: MenuItem[] = []) => () => {
-    const names: Record<string, string> = { LOCAL: "Local", REMOTE: "Remote", WORKTREES: "Worktrees", STASHES: "Stashes", TAGS: "Tags", SUBMODULES: "Submodules" };
+    const names: Record<string, string> = { GITFLOW: "Gitflow", LOCAL: "Local", REMOTE: "Remote", WORKTREES: "Worktrees", STASHES: "Stashes", TAGS: "Tags", SUBMODULES: "Submodules" };
     showMenu([
       ...lead,
       ...(lead.length ? ["-" as const] : []),
       { label: "Maximize this section", run: () => setOpenSections([title]) },
       "-",
-      ...TOGGLEABLE.map((t) => ({
+      ...(flow ? ["GITFLOW", ...TOGGLEABLE] : TOGGLEABLE).map((t) => ({
         label: names[t],
         checked: !hiddenSections.includes(t),
         enabled: t !== "LOCAL",
@@ -245,11 +247,23 @@ export function Sidebar({
       live = false;
     };
   }, [data]);
+  useEffect(() => {
+    let live = true;
+    loadGitflow(data.cwd)
+      .then((config) => live && setFlow(config))
+      .catch(() => live && setFlow(null));
+    return () => {
+      live = false;
+    };
+  }, [data]);
   const match = (name: string) => name.toLowerCase().includes(filter.toLowerCase());
   const detached = detachedRef(data);
   const locals = data.refs.filter((r) => r.kind === "local" && match(r.name));
   const remotes = data.refs.filter((r) => r.kind === "remote" && match(r.name));
   const tags = data.refs.filter((r) => r.kind === "tag" && match(r.name));
+  const flowNames = flow ? [flow["gitflow.branch.master"], flow["gitflow.branch.develop"]] : [];
+  const flowPrefixes = flow ? [flow["gitflow.prefix.feature"], flow["gitflow.prefix.release"], flow["gitflow.prefix.hotfix"]] : [];
+  const flowRefs = locals.filter((r) => flowNames.includes(r.name) || flowPrefixes.some((p) => r.name.startsWith(p)));
   const allBranches = detached ? [...data.refs, detached] : data.refs;
   const visible = allBranches.filter((r) =>
     ctx.solo.length ? listed(ctx.solo, r.full) : !listed(ctx.hidden, r.full),
@@ -469,6 +483,36 @@ export function Sidebar({
         )}
       </div>
       <div className="sections" ref={sectionsRef}>
+        {flow && (
+          <Section
+            {...sectionProps("GITFLOW")}
+            title="GITFLOW"
+            icon={Icon.local}
+            count={flowRefs.length}
+            actions={
+              <button
+                className="icon-btn"
+                title="Open Gitflow"
+                onClick={() =>
+                  showMenu([
+                    { label: "Start Feature", run: () => A.gitflowStart(ctx, "feature") },
+                    { label: "Start Release", run: () => A.gitflowStart(ctx, "release") },
+                    { label: "Start Hotfix", run: () => A.gitflowStart(ctx, "hotfix") },
+                  ])
+                }
+              >
+                {Icon.plus}
+              </button>
+            }
+          >
+            {flowRefs.map((r) => (
+              <div key={r.full} className={`item${r.current ? " current" : ""}`} style={{ paddingLeft: 26 }} onClick={() => askSelect(r.sha)} onContextMenu={() => M.refMenu(ctx, r, true)}>
+                <span className="item-icon">{Icon.local}</span>
+                <span className="item-name">{r.name}</span>
+              </div>
+            ))}
+          </Section>
+        )}
         <Section
           {...sectionProps("LOCAL")}
           title="LOCAL"

@@ -1,5 +1,6 @@
 import { gitneat } from "./api";
 import { Commit, DETACHED_REF, DiffSource, GitError, Operation, pullRequestUrl, Ref, RepoData, remoteWebUrl, samePath, Submodule } from "./repo";
+import { loadGitflow } from "./gitflow";
 import { Field, Layout, Ui } from "./ui";
 import { pendingText, resetPending } from "./pendingMessage";
 
@@ -379,6 +380,55 @@ export async function createTag(ctx: Ctx, sha: string, annotated: boolean): Prom
     message = v.message;
   }
   await go(ctx, "Create tag", "createTag", { sha, annotated, name, message });
+}
+
+export type FlowKind = "feature" | "release" | "hotfix";
+
+const FLOW_TITLE: Record<FlowKind, string> = { feature: "Feature", release: "Release", hotfix: "Hotfix" };
+
+export async function gitflowStart(ctx: Ctx, kind: FlowKind): Promise<void> {
+  const flow = await loadGitflow(ctx.cwd);
+  if (!flow) {
+    return;
+  }
+  const develop = flow["gitflow.branch.develop"];
+  const fields: Field[] = [{ name: "name", label: "Name", placeholder: flow[`gitflow.prefix.${kind}`] }];
+  if (kind === "feature") {
+    fields.push({ name: "from", label: "Start at", kind: "select", options: [`Latest ${develop}`, "Current branch"] });
+  }
+  const v = await ctx.ui.prompt(`Start ${FLOW_TITLE[kind]}`, fields, `Start ${FLOW_TITLE[kind]}`);
+  const name = v?.name.trim();
+  if (!v || !name) {
+    return;
+  }
+  const label = `Start ${kind}`;
+  if (await go(ctx, label, "gitflowStart", { kind, name, startAtHead: v.from === "Current branch" })) {
+    ctx.ui.toast(`Started ${kind}: '${name}'`, "success");
+  }
+}
+
+export async function gitflowFinish(ctx: Ctx, branch: string): Promise<void> {
+  const flow = await loadGitflow(ctx.cwd);
+  const kind = (["feature", "release", "hotfix"] as FlowKind[]).find((k) => flow && branch.startsWith(flow[`gitflow.prefix.${k}`]));
+  if (!flow || !kind) {
+    return;
+  }
+  const fields: Field[] = [];
+  if (kind === "feature") {
+    fields.push({ name: "rebase", label: `Rebase on ${flow["gitflow.branch.develop"]}`, kind: "checkbox" });
+  } else {
+    fields.push({ name: "tagMessage", label: "Tag message", placeholder: "tag message" });
+  }
+  fields.push({ name: "deleteBranch", label: "Delete branch", kind: "checkbox", value: "true" });
+  const v = await ctx.ui.prompt(`Finish ${branch}`, fields, `Finish ${FLOW_TITLE[kind]}`);
+  if (!v) {
+    return;
+  }
+  const name = branch.slice(flow[`gitflow.prefix.${kind}`].length);
+  const args = { kind, name, rebase: v.rebase === "true", deleteBranch: v.deleteBranch === "true", tagMessage: v.tagMessage ?? "" };
+  if (await go(ctx, `Finish ${kind}`, "gitflowFinish", args)) {
+    ctx.ui.toast(`Finished ${kind}: '${name}'`, "success");
+  }
 }
 
 export async function annotateTag(ctx: Ctx, ref: Ref): Promise<void> {

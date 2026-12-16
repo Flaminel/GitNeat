@@ -1,25 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { gitneat } from "../api";
-
-export const GITFLOW_KEYS = [
-  "gitflow.branch.master",
-  "gitflow.branch.develop",
-  "gitflow.prefix.feature",
-  "gitflow.prefix.release",
-  "gitflow.prefix.hotfix",
-  "gitflow.prefix.versiontag",
-] as const;
-
-export type GitflowConfig = Record<(typeof GITFLOW_KEYS)[number], string>;
-
-export const GITFLOW_DEFAULTS: GitflowConfig = {
-  "gitflow.branch.master": "main",
-  "gitflow.branch.develop": "develop",
-  "gitflow.prefix.feature": "feature/",
-  "gitflow.prefix.release": "release/",
-  "gitflow.prefix.hotfix": "hotfix/",
-  "gitflow.prefix.versiontag": "",
-};
+import { GITFLOW_DEFAULTS, GITFLOW_KEYS, GitflowConfig, loadGitflow } from "../gitflow";
 
 const GITFLOW_FIELDS: { key: (typeof GITFLOW_KEYS)[number]; label: string; header?: string }[] = [
   { key: "gitflow.branch.master", label: "Main/Master", header: "Branches" },
@@ -29,19 +10,6 @@ const GITFLOW_FIELDS: { key: (typeof GITFLOW_KEYS)[number]; label: string; heade
   { key: "gitflow.prefix.hotfix", label: "Hotfix" },
   { key: "gitflow.prefix.versiontag", label: "Version Tag" },
 ];
-
-export async function loadGitflow(cwd: string): Promise<GitflowConfig | null> {
-  const got = (await gitneat().action(cwd, "getConfig", { keys: [...GITFLOW_KEYS] })) as Record<string, string | null>;
-  const initialized = GITFLOW_KEYS.filter((k) => k !== "gitflow.prefix.versiontag").every((k) => got[k]);
-  if (!initialized) {
-    return null;
-  }
-  const config = { ...GITFLOW_DEFAULTS };
-  for (const key of GITFLOW_KEYS) {
-    config[key] = got[key] ?? "";
-  }
-  return config;
-}
 
 function Row({ label, help, children }: { label: string; help?: string; children: ReactNode }) {
   return (
