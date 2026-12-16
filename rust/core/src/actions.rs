@@ -1,5 +1,7 @@
+mod config;
 mod discard;
 mod files;
+mod gitflow;
 mod history;
 mod index;
 mod rebase;
@@ -133,6 +135,12 @@ pub async fn dispatch(cwd: &str, name: &str, args: Value) -> Res<Value> {
         return done;
     }
     if let Some(done) = submodule::call(cwd, name, &args).await {
+        return done;
+    }
+    if let Some(done) = config::call(cwd, name, &args).await {
+        return done;
+    }
+    if let Some(done) = gitflow::call(cwd, name, &args).await {
         return done;
     }
     Err(format!("Unknown action {name}"))
