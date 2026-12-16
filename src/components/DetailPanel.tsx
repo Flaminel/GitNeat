@@ -845,8 +845,8 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
                   return A.skipOperation(ctx);
                 }
                 return A.continueOperation(ctx, operation, operation === "merge" ? commitMessage() : undefined).then(async (ok) => {
-                  if (ok && operation === "merge" && pushAfter) {
-                    await A.push(ctx);
+                  if (ok && operation === "merge" && opInfo?.from && opInfo.to) {
+                    ctx.ui.toast(`${opInfo.from} into ${opInfo.to}`, "success", "Merged");
                   }
                 });
               }}
