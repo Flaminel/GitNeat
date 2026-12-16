@@ -41486,6 +41486,13 @@
  ],
  "tags / ref tag:head-tag panel=false / darwin": [
   {
+   "label": "Rebase main onto head-tag",
+   "id": "rebaseOnto"
+  },
+  {
+   "type": "separator"
+  },
+  {
    "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
@@ -41578,6 +41585,11 @@
   "refresh",
   "toast success Deleted: refs/tags/head-tag"
  ],
+ "tags / ref tag:head-tag panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto head-tag",
+  "action rebaseOnto {\"name\":\"head-tag\"}",
+  "refresh"
+ ],
  "tags / ref tag:head-tag panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
  ],
@@ -41600,6 +41612,13 @@
   "toggleSolo refs/tags/head-tag"
  ],
  "tags / ref tag:head-tag panel=true / darwin": [
+  {
+   "label": "Rebase main onto head-tag",
+   "id": "rebaseOnto"
+  },
+  {
+   "type": "separator"
+  },
   {
    "label": "Checkout the commit at head-tag",
    "id": "checkoutCommit"
@@ -41690,6 +41709,11 @@
   "action deleteTag {\"tag\":\"head-tag\"}",
   "refresh",
   "toast success Deleted: refs/tags/head-tag"
+ ],
+ "tags / ref tag:head-tag panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto head-tag",
+  "action rebaseOnto {\"name\":\"head-tag\"}",
+  "refresh"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -45310,15 +45334,6 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v0 from origin",
-     "id": "deleteTagRemote:0"
-    }
-   ]
-  },
-  {
    "type": "separator"
   },
   {
@@ -45474,15 +45489,6 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v0 from origin",
-     "id": "deleteTagRemote:0"
-    }
-   ]
-  },
-  {
    "type": "separator"
   },
   {
@@ -45585,8 +45591,8 @@
  ],
  "tags-remote / ref tag:v1 panel=false / darwin": [
   {
-   "label": "Push v1 to origin",
-   "id": "pushTag:0"
+   "label": "Rebase main onto v1",
+   "id": "rebaseOnto"
   },
   {
    "type": "separator"
@@ -45638,13 +45644,8 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v1 from origin",
-     "id": "deleteTagRemote:0"
-    }
-   ]
+   "label": "Delete v1 from origin",
+   "id": "deleteTagRemote:0"
   },
   {
    "type": "separator"
@@ -45706,6 +45707,11 @@
   "refresh",
   "toast success v1 to origin"
  ],
+ "tags-remote / ref tag:v1 panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto v1",
+  "action rebaseOnto {\"name\":\"v1\"}",
+  "refresh"
+ ],
  "tags-remote / ref tag:v1 panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
  ],
@@ -45729,8 +45735,8 @@
  ],
  "tags-remote / ref tag:v1 panel=true / darwin": [
   {
-   "label": "Push v1 to origin",
-   "id": "pushTag:0"
+   "label": "Rebase main onto v1",
+   "id": "rebaseOnto"
   },
   {
    "type": "separator"
@@ -45775,13 +45781,8 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v1 from origin",
-     "id": "deleteTagRemote:0"
-    }
-   ]
+   "label": "Delete v1 from origin",
+   "id": "deleteTagRemote:0"
   },
   {
    "type": "separator"
@@ -45847,6 +45848,11 @@
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v1 to origin"
+ ],
+ "tags-remote / ref tag:v1 panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto v1",
+  "action rebaseOnto {\"name\":\"v1\"}",
+  "refresh"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -55176,21 +55182,16 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v1 from bb",
-     "id": "deleteTagRemote:0"
-    },
-    {
-     "label": "Delete v1 from mirror",
-     "id": "deleteTagRemote:1"
-    },
-    {
-     "label": "Delete v1 from origin",
-     "id": "deleteTagRemote:2"
-    }
-   ]
+   "label": "Delete v1 from bb",
+   "id": "deleteTagRemote:0"
+  },
+  {
+   "label": "Delete v1 from mirror",
+   "id": "deleteTagRemote:1"
+  },
+  {
+   "label": "Delete v1 from origin",
+   "id": "deleteTagRemote:2"
   },
   {
    "type": "separator"
@@ -55405,21 +55406,16 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v1 from bb",
-     "id": "deleteTagRemote:0"
-    },
-    {
-     "label": "Delete v1 from mirror",
-     "id": "deleteTagRemote:1"
-    },
-    {
-     "label": "Delete v1 from origin",
-     "id": "deleteTagRemote:2"
-    }
-   ]
+   "label": "Delete v1 from bb",
+   "id": "deleteTagRemote:0"
+  },
+  {
+   "label": "Delete v1 from mirror",
+   "id": "deleteTagRemote:1"
+  },
+  {
+   "label": "Delete v1 from origin",
+   "id": "deleteTagRemote:2"
   },
   {
    "type": "separator"
@@ -55588,6 +55584,13 @@
    "type": "separator"
   },
   {
+   "label": "Rebase main onto v2",
+   "id": "rebaseOnto"
+  },
+  {
+   "type": "separator"
+  },
+  {
    "label": "Checkout this commit",
    "id": "checkoutCommit"
   },
@@ -55634,21 +55637,16 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v2 from bb",
-     "id": "deleteTagRemote:0"
-    },
-    {
-     "label": "Delete v2 from mirror",
-     "id": "deleteTagRemote:1"
-    },
-    {
-     "label": "Delete v2 from origin",
-     "id": "deleteTagRemote:2"
-    }
-   ]
+   "label": "Delete v2 from bb",
+   "id": "deleteTagRemote:0"
+  },
+  {
+   "label": "Delete v2 from mirror",
+   "id": "deleteTagRemote:1"
+  },
+  {
+   "label": "Delete v2 from origin",
+   "id": "deleteTagRemote:2"
   },
   {
    "type": "separator"
@@ -55750,6 +55748,11 @@
   "refresh",
   "toast success v2 to origin"
  ],
+ "web / ref tag:v2 panel=false / darwin: id rebaseOnto": [
+  "task Rebase onto v2",
+  "action rebaseOnto {\"name\":\"v2\"}",
+  "refresh"
+ ],
  "web / ref tag:v2 panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
  ],
@@ -55797,6 +55800,13 @@
    "type": "separator"
   },
   {
+   "label": "Rebase main onto v2",
+   "id": "rebaseOnto"
+  },
+  {
+   "type": "separator"
+  },
+  {
    "label": "Checkout the commit at v2",
    "id": "checkoutCommit"
   },
@@ -55836,21 +55846,16 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete tag from remote",
-   "submenu": [
-    {
-     "label": "Delete v2 from bb",
-     "id": "deleteTagRemote:0"
-    },
-    {
-     "label": "Delete v2 from mirror",
-     "id": "deleteTagRemote:1"
-    },
-    {
-     "label": "Delete v2 from origin",
-     "id": "deleteTagRemote:2"
-    }
-   ]
+   "label": "Delete v2 from bb",
+   "id": "deleteTagRemote:0"
+  },
+  {
+   "label": "Delete v2 from mirror",
+   "id": "deleteTagRemote:1"
+  },
+  {
+   "label": "Delete v2 from origin",
+   "id": "deleteTagRemote:2"
   },
   {
    "type": "separator"
@@ -55956,6 +55961,11 @@
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v2 to origin"
+ ],
+ "web / ref tag:v2 panel=true / darwin: id rebaseOnto": [
+  "task Rebase onto v2",
+  "action rebaseOnto {\"name\":\"v2\"}",
+  "refresh"
  ],
  "web / ref tag:v2 panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"

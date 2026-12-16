@@ -708,6 +708,36 @@ async fn multi_menu(cwd: &str, env: &Env, shas: &[String], wip: bool) -> Res<Vec
     ]))
 }
 
+async fn remote_tag_names(cwd: &str, remotes: &[RemoteIn]) -> Vec<Option<Vec<String>>> {
+    let mut found = Vec::new();
+    for remote in remotes {
+        let listing = tokio::time::timeout(
+            std::time::Duration::from_secs(2),
+            actions::raw(
+                cwd,
+                &["ls-remote", "--tags", "--refs", &remote.name],
+                Some(actions::env(&[
+                    ("GIT_TERMINAL_PROMPT", "0"),
+                    ("GIT_ASKPASS", "true"),
+                    ("GIT_SSH_COMMAND", "ssh -o BatchMode=yes"),
+                ])),
+                None,
+            ),
+        )
+        .await;
+        found.push(match listing {
+            Ok(r) if r.code == 0 => Some(
+                r.stdout
+                    .lines()
+                    .filter_map(|l| l.split_once("refs/tags/").map(|(_, n)| n.trim().to_string()))
+                    .collect(),
+            ),
+            _ => None,
+        });
+    }
+    found
+}
+
 pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<MenuSpec>>> {
     let items = match kind {
         MenuKind::Commit => {
@@ -718,7 +748,8 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
             let a: RefArgs = actions::parse(args)?;
             if a.reference.kind == RefKind::Tag {
                 let info = range_info(cwd, &a.reference.sha).await?;
-                tag::tag_menu(&a.env, &a.reference, &info, a.panel)
+                let on_remote = remote_tag_names(cwd, &a.env.remotes).await;
+                tag::tag_menu(&a.env, &a.reference, &info, a.panel, &on_remote)
             } else {
                 branch::ref_menu(cwd, &a.env, &a.reference, a.panel).await?
             }
@@ -731,7 +762,8 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
         MenuKind::Tag => {
             let a: RefArgs = actions::parse(args)?;
             let info = range_info(cwd, &a.reference.sha).await?;
-            tag::tag_menu(&a.env, &a.reference, &info, a.panel)
+            let on_remote = remote_tag_names(cwd, &a.env.remotes).await;
+            tag::tag_menu(&a.env, &a.reference, &info, a.panel, &on_remote)
         }
         MenuKind::Remote => {
             let a: RemoteArgs = actions::parse(args)?;
@@ -801,6 +833,45 @@ mod tests {
                 }
             })
             .collect()
+    }
+
+    fn tag_labels(head: &str, on_remote: &[Option<Vec<String>>]) -> Vec<String> {
+        let env: Env = serde_json::from_value(json!({
+            "head": head, "branch": "develop",
+            "remotes": [{"name": "origin", "url": "u"}],
+        }))
+        .unwrap();
+        let tag: RefIn = serde_json::from_value(json!({
+            "kind": "tag", "name": "v1", "full": "refs/tags/v1", "sha": "aaa",
+        }))
+        .unwrap();
+        let info: RangeInfo = serde_json::from_value(json!({
+            "ancestor": true, "isHead": false, "children": 1, "hasMerges": false, "descendant": false,
+        }))
+        .unwrap();
+        labels(&tidy(tag::tag_menu(&env, &tag, &info, true, on_remote)))
+    }
+
+    #[test]
+    fn tag_menu_offers_push_only_for_a_tag_missing_on_the_remote() {
+        let local = tag_labels("bbb", &[Some(vec![])]);
+        assert!(local.contains(&"Push v1 to origin".to_string()));
+        assert!(!local.iter().any(|l| l == "Delete v1 from origin"));
+        let pushed = tag_labels("bbb", &[Some(vec!["v1".to_string()])]);
+        assert!(!pushed.iter().any(|l| l.starts_with("Push v1")));
+        assert!(pushed.contains(&"Delete v1 from origin".to_string()));
+        assert!(!pushed.contains(&"Delete tag from remote".to_string()));
+        let unknown = tag_labels("bbb", &[None]);
+        assert!(unknown.contains(&"Push v1 to origin".to_string()));
+        assert!(unknown.contains(&"Delete v1 from origin".to_string()));
+    }
+
+    #[test]
+    fn tag_menu_at_head_keeps_only_the_rebase_item() {
+        let at_head = tag_labels("aaa", &[Some(vec![])]);
+        assert!(at_head.contains(&"Rebase develop onto v1".to_string()));
+        assert!(!at_head.iter().any(|l| l.starts_with("Interactive Rebase")));
+        assert!(!at_head.iter().any(|l| l.starts_with("Fast-forward")));
     }
 
     #[test]
