@@ -580,6 +580,7 @@
  "cherryPick": {
   "ret": true,
   "log": [
+   "bar Do you want to immediately commit the cherry picked changes? | Yes,No | []",
    "task Cherry pick",
    "record {\"label\":\"Cherry pick\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\",\"branch\":\"main\"}}",
    "refresh"
@@ -598,11 +599,31 @@
    "marks": ""
   }
  },
+ "cherryPick-cancel": {
+  "ret": false,
+  "log": [
+   "bar Do you want to immediately commit the cherry picked changes? | Yes,No | []"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/merged 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/side 5ccac368f9b2caf98392690fb050d38e3d522bf2  side work\nrefs/heads/unmerged 796f3aae9dc9b5989095275e329e942b234f2c7e  unmerged work\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n5ccac368f9b2caf98392690fb050d38e3d522bf2 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 side work\n\n796f3aae9dc9b5989095275e329e942b234f2c7e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 unmerged work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/cherryPick-cancel/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": ""
+  }
+ },
  "cherryPick-conflict": {
   "ret": false,
   "log": [
+   "bar Do you want to immediately commit the cherry picked changes? | Yes,No | []",
    "task Cherry pick",
-   "toast error error: could not apply 9222b98... side change\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git cherry-pick --continue\".\nhint: You can instead skip this commit with \"git cherry-pick --skip\".\nhint: To abort and get back to the state before \"git cherry-pick\",\nhint: run \"git cherry-pick --abort\".\nhint: Disable this message with \"git config set advice.mergeConflict false\"",
+   "toast error There are merge conflicts that need to be resolved",
    "refresh"
   ],
   "state": {
@@ -622,6 +643,7 @@
  "cherryPick-merge": {
   "ret": true,
   "log": [
+   "bar Do you want to immediately commit the cherry picked changes? | Yes,No | []",
    "task Cherry pick",
    "record {\"label\":\"Cherry pick\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"target\"},\"after\":{\"head\":\"26242afcc5083c1b2b72987b12aaae4306172f13\",\"branch\":\"target\"}}",
    "refresh"
@@ -636,6 +658,27 @@
    "branch": "refs/heads/target\n",
    "diff": "",
    "cached": "",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": ""
+  }
+ },
+ "cherryPick-no-commit": {
+  "ret": true,
+  "log": [
+   "bar Do you want to immediately commit the cherry picked changes? | Yes,No | []",
+   "task Cherry pick",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/merged 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/side 5ccac368f9b2caf98392690fb050d38e3d522bf2  side work\nrefs/heads/unmerged 796f3aae9dc9b5989095275e329e942b234f2c7e  unmerged work\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n5ccac368f9b2caf98392690fb050d38e3d522bf2 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 side work\n\n796f3aae9dc9b5989095275e329e942b234f2c7e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 unmerged work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "A  s.txt\u0000",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/cherryPick-no-commit/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "diff --git a/s.txt b/s.txt\nnew file mode 100644\nindex 0000000..b478595\n--- /dev/null\n+++ b/s.txt\n@@ -0,0 +1 @@\n+s\n",
    "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
    "marks": ""
   }
@@ -665,7 +708,7 @@
   "ret": false,
   "log": [
    "task Cherry pick 1 commits",
-   "toast error error: could not apply bef3227... fifth\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git cherry-pick --continue\".\nhint: You can instead skip this commit with \"git cherry-pick --skip\".\nhint: To abort and get back to the state before \"git cherry-pick\",\nhint: run \"git cherry-pick --abort\".\nhint: Disable this message with \"git config set advice.mergeConflict false\"",
+   "toast error There are merge conflicts that need to be resolved",
    "refresh"
   ],
   "state": {

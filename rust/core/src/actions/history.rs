@@ -17,6 +17,12 @@ struct Sha {
 struct Pick {
     sha: String,
     parents: usize,
+    #[serde(default = "commit_by_default")]
+    commit: bool,
+}
+
+fn commit_by_default() -> bool {
+    true
 }
 
 #[derive(Deserialize)]
@@ -308,10 +314,18 @@ async fn range_info(cwd: &str, args: &Value) -> Res<Value> {
 
 async fn cherry_pick(cwd: &str, args: &Value) -> Res<Value> {
     let a: Pick = parse(args)?;
-    if a.parents > 1 {
-        return run(cwd, true, git(cwd, &["cherry-pick", "-m", "1", &a.sha])).await;
+    let mut list = vec!["cherry-pick"];
+    if !a.commit {
+        list.push("-n");
     }
-    let result = run(cwd, true, git(cwd, &["cherry-pick", &a.sha])).await;
+    if a.parents > 1 {
+        list.extend(["-m", "1"]);
+    }
+    list.push(&a.sha);
+    if a.parents > 1 {
+        return run(cwd, true, git(cwd, &list)).await;
+    }
+    let result = run(cwd, true, git(cwd, &list)).await;
     match result {
         Err(error) if error.contains("now empty") => {
             git(cwd, &["cherry-pick", "--abort"]).await?;

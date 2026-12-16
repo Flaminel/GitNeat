@@ -91,9 +91,7 @@
   "refresh"
  ],
  "behind / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -280,9 +278,7 @@
   "refresh"
  ],
  "behind / commit remote work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / commit remote work / darwin: id copyBranchName": [
   "copy origin/main"
@@ -722,9 +718,7 @@
   "refresh"
  ],
  "behind / commit topic work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / commit topic work / darwin: id copyBranchName": [
   "copy topic"
@@ -1910,9 +1904,7 @@
   "refresh"
  ],
  "behind / ref local:topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / ref local:topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -2122,9 +2114,7 @@
   "refresh"
  ],
  "behind / ref local:topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / ref local:topic panel=true / darwin: id copyBranchName": [
   "copy topic"
@@ -2316,9 +2306,7 @@
   "refresh"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id copyBranchName": [
   "copy origin/main"
@@ -2480,9 +2468,7 @@
   "refresh"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id copyBranchName": [
   "copy origin/main"
@@ -2709,9 +2695,7 @@
   "refresh"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -2902,9 +2886,7 @@
   "refresh"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id copyBranchName": [
   "copy origin/topic"
@@ -3317,9 +3299,7 @@
   "refresh"
  ],
  "branches / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "branches / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -3843,9 +3823,7 @@
   "refresh"
  ],
  "branches / commit side work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "branches / commit side work / darwin: id copyBranchName": [
   "copy feature/deep"
@@ -4049,9 +4027,7 @@
   "refresh"
  ],
  "branches / commit unmerged work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "branches / commit unmerged work / darwin: id copyBranchName": [
   "copy unmerged"
@@ -4917,9 +4893,7 @@
   "refresh"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id copyBranchName": [
   "copy feature/deep"
@@ -5084,9 +5058,7 @@
   "refresh"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id copyBranchName": [
   "copy feature/deep"
@@ -5864,9 +5836,7 @@
   "refresh"
  ],
  "branches / ref local:unmerged panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "branches / ref local:unmerged panel=false / darwin: id copyBranchName": [
   "copy unmerged"
@@ -6031,9 +6001,7 @@
   "refresh"
  ],
  "branches / ref local:unmerged panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "branches / ref local:unmerged panel=true / darwin: id copyBranchName": [
   "copy unmerged"
@@ -6412,9 +6380,7 @@
   "refresh"
  ],
  "detached / commit fifth / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / commit fifth / darwin: id copyBranchName": [
   "copy main"
@@ -6561,9 +6527,7 @@
   "refresh"
  ],
  "detached / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -6850,9 +6814,7 @@
   "refresh"
  ],
  "detached / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / commit second / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -7011,9 +6973,7 @@
   "refresh"
  ],
  "detached / commit third / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / commit third / darwin: id copySha": [
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
@@ -7385,9 +7345,7 @@
   "refresh"
  ],
  "detached / ref local:main panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -7522,9 +7480,7 @@
   "refresh"
  ],
  "detached / ref local:main panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
@@ -7651,9 +7607,7 @@
   "refresh"
  ],
  "detached / ref tag:v1 panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / ref tag:v1 panel=false / darwin: id copyTagName": [
   "copy v1"
@@ -7773,9 +7727,7 @@
   "refresh"
  ],
  "detached / ref tag:v1 panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "detached / ref tag:v1 panel=true / darwin: id copyTagName": [
   "copy v1"
@@ -8117,9 +8069,7 @@
   "refresh"
  ],
  "dirty / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "dirty / commit first / darwin: id compareWip": [
   "compareWip 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -11058,9 +11008,7 @@
   "refresh"
  ],
  "diverged / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -11438,9 +11386,7 @@
   "refresh"
  ],
  "diverged / commit remote work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / commit remote work / darwin: id copyBranchName": [
   "copy origin/main"
@@ -11606,9 +11552,7 @@
   "refresh"
  ],
  "diverged / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / commit second / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -11849,9 +11793,7 @@
   "refresh"
  ],
  "diverged / commit topic work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / commit topic work / darwin: id copyBranchName": [
   "copy topic"
@@ -13018,9 +12960,7 @@
   "refresh"
  ],
  "diverged / ref local:topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / ref local:topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -13229,9 +13169,7 @@
   "refresh"
  ],
  "diverged / ref local:topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / ref local:topic panel=true / darwin: id copyBranchName": [
   "copy topic"
@@ -13422,9 +13360,7 @@
   "refresh"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id copyBranchName": [
   "copy origin/main"
@@ -13585,9 +13521,7 @@
   "refresh"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id copyBranchName": [
   "copy origin/main"
@@ -13813,9 +13747,7 @@
   "refresh"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -14005,9 +13937,7 @@
   "refresh"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id copyBranchName": [
   "copy origin/topic"
@@ -14423,9 +14353,7 @@
   "refresh"
  ],
  "ff-behind / commit feature one / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-behind / commit feature one / darwin: id copySha": [
   "copy 653f553f49301332d97b220b23f2213e526925d6"
@@ -14742,9 +14670,7 @@
   "refresh"
  ],
  "ff-behind / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-behind / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -14958,9 +14884,7 @@
   "refresh"
  ],
  "ff-behind / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-behind / commit second / darwin: id copyBranchName": [
   "copy main"
@@ -15851,9 +15775,7 @@
   "refresh"
  ],
  "ff-behind / ref local:main panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-behind / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -16063,9 +15985,7 @@
   "refresh"
  ],
  "ff-behind / ref local:main panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-behind / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
@@ -16420,9 +16340,7 @@
   "refresh"
  ],
  "ff-head / commit feature one / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-head / commit feature one / darwin: id copySha": [
   "copy 653f553f49301332d97b220b23f2213e526925d6"
@@ -16596,9 +16514,7 @@
   "refresh"
  ],
  "ff-head / commit feature two / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-head / commit feature two / darwin: id copyBranchName": [
   "copy feature"
@@ -16760,9 +16676,7 @@
   "refresh"
  ],
  "ff-head / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-head / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -17428,9 +17342,7 @@
   "refresh"
  ],
  "ff-head / ref local:feature panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-head / ref local:feature panel=false / darwin: id copyBranchName": [
   "copy feature"
@@ -17595,9 +17507,7 @@
   "refresh"
  ],
  "ff-head / ref local:feature panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "ff-head / ref local:feature panel=true / darwin: id copyBranchName": [
   "copy feature"
@@ -18378,9 +18288,7 @@
   "refresh"
  ],
  "linear / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "linear / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -18533,9 +18441,7 @@
   "refresh"
  ],
  "linear / commit fourth / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "linear / commit fourth / darwin: id copySha": [
   "copy 235cebbc6d7df6347a964c62d4c210f798da9f30"
@@ -18694,9 +18600,7 @@
   "refresh"
  ],
  "linear / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "linear / commit second / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -18855,9 +18759,7 @@
   "refresh"
  ],
  "linear / commit third / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "linear / commit third / darwin: id copySha": [
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
@@ -19946,9 +19848,7 @@
   "refresh"
  ],
  "merges / commit feature work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merges / commit feature work / darwin: id copyBranchName": [
   "copy feat"
@@ -20090,9 +19990,7 @@
   "refresh"
  ],
  "merges / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merges / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -20205,9 +20103,7 @@
   "refresh"
  ],
  "merges / commit main work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"2300b22a41f48c8d2bec4c6e0f840c8dfaddc73e\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merges / commit main work / darwin: id copySha": [
   "copy 2300b22a41f48c8d2bec4c6e0f840c8dfaddc73e"
@@ -20320,9 +20216,7 @@
   "refresh"
  ],
  "merges / commit merge feat / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"3628932e4586ec57d6b1240b9fc95e9653bad34d\",\"parents\":2}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merges / commit merge feat / darwin: id copySha": [
   "copy 3628932e4586ec57d6b1240b9fc95e9653bad34d"
@@ -20435,9 +20329,7 @@
   "refresh"
  ],
  "merges / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merges / commit second / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -20942,9 +20834,7 @@
   "refresh"
  ],
  "merges / ref local:feat panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merges / ref local:feat panel=false / darwin: id copyBranchName": [
   "copy feat"
@@ -21108,9 +20998,7 @@
   "refresh"
  ],
  "merges / ref local:feat panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merges / ref local:feat panel=true / darwin: id copyBranchName": [
   "copy feat"
@@ -21735,9 +21623,7 @@
   "refresh"
  ],
  "merging / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merging / commit first / darwin: id compareWip": [
   "compareWip 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -22072,9 +21958,7 @@
   "refresh"
  ],
  "merging / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merging / commit second / darwin: id compareWip": [
   "compareWip 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -22281,9 +22165,7 @@
   "refresh"
  ],
  "merging / commit side change / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merging / commit side change / darwin: id compareWip": [
   "compareWip 9222b9829b9268eb92c4bccbca68d557b8f672bd"
@@ -23993,9 +23875,7 @@
   "refresh"
  ],
  "merging / ref local:side panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merging / ref local:side panel=false / darwin: id copyBranchName": [
   "copy side"
@@ -24159,9 +24039,7 @@
   "refresh"
  ],
  "merging / ref local:side panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "merging / ref local:side panel=true / darwin: id copyBranchName": [
   "copy side"
@@ -24674,9 +24552,7 @@
   "refresh"
  ],
  "orphan / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "orphan / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -24829,9 +24705,7 @@
   "refresh"
  ],
  "orphan / commit fourth / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "orphan / commit fourth / darwin: id copySha": [
   "copy 235cebbc6d7df6347a964c62d4c210f798da9f30"
@@ -25028,9 +24902,7 @@
   "refresh"
  ],
  "orphan / commit other work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "orphan / commit other work / darwin: id copyBranchName": [
   "copy other"
@@ -25195,9 +25067,7 @@
   "refresh"
  ],
  "orphan / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "orphan / commit second / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -25356,9 +25226,7 @@
   "refresh"
  ],
  "orphan / commit third / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "orphan / commit third / darwin: id copySha": [
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
@@ -26153,9 +26021,7 @@
   "refresh"
  ],
  "orphan / ref local:other panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "orphan / ref local:other panel=false / darwin: id copyBranchName": [
   "copy other"
@@ -26319,9 +26185,7 @@
   "refresh"
  ],
  "orphan / ref local:other panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "orphan / ref local:other panel=true / darwin: id copyBranchName": [
   "copy other"
@@ -26679,9 +26543,7 @@
   "refresh"
  ],
  "picking / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "picking / commit first / darwin: id compareWip": [
   "compareWip 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -27016,9 +26878,7 @@
   "refresh"
  ],
  "picking / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "picking / commit second / darwin: id compareWip": [
   "compareWip 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -27225,9 +27085,7 @@
   "refresh"
  ],
  "picking / commit side change / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "picking / commit side change / darwin: id compareWip": [
   "compareWip 9222b9829b9268eb92c4bccbca68d557b8f672bd"
@@ -28333,9 +28191,7 @@
   "refresh"
  ],
  "picking / ref local:side panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "picking / ref local:side panel=false / darwin: id copyBranchName": [
   "copy side"
@@ -28499,9 +28355,7 @@
   "refresh"
  ],
  "picking / ref local:side panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "picking / ref local:side panel=true / darwin: id copyBranchName": [
   "copy side"
@@ -28840,9 +28694,7 @@
   "refresh"
  ],
  "rebasing / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / commit first / darwin: id compareWip": [
   "compareWip 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -29011,9 +28863,7 @@
   "refresh"
  ],
  "rebasing / commit main change / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / commit main change / darwin: id compareWip": [
   "compareWip 5ce40140bc75257c66d76b6931441db7cba6445c"
@@ -29230,9 +29080,7 @@
   "refresh"
  ],
  "rebasing / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / commit second / darwin: id compareWip": [
   "compareWip d30b575b520d05ead085b328d99ccf6b76dfc0b1"
@@ -29446,9 +29294,7 @@
   "refresh"
  ],
  "rebasing / commit side change / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / commit side change / darwin: id compareWip": [
   "compareWip 9222b9829b9268eb92c4bccbca68d557b8f672bd"
@@ -30185,9 +30031,7 @@
   "refresh"
  ],
  "rebasing / ref local:main panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -30322,9 +30166,7 @@
   "refresh"
  ],
  "rebasing / ref local:main panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
@@ -30476,9 +30318,7 @@
   "refresh"
  ],
  "rebasing / ref local:side panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / ref local:side panel=false / darwin: id copyBranchName": [
   "copy side"
@@ -30613,9 +30453,7 @@
   "refresh"
  ],
  "rebasing / ref local:side panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "rebasing / ref local:side panel=true / darwin: id copyBranchName": [
   "copy side"
@@ -30952,9 +30790,7 @@
   "refresh"
  ],
  "remote / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "remote / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -31428,9 +31264,7 @@
   "refresh"
  ],
  "remote / commit topic work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "remote / commit topic work / darwin: id copyBranchName": [
   "copy topic"
@@ -32547,9 +32381,7 @@
   "refresh"
  ],
  "remote / ref local:topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "remote / ref local:topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -32759,9 +32591,7 @@
   "refresh"
  ],
  "remote / ref local:topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "remote / ref local:topic panel=true / darwin: id copyBranchName": [
   "copy topic"
@@ -33371,9 +33201,7 @@
   "refresh"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -33564,9 +33392,7 @@
   "refresh"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id copyBranchName": [
   "copy origin/topic"
@@ -34045,9 +33871,7 @@
   "refresh"
  ],
  "slashes / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -34689,9 +34513,7 @@
   "refresh"
  ],
  "slashes / commit topic work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / commit topic work / darwin: id copyBranchName": [
   "copy topic"
@@ -34940,9 +34762,7 @@
   "refresh"
  ],
  "slashes / commit x work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / commit x work / darwin: id copyBranchName": [
   "copy feature/x"
@@ -35995,9 +35815,7 @@
   "refresh"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id copyBranchName": [
   "copy feature/x"
@@ -36186,9 +36004,7 @@
   "refresh"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id copyBranchName": [
   "copy feature/x"
@@ -36796,9 +36612,7 @@
   "refresh"
  ],
  "slashes / ref local:topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / ref local:topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -37008,9 +36822,7 @@
   "refresh"
  ],
  "slashes / ref local:topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / ref local:topic panel=true / darwin: id copyBranchName": [
   "copy topic"
@@ -37943,9 +37755,7 @@
   "refresh"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -38136,9 +37946,7 @@
   "refresh"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id copyBranchName": [
   "copy origin/topic"
@@ -38602,9 +38410,7 @@
   "refresh"
  ],
  "stashed / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "stashed / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -38757,9 +38563,7 @@
   "refresh"
  ],
  "stashed / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "stashed / commit second / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -39918,9 +39722,7 @@
   "refresh"
  ],
  "tags / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / commit first / darwin: id copyBranchName": [
   "copy onTag"
@@ -40102,9 +39904,7 @@
   "refresh"
  ],
  "tags / commit second / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / commit second / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -41124,9 +40924,7 @@
   "refresh"
  ],
  "tags / ref local:onTag panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref local:onTag panel=false / darwin: id copyBranchName": [
   "copy onTag"
@@ -41326,9 +41124,7 @@
   "refresh"
  ],
  "tags / ref local:onTag panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref local:onTag panel=true / darwin: id copyBranchName": [
   "copy onTag"
@@ -41497,9 +41293,7 @@
   "refresh"
  ],
  "tags / ref tag:annotated panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref tag:annotated panel=false / darwin: id copyTagName": [
   "copy annotated"
@@ -41639,9 +41433,7 @@
   "refresh"
  ],
  "tags / ref tag:annotated panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref tag:annotated panel=true / darwin: id copyTagName": [
   "copy annotated"
@@ -42017,9 +41809,7 @@
   "refresh"
  ],
  "tags / ref tag:light panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref tag:light panel=false / darwin: id copyTagName": [
   "copy light"
@@ -42159,9 +41949,7 @@
   "refresh"
  ],
  "tags / ref tag:light panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref tag:light panel=true / darwin: id copyTagName": [
   "copy light"
@@ -42306,9 +42094,7 @@
   "refresh"
  ],
  "tags / ref tag:twin panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref tag:twin panel=false / darwin: id copyTagName": [
   "copy twin"
@@ -42448,9 +42234,7 @@
   "refresh"
  ],
  "tags / ref tag:twin panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags / ref tag:twin panel=true / darwin: id copyTagName": [
   "copy twin"
@@ -42794,9 +42578,7 @@
   "refresh"
  ],
  "tags-remote / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -43270,9 +43052,7 @@
   "refresh"
  ],
  "tags-remote / commit topic work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / commit topic work / darwin: id copyBranchName": [
   "copy topic"
@@ -44389,9 +44169,7 @@
   "refresh"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -44601,9 +44379,7 @@
   "refresh"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id copyBranchName": [
   "copy topic"
@@ -45213,9 +44989,7 @@
   "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -45406,9 +45180,7 @@
   "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id copyBranchName": [
   "copy origin/topic"
@@ -45578,9 +45350,7 @@
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id copyTagName": [
   "copy v0"
@@ -45749,9 +45519,7 @@
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id copyTagName": [
   "copy v0"
@@ -47354,9 +47122,7 @@
   "refresh"
  ],
  "web / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / commit first / darwin: id copyLink:0": [
   "copy https://bitbucket.org/team/repo/commits/56bdf81d54289222cdb6754b6f4612636ab70590"
@@ -47966,9 +47732,7 @@
   "refresh"
  ],
  "web / commit topic work / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / commit topic work / darwin: id copyBranchName": [
   "copy topic"
@@ -52121,9 +51885,7 @@
   "refresh"
  ],
  "web / ref local:topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref local:topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -52362,9 +52124,7 @@
   "refresh"
  ],
  "web / ref local:topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref local:topic panel=true / darwin: id copyBranchName": [
   "copy topic"
@@ -53111,9 +52871,7 @@
   "refresh"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -53340,9 +53098,7 @@
   "refresh"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id copyBranchName": [
   "copy bb/topic"
@@ -54079,9 +53835,7 @@
   "refresh"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -54308,9 +54062,7 @@
   "refresh"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id copyBranchName": [
   "copy mirror/topic"
@@ -55047,9 +54799,7 @@
   "refresh"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id copyBranchName": [
   "copy topic"
@@ -55276,9 +55026,7 @@
   "refresh"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"parents\":1}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id copyBranchName": [
   "copy origin/topic"
@@ -55476,9 +55224,7 @@
   "refresh"
  ],
  "web / ref tag:v1 panel=false / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref tag:v1 panel=false / darwin: id copyTagName": [
   "copy v1"
@@ -55712,9 +55458,7 @@
   "refresh"
  ],
  "web / ref tag:v1 panel=true / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "web / ref tag:v1 panel=true / darwin: id copyTagName": [
   "copy v1"
@@ -56740,9 +56484,7 @@
   "refresh"
  ],
  "worktrees / commit first / darwin: id cherryPick": [
-  "task Cherry pick",
-  "action cherryPick {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"parents\":0}",
-  "refresh"
+  "bar Do you want to immediately commit the cherry picked changes?"
  ],
  "worktrees / commit first / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"

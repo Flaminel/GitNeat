@@ -86,7 +86,7 @@ async function runNative(ctx: Ctx, label: string, fn: () => Promise<Done>): Prom
       try {
         box.done = await fn();
       } catch (error) {
-        if (/^Merge /.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|^Command failed: git merge/.test(error.message)) {
+        if (/^(Merge|Cherry pick)( |$)/.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|could not apply|^Command failed: git (merge|cherry-pick)/.test(error.message)) {
           throw new GitError("There are merge conflicts that need to be resolved");
         }
         throw error;
@@ -318,8 +318,15 @@ export async function createWorktree(ctx: Ctx, from: string, branch?: string): P
   }
 }
 
-export function cherryPick(ctx: Ctx, commit: Commit) {
-  return go(ctx, "Cherry pick", "cherryPick", { sha: commit.sha, parents: commit.parents.length });
+export async function cherryPick(ctx: Ctx, commit: Commit): Promise<boolean> {
+  const answer = await ctx.ui.bar("Do you want to immediately commit the cherry picked changes?", [
+    { label: "Yes", value: "yes" },
+    { label: "No", value: "no" },
+  ]);
+  if (!answer) {
+    return false;
+  }
+  return go(ctx, "Cherry pick", "cherryPick", { sha: commit.sha, parents: commit.parents.length, commit: answer.choice === "yes" });
 }
 
 export function revert(ctx: Ctx, commit: Commit) {

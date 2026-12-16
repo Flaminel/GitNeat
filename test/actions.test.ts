@@ -231,12 +231,14 @@ S("createWorktree-new", base, (ctx) => A.createWorktree(ctx, sha(ctx, "first")),
 S("createWorktree-detached", base, (ctx) => A.createWorktree(ctx, sha(ctx, "first")), { prompt: { name: "" } });
 S("createWorktree-branch", branches, (ctx) => A.createWorktree(ctx, sha(ctx, "first"), "side"));
 S("createWorktree-error", base, (ctx) => A.createWorktree(ctx, sha(ctx, "first"), "main"), { expect: /toast error/ });
-S("cherryPick", branches, (ctx) => A.cherryPick(ctx, by(ctx, "side work")));
+S("cherryPick", branches, (ctx) => A.cherryPick(ctx, by(ctx, "side work")), { answers: [{ choice: "yes" }] });
+S("cherryPick-no-commit", branches, (ctx) => A.cherryPick(ctx, by(ctx, "side work")), { answers: [{ choice: "no" }] });
+S("cherryPick-cancel", branches, (ctx) => A.cherryPick(ctx, by(ctx, "side work")), { expect: /bar/ });
 S("cherryPick-merge", (d) => {
   merges(d);
   g(d.repo, "checkout", "-q", "-b", "target", "main~2");
-}, (ctx) => A.cherryPick(ctx, by(ctx, "merge feat")));
-S("cherryPick-conflict", conflict, (ctx) => A.cherryPick(ctx, by(ctx, "side change")), { expect: /toast error/ });
+}, (ctx) => A.cherryPick(ctx, by(ctx, "merge feat")), { answers: [{ choice: "yes" }] });
+S("cherryPick-conflict", conflict, (ctx) => A.cherryPick(ctx, by(ctx, "side change")), { answers: [{ choice: "yes" }], expect: /toast error/ });
 S("cherryPickMany", (d) => {
   linear(d);
   g(d.repo, "checkout", "-q", "-b", "target", "main~3");
