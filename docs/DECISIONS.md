@@ -918,6 +918,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: Windows and Linux were not run. The new CSS uses no macOS specific value.
 - Limits (eleventh pass): D151 widens Preferences. D152 and D153 cover Repo Management and the Clone and Init dialogs. The NEW tab page was compared by its strings only (D159).
 - Limits (twelfth pass): D162 adds the Preferences nav icons. D164 adds the activity log and the status bar buttons.
+- Limits (thirteenth pass): D172 adds the commit template to the Commit page. The welcome state stays uncompared (D174).
 
 ## D114. GitKraken parity, third pass
 - Evidence: A GitKraken right-click gives a `POPUP_MENU` call only after a left click in the window. Without the click, the call does not fire. The hook on `ipcRenderer.invoke` is enough. The Pull caret and the breadcrumb dropdowns are page elements, not native menus.
@@ -933,6 +934,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: The WIP file menu in GitKraken has Unstage and delete file, Edit file and Delete file, and a different order. GitNeat keeps its order and omits those items (D113).
 - Limits: Not compared in this pass: worktree row, submodule row, tag row in the left panel, multi select commit menu, drag and drop menus, breadcrumb dropdowns, Pull caret, diff view header and the Windows and Linux CSS. The repository has no submodule to test. The left click in the harness opened a diff instead of the target row for these rows.
 - Limits (eleventh pass): The diff view toolbar was compared and matches (D157). The Windows and Linux CSS was read (D158).
+- Limits (thirteenth pass): The tab menu matches (D174). The Path and Tree toggle was not compared in GitKraken, because the toggle is a saved setting (D174).
 - Evidence: The GitKraken diff header shows the path, UTF-8, an Unstage File button and a close button. The second row has Edit in Working Directory, Staged, File View, Diff View, previous and next change, three view icons and two whitespace icons.
 
 ## D115. GitKraken parity, fourth pass
@@ -963,6 +965,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: Not compared: submodule row (the repository has none), drag and drop onto a remote branch, and Windows or Linux runs. The new CSS uses no macOS value. The traffic light position applies on macOS only.
 - Limits (eleventh pass): The diff header tooltips match (D157). The Windows and Linux code of the pass was read (D158). The two pane file history stays different.
 - Limits (twelfth pass): D160 builds the two pane file history. The Windows and Linux gap stays (D168).
+- Limits (thirteenth pass): D175 makes file history follow renames. D176 ran the Rust core tests on Linux in a container. The UI and Windows stay unrun.
 
 ## D116. GitKraken parity, fifth pass: drag and drop
 - Evidence: GitKraken builds the drop menu from the ancestry of the two refs, not from which one is current. The older ref gets `Fast-forward <old> to <new>` and `Merge <new> into <old>`. Two diverged refs get no Fast-forward. The merge then runs `Merge <dragged> into <target>`. A merge drop shows no banner (D126).
@@ -1289,3 +1292,45 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The new CSS has no platform value. The new Rust code in `git.rs` uses `std` time and a mutex. The menu change edits the macOS branch only. The key label for the status bar tooltip checks the platform.
 - Limits: No Windows or Linux run was made. The first run on those systems stays open.
 
+## D169. GitKraken parity, thirteenth pass: blame rows and activity log
+- Evidence: A blame row with text measured 18 px. An empty row measured 16 px. The avatar and date cells had 1 px of padding above and below.
+- Decision: The two cells get no vertical padding. All rows measure 16 px.
+- Evidence: The Activity Logs dialog showed `git diff-tree` with the read only filter on. The command only reads, so the filter missed it.
+- Decision: `diff-tree`, `diff-index`, `diff-files`, `name-rev`, `check-ignore` and `worktree list` count as read only.
+- Evidence: With the filter on, a failed `git switch -c` shows in red with `exit 128` and no stderr. With Use extended logging on, the dialog shows the read only calls and the stderr line under each failed call.
+
+## D170. GitKraken parity, thirteenth pass: interactive rebase
+- Evidence: GitKraken opens a full view from `Interactive Rebase <n> children of <sha>`. The header reads `Rebasing <n> commits onto <sha>` and has Cancel Rebase. Each row has a select with Pick, Reword, Squash and Drop, then the avatar and the subject. The footer lists the shortcuts `Pick Squash Reword Drop`, `Cmd+Up Move Up` and `Cmd+Down Move Down`. The buttons are Reset, Cancel Rebase and Start Rebase.
+- Decision: The GitNeat dialog uses the same header text, option labels, footer text and buttons. Reset restores the first list. Cmd or Ctrl with the arrow keys moves a row. Alt with the arrow keys still works.
+- Limits: GitNeat keeps a dialog, not a full view. It keeps Fixup, which GitKraken 11.9 does not offer. It keeps the short sha and the move buttons on each row.
+
+## D171. GitKraken parity, thirteenth pass: new branch and tag name
+- Evidence: `Create branch here`, `Create tag here` and `Create annotated tag here` open an input in the Branch / Tag column of the selected row. The placeholders are `enter branch name` and `enter tag name`. Escape closes the input. The bundle strings give `Must fill in branch name` and `Spaces are not allowed in branch name`.
+- Decision: `ctx.askRefName` shows the same input in the graph row. Enter with an empty name or a name with a space marks the input red and shows the error as a tooltip. Escape and a click elsewhere close it. An annotated tag asks for the message in a dialog after the name.
+- Skipped: Entering a name and pressing Enter would create a ref in the repository of the user. The click was not made. The text after Enter in GitKraken for an annotated tag was not captured.
+- Limits: If the Branch / Tag column is hidden, the input does not show.
+
+## D172. GitKraken parity, thirteenth pass: commit template
+- Evidence: The GitKraken Commit page has Push after each commit, Skip git hooks, Merge Behavior with Squash, and Commit Template. Commit Template has Apply this template to commit messages, Remove comments from commit messages, a Summary field with the placeholder 72 and a Description box.
+- Decision: GitNeat adds Commit Template with Apply, Summary and Description. A new commit form starts with the template text. A commit resets the form to the template. The template is a global setting.
+- Limits: GitNeat omits Remove comments and the Squash merge switch. The template does not read the git setting `commit.template`.
+
+## D173. GitKraken parity, thirteenth pass: compare view
+- Evidence: Two selected commits show `Viewing diff between 2 commits` and a card for each commit. A card holds the avatar, the subject, the date with `by <author>` and the short sha at the right in a monospace font.
+- Decision: GitNeat draws the same cards on a lighter background with a 4 px gap.
+- Limits: GitKraken sorts the cards newest first. GitNeat keeps the selection order. The Explain commits button stays out (D11).
+
+## D174. GitKraken parity, thirteenth pass: tab menu, tree view, welcome state
+- Evidence: The tab menu in GitKraken is Close tab, Close other tabs, Close tabs to the right, Alias repository, a line and Reopen Closed Tab. GitNeat has the same items.
+- Skipped: The Path and Tree toggle of the file list is a saved setting. A click would change the setting of the user. The tree view was not compared.
+- Skipped: The welcome form needs a sign out or a first run. Both change the account. The form was not captured. Its bundle strings are an account step (Connect Git Provider, Skip this step). GitNeat has no account.
+
+## D175. GitKraken parity, thirteenth pass: worktree browse, rename history, H key
+- Decision: The Working directory field of Create Worktree has a Browse button. It opens the folder picker. A text field in a dialog takes `browse: true` for this.
+- Decision: `load_file_history_page` adds a `path` to each commit. The value is the file name at that commit, from `git log --follow --name-only`. File View, Blame and Diff View use it. Before, they used the current name and failed on a commit before a rename.
+- Decision: H keeps its meaning: it selects the head commit. GitKraken gives the key to Select the Item to the Left, which moves between lanes of the graph. GitNeat has no such move and no other key for the head commit.
+
+## D176. GitKraken parity, thirteenth pass: platforms
+- Evidence: No Windows machine or runner exists. No Linux desktop exists. A Linux container runs on the Mac. The GitHub repository has no self hosted runner.
+- Decision: The Rust core tests ran in a `rust:1` Linux container (aarch64). Result: 78 tests passed and 1 failed. The failing test `file_history_page_windows_the_scan` needs a history of more than one commit. The container copy had one commit. The failure comes from the test input, not from the platform.
+- Limits: The container has no display. The UI, the Electron app and the Tauri bundle did not run on Linux. Windows did not run at all. The gap stays open.
