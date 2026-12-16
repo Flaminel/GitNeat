@@ -32,6 +32,7 @@ export interface AppApi {
   shortcuts(): void;
   activityLog(): void;
   preferences(): unknown;
+  preferencesPage(page: "gitflow" | "signing"): unknown;
   zoom(step: number): void;
   toggleSetting(key: "toolbarLabels" | "syntaxHighlighting"): void;
   openRepo(path: string): void;
@@ -101,6 +102,8 @@ export function buildCommands(app: AppApi, repo: RepoApi | null): Command[] {
     command("openInExternalEditor", "Open in External Editor", need((_, c) => app.openInEditor(c.cwd)), { hidden: "ide vscode code", flags: r }),
     command("closeRepo", "Close Tab", app.closeTab),
     command("keyboardShortcuts", "Keyboard Shortcuts", app.shortcuts, { hidden: "keymap keys hotkeys" }),
+    command("configureGitflow", "Configure Gitflow", () => app.preferencesPage("gitflow"), { flags: r }),
+    command("configureSigning", "Configure Commit Signing", () => app.preferencesPage("signing"), { flags: r }),
     command("activityLogs", "Activity Logs", app.activityLog, { hidden: "logs git commands history" }),
     command("settings", "Settings", app.preferences, { hidden: "preferences options" }),
     command("viewWorkingDirChanges", "View Working Directory Changes", need((p, c) => c.data.status.length && p.showWip()), { hidden: "changes wip workdir working", flags: r }),

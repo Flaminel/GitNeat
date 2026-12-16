@@ -437,6 +437,7 @@ export function App() {
     closeTab: () => state.active !== MANAGEMENT && closeTabs((i) => i !== state.active),
     openManagement,
     preferences,
+    preferencesPage: (page) => setPrefsPage(page),
     zoom: (step) => (step ? stepZoom(step) : update((s) => ({ ...s, layout: { ...s.layout, zoom: 1 } }))),
     toggleSetting: (key) => update((s) => ({ ...s, settings: { ...s.settings, [key]: !s.settings[key] } })),
     openRepo: openTab,
