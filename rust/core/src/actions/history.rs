@@ -365,7 +365,14 @@ async fn merge(cwd: &str, args: &Value) -> Res<Value> {
         list.push("--no-ff");
     }
     list.extend(["--no-edit", &a.name]);
-    run(cwd, true, git(cwd, &list)).await
+    let mut done = run(cwd, true, git(cwd, &list)).await?;
+    if a.squash {
+        if let Some(text) = crate::loaders::git_path_text(cwd, "SQUASH_MSG").await {
+            let (summary, description) = crate::loaders::message_parts(&text);
+            done["message"] = json!({ "summary": summary, "description": description });
+        }
+    }
+    Ok(done)
 }
 
 async fn merge_into(cwd: &str, args: &Value) -> Res<Value> {
@@ -544,12 +551,22 @@ mod tests {
         sh(&dir, &["checkout", "-q", "-b", "topic"]);
         write_commit(&dir, "g", "b\n", "topic work");
         sh(&dir, &["checkout", "-q", "main"]);
-        merge(
+        let done = merge(
             cwd,
             &json!({"name": "topic", "noFf": false, "squash": true}),
         )
         .await
         .unwrap();
+        assert_eq!(
+            done["message"]["summary"],
+            "Squashed commit of the following:"
+        );
+        assert!(
+            done["message"]["description"]
+                .as_str()
+                .unwrap()
+                .contains("topic work")
+        );
         let head = git(cwd, &["log", "--format=%s", "-1"]).await.unwrap();
         assert_eq!(head.trim(), "base");
         let staged = git(cwd, &["diff", "--cached", "--name-only"])

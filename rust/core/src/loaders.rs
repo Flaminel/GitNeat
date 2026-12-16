@@ -660,7 +660,7 @@ pub struct OperationInfo {
     pub total: usize,
 }
 
-fn message_parts(text: &str) -> (String, String) {
+pub(crate) fn message_parts(text: &str) -> (String, String) {
     let lines: Vec<&str> = text.lines().collect();
     let summary = lines.first().copied().unwrap_or_default().to_string();
     let body: Vec<&str> = lines
@@ -691,7 +691,7 @@ async fn rebase_steps(cwd: &str) -> (usize, usize) {
     (done, done + todo)
 }
 
-async fn git_path_text(cwd: &str, rel: &str) -> Option<String> {
+pub(crate) async fn git_path_text(cwd: &str, rel: &str) -> Option<String> {
     let r = raw(cwd, &["rev-parse", "--git-path", rel], None, None).await;
     if r.code != 0 {
         return None;

@@ -60,6 +60,7 @@ interface Done {
   record: { before: HeadState; after: HeadState; discard?: { sha: string; paths: string[] } } | null;
   toast?: string;
   notice?: string;
+  message?: { summary: string; description: string };
 }
 
 async function act<T = Done>(cwd: string, name: string, args: unknown): Promise<T> {
@@ -495,9 +496,14 @@ export async function renameBranch(ctx: Ctx, name: string): Promise<void> {
 
 export async function merge(ctx: Ctx, name: string, noFf = false): Promise<boolean> {
   const squash = !!ctx.commitDefaults.squash;
-  const ok = await go(ctx, `Merge ${name}`, "merge", { name, noFf, squash });
+  let message: Done["message"];
+  const ok = await runNative(ctx, `Merge ${name}`, async () => {
+    const done = await act(ctx.cwd, "merge", { name, noFf, squash });
+    message = done.message;
+    return done;
+  });
   if (ok && squash) {
-    setPending(ctx.cwd, { summary: `Squash merge ${name} into ${ctx.data.branch ?? "HEAD"}` });
+    setPending(ctx.cwd, message ?? { summary: `Squash merge ${name} into ${ctx.data.branch ?? "HEAD"}`, description: "" });
   }
   return ok;
 }

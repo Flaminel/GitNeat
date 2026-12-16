@@ -1866,7 +1866,10 @@
   }
  },
  "merge-ff-squash": {
-  "ret": true,
+  "ret": {
+   "summary": "Squashed commit of the following:",
+   "description": "commit 5ccac368f9b2caf98392690fb050d38e3d522bf2\nAuthor: t <t@x>\nDate:   Wed Jan 1 00:00:00 2020 +0000\n\n    side work"
+  },
   "log": [
    "task Merge side",
    "refresh"
@@ -1907,7 +1910,10 @@
   }
  },
  "mergeNoFf-squash": {
-  "ret": true,
+  "ret": {
+   "summary": "Squashed commit of the following:",
+   "description": "commit 5ccac368f9b2caf98392690fb050d38e3d522bf2\nAuthor: t <t@x>\nDate:   Wed Jan 1 00:00:00 2020 +0000\n\n    side work"
+  },
   "log": [
    "task Merge side",
    "refresh"

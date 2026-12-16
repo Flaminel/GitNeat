@@ -6,6 +6,7 @@ import path from "node:path";
 import test, { after, before } from "node:test";
 import type * as ActionsModule from "../src/actions";
 import { enabled, golden } from "./golden";
+import { getPending } from "../src/pendingMessage";
 import { loadRepo } from "./rust";
 import type * as NativeActionsModule from "../src/actions";
 import type { Commit, Ref } from "../src/repo";
@@ -288,13 +289,15 @@ S("merge-ff", branches, (ctx) => A.merge(ctx, "side"));
 S("merge-conflict", conflict, (ctx) => A.merge(ctx, "side"), { expect: /toast error/ });
 S("merge-error", base, (ctx) => A.merge(ctx, "nope"), { expect: /toast error/ });
 S("mergeNoFf", branches, (ctx) => A.mergeNoFf(ctx, "side"));
-S("mergeNoFf-squash", branches, (ctx) => {
+S("mergeNoFf-squash", branches, async (ctx) => {
   ctx.commitDefaults.squash = true;
-  return A.mergeNoFf(ctx, "side");
+  await A.mergeNoFf(ctx, "side");
+  return getPending(ctx.cwd);
 });
-S("merge-ff-squash", branches, (ctx) => {
+S("merge-ff-squash", branches, async (ctx) => {
   ctx.commitDefaults.squash = true;
-  return A.merge(ctx, "side");
+  await A.merge(ctx, "side");
+  return getPending(ctx.cwd);
 });
 S("rebaseOnto", (d) => {
   branches(d);
