@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "r
 import * as A from "./actions";
 import { Ctx, TodoEntry, UndoEntry } from "./actions";
 import { gitneat } from "./api";
+import { setGitTemplate } from "./pendingMessage";
 import { DetailPanel, OpenFile } from "./components/DetailPanel";
 import { DiffView } from "./components/DiffView";
 import { GraphView, SelectMode, WIP } from "./components/GraphView";
@@ -335,6 +336,17 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
       },
     [data, path, ui, load, openTab, openInEditor, prefs, setPrefs, layout, setLayout, settings.autoPrune, settings.autoUpdateSubmodules],
   );
+
+  useEffect(() => {
+    let live = true;
+    gitneat()
+      .action(path, "commitTemplate", {})
+      .then((text) => live && setGitTemplate(path, text as string | null))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [path]);
 
   useEffect(() => {
     let live = true;

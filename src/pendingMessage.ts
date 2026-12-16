@@ -8,6 +8,7 @@ export interface Pending {
 const EMPTY: Pending = { summary: "", description: "" };
 let template: Pending = EMPTY;
 const store = new Map<string, Pending>();
+const gitTemplates = new Map<string, Pending>();
 const listeners = new Set<() => void>();
 
 let strip = false;
@@ -27,7 +28,18 @@ export function joinMessage(summary: string, description: string): string {
     : text;
 }
 
-export const getPending = (cwd: string): Pending => store.get(cwd) ?? template;
+export const getPending = (cwd: string): Pending => store.get(cwd) ?? (template !== EMPTY ? template : gitTemplates.get(cwd) ?? EMPTY);
+
+export function setGitTemplate(cwd: string, text: string | null): void {
+  const [summary = "", ...rest] = (text ?? "").replace(/\n+$/, "").split("\n");
+  const description = rest.join("\n").replace(/^\n/, "");
+  if (summary || description) {
+    gitTemplates.set(cwd, { summary, description });
+  } else {
+    gitTemplates.delete(cwd);
+  }
+  listeners.forEach((l) => l());
+}
 
 export function setTemplate(value: Pending | null): void {
   template = value && (value.summary || value.description) ? value : EMPTY;
