@@ -1311,16 +1311,19 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: `ctx.askRefName` shows the same input in the graph row. Enter with an empty name or a name with a space marks the input red and shows the error as a tooltip. Escape and a click elsewhere close it. An annotated tag asks for the message in a dialog after the name.
 - Skipped: Entering a name and pressing Enter would create a ref in the repository of the user. The click was not made. The text after Enter in GitKraken for an annotated tag was not captured.
 - Limits: If the Branch / Tag column is hidden, the input does not show.
+- Limits (fifteenth pass): D182 shows the input over the row when the Branch / Tag column is hidden.
 
 ## D172. GitKraken parity, thirteenth pass: commit template
 - Evidence: The GitKraken Commit page has Push after each commit, Skip git hooks, Merge Behavior with Squash, and Commit Template. Commit Template has Apply this template to commit messages, Remove comments from commit messages, a Summary field with the placeholder 72 and a Description box.
 - Decision: GitNeat adds Commit Template with Apply, Summary and Description. A new commit form starts with the template text. A commit resets the form to the template. The template is a global setting.
 - Limits: GitNeat omits Remove comments and the Squash merge switch. The template does not read the git setting `commit.template`.
+- Limits (fifteenth pass): D182 adds Remove comments, the Squash switch and the `commit.template` setting.
 
 ## D173. GitKraken parity, thirteenth pass: compare view
 - Evidence: Two selected commits show `Viewing diff between 2 commits` and a card for each commit. A card holds the avatar, the subject, the date with `by <author>` and the short sha at the right in a monospace font.
 - Decision: GitNeat draws the same cards on a lighter background with a 4 px gap.
 - Limits: GitKraken sorts the cards newest first. GitNeat keeps the selection order. The Explain commits button stays out (D11).
+- Limits (fifteenth pass): D182 sorts the cards newest first.
 
 ## D174. GitKraken parity, thirteenth pass: tab menu, tree view, welcome state
 - Evidence: The tab menu in GitKraken is Close tab, Close other tabs, Close tabs to the right, Alias repository, a line and Reopen Closed Tab. GitNeat has the same items.
@@ -1344,6 +1347,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: The Rust branch menu adds Finish {branch} for a local branch that has a Gitflow prefix.
 - Skipped: A click on Initialize Gitflow in GitKraken writes to the repository. The section, the start forms and the finish forms were not captured. They follow the bundle strings and the bundle code.
 - Limits: GitKraken starts and finishes through its own Gitflow library. GitNeat uses plain git commands. A conflict in a finish leaves the merge open and shows the git error. GitKraken has a finish conflict banner. The section lists the branches flat, not in folders. The Gitflow section has no own panel with a Start and Finish button list.
+- Limits (fifteenth pass): D181 adds finish errors for a conflict and a missing branch, and folders in the section. The own Gitflow panel and the finish banner of GitKraken stay out.
 
 ## D178. GitKraken parity, fourteenth pass: Git Hooks page
 - Evidence: The page Git Hooks (repo specific) has a text, a field Git Hooks directory with a Browse button and the check Skip git hooks by default when committing. The directory is the hooks path for the repository and its linked worktrees.
@@ -1354,9 +1358,42 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: Commit Signing writes `gpg.format`, `gpg.program`, `user.signingkey`, `commit.gpgsign` and `tag.gpgsign` to the repository config. GitNeat has no profiles, so the page is not global. LFS is initialized when `filter.lfs.clean` is set. The button runs `git lfs install --local`.
 - Limits: Browse for the GPG Program and the Generate button for a new key are not built. LFS needs the git-lfs program: without it the button shows the git error. GitKraken ships its own copy.
 - Skipped: The click on Initialize LFS on This Repo writes to the repository. It was not run in GitKraken.
+- Limits (fifteenth pass): D181 adds Browse for the GPG Program. The Generate button stays out.
 
 ## D180. GitKraken parity, fourteenth pass: palette and platform
 - Decision: The palette has Configure Gitflow and Configure Commit Signing. Each opens its Preferences page.
 - Evidence: The Rust core tests ran again in the `rust:1` Linux container with a history of three commits. Result: 84 tests passed, 0 failed. This closes the failure of D176.
 - Limits: The Linux UI and Windows did not run. No machine exists for them. The gap stays open.
 - Skipped: The Encoding page and the Conflict Prevention page were read only. GitNeat has no feature behind them.
+
+## D181. GitKraken parity, fifteenth pass: Gitflow gaps
+- Evidence: The bundle has no banner text for a Gitflow finish conflict. It has the error titles `Failed to finish feature '{0}'` and the messages `{0} branch is required to finish feature` and `{0} and {1} branch required to finish hotfix`. It has the success text `Gitflow has been initialized` and the failure title `Failed initializing Gitflow`.
+- Decision: A finish that hits a conflict shows the text `There are merge conflicts that need to be resolved`, as the merge does. The merge stays open and the WIP panel shows it. A failed finish uses the title `Failed to finish <kind> '<name>'`. Finish names the missing develop or main branch before it runs git.
+- Decision: The GITFLOW section draws its branches as a tree with folders, like the Local section.
+- Decision: The Gitflow Preferences page shows a success toast after Initialize or Update and an error toast on failure.
+- Decision: The GPG Program field has a Browse button. The new call `pickFile` opens the file picker in both hosts.
+- Limits: GitKraken shows its own finish banner. The bundle gives no text for it, so GitNeat shows the toast and the WIP state.
+
+## D182. GitKraken parity, fifteenth pass: pass 13 leftovers
+- Decision: Compare cards sort newest first. The working directory card comes first.
+- Decision: If the Branch / Tag column is hidden, the inline name input shows at the left edge of the row.
+- Decision: The Commit page gets Remove comments from commit messages. The commit message drops each line that starts with `#`. The setting is global.
+- Decision: Merge Behavior has a Squash switch for the repository. A merge from the menu runs `git merge --squash`, stages the result and fills the summary with `Squash merge <branch> into <current>`. The user commits it.
+- Decision: A repository with `commit.template` starts a new commit form with the text of that file. The first line is the summary and the rest is the description. The template of the app wins if it is on.
+- Limits: The squash switch does not apply to a merge from a drop. GitKraken has the button text Commit and Squash Merge after a squash. GitNeat keeps the normal commit button. GitKraken has a Save Commit Template button that writes the template to git. GitNeat keeps the template in its own settings.
+
+## D183. GitKraken parity, fifteenth pass: audit of keyboard shortcuts, Notes, terminal and diff view
+- Evidence: The Keyboard Shortcuts modal in GitKraken 11.9 lists 39 rows in four groups. GitNeat has the same rows and keys, with three differences. GitKraken has `→ or L` for Select the Item to the Right. It has the row Select the Item to the Left with `← or H`. It has `Shift↓ or Shift J` and `Shift↑ or Shift K` for the item in the branch.
+- Decision: The Right arrow selects the first file, as L does, and the row shows both keys.
+- Skipped: The Left row stays out. H selects the head commit in GitNeat (D175). Shift with the arrow keys extends the selection in GitNeat. The row would promise a key that does another thing.
+- Evidence: GitKraken has no Notes feature in 11.9. The bundle has only View Release Notes, in the app menu and in the palette. It opens a page from the GitKraken servers in a tab.
+- Skipped: GitNeat has no release notes source. The item stays out.
+- Evidence: The In-App Terminal page in GitKraken has Font with Show Only Monospace Fonts, Font Size, Line Height, Cursor Style, Autocomplete options with Tab Behavior (Navigation, Enter, Ignore) and Enable Autocomplete Suggestions. GitNeat has Font, Font Size, Line Height and Cursor Style. The panel has no tab strip in both apps (D155). Profiles are an account feature (D179).
+- Skipped: Autocomplete suggestions need a suggestion engine (D103). The monospace filter needs a font list that the webview does not give.
+- Evidence: The diff toolbar tooltips match again: Hunk View, Inline View, Split View, Ignore Leading/Trailing Whitespace, Word Wrap, Previous Change and Next Change. The toolbar is the same as in D157.
+- Skipped: The Staged button and the hunk staging buttons need a dirty repository. The clean repository of the user was left alone.
+
+## D184. GitKraken parity, fifteenth pass: platforms
+- Evidence: No Windows or Linux machine and no self hosted runner exists. The workflow `build.yml` builds for Windows, macOS and Linux on GitHub runners. A run starts on a tag, a manual dispatch or a `/build` comment on a pull request. Each start needs a push.
+- Decision: The Rust core tests ran in the `rust:1` Linux container with a history of three commits. Result: 87 passed, 0 failed.
+- Limits: The task forbids a push. The CI matrix did not run. The Linux UI and Windows did not run. The gap stays open.

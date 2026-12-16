@@ -150,6 +150,9 @@ GitNeat has one frontend, one Rust core and two hosts (D108).
 | Change the inline name input for a new branch or tag (D171) | `RefNameInput` in `src/components/GraphView.tsx`, `askRefName` in `src/RepoView.tsx`, `createBranch` and `createTag` in `src/actions.ts` |
 | Change the commit template (D172) | `setTemplate` in `src/pendingMessage.ts`, the Commit Template rows in `src/components/Preferences.tsx` |
 | Change Gitflow (D177) | `rust/core/src/actions/gitflow.rs` for init, start and finish. `src/gitflow.ts` for the config. `GitflowPage` in `src/components/RepoConfig.tsx`. The GITFLOW section in `src/components/Sidebar.tsx`. `gitflowStart` and `gitflowFinish` in `src/actions.ts`. |
+| Change the Gitflow section tree, the finish errors or the Preferences toast (D181) | The GITFLOW section in `src/components/Sidebar.tsx`. `finish` in `rust/core/src/actions/gitflow.rs`. `runNative` and `failTitle` in `src/actions.ts`. `GitflowPage` in `src/components/RepoConfig.tsx`. |
+| Change a file picker (D181) | `pick_file` in `electron/main.ts` and `rust/tauri/src/ui.rs`, `pickFile` in `src/bridge-api.ts` and `src/api.ts`. |
+| Change Remove comments, the git template or the Squash switch (D182) | `joinMessage` and `setGitTemplate` in `src/pendingMessage.ts`. `commitTemplate` in `rust/core/src/actions/config.rs`. `merge` in `src/actions.ts` and `rust/core/src/actions/history.rs`. The Commit page in `src/components/Preferences.tsx`. |
 | Change a repo preference page (D178, D179) | `src/components/RepoConfig.tsx` and `src/components/Preferences.tsx`. `getConfig` and `setConfig` in `rust/core/src/actions/config.rs`. |
 | Change the diff toolbar or modes | `DiffView` in `src/components/DiffView.tsx` |
 | Change hunk or line staging | `src/diff.ts` for the patch, `applyPatch` in `src/actions.ts` for the git call |
