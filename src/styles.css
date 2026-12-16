@@ -4222,3 +4222,14 @@ body[data-notify$="Right"] .toasts {
   max-height: 16px;
   overflow: hidden;
 }
+
+.prefs-item {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.prefs-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}

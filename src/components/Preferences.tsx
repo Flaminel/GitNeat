@@ -10,6 +10,15 @@ const AUTO_UPDATE_LABELS: Record<SubmoduleAutoUpdate, string> = { default: "Use 
 
 export type PrefsPage = "general" | "tools" | "ui" | "editor" | "terminal" | "commit";
 
+const PAGE_ICONS: Record<PrefsPage, ReactNode> = {
+  general: <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M8 1.5v2 M8 12.5v2 M1.5 8h2 M12.5 8h2 M3.4 3.4l1.4 1.4 M11.2 11.2l1.4 1.4 M3.4 12.6l1.4-1.4 M11.2 4.8l1.4-1.4" />,
+  tools: <path d="M2.5 13.5l6-6 M10 2.5a3 3 0 0 0 0 4.5l.5.5a3 3 0 0 0 3-3l-1.5 1.5-1.5-.5-.5-1.5 1.5-1.5a3 3 0 0 0-1.5-.5z M3 3l3 3 M13 13l-2-2" />,
+  ui: <path d="M13.5 2.5c-3 1-6 4-7 7l1.5 1.5c3-1 6-4 5.5-8.5z M6 10c-2 0-2.5 2-3.5 3.5 2 0 4-.5 4-2.5z" />,
+  editor: <path d="M5.5 4.5l-3.5 3.5 3.5 3.5 M10.5 4.5l3.5 3.5-3.5 3.5 M9 3l-2 10" />,
+  terminal: <path d="M2.5 4.5l4 3.5-4 3.5 M8 12h5.5" />,
+  commit: <path d="M3.5 2.5h6l3 3v8h-9z M6 8.5h4 M6 11h4" />,
+};
+
 const PAGES: { id: PrefsPage; label: string }[] = [
   { id: "general", label: "General" },
   { id: "tools", label: "External Tools" },
@@ -104,6 +113,7 @@ const NOTIFY_POSITIONS = ["Top Left", "Top Right", "Bottom Left", "Bottom Right"
 export function Preferences(props: Props) {
   const mac = gitneat().platform === "darwin";
   const [wrap, setWrap] = useStored<boolean>("diff.wordWrap", false);
+  const [desc, setDesc] = useStored<string>("graph.description", "always", (v) => v === "always" || v === "hover" || v === "never");
   const { settings: s, setSettings: set, repoPrefs } = props;
   const [page, setPage] = useState<PrefsPage>(props.start);
   const editorLabel = s.externalEditor === "custom" ? CUSTOM_EDITOR : props.editors.find((e) => e.id === s.externalEditor)?.label ?? NO_EDITOR;
@@ -182,6 +192,9 @@ export function Preferences(props: Props) {
         </Row>
         <Check label="Show toolbar icon labels" checked={s.toolbarLabels} onChange={(v) => set({ toolbarLabels: v })} />
         <Check label="Show ghost branch/tag when hovering over or selecting a commit" checked={s.ghostPills} onChange={(v) => set({ ghostPills: v })} />
+        <Row label="Show commit description in graph">
+          <Select value={desc} onChange={setDesc} options={[["always", "Always"], ["hover", "On hover"], ["never", "Never"]]} />
+        </Row>
       </>
     ),
     editor: (
@@ -246,6 +259,9 @@ export function Preferences(props: Props) {
         <div className="prefs-section">Preferences</div>
         {PAGES.map((p) => (
           <button key={p.id} className={`prefs-item${page === p.id ? " active" : ""}`} onClick={() => setPage(p.id)}>
+            <svg className="prefs-icon" viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+              {PAGE_ICONS[p.id]}
+            </svg>
             {p.label}
           </button>
         ))}
@@ -254,6 +270,9 @@ export function Preferences(props: Props) {
             <div className="prefs-section repo">Repo-Specific Preferences</div>
             <div className="prefs-repo">Repo: {props.repoName}</div>
             <button className={`prefs-item${page === "commit" ? " active" : ""}`} onClick={() => setPage("commit")}>
+              <svg className="prefs-icon" viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                {PAGE_ICONS.commit}
+              </svg>
               Commit
             </button>
           </>
