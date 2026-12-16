@@ -1241,7 +1241,7 @@
   "copy dir/a.txt"
  ],
  "behind / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "behind / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/behind/repo/dir/a.txt"
@@ -1281,7 +1281,7 @@
   "copy dir/a.txt"
  ],
  "behind / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "behind / file commit / win32: id openEditor": [
   "openInEditor <root>/run/behind/repo/dir/a.txt"
@@ -4599,7 +4599,7 @@
   "copy dir/a.txt"
  ],
  "branches / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "branches / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/branches/repo/dir/a.txt"
@@ -4639,7 +4639,7 @@
   "copy dir/a.txt"
  ],
  "branches / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "branches / file commit / win32: id openEditor": [
   "openInEditor <root>/run/branches/repo/dir/a.txt"
@@ -7066,7 +7066,7 @@
   "copy dir/a.txt"
  ],
  "detached / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "detached / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/detached/repo/dir/a.txt"
@@ -7106,7 +7106,7 @@
   "copy dir/a.txt"
  ],
  "detached / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "detached / file commit / win32: id openEditor": [
   "openInEditor <root>/run/detached/repo/dir/a.txt"
@@ -8331,7 +8331,7 @@
   "copy a.txt"
  ],
  "dirty / file a.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file a.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/a.txt"
@@ -8371,7 +8371,7 @@
   "copy a.txt"
  ],
  "dirty / file a.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file a.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/a.txt"
@@ -8418,7 +8418,7 @@
   "copy a.txt"
  ],
  "dirty / file a.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file a.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/a.txt"
@@ -8470,7 +8470,7 @@
   "copy a.txt"
  ],
  "dirty / file a.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file a.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/a.txt"
@@ -8529,7 +8529,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "dirty / file a.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file a.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/a.txt"
@@ -8588,7 +8588,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "dirty / file a.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file a.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/a.txt"
@@ -8633,7 +8633,7 @@
   "copy b.txt"
  ],
  "dirty / file b.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file b.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/b.txt"
@@ -8673,7 +8673,7 @@
   "copy b.txt"
  ],
  "dirty / file b.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file b.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/b.txt"
@@ -8720,7 +8720,7 @@
   "copy b.txt"
  ],
  "dirty / file b.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file b.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/b.txt"
@@ -8772,7 +8772,7 @@
   "copy b.txt"
  ],
  "dirty / file b.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file b.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/b.txt"
@@ -8831,7 +8831,7 @@
   "confirm Discard changes | Discard all changes to b.txt?"
  ],
  "dirty / file b.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file b.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/b.txt"
@@ -8890,7 +8890,7 @@
   "confirm Discard changes | Discard all changes to b.txt?"
  ],
  "dirty / file b.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file b.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/b.txt"
@@ -8935,7 +8935,7 @@
   "copy dir/a.txt"
  ],
  "dirty / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/dir/a.txt"
@@ -8975,7 +8975,7 @@
   "copy dir/a.txt"
  ],
  "dirty / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file commit / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/dir/a.txt"
@@ -9015,7 +9015,7 @@
   "copy new.txt"
  ],
  "dirty / file new.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file new.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/new.txt"
@@ -9055,7 +9055,7 @@
   "copy new.txt"
  ],
  "dirty / file new.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file new.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/new.txt"
@@ -9102,7 +9102,7 @@
   "copy new.txt"
  ],
  "dirty / file new.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"new.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file new.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/new.txt"
@@ -9154,7 +9154,7 @@
   "copy new.txt"
  ],
  "dirty / file new.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"new.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file new.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/new.txt"
@@ -9213,7 +9213,7 @@
   "confirm Discard changes | Discard all changes to new.txt?"
  ],
  "dirty / file new.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true}"
+  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true,\"tool\":\"\"}"
  ],
  "dirty / file new.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/new.txt"
@@ -9272,7 +9272,7 @@
   "confirm Discard changes | Discard all changes to new.txt?"
  ],
  "dirty / file new.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true}"
+  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true,\"tool\":\"\"}"
  ],
  "dirty / file new.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/new.txt"
@@ -9317,7 +9317,7 @@
   "copy staged.txt"
  ],
  "dirty / file staged.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file staged.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/staged.txt"
@@ -9357,7 +9357,7 @@
   "copy staged.txt"
  ],
  "dirty / file staged.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file staged.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/staged.txt"
@@ -9404,7 +9404,7 @@
   "copy staged.txt"
  ],
  "dirty / file staged.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file staged.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/staged.txt"
@@ -9456,7 +9456,7 @@
   "copy staged.txt"
  ],
  "dirty / file staged.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty / file staged.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/staged.txt"
@@ -9515,7 +9515,7 @@
   "confirm Discard changes | Discard all changes to staged.txt?"
  ],
  "dirty / file staged.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file staged.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/dirty/repo/staged.txt"
@@ -9574,7 +9574,7 @@
   "confirm Discard changes | Discard all changes to staged.txt?"
  ],
  "dirty / file staged.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty / file staged.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty/repo/staged.txt"
@@ -10275,7 +10275,7 @@
   "copy a.txt"
  ],
  "dirty-win32 / file a.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file a.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/a.txt"
@@ -10322,7 +10322,7 @@
   "copy a.txt"
  ],
  "dirty-win32 / file a.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty-win32 / file a.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/a.txt"
@@ -10381,7 +10381,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "dirty-win32 / file a.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file a.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/a.txt"
@@ -10426,7 +10426,7 @@
   "copy b.txt"
  ],
  "dirty-win32 / file b.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file b.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/b.txt"
@@ -10473,7 +10473,7 @@
   "copy b.txt"
  ],
  "dirty-win32 / file b.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty-win32 / file b.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/b.txt"
@@ -10532,7 +10532,7 @@
   "confirm Discard changes | Discard all changes to b.txt?"
  ],
  "dirty-win32 / file b.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file b.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/b.txt"
@@ -10577,7 +10577,7 @@
   "copy dir/a.txt"
  ],
  "dirty-win32 / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file commit / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/dir/a.txt"
@@ -10617,7 +10617,7 @@
   "copy new.txt"
  ],
  "dirty-win32 / file new.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file new.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/new.txt"
@@ -10664,7 +10664,7 @@
   "copy new.txt"
  ],
  "dirty-win32 / file new.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"new.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty-win32 / file new.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/new.txt"
@@ -10723,7 +10723,7 @@
   "confirm Discard changes | Discard all changes to new.txt?"
  ],
  "dirty-win32 / file new.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true}"
+  "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true,\"tool\":\"\"}"
  ],
  "dirty-win32 / file new.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/new.txt"
@@ -10768,7 +10768,7 @@
   "copy staged.txt"
  ],
  "dirty-win32 / file staged.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file staged.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/staged.txt"
@@ -10815,7 +10815,7 @@
   "copy staged.txt"
  ],
  "dirty-win32 / file staged.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "dirty-win32 / file staged.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/staged.txt"
@@ -10874,7 +10874,7 @@
   "confirm Discard changes | Discard all changes to staged.txt?"
  ],
  "dirty-win32 / file staged.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "dirty-win32 / file staged.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/dirty-win32/repo/staged.txt"
@@ -12270,7 +12270,7 @@
   "copy dir/a.txt"
  ],
  "diverged / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "diverged / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/diverged/repo/dir/a.txt"
@@ -12310,7 +12310,7 @@
   "copy dir/a.txt"
  ],
  "diverged / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "diverged / file commit / win32: id openEditor": [
   "openInEditor <root>/run/diverged/repo/dir/a.txt"
@@ -15130,7 +15130,7 @@
   "copy dir/a.txt"
  ],
  "ff-behind / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "ff-behind / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/ff-behind/repo/dir/a.txt"
@@ -15170,7 +15170,7 @@
   "copy dir/a.txt"
  ],
  "ff-behind / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "ff-behind / file commit / win32: id openEditor": [
   "openInEditor <root>/run/ff-behind/repo/dir/a.txt"
@@ -17048,7 +17048,7 @@
   "copy dir/a.txt"
  ],
  "ff-head / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "ff-head / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/ff-head/repo/dir/a.txt"
@@ -17088,7 +17088,7 @@
   "copy dir/a.txt"
  ],
  "ff-head / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "ff-head / file commit / win32: id openEditor": [
   "openInEditor <root>/run/ff-head/repo/dir/a.txt"
@@ -18852,7 +18852,7 @@
   "copy dir/a.txt"
  ],
  "linear / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "linear / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/linear/repo/dir/a.txt"
@@ -18892,7 +18892,7 @@
   "copy dir/a.txt"
  ],
  "linear / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "linear / file commit / win32: id openEditor": [
   "openInEditor <root>/run/linear/repo/dir/a.txt"
@@ -20523,7 +20523,7 @@
   "copy dir/a.txt"
  ],
  "merges / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merges / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/merges/repo/dir/a.txt"
@@ -20563,7 +20563,7 @@
   "copy dir/a.txt"
  ],
  "merges / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merges / file commit / win32: id openEditor": [
   "openInEditor <root>/run/merges/repo/dir/a.txt"
@@ -22381,7 +22381,7 @@
   "copy a.txt"
  ],
  "merging / file a.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file a.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/a.txt"
@@ -22421,7 +22421,7 @@
   "copy a.txt"
  ],
  "merging / file a.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file a.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/a.txt"
@@ -22468,7 +22468,7 @@
   "copy a.txt"
  ],
  "merging / file a.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "merging / file a.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/a.txt"
@@ -22520,7 +22520,7 @@
   "copy a.txt"
  ],
  "merging / file a.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "merging / file a.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/a.txt"
@@ -22579,7 +22579,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "merging / file a.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file a.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/a.txt"
@@ -22638,7 +22638,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "merging / file a.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file a.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/a.txt"
@@ -22683,7 +22683,7 @@
   "copy dir/a.txt"
  ],
  "merging / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/dir/a.txt"
@@ -22723,7 +22723,7 @@
   "copy dir/a.txt"
  ],
  "merging / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file commit / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/dir/a.txt"
@@ -22763,7 +22763,7 @@
   "copy ok.txt"
  ],
  "merging / file ok.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file ok.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/ok.txt"
@@ -22803,7 +22803,7 @@
   "copy ok.txt"
  ],
  "merging / file ok.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file ok.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/ok.txt"
@@ -22850,7 +22850,7 @@
   "copy ok.txt"
  ],
  "merging / file ok.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"ok.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"ok.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "merging / file ok.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/ok.txt"
@@ -22902,7 +22902,7 @@
   "copy ok.txt"
  ],
  "merging / file ok.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"ok.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"ok.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "merging / file ok.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/ok.txt"
@@ -22961,7 +22961,7 @@
   "confirm Discard changes | Discard all changes to ok.txt?"
  ],
  "merging / file ok.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file ok.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/ok.txt"
@@ -23020,7 +23020,7 @@
   "confirm Discard changes | Discard all changes to ok.txt?"
  ],
  "merging / file ok.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file ok.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/ok.txt"
@@ -23065,7 +23065,7 @@
   "copy untracked.txt"
  ],
  "merging / file untracked.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file untracked.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/untracked.txt"
@@ -23105,7 +23105,7 @@
   "copy untracked.txt"
  ],
  "merging / file untracked.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "merging / file untracked.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/untracked.txt"
@@ -23152,7 +23152,7 @@
   "copy untracked.txt"
  ],
  "merging / file untracked.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"untracked.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"untracked.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "merging / file untracked.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/untracked.txt"
@@ -23204,7 +23204,7 @@
   "copy untracked.txt"
  ],
  "merging / file untracked.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"untracked.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"untracked.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "merging / file untracked.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/untracked.txt"
@@ -23263,7 +23263,7 @@
   "confirm Discard changes | Discard all changes to untracked.txt?"
  ],
  "merging / file untracked.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true}"
+  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true,\"tool\":\"\"}"
  ],
  "merging / file untracked.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/merging/repo/untracked.txt"
@@ -23322,7 +23322,7 @@
   "confirm Discard changes | Discard all changes to untracked.txt?"
  ],
  "merging / file untracked.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true}"
+  "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true,\"tool\":\"\"}"
  ],
  "merging / file untracked.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/merging/repo/untracked.txt"
@@ -25433,7 +25433,7 @@
   "copy dir/a.txt"
  ],
  "orphan / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "orphan / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/orphan/repo/dir/a.txt"
@@ -25473,7 +25473,7 @@
   "copy dir/a.txt"
  ],
  "orphan / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "orphan / file commit / win32: id openEditor": [
   "openInEditor <root>/run/orphan/repo/dir/a.txt"
@@ -27301,7 +27301,7 @@
   "copy a.txt"
  ],
  "picking / file a.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "picking / file a.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/picking/repo/a.txt"
@@ -27341,7 +27341,7 @@
   "copy a.txt"
  ],
  "picking / file a.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "picking / file a.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/picking/repo/a.txt"
@@ -27388,7 +27388,7 @@
   "copy a.txt"
  ],
  "picking / file a.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "picking / file a.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/picking/repo/a.txt"
@@ -27440,7 +27440,7 @@
   "copy a.txt"
  ],
  "picking / file a.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "picking / file a.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/picking/repo/a.txt"
@@ -27499,7 +27499,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "picking / file a.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "picking / file a.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/picking/repo/a.txt"
@@ -27558,7 +27558,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "picking / file a.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "picking / file a.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/picking/repo/a.txt"
@@ -27603,7 +27603,7 @@
   "copy dir/a.txt"
  ],
  "picking / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "picking / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/picking/repo/dir/a.txt"
@@ -27643,7 +27643,7 @@
   "copy dir/a.txt"
  ],
  "picking / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "picking / file commit / win32: id openEditor": [
   "openInEditor <root>/run/picking/repo/dir/a.txt"
@@ -29450,7 +29450,7 @@
   "copy a.txt"
  ],
  "rebasing / file a.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "rebasing / file a.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/a.txt"
@@ -29490,7 +29490,7 @@
   "copy a.txt"
  ],
  "rebasing / file a.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "rebasing / file a.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/a.txt"
@@ -29537,7 +29537,7 @@
   "copy a.txt"
  ],
  "rebasing / file a.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "rebasing / file a.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/a.txt"
@@ -29589,7 +29589,7 @@
   "copy a.txt"
  ],
  "rebasing / file a.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "rebasing / file a.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/a.txt"
@@ -29648,7 +29648,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "rebasing / file a.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "rebasing / file a.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/a.txt"
@@ -29707,7 +29707,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "rebasing / file a.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "rebasing / file a.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/a.txt"
@@ -29752,7 +29752,7 @@
   "copy dir/a.txt"
  ],
  "rebasing / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "rebasing / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/dir/a.txt"
@@ -29792,7 +29792,7 @@
   "copy dir/a.txt"
  ],
  "rebasing / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "rebasing / file commit / win32: id openEditor": [
   "openInEditor <root>/run/rebasing/repo/dir/a.txt"
@@ -31670,7 +31670,7 @@
   "copy dir/a.txt"
  ],
  "remote / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "remote / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/remote/repo/dir/a.txt"
@@ -31710,7 +31710,7 @@
   "copy dir/a.txt"
  ],
  "remote / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "remote / file commit / win32: id openEditor": [
   "openInEditor <root>/run/remote/repo/dir/a.txt"
@@ -33742,7 +33742,7 @@
   "copy dir/a.txt"
  ],
  "remote-win32 / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "remote-win32 / file commit / win32: id openEditor": [
   "openInEditor <root>/run/remote-win32/repo/dir/a.txt"
@@ -35506,7 +35506,7 @@
   "copy dir/a.txt"
  ],
  "slashes / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "slashes / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/slashes/repo/dir/a.txt"
@@ -35546,7 +35546,7 @@
   "copy dir/a.txt"
  ],
  "slashes / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "slashes / file commit / win32: id openEditor": [
   "openInEditor <root>/run/slashes/repo/dir/a.txt"
@@ -38818,7 +38818,7 @@
   "copy dir/a.txt"
  ],
  "stashed / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "stashed / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/stashed/repo/dir/a.txt"
@@ -38858,7 +38858,7 @@
   "copy dir/a.txt"
  ],
  "stashed / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "stashed / file commit / win32: id openEditor": [
   "openInEditor <root>/run/stashed/repo/dir/a.txt"
@@ -40283,7 +40283,7 @@
   "copy dir/a.txt"
  ],
  "tags / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "tags / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/tags/repo/dir/a.txt"
@@ -40323,7 +40323,7 @@
   "copy dir/a.txt"
  ],
  "tags / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "tags / file commit / win32: id openEditor": [
   "openInEditor <root>/run/tags/repo/dir/a.txt"
@@ -43458,7 +43458,7 @@
   "copy dir/a.txt"
  ],
  "tags-remote / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "tags-remote / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/tags-remote/repo/dir/a.txt"
@@ -43498,7 +43498,7 @@
   "copy dir/a.txt"
  ],
  "tags-remote / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "tags-remote / file commit / win32: id openEditor": [
   "openInEditor <root>/run/tags-remote/repo/dir/a.txt"
@@ -46162,7 +46162,7 @@
   "copy a.txt"
  ],
  "unborn / file a.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file a.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/unborn/repo/a.txt"
@@ -46202,7 +46202,7 @@
   "copy a.txt"
  ],
  "unborn / file a.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file a.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/unborn/repo/a.txt"
@@ -46249,7 +46249,7 @@
   "copy a.txt"
  ],
  "unborn / file a.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "unborn / file a.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/unborn/repo/a.txt"
@@ -46301,7 +46301,7 @@
   "copy a.txt"
  ],
  "unborn / file a.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"a.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "unborn / file a.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/unborn/repo/a.txt"
@@ -46360,7 +46360,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "unborn / file a.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file a.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/unborn/repo/a.txt"
@@ -46419,7 +46419,7 @@
   "confirm Discard changes | Discard all changes to a.txt?"
  ],
  "unborn / file a.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file a.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/unborn/repo/a.txt"
@@ -46464,7 +46464,7 @@
   "copy b.txt"
  ],
  "unborn / file b.txt plain / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file b.txt plain / darwin: id openEditor": [
   "openInEditor <root>/run/unborn/repo/b.txt"
@@ -46504,7 +46504,7 @@
   "copy b.txt"
  ],
  "unborn / file b.txt plain / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file b.txt plain / win32: id openEditor": [
   "openInEditor <root>/run/unborn/repo/b.txt"
@@ -46551,7 +46551,7 @@
   "copy b.txt"
  ],
  "unborn / file b.txt staged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "unborn / file b.txt staged / darwin: id openEditor": [
   "openInEditor <root>/run/unborn/repo/b.txt"
@@ -46603,7 +46603,7 @@
   "copy b.txt"
  ],
  "unborn / file b.txt staged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true}"
+  "action openDiffTool {\"path\":\"b.txt\",\"staged\":true,\"tool\":\"\"}"
  ],
  "unborn / file b.txt staged / win32: id openEditor": [
   "openInEditor <root>/run/unborn/repo/b.txt"
@@ -46662,7 +46662,7 @@
   "confirm Discard changes | Discard all changes to b.txt?"
  ],
  "unborn / file b.txt unstaged / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true,\"tool\":\"\"}"
  ],
  "unborn / file b.txt unstaged / darwin: id openEditor": [
   "openInEditor <root>/run/unborn/repo/b.txt"
@@ -46721,7 +46721,7 @@
   "confirm Discard changes | Discard all changes to b.txt?"
  ],
  "unborn / file b.txt unstaged / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true}"
+  "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true,\"tool\":\"\"}"
  ],
  "unborn / file b.txt unstaged / win32: id openEditor": [
   "openInEditor <root>/run/unborn/repo/b.txt"
@@ -46766,7 +46766,7 @@
   "copy dir/a.txt"
  ],
  "unborn / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/unborn/repo/dir/a.txt"
@@ -46806,7 +46806,7 @@
   "copy dir/a.txt"
  ],
  "unborn / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "unborn / file commit / win32: id openEditor": [
   "openInEditor <root>/run/unborn/repo/dir/a.txt"
@@ -51047,7 +51047,7 @@
   "copy dir/a.txt"
  ],
  "web / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "web / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/web/repo/dir/a.txt"
@@ -51087,7 +51087,7 @@
   "copy dir/a.txt"
  ],
  "web / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "web / file commit / win32: id openEditor": [
   "openInEditor <root>/run/web/repo/dir/a.txt"
@@ -57107,7 +57107,7 @@
   "copy dir/a.txt"
  ],
  "worktrees / file commit / darwin: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "worktrees / file commit / darwin: id openEditor": [
   "openInEditor <root>/run/worktrees/repo/dir/a.txt"
@@ -57147,7 +57147,7 @@
   "copy dir/a.txt"
  ],
  "worktrees / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "worktrees / file commit / win32: id openEditor": [
   "openInEditor <root>/run/worktrees/repo/dir/a.txt"
@@ -58937,7 +58937,7 @@
   "copy dir/a.txt"
  ],
  "worktrees-win32 / file commit / win32: id openDiffTool": [
-  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false}"
+  "action openDiffTool {\"path\":\"dir/a.txt\",\"untracked\":false,\"tool\":\"\"}"
  ],
  "worktrees-win32 / file commit / win32: id openEditor": [
   "openInEditor <root>/run/worktrees-win32/repo/dir/a.txt"
