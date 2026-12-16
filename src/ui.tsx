@@ -1,5 +1,6 @@
 import React, { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { gitneat, MenuSpec } from "./api";
+import { Icon } from "./components/icons";
 import { BAD_REF_NAME } from "./repoSetup";
 
 export interface Field {
@@ -311,7 +312,7 @@ function Dialog({ request, close }: { request: DialogRequest; close: () => void 
       >
         {request.panel ? (
           <div className="panel-head">
-            <span className="panel-icon">{"\u2601"}</span>
+            <span className="panel-icon">{/Worktree/.test(request.title) ? Icon.worktree : "\u2601"}</span>
             <h3>{request.title}</h3>
             <button type="button" className="panel-close" aria-label="Close" onClick={() => finish(null)}>
               {"\u2715"}

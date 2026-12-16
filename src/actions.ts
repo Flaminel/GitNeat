@@ -318,6 +318,27 @@ export async function createWorktree(ctx: Ctx, from: string, branch?: string): P
   }
 }
 
+export async function addWorktree(ctx: Ctx): Promise<void> {
+  const v = await ctx.ui.prompt(
+    "Create Worktree",
+    [
+      { name: "ref", label: "Reference to checkout" },
+      { name: "name", label: "Worktree branch to create", ref: true },
+      { name: "dir", label: "Working directory" },
+    ],
+    "Create Worktree",
+    undefined,
+    true,
+  );
+  if (!v?.ref.trim() || !v.dir.trim()) {
+    return;
+  }
+  const dir = v.dir.trim();
+  if (await go(ctx, "Create worktree", "createWorktree", { dir, name: v.name, from: v.ref.trim() })) {
+    ctx.openTab(dir);
+  }
+}
+
 export async function cherryPick(ctx: Ctx, commit: Commit): Promise<boolean> {
   const answer = await ctx.ui.bar("Do you want to immediately commit the cherry picked changes?", [
     { label: "Yes", value: "yes" },

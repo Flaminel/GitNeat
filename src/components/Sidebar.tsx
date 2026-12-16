@@ -523,7 +523,17 @@ export function Sidebar({
             );
           })}
         </Section>
-        <Section {...sectionProps("WORKTREES")} title="WORKTREES" icon={Icon.worktree} count={data.worktrees.length}>
+        <Section
+          {...sectionProps("WORKTREES")}
+          title="WORKTREES"
+          icon={Icon.worktree}
+          count={data.worktrees.length}
+          actions={
+            <button className="icon-btn" title="Add a new worktree" onClick={() => A.addWorktree(ctx)}>
+              {Icon.plus}
+            </button>
+          }
+        >
           {data.worktrees.map((wt) => (
             <div
               key={wt.path}
