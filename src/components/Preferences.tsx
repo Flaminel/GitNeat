@@ -147,6 +147,7 @@ export function Preferences(props: Props) {
         />
         <Check label="Lazy Load Commits in Graph" checked={s.lazyLoad} onChange={(v) => set({ lazyLoad: v })} />
         <Check label="Remember tabs" checked={s.rememberTabs} onChange={(v) => set({ rememberTabs: v })} />
+        <Check label="Use extended logging in activity log" checked={s.extendedLogging} onChange={(v) => set({ extendedLogging: v })} />
       </>
     ),
     tools: (

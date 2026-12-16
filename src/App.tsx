@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AskpassReply, AskpassRequest, ExternalEditor, gitneat } from "./api";
+import { ActivityLog } from "./components/ActivityLog";
 import { KeyboardShortcuts } from "./components/KeyboardShortcuts";
 import { MenuBar } from "./components/MenuBar";
 import { NewTab } from "./components/NewTab";
@@ -99,6 +100,7 @@ export function App() {
   const [editors, setEditors] = useState<ExternalEditor[]>([]);
   const [menus, setMenus] = useState<AppMenu[]>([]);
   const [shortcuts, setShortcuts] = useState(false);
+  const [activityLog, setActivityLog] = useState(false);
   const [tabsList, setTabsList] = useState(false);
   const [prefsPage, setPrefsPage] = useState<PrefsPage | null>(null);
   const [panels, setPanels] = useState<{ left: boolean; details: boolean; terminal: boolean } | null>(null);
@@ -326,6 +328,7 @@ export function App() {
       fullscreen: () => gitneat().toggleFullscreen(),
       exit: () => gitneat().windowAction("close"),
       shortcuts: () => setShortcuts((s) => !s),
+      "activity-log": () => setActivityLog(true),
       "tabs-list": () => setTabsList((s) => !s),
       "zoom-in": () => stepZoom(1),
       "zoom-out": () => stepZoom(-1),
@@ -409,6 +412,7 @@ export function App() {
   const editorName = !externalEditor ? null : externalEditor === "custom" ? externalEditorPath.split(/[\\/]/).pop() || "Custom" : editors.find((e) => e.id === externalEditor)?.label ?? null;
   const paletteApp: AppApi = {
     shortcuts: () => setShortcuts(true),
+    activityLog: () => setActivityLog(true),
     newTab,
     clone,
     init,
@@ -552,6 +556,7 @@ export function App() {
         )}
         {repoModal && <RepoModal start={repoModal} defaultBranch={state.settings.defaultBranch} onClose={() => setRepoModal(null)} onOpen={openTab} />}
         {shortcuts && <KeyboardShortcuts onClose={() => setShortcuts(false)} />}
+      {activityLog && <ActivityLog extended={state.settings.extendedLogging} onClose={() => setActivityLog(false)} />}
         <StatusBar zoom={zoom} />
       </div>
     </LayoutContext.Provider>

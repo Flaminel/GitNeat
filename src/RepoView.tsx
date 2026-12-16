@@ -57,6 +57,7 @@ export interface Settings {
   diffTool: string;
   notifyPosition: string;
   ghostPills: boolean;
+  extendedLogging: boolean;
   editorFont: string;
   editorFontSize: number;
   editorTabSize: number;
@@ -67,7 +68,7 @@ export type TerminalCursor = "block" | "underline" | "bar";
 export const TERMINAL_FONT_SIZE = { min: 12, max: 72 };
 export const TERMINAL_LINE_HEIGHT = { min: 1, max: 5 };
 
-export const DEFAULT_SETTINGS: Settings = { autoFetch: 1, lazyLoad: true, maxCommits: 2000, autoPrune: true, defaultBranch: "", rememberTabs: true, toolbarLabels: true, syntaxHighlighting: true, autoUpdateSubmodules: true, externalEditor: "", externalEditorPath: "", inAppTerminal: false, terminalFont: "", terminalFontSize: 12, terminalLineHeight: 1, terminalCursor: "block", showAllCommits: false, deleteOrig: false, mergeTool: "git", diffTool: "merge", notifyPosition: "Bottom Left", ghostPills: true, editorFont: "", editorFontSize: 12, editorTabSize: 4, editorLineNumbers: true };
+export const DEFAULT_SETTINGS: Settings = { autoFetch: 1, lazyLoad: true, maxCommits: 2000, autoPrune: true, defaultBranch: "", rememberTabs: true, toolbarLabels: true, syntaxHighlighting: true, autoUpdateSubmodules: true, externalEditor: "", externalEditorPath: "", inAppTerminal: false, terminalFont: "", terminalFontSize: 12, terminalLineHeight: 1, terminalCursor: "block", showAllCommits: false, deleteOrig: false, mergeTool: "git", diffTool: "merge", notifyPosition: "Bottom Left", ghostPills: true, extendedLogging: false, editorFont: "", editorFontSize: 12, editorTabSize: 4, editorLineNumbers: true };
 export const MAX_COMMITS_MIN = 500;
 export const AUTO_FETCH_MAX = 60;
 

@@ -365,6 +365,7 @@ fn handler(name: &str) -> Option<Handler> {
         "create_readme" => h!(|a| done(workspaces::create_readme(arg(a, "path")?).await)),
         "copy_icon" => h!(|a| out(workspaces::copy_icon(arg(a, "source")?).await)),
         "icon_data" => h!(|a| out(workspaces::icon_data(arg(a, "name")?).await)),
+        "activity_log" => h!(|_a| out(crate::git::activity_log())),
         "external_editors" => h!(|a| out(editors::external_editors().await)),
         "open_in_editor" => h!(|a| done(
             editors::open_in_editor(arg(a, "editor")?, arg(a, "customPath")?, arg(a, "paths")?)

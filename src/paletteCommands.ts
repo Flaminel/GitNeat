@@ -30,6 +30,7 @@ export interface AppApi {
   init(): unknown;
   closeTab(): void;
   shortcuts(): void;
+  activityLog(): void;
   preferences(): unknown;
   zoom(step: number): void;
   toggleSetting(key: "toolbarLabels" | "syntaxHighlighting"): void;
@@ -100,6 +101,7 @@ export function buildCommands(app: AppApi, repo: RepoApi | null): Command[] {
     command("openInExternalEditor", "Open in External Editor", need((_, c) => app.openInEditor(c.cwd)), { hidden: "ide vscode code", flags: r }),
     command("closeRepo", "Close Tab", app.closeTab),
     command("keyboardShortcuts", "Keyboard Shortcuts", app.shortcuts, { hidden: "keymap keys hotkeys" }),
+    command("activityLogs", "Activity Logs", app.activityLog, { hidden: "logs git commands history" }),
     command("settings", "Settings", app.preferences, { hidden: "preferences options" }),
     command("viewWorkingDirChanges", "View Working Directory Changes", need((p, c) => c.data.status.length && p.showWip()), { hidden: "changes wip workdir working", flags: r }),
     command("createFile", "Create File", () => undefined, { domain: "createFile", hidden: "create new file", flags: r }),

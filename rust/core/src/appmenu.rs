@@ -180,7 +180,12 @@ fn help() -> Menu {
         items: vec![
             item("palette", "Open Command Palette", Some("CmdOrCtrl+P")),
             item("shortcuts", "Keyboard Shortcuts", Some("CmdOrCtrl+/")),
+            Entry::Sep,
             item("support-docs", "View Support Documentation", None),
+            sub(
+                "Support Logs",
+                vec![item("activity-log", "View Activity Logs", None)],
+            ),
         ],
     }
 }
@@ -194,7 +199,6 @@ pub fn menus(mac: bool, name: &str) -> Vec<Menu> {
                 native("about", Some(format!("About {name}"))),
                 Entry::Sep,
                 item("preferences", "Preferences...", Some("CmdOrCtrl+,")),
-                item("repo-preferences", "Repository Preferences...", None),
                 Entry::Sep,
                 native("services", None),
                 Entry::Sep,
@@ -213,7 +217,6 @@ pub fn menus(mac: bool, name: &str) -> Vec<Menu> {
             items: vec![
                 native("minimize", None),
                 native("maximize", Some("Zoom".into())),
-                Entry::Sep,
                 tabs(),
                 favorites(true),
             ],

@@ -49,6 +49,7 @@ export function bridgeApi(t: Transport): GitNeatApi {
     pickDirectories: () => t.invoke("pick_directories"),
     importCodeWorkspace: () => t.invoke("import_code_workspace"),
     externalEditors: () => t.invoke("external_editors"),
+    activityLog: () => t.invoke("activity_log"),
     openInEditor: (editor, customPath, paths) => t.invoke("open_in_editor", { editor, customPath, paths }),
     repoReadme: (path) => t.invoke("repo_readme", { path }),
     createReadme: (path) => t.invoke("create_readme", { path }),

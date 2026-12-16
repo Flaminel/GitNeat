@@ -4233,3 +4233,81 @@ body[data-notify$="Right"] .toasts {
   flex-shrink: 0;
   opacity: 0.85;
 }
+
+.modal.activity-log {
+  width: calc(100vw - 100px);
+  height: calc(100vh - 130px);
+  max-height: none;
+  padding: 0;
+  gap: 0;
+  background: #3b3f4a;
+}
+
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.activity-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.activity-tabs {
+  display: flex;
+  height: 34px;
+  flex-shrink: 0;
+  background: #2b2d34;
+}
+
+.activity-tab {
+  padding: 0 18px;
+  line-height: 34px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.activity-tab.on {
+  background: #3b3f4a;
+  color: #fff;
+  font-weight: 600;
+}
+
+.activity-body {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 12px;
+  background: #000;
+  color: #d4d5d7;
+  font: 12px/18px Menlo, Consolas, monospace;
+  user-select: text;
+}
+
+.activity-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.activity-line.failed {
+  color: #ff6b66;
+}
+
+.activity-time,
+.activity-ms {
+  color: var(--text-dim);
+}
+
+.activity-err {
+  padding-left: 20px;
+  color: #e0a458;
+}
+
+.activity-empty {
+  color: var(--text-dim);
+}

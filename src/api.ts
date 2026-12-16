@@ -65,6 +65,15 @@ export interface WipSummary {
   renamed: number;
 }
 
+export interface ActivityEntry {
+  time: number;
+  args: string;
+  code: number;
+  ms: number;
+  stderr: string;
+  read: boolean;
+}
+
 export interface ExternalEditor {
   id: string;
   label: string;
@@ -107,6 +116,7 @@ export interface GitNeatApi {
   pickDirectories(): Promise<string[]>;
   importCodeWorkspace(): Promise<string[]>;
   externalEditors(): Promise<ExternalEditor[]>;
+  activityLog(): Promise<ActivityEntry[]>;
   openInEditor(editor: string, customPath: string, paths: string[]): Promise<void>;
   repoReadme(path: string): Promise<RepoReadme | null>;
   createReadme(path: string): Promise<void>;
