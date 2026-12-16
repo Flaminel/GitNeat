@@ -12,7 +12,7 @@ import { Toolbar } from "./components/Toolbar";
 import * as M from "./menus";
 import { setRepoApi } from "./paletteCommands";
 import { Commit, detachedRef, isConflicted, Lanes, loadCommits, loadRepo, Ref, RepoData, samePath } from "./repo";
-import { canLoadMore, pageSize, showsFooter } from "./commitLimit";
+import { canLoadMore, COMMIT_CEILING, pageSize, showsFooter } from "./commitLimit";
 import { TerminalPanel } from "./components/TerminalPanel";
 import { closeSession, terminalPaths, TERMINAL_EVENT } from "./terminalSessions";
 import { LayoutContext, Splitter, useStoredFlag, useStoredWidth, useUi } from "./ui";
@@ -51,13 +51,23 @@ export interface Settings {
   terminalFontSize: number;
   terminalLineHeight: number;
   terminalCursor: TerminalCursor;
+  showAllCommits: boolean;
+  deleteOrig: boolean;
+  mergeTool: string;
+  diffTool: string;
+  notifyPosition: string;
+  ghostPills: boolean;
+  editorFont: string;
+  editorFontSize: number;
+  editorTabSize: number;
+  editorLineNumbers: boolean;
 }
 
 export type TerminalCursor = "block" | "underline" | "bar";
 export const TERMINAL_FONT_SIZE = { min: 12, max: 72 };
 export const TERMINAL_LINE_HEIGHT = { min: 1, max: 5 };
 
-export const DEFAULT_SETTINGS: Settings = { autoFetch: 1, lazyLoad: true, maxCommits: 2000, autoPrune: true, defaultBranch: "", rememberTabs: true, toolbarLabels: true, syntaxHighlighting: true, autoUpdateSubmodules: true, externalEditor: "", externalEditorPath: "", inAppTerminal: false, terminalFont: "", terminalFontSize: 14, terminalLineHeight: 1, terminalCursor: "block" };
+export const DEFAULT_SETTINGS: Settings = { autoFetch: 1, lazyLoad: true, maxCommits: 2000, autoPrune: true, defaultBranch: "", rememberTabs: true, toolbarLabels: true, syntaxHighlighting: true, autoUpdateSubmodules: true, externalEditor: "", externalEditorPath: "", inAppTerminal: false, terminalFont: "", terminalFontSize: 12, terminalLineHeight: 1, terminalCursor: "block", showAllCommits: false, deleteOrig: false, mergeTool: "git", diffTool: "merge", notifyPosition: "Bottom Left", ghostPills: true, editorFont: "", editorFontSize: 12, editorTabSize: 4, editorLineNumbers: true };
 export const MAX_COMMITS_MIN = 500;
 export const AUTO_FETCH_MAX = 60;
 
@@ -141,7 +151,8 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   const [rightWidth, setRightWidth] = useStoredWidth("right", Math.max(380, Math.round(window.innerWidth * 0.325)));
 
   const loadSeq = useRef(0);
-  const limit = useRef(settings.maxCommits);
+  const initialLimit = settings.showAllCommits ? COMMIT_CEILING : settings.maxCommits;
+  const limit = useRef(initialLimit);
   const loadingMore = useRef(false);
   const loadedSeq = useRef(-1);
   const lanes = useRef<Lanes>([]);
@@ -171,9 +182,9 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   }, [path, prefs.hidden, prefs.solo, settings.lazyLoad]);
 
   useEffect(() => {
-    limit.current = settings.maxCommits;
+    limit.current = initialLimit;
     void load();
-  }, [load, settings.maxCommits]);
+  }, [load, initialLimit]);
 
   const loadMore = useCallback(async () => {
     const seq = loadSeq.current;

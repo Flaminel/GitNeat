@@ -2918,6 +2918,12 @@ a.sha {
 .modal-error {
   margin: 0;
   color: var(--red);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.full-path-text {
+  word-break: break-all;
 }
 
 .file-status.conflict {
@@ -3058,6 +3064,11 @@ a.sha {
 .palette-list {
   max-height: 200px;
   overflow-y: auto;
+}
+
+.palette-empty {
+  padding: 10px 12px;
+  color: var(--text-dim, rgba(255, 255, 255, 0.5));
 }
 
 .palette-item {
@@ -3242,6 +3253,15 @@ a.sha {
   padding: 0 5px;
 }
 
+.rm-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  color: var(--text);
+}
+
 .rm-icon {
   border: none;
   background: none;
@@ -3310,6 +3330,7 @@ a.sha {
 }
 
 .rm-empty {
+  font-style: italic;
   padding: 8px 10px;
   color: var(--text-faint);
 }
@@ -3723,6 +3744,30 @@ a.sha {
   font-size: 12px;
 }
 
+.prefs-warn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.no-ghost-pills .pill.ghost {
+  display: none;
+}
+
+body[data-notify^="Top"] .toasts {
+  top: 16px;
+  bottom: auto;
+}
+
+body[data-notify$="Right"] .toasts {
+  left: auto;
+  right: 16px;
+}
+
 .prefs-help {
   margin-top: 10px;
   font-size: 12px;
@@ -3771,10 +3816,12 @@ a.sha {
 
 .tabs-list-group,
 .keymap-group {
-  padding: 6px 4px 2px;
-  color: var(--text-faint);
-  font-size: 11px;
-  text-transform: uppercase;
+  padding: 16px 0 6px;
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
 }
 
 .tabs-list-row {
@@ -3798,9 +3845,10 @@ a.sha {
 }
 
 .modal.keymaps {
-  width: 640px;
+  width: 675px;
   max-width: 90vw;
-  height: 70vh;
+  height: 519px;
+  max-height: 90vh;
 }
 
 .keymaps-head {
@@ -3814,7 +3862,8 @@ a.sha {
 }
 
 .keymaps-head input {
-  flex: 1;
+  width: 160px;
+  margin-left: auto;
 }
 
 .keymaps-close {
@@ -3830,9 +3879,12 @@ a.sha {
 .keymap {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   padding: 5px 0;
+}
+
+.keymap > span:first-child {
+  flex: 0 0 390px;
 }
 
 .keymap-keys,
@@ -3852,14 +3904,15 @@ a.sha {
 
 .keymap kbd,
 .keymaps-head kbd {
-  min-width: 20px;
-  padding: 2px 6px;
+  min-width: 19px;
+  padding: 0 5px;
   text-align: center;
   font: inherit;
-  font-size: 12px;
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  font-size: 14px;
+  color: #000;
+  background: #fff;
+  border: none;
+  border-radius: 3px;
 }
 
 .keymap-empty {

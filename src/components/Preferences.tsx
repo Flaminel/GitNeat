@@ -1,5 +1,6 @@
 import { ReactNode, useState } from "react";
-import { ExternalEditor } from "../api";
+import { ExternalEditor, gitneat } from "../api";
+import { useStored } from "../ui";
 import { AUTO_FETCH_MAX, CommitDefaults, MAX_COMMITS_MIN, RepoPrefs, Settings, SubmoduleAutoUpdate, TERMINAL_FONT_SIZE, TERMINAL_LINE_HEIGHT, TerminalCursor } from "../RepoView";
 
 const NO_EDITOR = "<None>";
@@ -28,21 +29,33 @@ interface Props {
   onExit(): void;
 }
 
-function Row({ label, help, children }: { label: string; help?: string; children: ReactNode }) {
+function Warning({ text }: { text: string }) {
+  return (
+    <div className="prefs-warn">
+      <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+        <path d="M8 1.5 15 14H1z M7.2 6h1.6v4H7.2z M7.2 11h1.6v1.6H7.2z" fillRule="evenodd" />
+      </svg>
+      {text}
+    </div>
+  );
+}
+
+function Row({ label, help, warn, children }: { label: string; help?: string; warn?: string; children: ReactNode }) {
   return (
     <div className="prefs-row">
       <label className="prefs-label">{label}</label>
       <div className="prefs-control">
         {children}
         {help && <div className="prefs-help">{help}</div>}
+        {warn && <Warning text={warn} />}
       </div>
     </div>
   );
 }
 
-function Check({ label, checked, onChange, help, text }: { label: string; checked: boolean; onChange(v: boolean): void; help?: string; text?: string }) {
+function Check({ label, checked, onChange, help, warn, text }: { label: string; checked: boolean; onChange(v: boolean): void; help?: string; warn?: string; text?: string }) {
   return (
-    <Row label={label} help={help}>
+    <Row label={label} help={help} warn={warn}>
       <label className="prefs-check">
         <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
         {text && <span>{text}</span>}
@@ -51,13 +64,13 @@ function Check({ label, checked, onChange, help, text }: { label: string; checke
   );
 }
 
-function NumberRow({ label, help, value, valid, onCommit }: { label: string; help?: string; value: number; valid(n: number): boolean; onCommit(n: number): void }) {
+function NumberRow({ label, help, warn, value, valid, onCommit }: { label: string; help?: string; warn?: string; value: number; valid(n: number): boolean; onCommit(n: number): void }) {
   const [text, setText] = useState<string | null>(null);
   const shown = text ?? String(value);
   const n = Number(shown.trim());
   const bad = shown.trim() === "" || !valid(n);
   return (
-    <Row label={label} help={help}>
+    <Row label={label} help={help} warn={warn}>
       <input
         className={`prefs-input${bad ? " invalid" : ""}`}
         value={shown}
@@ -74,7 +87,23 @@ function NumberRow({ label, help, value, valid, onCommit }: { label: string; hel
   );
 }
 
+function Select({ value, onChange, options }: { value: string; onChange(v: string): void; options: string[][] }) {
+  return (
+    <select className="prefs-input" value={value} onChange={(e) => onChange(e.target.value)}>
+      {options.map(([id, label]) => (
+        <option key={id} value={id}>
+          {label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+const NOTIFY_POSITIONS = ["Top Left", "Top Right", "Bottom Left", "Bottom Right"];
+
 export function Preferences(props: Props) {
+  const mac = gitneat().platform === "darwin";
+  const [wrap, setWrap] = useStored<boolean>("diff.wordWrap", false);
   const { settings: s, setSettings: set, repoPrefs } = props;
   const [page, setPage] = useState<PrefsPage>(props.start);
   const editorLabel = s.externalEditor === "custom" ? CUSTOM_EDITOR : props.editors.find((e) => e.id === s.externalEditor)?.label ?? NO_EDITOR;
@@ -86,6 +115,7 @@ export function Preferences(props: Props) {
         <NumberRow
           label="Auto-Fetch Interval"
           help="In minutes, between 0 and 60 (0 disables auto-fetch). Fetches all visible remotes."
+          warn="If you have many visible remotes, this may impact performance."
           value={s.autoFetch}
           valid={(n) => Number.isInteger(n) && n >= 0 && n <= AUTO_FETCH_MAX}
           onCommit={(n) => set({ autoFetch: n })}
@@ -95,9 +125,12 @@ export function Preferences(props: Props) {
         <Row label="Default Branch Name" help="Sets the default branch name when initializing new repositories.">
           <input className="prefs-input" placeholder="main" value={s.defaultBranch} onChange={(e) => set({ defaultBranch: e.target.value.trim() === "main" ? "" : e.target.value })} />
         </Row>
+        <Check label={'Delete ".orig" files after merging'} checked={s.deleteOrig} onChange={(v) => set({ deleteOrig: v })} />
+        <Check label="Show All Commits in Graph" warn="Enabling this option may adversely affect performance." checked={s.showAllCommits} onChange={(v) => set({ showAllCommits: v })} />
         <NumberRow
           label="Initial Commits in Graph"
-          help={`Minimum ${MAX_COMMITS_MIN}. If commit lazy loading is enabled, GitNeat loads additional commits if you reach the earliest commit in the graph. Increasing this value may adversely affect performance.`}
+          help={`Minimum ${MAX_COMMITS_MIN}. If commit lazy loading is enabled, GitNeat loads additional commits if you reach the earliest commit in the graph.`}
+          warn="Increasing this value may adversely affect performance."
           value={s.maxCommits}
           valid={(n) => Number.isInteger(n) && n >= MAX_COMMITS_MIN}
           onCommit={(n) => set({ maxCommits: n })}
@@ -108,6 +141,14 @@ export function Preferences(props: Props) {
     ),
     tools: (
       <>
+        <h4 className="prefs-heading">Merge Tool</h4>
+        <Row label="External Merge Tool">
+          <Select value={s.mergeTool} onChange={(v) => set({ mergeTool: v })} options={[["none", "<None>"], ...(mac ? [["filemerge", "FileMerge"]] : []), ["git", "Git Config Default"]]} />
+        </Row>
+        <h4 className="prefs-heading">Diff Tool</h4>
+        <Row label="External Diff Tool">
+          <Select value={s.diffTool} onChange={(v) => set({ diffTool: v })} options={[["merge", "<Use Merge Tool>"], ["none", "<None>"], ...(mac ? [["filemerge", "FileMerge"]] : []), ["git", "Git Config Default"]]} />
+        </Row>
         <h4 className="prefs-heading">Editor</h4>
         <Row label="External Editor">
           <select
@@ -118,7 +159,7 @@ export function Preferences(props: Props) {
               set({ externalEditor: label === CUSTOM_EDITOR ? "custom" : props.editors.find((x) => x.label === label)?.id ?? "" });
             }}
           >
-            {[NO_EDITOR, ...props.editors.map((e) => e.label), CUSTOM_EDITOR].map((label) => (
+            {[NO_EDITOR, CUSTOM_EDITOR, ...props.editors.map((e) => e.label)].map((label) => (
               <option key={label}>{label}</option>
             ))}
           </select>
@@ -128,38 +169,45 @@ export function Preferences(props: Props) {
             <input className="prefs-input" value={s.externalEditorPath} onChange={(e) => set({ externalEditorPath: e.target.value })} />
           </Row>
         )}
+        <h4 className="prefs-heading">Terminal</h4>
+        <Row label="External Terminal">
+          <Select value={s.inAppTerminal ? "app" : "system"} onChange={(v) => set({ inAppTerminal: v === "app" })} options={[["system", "System Terminal"], ["app", "GitNeat Integrated Terminal"]]} />
+        </Row>
       </>
     ),
     ui: (
       <>
+        <Row label="Notification Location">
+          <Select value={s.notifyPosition} onChange={(v) => set({ notifyPosition: v })} options={NOTIFY_POSITIONS.map((p) => [p, p])} />
+        </Row>
         <Check label="Show toolbar icon labels" checked={s.toolbarLabels} onChange={(v) => set({ toolbarLabels: v })} />
+        <Check label="Show ghost branch/tag when hovering over or selecting a commit" checked={s.ghostPills} onChange={(v) => set({ ghostPills: v })} />
       </>
     ),
     editor: (
       <>
+        <Row label="Font">
+          <input className="prefs-input" placeholder="Menlo (Default)" value={s.editorFont} onChange={(e) => set({ editorFont: e.target.value })} />
+        </Row>
+        <NumberRow label="Font Size" value={s.editorFontSize} valid={(n) => Number.isInteger(n) && n >= 6 && n <= 100} onCommit={(n) => set({ editorFontSize: n })} />
+        <NumberRow label="Tab Size" value={s.editorTabSize} valid={(n) => Number.isInteger(n) && n >= 1 && n <= 16} onCommit={(n) => set({ editorTabSize: n })} />
         <Check label="Syntax Highlighting" checked={s.syntaxHighlighting} onChange={(v) => set({ syntaxHighlighting: v })} />
+        <Check label="Show Line Numbers" checked={s.editorLineNumbers} onChange={(v) => set({ editorLineNumbers: v })} />
+        <Check label="Word Wrap" checked={wrap} onChange={(v) => setWrap(v)} />
       </>
     ),
     terminal: (
       <>
-        <Check label="Use In-App Terminal" text="Open Repo in Terminal shows the terminal panel instead of an external terminal." checked={s.inAppTerminal} onChange={(v) => set({ inAppTerminal: v })} />
         <Row label="Font" help="Changes to this setting will only apply to new tabs or after restarting GitNeat">
-          <input className="prefs-input" placeholder="Default" value={s.terminalFont} onChange={(e) => set({ terminalFont: e.target.value })} />
+          <input className="prefs-input" placeholder="Menlo (Default)" value={s.terminalFont} onChange={(e) => set({ terminalFont: e.target.value })} />
         </Row>
         <NumberRow
           label="Font Size"
-          help={`From ${TERMINAL_FONT_SIZE.min} to ${TERMINAL_FONT_SIZE.max}.`}
           value={s.terminalFontSize}
           valid={(n) => Number.isInteger(n) && n >= TERMINAL_FONT_SIZE.min && n <= TERMINAL_FONT_SIZE.max}
           onCommit={(n) => set({ terminalFontSize: n })}
         />
-        <NumberRow
-          label="Line Height"
-          help={`From ${TERMINAL_LINE_HEIGHT.min} to ${TERMINAL_LINE_HEIGHT.max}.`}
-          value={s.terminalLineHeight}
-          valid={(n) => n >= TERMINAL_LINE_HEIGHT.min && n <= TERMINAL_LINE_HEIGHT.max}
-          onCommit={(n) => set({ terminalLineHeight: n })}
-        />
+        <NumberRow label="Line Height" value={s.terminalLineHeight} valid={(n) => n >= TERMINAL_LINE_HEIGHT.min && n <= TERMINAL_LINE_HEIGHT.max} onCommit={(n) => set({ terminalLineHeight: n })} />
         <Row label="Cursor Style">
           <select className="prefs-input" value={s.terminalCursor} onChange={(e) => set({ terminalCursor: e.target.value as TerminalCursor })}>
             {CURSORS.map((c) => (

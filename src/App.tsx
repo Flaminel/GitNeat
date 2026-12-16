@@ -16,6 +16,8 @@ import { RepoManagement } from "./components/RepoManagement";
 import { GroupPrefs, Workspace } from "./repoManagement";
 import { Domain, EMPTY_FRECENCY, parseFrecency } from "./palette";
 import { AppApi } from "./paletteCommands";
+import { setEditorLook } from "./monaco";
+import { setToolSettings } from "./actions";
 import { Field, Layout, LayoutContext, legacyLayout, Ui, useUi } from "./ui";
 import pkg from "../package.json";
 
@@ -102,6 +104,16 @@ export function App() {
   const [panels, setPanels] = useState<{ left: boolean; details: boolean; terminal: boolean } | null>(null);
   const mac = gitneat().platform === "darwin";
 
+  const { editorFont, editorFontSize, editorTabSize, editorLineNumbers, mergeTool, diffTool, deleteOrig, notifyPosition } = state?.settings ?? DEFAULT_SETTINGS;
+  useEffect(() => {
+    setEditorLook({ font: editorFont, fontSize: editorFontSize, tabSize: editorTabSize, lineNumbers: editorLineNumbers });
+  }, [editorFont, editorFontSize, editorTabSize, editorLineNumbers]);
+  useEffect(() => {
+    setToolSettings({ mergeTool, diffTool, deleteOrig });
+  }, [mergeTool, diffTool, deleteOrig]);
+  useEffect(() => {
+    document.body.dataset.notify = notifyPosition;
+  }, [notifyPosition]);
   useEffect(() => {
     void gitneat().appMenu().then(setMenus);
   }, []);
@@ -396,6 +408,7 @@ export function App() {
   const { externalEditor, externalEditorPath } = state.settings;
   const editorName = !externalEditor ? null : externalEditor === "custom" ? externalEditorPath.split(/[\\/]/).pop() || "Custom" : editors.find((e) => e.id === externalEditor)?.label ?? null;
   const paletteApp: AppApi = {
+    shortcuts: () => setShortcuts(true),
     newTab,
     clone,
     init,
@@ -413,7 +426,7 @@ export function App() {
   };
   return (
     <LayoutContext.Provider value={layoutStore}>
-      <div className={`app${state.settings.toolbarLabels ? "" : " no-tool-labels"}`}>
+      <div className={`app${state.settings.toolbarLabels ? "" : " no-tool-labels"}${state.settings.ghostPills ? "" : " no-ghost-pills"}`}>
         {!mac && <MenuBar menus={menus} checks={panels ? { "left-panel": panels.left, "details-panel": panels.details, "terminal-panel": panels.terminal } : {}} run={runMenu} />}
         <Tabs
           tabs={state.tabs}

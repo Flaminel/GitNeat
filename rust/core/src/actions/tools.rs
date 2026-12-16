@@ -18,11 +18,26 @@ struct DiffTool {
     staged: bool,
     #[serde(default)]
     untracked: bool,
+    #[serde(default)]
+    tool: String,
 }
 
 #[derive(Deserialize)]
 struct MergeTool {
     path: String,
+    #[serde(default)]
+    tool: String,
+    #[serde(default, rename = "deleteOrig")]
+    delete_orig: bool,
+}
+
+fn tool_args<'a>(sub: &'a str, tool: &'a str, rest: &[&'a str]) -> Vec<&'a str> {
+    let mut list = vec![sub, "-y"];
+    if !tool.is_empty() {
+        list.extend(["-t", tool]);
+    }
+    list.extend(rest);
+    list
 }
 
 pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
@@ -73,40 +88,68 @@ async fn run_tool(cwd: &str, list: &[&str], diff_exit: bool) -> Res<Value> {
 
 async fn open_diff_tool(cwd: &str, args: &Value) -> Res<Value> {
     let a: DiffTool = parse(args)?;
-    if !diff_tool_configured(cwd).await {
+    if a.tool.is_empty() && !diff_tool_configured(cwd).await {
         return Err("There is no diff tool configured in your settings".into());
     }
     if a.untracked {
         return run_tool(
             cwd,
-            &["difftool", "-y", "--no-index", "--", NULL_DEVICE, &a.path],
+            &tool_args(
+                "difftool",
+                &a.tool,
+                &["--no-index", "--", NULL_DEVICE, &a.path],
+            ),
             true,
         )
         .await;
     }
     if a.staged {
-        return run_tool(cwd, &["difftool", "-y", "--cached", "--", &a.path], false).await;
+        return run_tool(
+            cwd,
+            &tool_args("difftool", &a.tool, &["--cached", "--", &a.path]),
+            false,
+        )
+        .await;
     }
     if let Some(base) = a.base.as_deref() {
-        return run_tool(cwd, &["difftool", "-y", base, "--", &a.path], false).await;
+        return run_tool(
+            cwd,
+            &tool_args("difftool", &a.tool, &[base, "--", &a.path]),
+            false,
+        )
+        .await;
     }
     let Some(sha) = a.sha.as_deref() else {
-        return run_tool(cwd, &["difftool", "-y", "--", &a.path], false).await;
+        return run_tool(
+            cwd,
+            &tool_args("difftool", &a.tool, &["--", &a.path]),
+            false,
+        )
+        .await;
     };
     let base = match a.parent.as_deref() {
         Some("") => EMPTY_TREE.to_string(),
         Some(parent) => parent.to_string(),
         None => parent_of(cwd, sha).await,
     };
-    run_tool(cwd, &["difftool", "-y", &base, sha, "--", &a.path], false).await
+    run_tool(
+        cwd,
+        &tool_args("difftool", &a.tool, &[&base, sha, "--", &a.path]),
+        false,
+    )
+    .await
 }
 
 async fn open_merge_tool(cwd: &str, args: &Value) -> Res<Value> {
     let a: MergeTool = parse(args)?;
-    if !configured(cwd, "merge.tool").await {
+    if a.tool.is_empty() && !configured(cwd, "merge.tool").await {
         return Err("There is no merge tool configured in your settings".into());
     }
-    run_tool(cwd, &["mergetool", "-y", "--", &a.path], false).await
+    let mut list = tool_args("mergetool", &a.tool, &["--", &a.path]);
+    if a.delete_orig {
+        list.splice(0..0, ["-c", "mergetool.keepBackup=false"]);
+    }
+    run_tool(cwd, &list, false).await
 }
 
 #[cfg(test)]

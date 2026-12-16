@@ -48,4 +48,30 @@ export function languageFor(file: string): string {
   return "plaintext";
 }
 
+export const MONO = "Menlo, Consolas, 'DejaVu Sans Mono', monospace";
+
+export interface EditorLook {
+  font: string;
+  fontSize: number;
+  tabSize: number;
+  lineNumbers: boolean;
+}
+
+let look: EditorLook = { font: "", fontSize: 12, tabSize: 4, lineNumbers: true };
+
+export const editorLook = () => ({
+  fontFamily: look.font ? `${look.font}, ${MONO}` : MONO,
+  fontSize: look.fontSize,
+  lineHeight: look.fontSize + 4,
+  tabSize: look.tabSize,
+  lineNumbers: look.lineNumbers ? ("on" as const) : ("off" as const),
+});
+
+export function setEditorLook(next: EditorLook) {
+  look = next;
+  const options = editorLook();
+  monaco.editor.getEditors().forEach((e) => e.updateOptions(options));
+  monaco.editor.getDiffEditors().forEach((e) => e.updateOptions(options));
+}
+
 export { monaco };

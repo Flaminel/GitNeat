@@ -2,11 +2,10 @@ import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import * as A from "../actions";
 import { Ctx } from "../actions";
 import { allTaken, buildOutput, outputSides, Segment, Selection, sideLines, sideTaken, takeAll, togglePick, toggleSide } from "../merge";
-import { languageFor, monaco } from "../monaco";
+import { editorLook, languageFor, monaco } from "../monaco";
 import { loadMerge, MergeLoad } from "../repo";
 import { showMenu } from "../ui";
 import { StatusIcon } from "./DetailPanel";
-import { MONO } from "./DiffView";
 
 type Conflict = Extract<Segment, { kind: "conflict" }>;
 
@@ -65,9 +64,7 @@ function Editors(props: {
         automaticLayout: true,
         minimap: { enabled: false },
         scrollBeyondLastLine: false,
-        fontSize: 12,
-        lineHeight: 16,
-        fontFamily: MONO,
+        ...editorLook(),
         glyphMargin: true,
         renderLineHighlight: "none",
       });

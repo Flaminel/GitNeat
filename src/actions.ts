@@ -1027,7 +1027,26 @@ const openInTool = async (ctx: Ctx, title: string, name: string, args: object): 
   }
 };
 
+export interface ToolSettings {
+  mergeTool: string;
+  diffTool: string;
+  deleteOrig: boolean;
+}
+
+let toolSettings: ToolSettings = { mergeTool: "git", diffTool: "merge", deleteOrig: false };
+
+export const setToolSettings = (next: ToolSettings) => {
+  toolSettings = next;
+};
+
+const toolName = (choice: string): string | null => (choice === "none" ? null : choice === "filemerge" ? "opendiff" : "");
+
 export const openDiffTool = (ctx: Ctx, path: string, source: DiffSource) => {
+  const tool = toolName(toolSettings.diffTool === "merge" ? toolSettings.mergeTool : toolSettings.diffTool);
+  if (tool === null) {
+    ctx.ui.toast("There is no diff tool configured in your settings", "error", "Failed to open diff tool");
+    return Promise.resolve();
+  }
   const args =
     source.kind === "commit"
       ? { path, sha: source.sha, parent: source.parent }
@@ -1036,11 +1055,16 @@ export const openDiffTool = (ctx: Ctx, path: string, source: DiffSource) => {
         : source.kind === "worktree"
           ? { path, base: source.base }
           : { path, untracked: source.untracked };
-  return openInTool(ctx, "Failed to open diff tool", "openDiffTool", args);
+  return openInTool(ctx, "Failed to open diff tool", "openDiffTool", { ...args, tool });
 };
 
 export const openMergeTool = async (ctx: Ctx, path: string) => {
-  await openInTool(ctx, "Failed to open merge tool", "openMergeTool", { path });
+  const tool = toolName(toolSettings.mergeTool);
+  if (tool === null) {
+    ctx.ui.toast("There is no merge tool configured in your settings", "error", "Failed to open merge tool");
+    return;
+  }
+  await openInTool(ctx, "Failed to open merge tool", "openMergeTool", { path, tool, deleteOrig: toolSettings.deleteOrig });
   ctx.refresh();
 };
 

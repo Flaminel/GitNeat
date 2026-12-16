@@ -1,7 +1,7 @@
 import { MouseEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { hunkPatch, Hunk, linesInRange, linesPatch, ParsedDiff } from "../diff";
 import { gitneat } from "../api";
-import { languageFor, monaco } from "../monaco";
+import { editorLook, languageFor, monaco } from "../monaco";
 import { BlameLine, Commit, DiffSides, FileHistoryPage, ImageData, ImageSides, isImagePath, loadBlame, loadDiff, loadImages, loadFileHistoryPage, loadSides } from "../repo";
 import { showMenu, useStored } from "../ui";
 import { OpenFile, StatusIcon } from "./DetailPanel";
@@ -23,7 +23,6 @@ interface Props {
   onOpenInCommit(commit: Commit, path: string): void;
 }
 
-export const MONO = "Menlo, Consolas, 'DejaVu Sans Mono', monospace";
 const I = {
   up: <path d="M8 13V3 M4 7l4-4 4 4" />,
   down: <path d="M8 3v10 M4 9l4 4 4-4" />,
@@ -410,9 +409,7 @@ function FileView(props: {
       readOnly: true,
       minimap: { enabled: false },
       scrollBeyondLastLine: false,
-      fontSize: 12,
-      lineHeight: 16,
-      fontFamily: MONO,
+      ...editorLook(),
     });
     props.editorRef.current = editor;
     return () => {
@@ -468,9 +465,7 @@ function MonacoDiff(props: {
       originalEditable: false,
       minimap: { enabled: false },
       scrollBeyondLastLine: false,
-      fontSize: 12,
-      lineHeight: 16,
-      fontFamily: MONO,
+      ...editorLook(),
       useInlineViewWhenSpaceIsLimited: false,
       renderOverviewRuler: true,
     });
