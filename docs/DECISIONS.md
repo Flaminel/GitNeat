@@ -916,6 +916,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: GitKraken enabled Undo after commits made outside the app, and disabled Stash with a dirty working copy in one capture. The rule is not known. GitNeat keeps its own rules.
 - Limits: GitKraken shows the stash row as the short sha and subject of the base commit. GitNeat shows the stash message.
 - Limits: Windows and Linux were not run. The new CSS uses no macOS specific value.
+- Limits (eleventh pass): D151 widens Preferences. D152 and D153 cover Repo Management and the Clone and Init dialogs. The NEW tab page was compared by its strings only (D159).
 
 ## D114. GitKraken parity, third pass
 - Evidence: A GitKraken right-click gives a `POPUP_MENU` call only after a left click in the window. Without the click, the call does not fire. The hook on `ipcRenderer.invoke` is enough. The Pull caret and the breadcrumb dropdowns are page elements, not native menus.
@@ -930,6 +931,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: The WIP row menu in GitKraken holds only an AI item. GitNeat keeps Stash all changes and Discard all changes.
 - Limits: The WIP file menu in GitKraken has Unstage and delete file, Edit file and Delete file, and a different order. GitNeat keeps its order and omits those items (D113).
 - Limits: Not compared in this pass: worktree row, submodule row, tag row in the left panel, multi select commit menu, drag and drop menus, breadcrumb dropdowns, Pull caret, diff view header and the Windows and Linux CSS. The repository has no submodule to test. The left click in the harness opened a diff instead of the target row for these rows.
+- Limits (eleventh pass): The diff view toolbar was compared and matches (D157). The Windows and Linux CSS was read (D158).
 - Evidence: The GitKraken diff header shows the path, UTF-8, an Unstage File button and a close button. The second row has Edit in Working Directory, Staged, File View, Diff View, previous and next change, three view icons and two whitespace icons.
 
 ## D115. GitKraken parity, fourth pass
@@ -958,6 +960,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: The graph shows avatar photos in GitKraken. GitNeat shows initials. A worktree pill in the graph carries a worktree icon in GitKraken. GitNeat shows the local icon.
 - Limits: The diff view header matches GitKraken in layout and controls. No difference was found.
 - Limits: Not compared: submodule row (the repository has none), drag and drop onto a remote branch, and Windows or Linux runs. The new CSS uses no macOS value. The traffic light position applies on macOS only.
+- Limits (eleventh pass): The diff header tooltips match (D157). The Windows and Linux code of the pass was read (D158). The two pane file history stays different.
 
 ## D116. GitKraken parity, fifth pass: drag and drop
 - Evidence: GitKraken builds the drop menu from the ancestry of the two refs, not from which one is current. The older ref gets `Fast-forward <old> to <new>` and `Merge <new> into <old>`. Two diverged refs get no Fast-forward. The merge then runs `Merge <dragged> into <target>`. A merge drop shows no banner (D126).
@@ -1188,3 +1191,51 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The new CSS has no platform value. The panel reads the right edge of the left panel from the DOM. The toast, banner and tag styles are plain CSS.
 - Evidence: The new Rust code runs `git config`, `git remote` and `git rev-parse`. It builds no path. The remote dialogs pass the URL to git as typed. `joinPath` has no new use.
 - Limits: The glyphs ✓ ✕ ☁ and ≡ come from the system font. No Windows or Linux run was made.
+
+## D151. GitKraken parity, eleventh pass: Preferences
+- Evidence: The GitKraken Preferences page lists General, Profiles, SSH, Integrations, GitKraken AI, External Tools, Notifications, UI Customization, Commit Signing, Editor, In-App Terminal and Experimental. The repo section lists Encoding, Gitflow, Git Hooks, Commit, Conflict Prevention, LFS, Issue Tracker and Team. Every page is a column of label and control rows with grey help lines. A warning line has a triangle icon.
+- Evidence: General holds Auto-Fetch Interval (1), Auto-Prune, Keep submodules up to date, Default Branch Name, Delete ".orig" files after merging, Show All Commits in Graph, Initial Commits in Graph (2000), Lazy Load Commits in Graph, Remember tabs, extended logging, Forget All and two team checkboxes. External Tools has the selects External Merge Tool, External Diff Tool, External Editor and External Terminal. Editor has Font, Font Size 12, Tab Size 4, End of Line Character, Syntax Highlighting, Show Line Numbers and Word Wrap. In-App Terminal has Font, Font Size 12, Line Height 1, Cursor Style and the autocomplete options.
+- Decision: GitNeat adds the controls that it can run. General gets Show All Commits in Graph and Delete ".orig" files after merging, with the warning lines. Delete ".orig" runs the merge tool with `mergetool.keepBackup=false`. External Tools gets the merge tool, diff tool and terminal selects. FileMerge shows on macOS only and runs `opendiff`. Git Config Default runs the configured tool. UI Customization gets Notification Location and the ghost pill switch. Editor gets font, size, tab size, line numbers and word wrap. The terminal font size default is 12.
+- Decision: The External Terminal select has System Terminal and GitNeat Integrated Terminal. GitKraken has `<None>` as default. GitNeat has no unset terminal, so the first entry opens the system terminal.
+- Limits: Not built: Profiles, SSH, Integrations, GitKraken AI, Notifications and Experimental (accounts and D11), Commit Signing, Gitflow, LFS, Git Hooks, Encoding and Conflict Prevention (each needs its own feature), the date and time formats, theme, spell check, the avatar switch, the graph column switches (the column menu does that), extended logging, Forget All and the end of line select. The nav list has no icons.
+- Skipped: no setting was toggled in GitKraken. The captures read the page only.
+
+## D152. GitKraken parity, eleventh pass: Repo Management
+- Evidence: The group header has the text button `Close all tabs` (Open) or `Remove all` (Recent), then icon buttons for fetch, pull with a caret, and open in external editor, then the more menu. The tooltips read `Fetch all repositories`, `Pull all repositories` and `Open in external editor`. The more menu has Hide, Select All, Unselect All and Change color.
+- Evidence: A row has an editor icon, a details icon and a close or remove icon. The tooltips read `Open in external editor`, `Open repository details`, `Close repository` and `Remove repository`. The row has no menu. An empty group reads `No matches` in italics. The search field has the focus on open. The hidden group count shows only when a group is hidden.
+- Decision: GitNeat follows all of it. The more menu of the Open and Recent groups no longer repeats the close and remove items. A workspace group keeps its own items. The right click menu of a row stays.
+- Limits: The All repositories group is not aligned in columns with the other groups, because it has no close button.
+
+## D153. GitKraken parity, eleventh pass: Clone and Init
+- Evidence: Clone has Where to clone to with Browse, URL and Shallow Clone. A typed URL adds Full path with an editable name that shows the URL name as placeholder. Shallow Clone adds Branch to clone, Depth, Since date and Custom flags. Init has Name (focused), Initialize in with Browse, Full path as text, Default branch name, .gitignore Template, License and Initialize with LFS. Both selects show `Select...`.
+- Evidence: A bad branch name shows the red bold text `Invalid branch name.` after the field loses focus. The Create button turns off. A name with a slash gives no message.
+- Decision: GitNeat reorders the Init fields, adds the Full path row, shows `Select...` and drops the example URL placeholder. The error text is bold. GitNeat keeps the name check for slashes, because git would create a nested folder.
+- Skipped: Neither dialog was submitted. GitKraken lists the hosting services on the left. They stay out (D11).
+
+## D154. GitKraken parity, eleventh pass: command palette
+- Evidence: The empty palette lists 62 commands in one alphabetical list without groups. The text `No results found` shows for a query without a match. The query `stash` ranks Stash: Pop, Stash: Apply and Stash: Create first.
+- Decision: GitNeat adds `No results found`, the command `Keyboard Shortcuts`, and the labels `Open in file manager` and `Open in External Editor`. The ranking was close already.
+- Limits: Not built: Activity Logs, Configure Commit Signing, Gitflow and LFS, Manage Account, Switch Theme, Switch to Profile and the log views. They need the features behind them.
+
+## D155. GitKraken parity, eleventh pass: terminal panel
+- Evidence: The header is 30 px with the prompt icon, the title Terminal and a close button. The body is black. The panel has no tab strip. The right click menu is Copy, Paste, Select All, a line, Delete Line, Clear, a line and Close Terminal.
+- Decision: No layout change. The default font size is now 12, as in the GitKraken setting.
+
+## D156. GitKraken parity, eleventh pass: keyboard shortcuts
+- Evidence: The modal is 675 px wide and 519 px high. The title has two white key chips. The filter box sits at the right and has no focus. A group title is 18 px, white, with a rule below. The label column is 390 px and the chips start at its right edge. A chip has a white fill, black text and a 3 px radius. On macOS the keys read `Return` and `Option`, and the tab key reads `1–9`.
+- Decision: GitNeat follows the layout, the chips and the labels. `Open Repo` is now `Open Repo via Command Palette`. The row `Keyboard Shortcuts` is gone, because the title shows the key.
+- Limits: GitKraken lists `Select the Item to the Left` (arrow left or H) and the Shift arrow keys. GitNeat does not list them, because it does not run them (D102).
+- Limits: The app menu template was not captured again.
+
+## D157. GitKraken parity, eleventh pass: diff, blame and history
+- Evidence: The diff header tooltips match GitNeat: Previous Change, Next Change, Hunk View, Inline View, Split View, Ignore Leading/Trailing Whitespace, Word Wrap and Revert Hunk.
+- Evidence: The File History view in GitKraken has two panes. The left pane lists the commits with subject, short sha, age and author. The right pane shows the file at the picked commit with File View and Diff View buttons and a blame gutter. GitNeat shows one list of commits and opens a commit on click.
+- Limits: GitNeat keeps its list view. The two pane history needs a new view with its own state. The blame view was not captured: the click opened History. The hunk and line staging buttons were not captured, because the repository was clean and a change would touch the working copy of the project.
+
+## D158. GitKraken parity, eleventh pass: platforms
+- Evidence: The new CSS has no platform value. FileMerge shows on macOS only. The key labels use `Option` and `Return` on macOS and `Alt` and `Enter` elsewhere. The Init full path uses the separator of the chosen folder. The merge and diff tool runs pass `-t opendiff` and `-c` to git without a path.
+- Limits: No Windows or Linux run was made. The `opendiff` name is a macOS tool.
+
+## D159. GitKraken parity, eleventh pass: skipped captures
+- Skipped: The NEW tab page was not opened in GitKraken. A new tab, once closed, enters the Closed Recently list of the user. The strings of the page were read from the bundle: the search placeholder is `Search repositories`, as in GitNeat.
+- Skipped: The Clone and Init buttons were not submitted. The Forget All, Reset color and every preference control were not clicked.
