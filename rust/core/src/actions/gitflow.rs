@@ -151,6 +151,26 @@ async fn finish(cwd: &str, args: &Value) -> Res<Value> {
     if !exists(cwd, &branch).await {
         return Err(format!("No {} to finish", a.kind));
     }
+    let develop_missing = !exists(cwd, &flow.develop).await;
+    let master_missing = a.kind != "feature" && !exists(cwd, &flow.master).await;
+    if develop_missing && master_missing {
+        return Err(format!(
+            "{} and {} branch required to finish {}",
+            flow.master, flow.develop, a.kind
+        ));
+    }
+    if develop_missing {
+        return Err(format!(
+            "{} branch is required to finish {}",
+            flow.develop, a.kind
+        ));
+    }
+    if master_missing {
+        return Err(format!(
+            "{} branch is required to finish {}",
+            flow.master, a.kind
+        ));
+    }
     run(cwd, true, async {
         if a.kind == "feature" {
             if a.rebase {
@@ -233,6 +253,22 @@ mod tests {
         let log = git(cwd, &["log", "--format=%s", "develop"]).await.unwrap();
         assert!(log.contains("work"));
         assert!(log.contains("Merge branch 'feature/a'"));
+    }
+
+    #[tokio::test]
+    async fn finish_names_the_missing_branch() {
+        let dir = repo().await;
+        let cwd = dir.path().to_str().unwrap();
+        init(cwd, &defaults()).await.unwrap();
+        start(cwd, &json!({"kind": "hotfix", "name": "a"}))
+            .await
+            .unwrap();
+        git(cwd, &["branch", "-D", "develop"]).await.unwrap();
+        let err = finish(cwd, &json!({"kind": "hotfix", "name": "a"})).await;
+        assert_eq!(
+            err,
+            Err("develop branch is required to finish hotfix".to_string())
+        );
     }
 
     #[tokio::test]

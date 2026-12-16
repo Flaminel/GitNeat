@@ -70,7 +70,7 @@ async function act<T = Done>(cwd: string, name: string, args: unknown): Promise<
   }
 }
 
-const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase onto|Cherry pick|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
+const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase onto|Cherry pick|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
 
 const SUBMODULE_SYNC = /^(Pull|Checkout|Merge|Rebase|Reset|Cherry|Revert|Apply|Pop|Continue|Skip|Abort)/;
 
@@ -88,7 +88,7 @@ async function runNative(ctx: Ctx, label: string, fn: () => Promise<Done>): Prom
       try {
         box.done = await fn();
       } catch (error) {
-        if (/^(Merge|Cherry pick)( |$)/.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|could not apply|^Command failed: git (merge|cherry-pick)/.test(error.message)) {
+        if (/^(Merge|Cherry pick|Finish (feature|release|hotfix))( |$)/.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|could not apply|^Command failed: git (merge|cherry-pick)/.test(error.message)) {
           throw new GitError("There are merge conflicts that need to be resolved");
         }
         throw error;
@@ -426,7 +426,7 @@ export async function gitflowFinish(ctx: Ctx, branch: string): Promise<void> {
   }
   const name = branch.slice(flow[`gitflow.prefix.${kind}`].length);
   const args = { kind, name, rebase: v.rebase === "true", deleteBranch: v.deleteBranch === "true", tagMessage: v.tagMessage ?? "" };
-  if (await go(ctx, `Finish ${kind}`, "gitflowFinish", args)) {
+  if (await go(ctx, `Finish ${kind} '${name}'`, "gitflowFinish", args)) {
     ctx.ui.toast(`Finished ${kind}: '${name}'`, "success");
   }
 }
