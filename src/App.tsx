@@ -55,11 +55,24 @@ function pressKey(code: string, shiftKey = false) {
   document.body.dispatchEvent(new KeyboardEvent("keydown", { code, shiftKey, metaKey: true, ctrlKey: true, bubbles: true }));
 }
 
-function StatusBar({ zoom }: { zoom: number }) {
+function StatusBar({ zoom, onLogs, onShortcuts, onSupport, mod }: { zoom: number; onLogs(): void; onShortcuts(): void; onSupport(): void; mod: string }) {
   return (
     <div className="statusbar">
       <span className="statusbar-fill" />
+      <button className="statusbar-btn" title="Activity Logs" onClick={onLogs}>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+          <path d="M2.5 4h.01 M2.5 8h.01 M2.5 12h.01 M5.5 4h8 M5.5 8h8 M5.5 12h8" />
+        </svg>
+      </button>
+      <button className="statusbar-btn" title={`Keyboard Shortcuts (${mod} + /)`} onClick={onShortcuts}>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+          <path d="M1.5 4.5h13v7h-13z M4 7h.01 M6.5 7h.01 M9 7h.01 M11.5 7h.01 M4.5 9.5h7" />
+        </svg>
+      </button>
       <span title="Zoom (Cmd/Ctrl + and Cmd/Ctrl -)">{Math.round(zoom * 100)}%</span>
+      <button className="statusbar-btn statusbar-link" onClick={onSupport}>
+        Support
+      </button>
       <span className="statusbar-version">{pkg.version}</span>
     </div>
   );
@@ -557,7 +570,7 @@ export function App() {
         {repoModal && <RepoModal start={repoModal} defaultBranch={state.settings.defaultBranch} onClose={() => setRepoModal(null)} onOpen={openTab} />}
         {shortcuts && <KeyboardShortcuts onClose={() => setShortcuts(false)} />}
       {activityLog && <ActivityLog extended={state.settings.extendedLogging} onClose={() => setActivityLog(false)} />}
-        <StatusBar zoom={zoom} />
+        <StatusBar zoom={zoom} mod={mac ? "⌘" : "Ctrl"} onLogs={() => setActivityLog(true)} onShortcuts={() => setShortcuts(true)} onSupport={() => void gitneat().openExternal(SUPPORT_URL)} />
       </div>
     </LayoutContext.Provider>
   );

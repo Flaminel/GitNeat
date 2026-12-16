@@ -4311,3 +4311,21 @@ body[data-notify$="Right"] .toasts {
 .activity-empty {
   color: var(--text-dim);
 }
+
+.statusbar-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.statusbar-btn:hover {
+  color: #fff;
+}
+
+.statusbar-link {
+  color: #5bb5e8;
+}
