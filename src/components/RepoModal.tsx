@@ -184,7 +184,7 @@ export function RepoModal({ start, defaultBranch, onClose, onOpen }: Props) {
             {pathField("clone-path", "Where to clone to", cloneDir, setCloneDir)}
             <label className="field">
               <span>URL</span>
-              <input autoFocus value={url} placeholder="https://github.com/owner/repo.git" spellCheck={false} onChange={(e) => setUrl(e.target.value)} />
+              <input autoFocus value={url} spellCheck={false} onChange={(e) => setUrl(e.target.value)} />
             </label>
             {url.trim() && (
               <div className="field">
@@ -216,11 +216,15 @@ export function RepoModal({ start, defaultBranch, onClose, onOpen }: Props) {
         ) : (
           <>
             <h3>Initialize a Repository</h3>
-            {pathField("init-path", "Initialize in", initDir, setInitDir)}
             <label className="field">
               <span>Name</span>
               <input autoFocus value={initName} spellCheck={false} onChange={(e) => setInitName(e.target.value)} />
             </label>
+            {pathField("init-path", "Initialize in", initDir, setInitDir)}
+            <div className="field">
+              <span>Full path</span>
+              <span className="full-path-text">{joinPath(trimSeparators(initDir), initName.trim())}</span>
+            </div>
             <label className="field">
               <span>Default branch name</span>
               <input value={branch} placeholder={placeholderBranch} spellCheck={false} onChange={(e) => setBranch(e.target.value)} />
@@ -229,7 +233,7 @@ export function RepoModal({ start, defaultBranch, onClose, onOpen }: Props) {
             <label className="field">
               <span>.gitignore Template (optional)</span>
               <select value={gitignore} onChange={(e) => setGitignore(e.target.value)}>
-                <option value="">None</option>
+                <option value="">Select...</option>
                 {templates?.gitignore.map((item) => (
                   <option key={item} value={item}>
                     {item}
@@ -240,7 +244,7 @@ export function RepoModal({ start, defaultBranch, onClose, onOpen }: Props) {
             <label className="field">
               <span>License (optional)</span>
               <select value={license} onChange={(e) => setLicense(e.target.value)}>
-                <option value="">None</option>
+                <option value="">Select...</option>
                 {templates?.licenses.map((item) => (
                   <option key={item.key} value={item.key}>
                     {item.title}
