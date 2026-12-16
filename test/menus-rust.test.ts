@@ -398,6 +398,7 @@ function makeCtx(d: Dirs, data: RepoData, log: string[], marks: { hidden: string
     hidden: marks.hidden,
     solo: marks.solo,
     layout: {},
+    commitDefaults: { push: false, skipHooks: false },
     setLayout: () => undefined,
     record: (entry) => {
       log.push(`record ${JSON.stringify(entry)}`);

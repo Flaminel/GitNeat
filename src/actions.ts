@@ -493,11 +493,13 @@ export async function renameBranch(ctx: Ctx, name: string): Promise<void> {
   }
 }
 
-export async function merge(ctx: Ctx, name: string): Promise<void> {
+export async function merge(ctx: Ctx, name: string): Promise<boolean> {
   const squash = !!ctx.commitDefaults.squash;
-  if (await go(ctx, `Merge ${name}`, "merge", { name, noFf: false, squash }) && squash) {
+  const ok = await go(ctx, `Merge ${name}`, "merge", { name, noFf: false, squash });
+  if (ok && squash) {
     setPending(ctx.cwd, { summary: `Squash merge ${name} into ${ctx.data.branch ?? "HEAD"}` });
   }
+  return ok;
 }
 
 const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";

@@ -781,6 +781,7 @@ async function execute(s: Scenario, tag: string, native: boolean): Promise<unkno
     hidden: [],
     solo: [],
     layout: {},
+    commitDefaults: { push: false, skipHooks: false },
     setLayout: () => undefined,
     record: (entry) => {
       if ((entry as { discard?: unknown }).discard) {
