@@ -768,6 +768,11 @@ async function execute(s: Scenario, tag: string, native: boolean): Promise<unkno
     openRebase: (b, e) => {
       h.log.push(`openRebase ${JSON.stringify([b, e])}`);
     },
+    askRefName: async (_sha, kind) => {
+      h.log.push(`askRefName ${kind}`);
+      const given = typeof s.prompt === "function" ? s.prompt(d) : s.prompt;
+      return given?.name?.trim() || null;
+    },
     compareWip: () => undefined,
     toggleHidden: () => undefined,
     setHidden: () => undefined,

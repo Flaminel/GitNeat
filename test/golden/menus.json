@@ -97,13 +97,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "behind / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "behind / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "behind / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -287,13 +287,13 @@
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "behind / commit remote work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "behind / commit remote work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / commit remote work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "behind / commit remote work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -473,13 +473,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "behind / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "behind / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "behind / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -727,13 +727,13 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / commit topic work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "behind / commit topic work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / commit topic work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "behind / commit topic work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -1525,7 +1525,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "behind / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -1681,7 +1681,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "behind / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -1913,7 +1913,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / ref local:topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2123,7 +2123,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / ref local:topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2315,7 +2315,7 @@
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2477,7 +2477,7 @@
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2704,7 +2704,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2895,7 +2895,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -3305,13 +3305,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "branches / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "branches / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "branches / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -3568,13 +3568,13 @@
   "refresh"
  ],
  "branches / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "branches / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "branches / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -3832,13 +3832,13 @@
   "copy 5ccac368f9b2caf98392690fb050d38e3d522bf2"
  ],
  "branches / commit side work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "branches / commit side work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / commit side work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "branches / commit side work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -4036,13 +4036,13 @@
   "copy 796f3aae9dc9b5989095275e329e942b234f2c7e"
  ],
  "branches / commit unmerged work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "branches / commit unmerged work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / commit unmerged work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "branches / commit unmerged work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -4902,7 +4902,7 @@
   "copy 5ccac368f9b2caf98392690fb050d38e3d522bf2"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -5067,7 +5067,7 @@
   "copy 5ccac368f9b2caf98392690fb050d38e3d522bf2"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -5215,7 +5215,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "branches / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -5342,7 +5342,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "branches / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -5509,7 +5509,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "branches / ref local:merged panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:merged panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -5665,7 +5665,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "branches / ref local:merged panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:merged panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -5845,7 +5845,7 @@
   "copy 796f3aae9dc9b5989095275e329e942b234f2c7e"
  ],
  "branches / ref local:unmerged panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:unmerged panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -6010,7 +6010,7 @@
   "copy 796f3aae9dc9b5989095275e329e942b234f2c7e"
  ],
  "branches / ref local:unmerged panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "branches / ref local:unmerged panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -6389,13 +6389,13 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "detached / commit fifth / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "detached / commit fifth / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / commit fifth / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "detached / commit fifth / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -6533,13 +6533,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "detached / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "detached / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "detached / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -6671,13 +6671,13 @@
   "copy 235cebbc6d7df6347a964c62d4c210f798da9f30"
  ],
  "detached / commit fourth / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "detached / commit fourth / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / commit fourth / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "detached / commit fourth / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -6820,13 +6820,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "detached / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "detached / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "detached / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -6979,13 +6979,13 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "detached / commit third / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "detached / commit third / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / commit third / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "detached / commit third / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -7354,7 +7354,7 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "detached / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -7489,7 +7489,7 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "detached / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / ref local:main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -7613,7 +7613,7 @@
   "copy v1"
  ],
  "detached / ref tag:v1 panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / ref tag:v1 panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -7733,7 +7733,7 @@
   "copy v1"
  ],
  "detached / ref tag:v1 panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "detached / ref tag:v1 panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -8078,13 +8078,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "dirty / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "dirty / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "dirty / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "dirty / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -8248,13 +8248,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "dirty / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "dirty / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "dirty / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "dirty / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -9876,7 +9876,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "dirty / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "dirty / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -10003,7 +10003,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "dirty / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "dirty / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -11014,13 +11014,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "diverged / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "diverged / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "diverged / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -11189,13 +11189,13 @@
   "copy cfd5853029db57cc46bef1b3f64ba22dd98caa4e"
  ],
  "diverged / commit local work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "diverged / commit local work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / commit local work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "diverged / commit local work / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -11395,13 +11395,13 @@
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "diverged / commit remote work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "diverged / commit remote work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / commit remote work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "diverged / commit remote work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -11558,13 +11558,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "diverged / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "diverged / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "diverged / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -11802,13 +11802,13 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / commit topic work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "diverged / commit topic work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / commit topic work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "diverged / commit topic work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -12581,7 +12581,7 @@
   "copy cfd5853029db57cc46bef1b3f64ba22dd98caa4e"
  ],
  "diverged / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -12737,7 +12737,7 @@
   "copy cfd5853029db57cc46bef1b3f64ba22dd98caa4e"
  ],
  "diverged / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit cfd5853 from the history of main?"
@@ -12969,7 +12969,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / ref local:topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13178,7 +13178,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / ref local:topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13369,7 +13369,7 @@
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13530,7 +13530,7 @@
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13756,7 +13756,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13946,7 +13946,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -14359,13 +14359,13 @@
   "copy 653f553f49301332d97b220b23f2213e526925d6"
  ],
  "ff-behind / commit feature one / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-behind / commit feature one / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / commit feature one / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-behind / commit feature one / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -14525,13 +14525,13 @@
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-behind / commit feature two / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-behind / commit feature two / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / commit feature two / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-behind / commit feature two / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -14676,13 +14676,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "ff-behind / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-behind / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-behind / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -14893,13 +14893,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-behind / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-behind / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-behind / commit second / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -15460,7 +15460,7 @@
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -15587,7 +15587,7 @@
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 2175d73 from the history of feature?"
@@ -15784,7 +15784,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-behind / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -15994,7 +15994,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-behind / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-behind / ref local:main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -16346,13 +16346,13 @@
   "copy 653f553f49301332d97b220b23f2213e526925d6"
  ],
  "ff-head / commit feature one / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-head / commit feature one / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / commit feature one / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-head / commit feature one / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -16523,13 +16523,13 @@
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-head / commit feature two / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-head / commit feature two / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / commit feature two / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-head / commit feature two / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -16682,13 +16682,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "ff-head / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-head / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-head / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -16842,13 +16842,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-head / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "ff-head / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "ff-head / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -17351,7 +17351,7 @@
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-head / ref local:feature panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / ref local:feature panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -17516,7 +17516,7 @@
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-head / ref local:feature panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / ref local:feature panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -17664,7 +17664,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-head / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -17791,7 +17791,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-head / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "ff-head / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -18143,13 +18143,13 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "linear / commit fifth / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "linear / commit fifth / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "linear / commit fifth / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "linear / commit fifth / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -18294,13 +18294,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "linear / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "linear / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "linear / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "linear / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -18447,13 +18447,13 @@
   "copy 235cebbc6d7df6347a964c62d4c210f798da9f30"
  ],
  "linear / commit fourth / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "linear / commit fourth / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "linear / commit fourth / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "linear / commit fourth / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -18606,13 +18606,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "linear / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "linear / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "linear / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "linear / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -18765,13 +18765,13 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "linear / commit third / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "linear / commit third / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "linear / commit third / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "linear / commit third / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -19182,7 +19182,7 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "linear / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "linear / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -19309,7 +19309,7 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "linear / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "linear / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -19661,13 +19661,13 @@
   "copy 83a4844ee340f8d2fdb41735089fab21d6360bc9"
  ],
  "merges / commit after merge / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merges / commit after merge / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / commit after merge / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merges / commit after merge / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -19857,13 +19857,13 @@
   "copy 9db25d7ba4ac63c00a7fcc6b6cf60801d6039732"
  ],
  "merges / commit feature work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merges / commit feature work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / commit feature work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merges / commit feature work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -19996,13 +19996,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "merges / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merges / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merges / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -20109,13 +20109,13 @@
   "copy 2300b22a41f48c8d2bec4c6e0f840c8dfaddc73e"
  ],
  "merges / commit main work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merges / commit main work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / commit main work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merges / commit main work / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -20222,13 +20222,13 @@
   "copy 3628932e4586ec57d6b1240b9fc95e9653bad34d"
  ],
  "merges / commit merge feat / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merges / commit merge feat / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / commit merge feat / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merges / commit merge feat / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -20335,13 +20335,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "merges / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merges / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merges / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -20843,7 +20843,7 @@
   "copy 9db25d7ba4ac63c00a7fcc6b6cf60801d6039732"
  ],
  "merges / ref local:feat panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / ref local:feat panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -21007,7 +21007,7 @@
   "copy 9db25d7ba4ac63c00a7fcc6b6cf60801d6039732"
  ],
  "merges / ref local:feat panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / ref local:feat panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -21154,7 +21154,7 @@
   "copy 83a4844ee340f8d2fdb41735089fab21d6360bc9"
  ],
  "merges / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -21281,7 +21281,7 @@
   "copy 83a4844ee340f8d2fdb41735089fab21d6360bc9"
  ],
  "merges / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merges / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 83a4844 from the history of main?"
@@ -21632,13 +21632,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "merging / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merging / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merging / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -21802,13 +21802,13 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "merging / commit main change / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merging / commit main change / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / commit main change / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merging / commit main change / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -21967,13 +21967,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "merging / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merging / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merging / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -22177,13 +22177,13 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "merging / commit side change / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "merging / commit side change / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / commit side change / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "merging / commit side change / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -23583,7 +23583,7 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "merging / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -23710,7 +23710,7 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "merging / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -23884,7 +23884,7 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "merging / ref local:side panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / ref local:side panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -24048,7 +24048,7 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "merging / ref local:side panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "merging / ref local:side panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -24407,13 +24407,13 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "orphan / commit fifth / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "orphan / commit fifth / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / commit fifth / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "orphan / commit fifth / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -24558,13 +24558,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "orphan / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "orphan / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "orphan / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -24711,13 +24711,13 @@
   "copy 235cebbc6d7df6347a964c62d4c210f798da9f30"
  ],
  "orphan / commit fourth / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "orphan / commit fourth / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / commit fourth / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "orphan / commit fourth / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -24911,13 +24911,13 @@
   "copy 2cace293cf96ac84a76b6058f1ec240a52444885"
  ],
  "orphan / commit other work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "orphan / commit other work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / commit other work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "orphan / commit other work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -25073,13 +25073,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "orphan / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "orphan / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "orphan / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -25232,13 +25232,13 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "orphan / commit third / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "orphan / commit third / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / commit third / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "orphan / commit third / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -25729,7 +25729,7 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "orphan / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -25856,7 +25856,7 @@
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "orphan / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -26030,7 +26030,7 @@
   "copy 2cace293cf96ac84a76b6058f1ec240a52444885"
  ],
  "orphan / ref local:other panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / ref local:other panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -26194,7 +26194,7 @@
   "copy 2cace293cf96ac84a76b6058f1ec240a52444885"
  ],
  "orphan / ref local:other panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "orphan / ref local:other panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -26552,13 +26552,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "picking / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "picking / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "picking / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -26722,13 +26722,13 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "picking / commit main change / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "picking / commit main change / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / commit main change / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "picking / commit main change / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -26887,13 +26887,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "picking / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "picking / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "picking / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -27097,13 +27097,13 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "picking / commit side change / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "picking / commit side change / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / commit side change / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "picking / commit side change / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -27899,7 +27899,7 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "picking / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -28026,7 +28026,7 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "picking / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -28200,7 +28200,7 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "picking / ref local:side panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / ref local:side panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -28364,7 +28364,7 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "picking / ref local:side panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "picking / ref local:side panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -28703,13 +28703,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "rebasing / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "rebasing / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "rebasing / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -28875,13 +28875,13 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "rebasing / commit main change / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "rebasing / commit main change / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / commit main change / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "rebasing / commit main change / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -29095,22 +29095,22 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "rebasing / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "rebasing / commit second / darwin: id createAnnotatedTag#1": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "rebasing / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / commit second / darwin: id createBranch#1": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "rebasing / commit second / darwin: id createTag#1": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "rebasing / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -29306,13 +29306,13 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "rebasing / commit side change / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "rebasing / commit side change / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / commit side change / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "rebasing / commit side change / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30040,7 +30040,7 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "rebasing / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30175,7 +30175,7 @@
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "rebasing / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / ref local:main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30327,7 +30327,7 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "rebasing / ref local:side panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / ref local:side panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30462,7 +30462,7 @@
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "rebasing / ref local:side panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "rebasing / ref local:side panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30796,13 +30796,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "remote / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "remote / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "remote / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -31006,13 +31006,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "remote / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "remote / commit second / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -31273,13 +31273,13 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / commit topic work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "remote / commit topic work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / commit topic work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "remote / commit topic work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -31989,7 +31989,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -32158,7 +32158,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -32390,7 +32390,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / ref local:topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -32600,7 +32600,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / ref local:topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -32812,7 +32812,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -32985,7 +32985,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -33210,7 +33210,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -33401,7 +33401,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -33877,13 +33877,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "slashes / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "slashes / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "slashes / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -34181,13 +34181,13 @@
   "refresh"
  ],
  "slashes / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "slashes / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "slashes / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -34522,13 +34522,13 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / commit topic work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "slashes / commit topic work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / commit topic work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "slashes / commit topic work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -34771,13 +34771,13 @@
   "copy 03fff521a23aa4ca8719b6b8e7ccbbeae2780e03"
  ],
  "slashes / commit x work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "slashes / commit x work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / commit x work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "slashes / commit x work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -35824,7 +35824,7 @@
   "copy 03fff521a23aa4ca8719b6b8e7ccbbeae2780e03"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -36013,7 +36013,7 @@
   "copy 03fff521a23aa4ca8719b6b8e7ccbbeae2780e03"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -36220,7 +36220,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -36389,7 +36389,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -36621,7 +36621,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / ref local:topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -36831,7 +36831,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / ref local:topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37043,7 +37043,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37216,7 +37216,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37386,7 +37386,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37539,7 +37539,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37764,7 +37764,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37955,7 +37955,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -38416,13 +38416,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "stashed / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "stashed / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "stashed / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "stashed / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -38569,13 +38569,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "stashed / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "stashed / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "stashed / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "stashed / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -38735,13 +38735,13 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "stashed / commit third / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "stashed / commit third / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "stashed / commit third / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "stashed / commit third / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -39148,7 +39148,7 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "stashed / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "stashed / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -39275,7 +39275,7 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "stashed / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "stashed / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -39731,13 +39731,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "tags / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "tags / commit first / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -39910,13 +39910,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "tags / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "tags / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -40076,13 +40076,13 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "tags / commit third / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "tags / commit third / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / commit third / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "tags / commit third / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -40613,7 +40613,7 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "tags / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -40740,7 +40740,7 @@
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "tags / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -40933,7 +40933,7 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / ref local:onTag panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref local:onTag panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -41133,7 +41133,7 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / ref local:onTag panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref local:onTag panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -41299,7 +41299,7 @@
   "copy annotated"
  ],
  "tags / ref tag:annotated panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:annotated panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -41439,7 +41439,7 @@
   "copy annotated"
  ],
  "tags / ref tag:annotated panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:annotated panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -41566,7 +41566,7 @@
   "copy head-tag"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -41679,7 +41679,7 @@
   "copy head-tag"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -41815,7 +41815,7 @@
   "copy light"
  ],
  "tags / ref tag:light panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:light panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -41955,7 +41955,7 @@
   "copy light"
  ],
  "tags / ref tag:light panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:light panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -42100,7 +42100,7 @@
   "copy twin"
  ],
  "tags / ref tag:twin panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:twin panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -42240,7 +42240,7 @@
   "copy twin"
  ],
  "tags / ref tag:twin panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags / ref tag:twin panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -42584,13 +42584,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags-remote / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "tags-remote / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "tags-remote / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -42794,13 +42794,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "tags-remote / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "tags-remote / commit second / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -43061,13 +43061,13 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / commit topic work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "tags-remote / commit topic work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / commit topic work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "tags-remote / commit topic work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -43777,7 +43777,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -43946,7 +43946,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -44178,7 +44178,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -44388,7 +44388,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -44600,7 +44600,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -44773,7 +44773,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -44998,7 +44998,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -45189,7 +45189,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -45356,7 +45356,7 @@
   "copy v0"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -45525,7 +45525,7 @@
   "copy v0"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -45681,7 +45681,7 @@
   "copy v1"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -45823,7 +45823,7 @@
   "copy v1"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -47137,13 +47137,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "web / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "web / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "web / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -47396,13 +47396,13 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "web / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "web / commit second / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -47741,13 +47741,13 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / commit topic work / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "web / commit topic work / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / commit topic work / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "web / commit topic work / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -51415,7 +51415,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -51613,7 +51613,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -51894,7 +51894,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref local:topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -52133,7 +52133,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref local:topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -52394,7 +52394,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:bb/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:bb/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -52603,7 +52603,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:bb/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:bb/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -52880,7 +52880,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -53107,7 +53107,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -53358,7 +53358,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -53567,7 +53567,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -53844,7 +53844,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54071,7 +54071,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54322,7 +54322,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:origin/main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54531,7 +54531,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:origin/main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54808,7 +54808,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -55035,7 +55035,7 @@
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -55230,7 +55230,7 @@
   "copy v1"
  ],
  "web / ref tag:v1 panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref tag:v1 panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -55464,7 +55464,7 @@
   "copy v1"
  ],
  "web / ref tag:v1 panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref tag:v1 panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -55685,7 +55685,7 @@
   "copy v2"
  ],
  "web / ref tag:v2 panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref tag:v2 panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -55892,7 +55892,7 @@
   "copy v2"
  ],
  "web / ref tag:v2 panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "web / ref tag:v2 panel=true / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -56490,13 +56490,13 @@
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "worktrees / commit first / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "worktrees / commit first / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / commit first / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "worktrees / commit first / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -56869,13 +56869,13 @@
   "refresh"
  ],
  "worktrees / commit second / darwin: id createAnnotatedTag": [
-  "prompt Create annotated tag"
+  "askRefName tag"
  ],
  "worktrees / commit second / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / commit second / darwin: id createTag": [
-  "prompt Create tag"
+  "askRefName tag"
  ],
  "worktrees / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -57444,7 +57444,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:main panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -57571,7 +57571,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:main panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -57719,7 +57719,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -57863,7 +57863,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id delete:0": [
   "confirm Delete branch | Delete wtb?"
@@ -58017,7 +58017,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -58161,7 +58161,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id delete:0": [
   "confirm Delete branch | Delete wtg?"
@@ -58315,7 +58315,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -58459,7 +58459,7 @@
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id createBranch": [
-  "prompt Create branch"
+  "askRefName branch"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id delete:0": [
   "confirm Delete branch | Delete wtl?"

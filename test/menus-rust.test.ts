@@ -376,6 +376,10 @@ function makeCtx(d: Dirs, data: RepoData, log: string[], marks: { hidden: string
     openRebase: (b, e) => {
       log.push(`openRebase ${JSON.stringify([b, e])}`);
     },
+    askRefName: async (_sha, kind) => {
+      log.push(`askRefName ${kind}`);
+      return null;
+    },
     compareWip: (sha) => {
       log.push(`compareWip ${sha}`);
     },

@@ -923,7 +923,7 @@
  "createBranch": {
   "ret": null,
   "log": [
-   "prompt Create branch [{\"name\":\"name\",\"label\":\"Branch name\",\"ref\":true,\"placeholder\":\"feature/my-branch\"}]",
+   "askRefName branch",
    "task Create branch",
    "record {\"label\":\"Create branch\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"feature/x\"}}",
    "refresh"
@@ -945,7 +945,7 @@
  "createBranch-exists": {
   "ret": null,
   "log": [
-   "prompt Create branch [{\"name\":\"name\",\"label\":\"Branch name\",\"ref\":true,\"placeholder\":\"feature/my-branch\"}]",
+   "askRefName branch",
    "task Create branch",
    "toast error fatal: a branch named 'side' already exists",
    "refresh"
@@ -967,7 +967,7 @@
  "createTag": {
   "ret": null,
   "log": [
-   "prompt Create tag [{\"name\":\"name\",\"label\":\"Tag name\",\"ref\":true}]",
+   "askRefName tag",
    "task Create tag",
    "refresh"
   ],
@@ -988,7 +988,8 @@
  "createTag-annotated": {
   "ret": null,
   "log": [
-   "prompt Create annotated tag [{\"name\":\"name\",\"label\":\"Tag name\",\"ref\":true},{\"name\":\"message\",\"label\":\"Message\",\"kind\":\"textarea\"}]",
+   "askRefName tag",
+   "prompt Create annotated tag [{\"name\":\"message\",\"label\":\"Message\",\"kind\":\"textarea\"}]",
    "task Create tag",
    "refresh"
   ],
@@ -1009,7 +1010,8 @@
  "createTag-annotated-default": {
   "ret": null,
   "log": [
-   "prompt Create annotated tag [{\"name\":\"name\",\"label\":\"Tag name\",\"ref\":true},{\"name\":\"message\",\"label\":\"Message\",\"kind\":\"textarea\"}]",
+   "askRefName tag",
+   "prompt Create annotated tag [{\"name\":\"message\",\"label\":\"Message\",\"kind\":\"textarea\"}]",
    "task Create tag",
    "refresh"
   ],
@@ -1030,7 +1032,7 @@
  "createTag-exists": {
   "ret": null,
   "log": [
-   "prompt Create tag [{\"name\":\"name\",\"label\":\"Tag name\",\"ref\":true}]",
+   "askRefName tag",
    "task Create tag",
    "toast error fatal: tag 'v1' already exists",
    "refresh"
