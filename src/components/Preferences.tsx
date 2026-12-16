@@ -248,6 +248,8 @@ export function Preferences(props: Props) {
       <>
         <Check label="Push after each commit" checked={commit.push} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, push: v } })} />
         <Check label="Skip git hooks by default when committing" checked={commit.skipHooks} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, skipHooks: v } })} />
+        <h4 className="prefs-heading">Merge Behavior</h4>
+        <Check label="Squash" checked={!!commit.squash} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, squash: v } })} />
         <h4 className="prefs-heading">Commit Template</h4>
         <Check label="Apply this template to commit messages" checked={s.templateApply} onChange={(v) => set({ templateApply: v })} />
         <Check label="Remove comments from commit messages" checked={s.templateStripComments} onChange={(v) => set({ templateStripComments: v })} />

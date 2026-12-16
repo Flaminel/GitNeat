@@ -35,6 +35,8 @@ struct Shas {
 struct Merge {
     name: String,
     no_ff: bool,
+    #[serde(default)]
+    squash: bool,
 }
 
 #[derive(Deserialize)]
@@ -357,7 +359,9 @@ async fn cherry_pick_many(cwd: &str, args: &Value) -> Res<Value> {
 async fn merge(cwd: &str, args: &Value) -> Res<Value> {
     let a: Merge = parse(args)?;
     let mut list = vec!["merge"];
-    if a.no_ff {
+    if a.squash {
+        list.push("--squash");
+    } else if a.no_ff {
         list.push("--no-ff");
     }
     list.extend(["--no-edit", &a.name]);
@@ -527,6 +531,32 @@ mod tests {
         std::fs::write(dir.join(file), text).unwrap();
         sh(dir, &["add", "."]);
         sh(dir, &["commit", "-q", "-m", message]);
+    }
+
+    #[tokio::test]
+    async fn squash_merge_stages_the_changes_without_a_commit() {
+        let dir = std::env::temp_dir().join(format!("gitneat-squash-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let cwd = dir.to_str().unwrap();
+        sh(&dir, &["init", "-q", "-b", "main"]);
+        write_commit(&dir, "f", "a\n", "base");
+        sh(&dir, &["checkout", "-q", "-b", "topic"]);
+        write_commit(&dir, "g", "b\n", "topic work");
+        sh(&dir, &["checkout", "-q", "main"]);
+        merge(
+            cwd,
+            &json!({"name": "topic", "noFf": false, "squash": true}),
+        )
+        .await
+        .unwrap();
+        let head = git(cwd, &["log", "--format=%s", "-1"]).await.unwrap();
+        assert_eq!(head.trim(), "base");
+        let staged = git(cwd, &["diff", "--cached", "--name-only"])
+            .await
+            .unwrap();
+        assert_eq!(staged.trim(), "g");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[tokio::test]

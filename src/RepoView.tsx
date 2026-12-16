@@ -32,6 +32,7 @@ export type SubmoduleAutoUpdate = "default" | "enabled" | "disabled";
 export interface CommitDefaults {
   push: boolean;
   skipHooks: boolean;
+  squash?: boolean;
 }
 
 export interface Settings {

@@ -2,7 +2,7 @@ import { gitneat } from "./api";
 import { Commit, DETACHED_REF, DiffSource, GitError, Operation, pullRequestUrl, Ref, RepoData, remoteWebUrl, samePath, Submodule } from "./repo";
 import { loadGitflow } from "./gitflow";
 import { Field, Layout, Ui } from "./ui";
-import { pendingText, resetPending } from "./pendingMessage";
+import { pendingText, resetPending, setPending } from "./pendingMessage";
 
 export type TodoAction = "pick" | "reword" | "squash" | "fixup" | "drop";
 
@@ -32,7 +32,7 @@ export interface Ctx {
   record(entry: UndoEntry): void;
   prune: boolean;
   autoUpdateSubmodules: boolean;
-  commitDefaults: { push: boolean; skipHooks: boolean };
+  commitDefaults: { push: boolean; skipHooks: boolean; squash?: boolean };
   layout: Layout;
   setLayout(key: string, value: number | boolean | string): void;
 }
@@ -493,7 +493,12 @@ export async function renameBranch(ctx: Ctx, name: string): Promise<void> {
   }
 }
 
-export const merge = (ctx: Ctx, name: string) => go(ctx, `Merge ${name}`, "merge", { name, noFf: false });
+export async function merge(ctx: Ctx, name: string): Promise<void> {
+  const squash = !!ctx.commitDefaults.squash;
+  if (await go(ctx, `Merge ${name}`, "merge", { name, noFf: false, squash }) && squash) {
+    setPending(ctx.cwd, { summary: `Squash merge ${name} into ${ctx.data.branch ?? "HEAD"}` });
+  }
+}
 
 const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";
 
