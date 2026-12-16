@@ -2520,6 +2520,12 @@ a.sha {
   padding: 0 6px;
 }
 
+.rebase-shortcuts {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
 .rebase-message {
   width: calc(100% - 20px);
   margin: 0 0 6px 20px;

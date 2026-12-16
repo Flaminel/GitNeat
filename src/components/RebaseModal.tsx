@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { TodoAction, TodoEntry } from "../actions";
+import { gitneat } from "../api";
 
 const ACTIONS: TodoAction[] = ["pick", "reword", "squash", "fixup", "drop"];
+const LABEL: Record<TodoAction, string> = { pick: "Pick", reword: "Reword", squash: "Squash", fixup: "Fixup", drop: "Drop" };
 const KEYS: Record<string, TodoAction> = { p: "pick", r: "reword", s: "squash", f: "fixup", d: "drop" };
 
 function normalize(list: TodoEntry[]): TodoEntry[] {
@@ -15,6 +17,7 @@ function normalize(list: TodoEntry[]): TodoEntry[] {
 export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; onCancel(): void; onStart(entries: TodoEntry[]): void }) {
   const { base, onCancel, onStart } = props;
   const [entries, setEntries] = useState<TodoEntry[]>(() => normalize(props.entries));
+  const mod = gitneat().platform === "darwin" ? "⌘" : "Ctrl";
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -49,7 +52,7 @@ export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; 
       <div className="modal rebase-modal" onMouseDown={(e) => e.stopPropagation()}>
         <h3>Interactive Rebase</h3>
         <p className="modal-message">
-          onto {base?.slice(0, 7) ?? "root"} · {entries.length} commits
+          Rebasing {entries.length} commits onto <span className="rebase-sha">{base?.slice(0, 6) ?? "root"}</span>
         </p>
         {order.map((i) => {
           const e = entries[i];
@@ -62,10 +65,10 @@ export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; 
                   if (ev.target !== ev.currentTarget) {
                     return;
                   }
-                  if (ev.altKey && ev.key === "ArrowUp") {
+                  if ((ev.altKey || ev.metaKey || ev.ctrlKey) && ev.key === "ArrowUp") {
                     ev.preventDefault();
                     move(i, 1);
-                  } else if (ev.altKey && ev.key === "ArrowDown") {
+                  } else if ((ev.altKey || ev.metaKey || ev.ctrlKey) && ev.key === "ArrowDown") {
                     ev.preventDefault();
                     move(i, -1);
                   } else if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && KEYS[ev.key]) {
@@ -79,7 +82,7 @@ export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; 
                 <select value={e.action} onChange={(ev) => patch(i, { action: ev.target.value as TodoAction })}>
                   {ACTIONS.map((a) => (
                     <option key={a} value={a} disabled={i === 0 && (a === "squash" || a === "fixup")}>
-                      {a}
+                      {LABEL[a]}
                     </option>
                   ))}
                 </select>
@@ -103,9 +106,15 @@ export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; 
             </div>
           );
         })}
+        <div className="rebase-shortcuts">
+          shortcuts: Pick Squash Reword Drop {mod}+↑ Move Up {mod}+↓ Move Down
+        </div>
         <div className="modal-buttons">
+          <button type="button" onClick={() => setEntries(normalize(props.entries))}>
+            Reset
+          </button>
           <button type="button" onClick={onCancel}>
-            Cancel
+            Cancel Rebase
           </button>
           <button type="button" className="primary" onClick={() => onStart(entries)}>
             Start Rebase
