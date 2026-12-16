@@ -191,7 +191,8 @@ function CompareInfo({ ctx, multi, openFile, onOpenFile }: Props) {
   const wip = multi.includes(WIP);
   const shas = multi.filter((s) => s !== WIP);
   const key = JSON.stringify([shas, wip]);
-  const cards = multi.map((s) => (s === WIP ? WIP_CARD : ctx.data.commits.find((c) => c.sha === s))).filter((c): c is Commit => Boolean(c));
+  const cards = multi.map((s) => (s === WIP ? WIP_CARD : ctx.data.commits.find((c) => c.sha === s))).filter((c): c is Commit => Boolean(c))
+    .sort((a, b) => (a.sha === WIP ? -1 : b.sha === WIP ? 1 : b.time - a.time));
 
   useEffect(() => {
     let live = true;
