@@ -1104,7 +1104,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The `HEAD` pill menu has Create branch here, Cherry pick commit, Reset HEAD to this commit, Edit commit message, Revert commit, Drop commit, Move commit down, Solo, Copy commit sha, Create patch from commit and the two tag items. The row menu is the same with a Hide checkbox after Solo and without the patch item.
 - Evidence: A right click on the commit row in the graph gives the full branch menu of a branch named `HEAD`, with Pull, Push, Set Upstream, Rename HEAD and Delete HEAD. These items cannot work on a detached HEAD.
 - Decision: `detachedRef` in `src/repo.ts` builds a pseudo ref named `HEAD`. The graph adds it as a current pill with the local icon. The Local section draws a checked row with its own icon. `detached_menu` in `rust/core/src/menus/branch.rs` builds the menu for both. Cherry pick shows for the head commit here. A double click on the pill does nothing. The pill is not draggable.
-- Limits: The graph commit row keeps the normal commit menu. GitNeat does not offer Rename HEAD, Delete HEAD, Pull or Push for a detached HEAD. The Soloing counter does not count the pseudo ref.
+- Limits: The graph commit row keeps the normal commit menu. GitNeat does not offer Rename HEAD, Delete HEAD, Pull or Push for a detached HEAD.
 - Limits: The Pop button follows the stash count in GitNeat. No case with Pop on and no stash was found.
 
 ## D136. GitKraken parity, ninth pass: Interactive Rebase in the drop menu
@@ -1126,7 +1126,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D139. GitKraken parity, ninth pass: Commit options during a merge
 - Evidence: Commit options and Push after committing stay active during a merge conflict and after Mark All Resolved. The label of the button stays `Commit and Merge` with the box ticked.
 - Limits: No capture of the push itself. A push from the test repository would write to a remote, so the click was not made.
-- Decision: GitNeat enables Push after committing during a merge. A rebase keeps it off. After Commit and Merge succeeds, GitNeat pushes the branch. A run against a local bare remote pushed the merge commit.
+- Decision: GitNeat enables Push after committing during a merge. A rebase keeps it off. D145 replaces the push after Commit and Merge.
 
 ## D140. GitKraken parity, ninth pass: conflict editor
 - Evidence: A click on a conflicted file opens the editor over the whole window. The left panel and the right panel are hidden. The top bar reads the path and `(1 conflict)`. It ends with UTF-8, a wrap icon, `Auto-resolve with AI`, `Open in external merge tool`, `Save` and a close button.
@@ -1138,8 +1138,53 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D141. GitKraken parity, ninth pass: stash apply and pull conflicts
 - Evidence: A stash apply or pop that conflicts shows the red toast `Error Applying Stash` with the text `There are merge conflicts that need to be resolved`. Pop uses the same title. The stash stays in the list. The WIP row turns amber. The header reads `Merge conflicts detected`. The list shows Conflicted Files and Resolved Files. The commit box has one wide button, `Stage Changes to Commit`.
 - Evidence: A pull that conflicts shows the red toast `Pull Failed` with the text `Has conflicts`. The panel reads `Merging <remote>/<branch> into <branch>`. The summary holds `Merge remote-tracking branch '<remote>/<branch>' into <branch>`. The buttons are `No Changes to Merge` and `Abort Merge`. A pull with a local branch as upstream fails with an internal error in GitKraken, so the test used a second remote on a local folder.
-- Decision: `stash` returns the GitKraken text when unmerged files exist. `failTitle` gives `Error Applying Stash` for apply and pop. `pulled` returns `Has conflicts` when unmerged files exist. The WIP row, the header and the list use any conflicted file, not only a running merge or rebase.
+- Decision: `stash` returns the GitKraken text when unmerged files exist. `failTitle` gives `Error Applying Stash` for apply and pop. `pulled` returns `Has conflicts` when unmerged files exist. D144 adds the rebase text. The WIP row, the header and the list use any conflicted file, not only a running merge or rebase.
 
 ## D142. GitKraken parity, ninth pass: platforms
 - Evidence: The new CSS has no platform value. The new Rust code calls `git rev-parse`, `git stash`, `git diff --diff-filter=U` and `git merge --abort`. It builds no path. The new menu code uses ids and labels only. The glyphs in the editor bar are plain text.
 - Limits: No Windows or Linux run was made.
+
+## D143. GitKraken parity, tenth pass: toasts and banners
+- Evidence: A toast sits at the bottom left, 352 px wide, with a colored strip, a white title, a grey text and a close button. Success is green, info is blue and error is red. A success toast closes after about 4 seconds. An error toast stays.
+- Evidence: A push on a branch without an upstream shows a banner. It reads `What remote/branch should "<name>" push to and pull from?`. It has a remote list, a slash, a branch box with the branch name as placeholder, Submit and Cancel. The list starts with `origin`. The Set Upstream menu item shows the same banner. It starts with the remote that the branch config names. Submit writes `branch.<name>.remote` and `branch.<name>.merge`. It does not push and shows no toast.
+- Evidence: A rejected push shows the banner `'refs/heads/<b>' is behind 'refs/remotes/<remote>/<b>'. Update your branch by doing a Pull.` with the default pull label, Force Push and Cancel. Force Push shows the banner `Force push is a destructive action and cannot be undone. Are you sure?` with Force Push, Cancel and a Don't ask again box. Every push that succeeds shows the green toast `Pushed Successfully` with the text `<branch> to <remote>`. A push of a branch that is up to date shows the same toast.
+- Decision: `ui.bar` shows a banner with buttons, an optional remote list, a branch box and a check box. `ui.banner` takes a danger flag for a red button. `ToastView` draws the new toast. `ui.toast` takes the kind `success`. The push flow, the rejected push banners and the Set Upstream action use these. `setUpstream` in Rust writes the two config keys.
+- Limits: The `has changed on the remote since the last fetch` banner keeps the text of D74. GitKraken gave no case for it. The remote list is a native select, not the GitKraken list. `choose` still draws a dialog for the other flows.
+
+## D144. GitKraken parity, tenth pass: pull toasts
+- Evidence: A pull that moves the branch shows the green toast `Pulled Successfully`. A pull of an up to date branch shows that toast and a blue toast, `Already Up-to-Date` with the text `No merge necessary. Branch <remote>/<branch> was not moved.`. Fetch All shows no toast.
+- Evidence: Pull (fast-forward only) on a diverged branch shows the red toast `Pull Failed` with the text `Branch cannot be fast-forwarded`. Pull (rebase) that conflicts shows `Pull Failed` with the git line `error: could not apply <sha>... <subject>`. A click on an item of the pull menu runs that mode once. It does not change the default.
+- Evidence: After a rebase conflict from a pull the branch box reads `HEAD`. The panel header reads `Rebase conflicts detected`. The line below reads `Rebasing <branch> onto <remote>/<branch>`. The commit box holds `Rebasing commit 1 out of 1`, the subject and the lines `# Conflicts:` and `#   <file>`. The buttons are Skip Commit and Abort Rebase. Pull and Push are off.
+- Decision: `pulled` in `rust/core/src/actions/remote.rs` takes a rebase flag. It returns the could-not-apply line for a rebase, `Branch cannot be fast-forwarded` for a rejected fast-forward and `Has conflicts` for other conflicts. The notice holds the title, a blank line and the second toast. `runNative` splits it.
+
+## D145. GitKraken parity, tenth pass: push after committing
+- Evidence: A normal commit with Push after committing shows one green toast, `Pushed Successfully` with `<branch> to <remote>`. It shows no toast for the commit. The box stays ticked.
+- Evidence: Commit and Merge with the box ticked shows the green toast `Merged` with the text `<remote>/<branch> into <branch>`. It does not push. The remote branch stayed at its old commit.
+- Decision: GitNeat shows the Merged toast after Commit and Merge and does not push. This replaces the push of D139.
+
+## D146. GitKraken parity, tenth pass: remote branch and tag actions
+- Evidence: Delete on a remote branch shows the banner `This is a destructive operation, are you sure you want to delete "<remote>/<branch>"?` with a red Delete and Cancel. The toast reads `Deleted: refs/remotes/<remote>/<branch>`.
+- Evidence: Push tag to a remote shows `Pushed Successfully` with `<tag> to <remote>`. After the push the tag menu lists Delete from that remote. It shows the banner `... delete "<tag>" from "<remote>"?` and the toast `Deleted: <tag> from <remote>`. Delete locally shows the banner `... delete "<tag>"?` and the toast `Deleted: refs/tags/<tag>`. No follow-up question about the remotes appears.
+- Evidence: The menu items Push, Set Upstream and Pull exist on a local branch. Push on a branch that is behind shows the banner of D143. Pull on a branch that is not current and diverged runs a merge. A conflict shows the banner of D137.
+- Decision: `deleteRemoteBranch`, `deleteTag` and `pushTag` use the banners and toasts above. GitNeat no longer asks about the remotes after a local tag delete.
+
+## D147. GitKraken parity, tenth pass: remote management
+- Evidence: Edit remote opens a panel over the graph. It starts at the right edge of the left panel and is 500 px wide. The header has a cloud icon, the title `Edit remote` and a close button. The fields are Name, Pull URL and Push URL. One wide green button reads `Edit Remote`.
+- Evidence: The plus button of the Remote section opens `Add Remote`. It has the tabs URL, GitHub, GitLab, Bitbucket and Azure DevOps. The URL tab has the fields Name, Pull URL and Push URL. The button stays off until the fields are filled. Add fetches the remote. It shows no toast. Remove has no confirm and no toast.
+- Decision: `ui.prompt` takes a panel flag. `addRemote` and `editRemote` use it. Edit renames the remote, sets the URL and sets or clears `pushurl`. The new action `remotePushUrl` fills the Push URL field.
+- Limits: The hosting service tabs stay out (D11). The panel has no Cancel button, like GitKraken. The close button and Escape cancel.
+
+## D148. GitKraken parity, tenth pass: conflict editor
+- Evidence: A cherry pick conflict opens the same editor. The B header reads `Commit <sha>` with no branch name. A reads `Commit <sha> on <branch>`. The wrap button sits between UTF-8 and the AI button. The Output pane colors each line by its side. A letter A or B shows in the gutter at the first line of each run. The Reset button sits at the right end of the Output header and shows after a pick.
+- Evidence: A cherry pick starts with the banner `Do you want to immediately commit the cherry picked changes?` with Yes, No and Cancel. A conflict shows the red toast `Cherry pick Failed` with `There are merge conflicts that need to be resolved`. The summary holds the subject of the commit.
+- Decision: `outputSides` in `src/merge.ts` gives the side of each Output line. `MergeView` draws the tags and the wrap toggle. The B header drops the name when it starts with the sha. The RepoView check uses `isConflicted`, so an add conflict keeps its editor open. `cherryPick` asks the banner and passes `commit`. No runs `git cherry-pick -n`.
+- Limits: GitNeat leaves the summary of a cherry pick conflict empty. The Output pane keeps the Unresolved conflict placeholder and the check marks stay out.
+
+## D149. GitKraken parity, tenth pass: detached HEAD
+- Evidence: A detached HEAD counts in the Viewing number. The count was 14 and became 15. Pull and Push are off. The Branch button opens a branch name box in the graph at the selected commit. Stash is off with a clean tree.
+- Decision: `allBranches` in `src/components/Sidebar.tsx` includes the pseudo ref. This removes the limit of D135 about the counter.
+
+## D150. GitKraken parity, tenth pass: platforms
+- Evidence: The new CSS has no platform value. The panel reads the right edge of the left panel from the DOM. The toast, banner and tag styles are plain CSS.
+- Evidence: The new Rust code runs `git config`, `git remote` and `git rev-parse`. It builds no path. The remote dialogs pass the URL to git as typed. `joinPath` has no new use.
+- Limits: The glyphs ✓ ✕ ☁ and ≡ come from the system font. No Windows or Linux run was made.
