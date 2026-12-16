@@ -64,14 +64,13 @@ async fn pick_folders(window: &Window) -> Vec<String> {
 async fn pick_file(
     window: &Window,
     title: Option<&str>,
-    filter: (&str, &[&str]),
+    filter: Option<(&str, &[&str])>,
 ) -> Option<PathBuf> {
     let (tx, rx) = oneshot::channel();
-    let mut dialog = window
-        .dialog()
-        .file()
-        .set_parent(window)
-        .add_filter(filter.0, filter.1);
+    let mut dialog = window.dialog().file().set_parent(window);
+    if let Some((name, extensions)) = filter {
+        dialog = dialog.add_filter(name, extensions);
+    }
     if let Some(title) = title {
         dialog = dialog.set_title(title);
     }
@@ -119,15 +118,16 @@ pub async fn dispatch(window: &Window, name: &str, args: Value) -> Res<Value> {
             None => Ok(Value::Null),
         },
         "pick_directory" => json_of(pick_folder(window, true).await.map(text)),
+        "pick_file" => json_of(pick_file(window, None, None).await.map(text)),
         "pick_directories" => json_of(pick_folders(window).await),
         "import_code_workspace" => {
-            match pick_file(window, None, ("Workspaces", &["code-workspace"])).await {
+            match pick_file(window, None, Some(("Workspaces", &["code-workspace"]))).await {
                 Some(file) => invoke("import_code_workspace", json!({ "file": text(file) })).await,
                 None => Ok(json!([])),
             }
         }
         "pick_icon" => {
-            let filter = ("Image File", &["png", "jpg", "jpeg"][..]);
+            let filter = Some(("Image File", &["png", "jpg", "jpeg"][..]));
             match pick_file(window, Some("Select Workspace Icon"), filter).await {
                 Some(source) => invoke("copy_icon", json!({ "source": text(source) })).await,
                 None => Ok(Value::Null),
@@ -151,7 +151,7 @@ pub async fn dispatch(window: &Window, name: &str, args: Value) -> Res<Value> {
             tokio::fs::write(target, content).await.map_err(err)?;
             Ok(json!(true))
         }
-        "open_patch" => match pick_file(window, None, ("Patch", &["patch", "diff"])).await {
+        "open_patch" => match pick_file(window, None, Some(("Patch", &["patch", "diff"]))).await {
             Some(source) => {
                 let bytes = tokio::fs::read(source).await.map_err(err)?;
                 Ok(json!(String::from_utf8_lossy(&bytes)))

@@ -85,6 +85,10 @@ const ui: Record<string, (args: Args) => Promise<unknown>> = {
     const [dir] = await pickPaths({ properties: ["openDirectory", "createDirectory"] });
     return dir ?? null;
   },
+  pick_file: async () => {
+    const [file] = await pickPaths({ properties: ["openFile"] });
+    return file ?? null;
+  },
   pick_directories: () => pickPaths({ properties: ["openDirectory", "multiSelections"] }),
   import_code_workspace: async () => {
     const [file] = await pickPaths({

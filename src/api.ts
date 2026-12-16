@@ -106,6 +106,7 @@ export interface GitNeatApi {
   hasCommitHook(cwd: string): Promise<boolean>;
   openRepoDialog(): Promise<string | { error: string } | null>;
   pickDirectory(): Promise<string | null>;
+  pickFile(): Promise<string | null>;
   repoTemplates(): Promise<RepoTemplates>;
   cloneRepo(parent: string, url: string, target: string, shallow: ShallowOptions | null): Promise<string>;
   initRepo(parent: string, name: string, branch: string, gitignore: string, license: string, lfs: boolean): Promise<string>;

@@ -166,7 +166,19 @@ export function SigningPage({ cwd }: { cwd: string }) {
         </label>
       </Row>
       <Row label="GPG Program" help='This is usually "gpg" or "gpg2" depending on the version you are using. You can also browse for the path directly.'>
-        {input("gpg.program")}
+        <span className="field-row">
+          {input("gpg.program")}
+          <button
+            onClick={async () => {
+              const picked = await gitneat().pickFile();
+              if (picked) {
+                write("gpg.program", picked);
+              }
+            }}
+          >
+            Browse
+          </button>
+        </span>
       </Row>
       <Row label="Signing Key">{input("user.signingkey")}</Row>
       <Row label="Sign Commits by Default">

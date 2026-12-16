@@ -39,6 +39,7 @@ export function bridgeApi(t: Transport): GitNeatApi {
     hasCommitHook: (cwd) => t.invoke("has_commit_hook", { cwd }),
     openRepoDialog: () => t.invoke("open_repo_dialog"),
     pickDirectory: () => t.invoke("pick_directory"),
+  pickFile: () => t.invoke("pick_file"),
     repoTemplates: () => t.invoke("repo_templates"),
     cloneRepo: (parent, url, target, shallow) => t.invoke("clone_repo", { parent, url, target, shallow }),
     initRepo: (parent, name, branch, gitignore, license, lfs) => t.invoke("init_repo", { parent, name, branch, gitignore, license, lfs }),
