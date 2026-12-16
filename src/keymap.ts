@@ -19,7 +19,8 @@ export interface AppMenu {
 
 export const keymapGroups = (mac: boolean): KeymapGroup[] => {
   const mod = mac ? "⌘" : "Ctrl";
-  const alt = mac ? "⌥" : "Alt";
+  const alt = mac ? "Option" : "Alt";
+  const enter = mac ? "Return" : "Enter";
   const first = mac ? "↑" : "Home";
   const last = mac ? "↓" : "End";
   return [
@@ -28,12 +29,12 @@ export const keymapGroups = (mac: boolean): KeymapGroup[] => {
       keymaps: [
         { label: "Create Branch", keys: [`${mod} B`] },
         { label: "Fetch All", keys: [`${mod} L`] },
-        { label: "Commit (when in message input)", keys: [`${mod} Enter`] },
+        { label: "Commit (when in message input)", keys: [`${mod} ${enter}`] },
         { label: "Stage Current File", keys: ["S"] },
         { label: "Unstage Current File", keys: ["U"] },
         { label: "Stage All Files", keys: [`${mod} Shift S`] },
         { label: "Unstage All Files", keys: [`${mod} Shift U`] },
-        { label: "Stage All + Commit (when in message input)", keys: [`${mod} Shift Enter`] },
+        { label: "Stage All + Commit (when in message input)", keys: [`${mod} Shift ${enter}`] },
         { label: "Focus commit message", keys: [`${mod} Shift M`] },
         { label: "Open in default terminal", keys: [`${alt} T`] },
       ],
@@ -57,7 +58,7 @@ export const keymapGroups = (mac: boolean): KeymapGroup[] => {
       keymaps: [
         { label: "Toggle Command Palette", keys: [`${mod} P`] },
         { label: "Search commits", keys: [`${mod} F`] },
-        { label: "Open Repo", keys: [`${mod} Shift O`] },
+        { label: "Open Repo via Command Palette", keys: [`${mod} Shift O`] },
         { label: "Search for a file to view its history / blame", keys: [`${mod} Shift H`] },
         { label: "Open Selected File in External Diff/Merge Tool", keys: [`${mod} D`] },
       ],
@@ -70,7 +71,7 @@ export const keymapGroups = (mac: boolean): KeymapGroup[] => {
         { label: "Close View", keys: ["Escape"] },
         { label: "Jump to the next open tab", keys: ["Ctrl Tab"] },
         { label: "Jump to the previous open tab", keys: ["Ctrl Shift Tab"] },
-        { label: "Jump to a specific tab", keys: [`${mod} 1 through 9`] },
+        { label: "Jump to a specific tab", keys: [`${mod} 1–9`] },
         { label: "Toggle Left Panel", keys: [`${mod} J`] },
         { label: "Toggle Commit Details Panel", keys: [`${mod} K`] },
         { label: "Toggle Terminal Panel", keys: ["Ctrl `"] },
@@ -79,7 +80,6 @@ export const keymapGroups = (mac: boolean): KeymapGroup[] => {
         { label: "Reset Zoom", keys: [`${mod} 0`] },
         { label: "Toggle Full Screen", keys: mac ? ["Ctrl ⌘ F"] : ["Ctrl Shift F", "F11"] },
         { label: "Open tabs list", keys: [`${mod} Shift A`] },
-        { label: "Keyboard Shortcuts", keys: [`${mod} /`] },
       ],
     },
   ];

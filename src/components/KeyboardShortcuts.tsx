@@ -38,7 +38,7 @@ export function KeyboardShortcuts({ onClose }: Props) {
         <div className="keymaps-head">
           <h3>Keyboard Shortcuts</h3>
           <span className="keymap-combo">{keys([`${mac ? "⌘" : "Ctrl"} /`])}</span>
-          <input ref={input} autoFocus placeholder={`Filter shortcuts (${mac ? "Cmd" : "Ctrl"} + F)`} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input ref={input} placeholder={`Filter shortcuts (${mac ? "⌘" : "Ctrl"} + F)`} value={query} onChange={(e) => setQuery(e.target.value)} />
           <button className="keymaps-close" title="Close" onClick={onClose}>
             ×
           </button>
