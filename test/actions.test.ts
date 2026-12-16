@@ -429,6 +429,7 @@ S("fetchRemote", behind, (ctx) => A.fetchRemote(ctx, "origin"));
 S("stashSave", dirty, (ctx) => A.stashSave(ctx), { prompt: { message: "my stash" } });
 S("stashSave-nomsg", dirty, (ctx) => A.stashSave(ctx), { prompt: { message: "" } });
 S("stashSave-nothing", base, (ctx) => A.stashSave(ctx), { prompt: { message: "" }, expect: /task Stash/ });
+S("stashQuick", dirty, (ctx) => A.stashQuick(ctx));
 S("stashApply", stashed, (ctx) => A.stashApply(ctx));
 S("stashPop", stashed, (ctx) => A.stashPop(ctx));
 S("stashDrop", stashed, (ctx) => A.stashDrop(ctx, "stash@{0}"));

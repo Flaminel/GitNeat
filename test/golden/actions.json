@@ -3685,6 +3685,26 @@
    "marks": ""
   }
  },
+ "stashQuick": {
+  "ret": true,
+  "log": [
+   "task Stash",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/stash 04e8ebcc41dc62bda73e72654489b1bc7925c730  On main: WIP on main\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n04e8ebcc41dc62bda73e72654489b1bc7925c730 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 81d2a5f77ab6afa448a25125e4dcc9a6c1fabeb4 6e8f4ff8b59237e6c1eb74b0ef06761042a432da t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 On main: WIP on main\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n81d2a5f77ab6afa448a25125e4dcc9a6c1fabeb4 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 index on main: 10d7a0a second\n\n6e8f4ff8b59237e6c1eb74b0ef06761042a432da  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 untracked files on main: 10d7a0a second\n\n",
+   "status": "",
+   "stash": "04e8ebcc41dc62bda73e72654489b1bc7925c730 On main: WIP on main\n",
+   "worktrees": "worktree <tmp>/<R>/<T>/stashQuick/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": ""
+  }
+ },
  "stashSave": {
   "ret": null,
   "log": [
