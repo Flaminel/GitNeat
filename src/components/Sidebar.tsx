@@ -505,12 +505,7 @@ export function Sidebar({
               </button>
             }
           >
-            {flowRefs.map((r) => (
-              <div key={r.full} className={`item${r.current ? " current" : ""}`} style={{ paddingLeft: 26 }} onClick={() => askSelect(r.sha)} onContextMenu={() => M.refMenu(ctx, r, true)}>
-                <span className="item-icon">{Icon.local}</span>
-                <span className="item-name">{r.name}</span>
-              </div>
-            ))}
+            {renderTree(buildTree(flowRefs), 0, "gitflow")}
           </Section>
         )}
         <Section
