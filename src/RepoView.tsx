@@ -13,6 +13,7 @@ import { Toolbar } from "./components/Toolbar";
 import * as M from "./menus";
 import { setRepoApi } from "./paletteCommands";
 import { Commit, detachedRef, isConflicted, Lanes, loadCommits, loadRepo, Ref, RepoData, samePath } from "./repo";
+import { graphConflictText } from "./conflictText";
 import { canLoadMore, COMMIT_CEILING, pageSize, showsFooter } from "./commitLimit";
 import { TerminalPanel } from "./components/TerminalPanel";
 import { closeSession, terminalPaths, TERMINAL_EVENT } from "./terminalSessions";
@@ -700,11 +701,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
                 added: data.status.filter((e) => e.index === "?" || e.index === "A").length,
                 deleted: data.status.filter((e) => e.index === "D" || e.work === "D").length,
               }}
-              wipConflict={
-                data.status.some(isConflicted)
-                  ? `A file conflict was found when attempting to merge into ${data.branch ?? "HEAD"}`
-                  : null
-              }
+              wipConflict={graphConflictText(data.status, data.branch ?? "HEAD")}
               hasMore={hasMore}
               footerCount={showsFooter(settings.lazyLoad) ? data.commits.filter((c) => !c.stash).length : null}
               onPreferences={onPreferences}

@@ -5,6 +5,7 @@ import { gitneat } from "../api";
 import * as M from "../menus";
 import { showMenu, Splitter, useStoredWidth } from "../ui";
 import { Commit, CommitDetail, CompareFile, DiffSource, FileChange, hasCommitHook, loadAllFiles, loadCommit, loadCompare, loadHeadMessage, loadOperation, isConflicted, OperationInfo, StatusEntry } from "../repo";
+import { wipBannerText } from "../conflictText";
 import { WIP } from "./GraphView";
 import { Icon } from "./icons";
 import { joinMessage, setPending, usePending } from "../pendingMessage";
@@ -361,8 +362,8 @@ function CommitInfo({ ctx, sha, openFile, onOpenFile, onSelectSha }: Props) {
     <div className="detail">
       {ctx.data.status.length > 0 && (
         <div className="wip-banner">
-          {ctx.data.status.length} file {ctx.data.status.length === 1 ? "change" : "changes"} in working directory
-          <button onClick={() => onSelectSha(WIP)}>View Changes</button>
+          {wipBannerText(ctx.data.status).text}
+          <button onClick={() => onSelectSha(WIP)}>{wipBannerText(ctx.data.status).button}</button>
         </div>
       )}
       <div className="detail-head">
