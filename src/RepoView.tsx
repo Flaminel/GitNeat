@@ -479,7 +479,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
     if (!data || !openFile?.merge) {
       return;
     }
-    if (!data.status.some((e) => e.path === openFile.path && (e.index === "U" || e.work === "U"))) {
+    if (!data.status.some((e) => e.path === openFile.path && isConflicted(e))) {
       setOpenFile(null);
     }
   }, [data, openFile]);

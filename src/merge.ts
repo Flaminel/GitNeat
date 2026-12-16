@@ -47,6 +47,22 @@ export function buildOutput(segments: Segment[], selections: Selection[], marker
   return { text: out.length ? out.join("\n") + "\n" : "", ranges };
 }
 
+export function outputSides(segments: Segment[], selections: Selection[]): (("a" | "b") | null)[] {
+  const sides: (("a" | "b") | null)[] = [];
+  let n = 0;
+  for (const s of segments) {
+    if (s.kind === "common") {
+      sides.push(...s.lines.map(() => null));
+      continue;
+    }
+    const pick = selections[n++];
+    if (pick) {
+      sides.push(...pick.map((p) => p.side));
+    }
+  }
+  return sides;
+}
+
 export function togglePick(sel: Selection, p: Pick): Selection {
   const cur = sel ?? [];
   const at = cur.findIndex((x) => x.side === p.side && x.line === p.line);

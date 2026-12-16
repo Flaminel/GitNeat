@@ -1934,6 +1934,33 @@ a.sha {
   border-color: #c517b6;
 }
 
+.merge-tag::before {
+  display: block;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  color: #c9ccd1;
+}
+
+.merge-tag.a::before {
+  content: "A";
+}
+
+.merge-tag.b::before {
+  content: "B";
+}
+
+.merge-wrap {
+  background: transparent;
+  border: 1px solid #5a5f69;
+  color: #fff;
+}
+
+.merge-wrap.on {
+  background: #3f4350;
+}
+
 .merge-cb {
   cursor: pointer;
 }

@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import * as A from "../actions";
 import { Ctx } from "../actions";
-import { allTaken, buildOutput, Segment, Selection, sideLines, sideTaken, takeAll, togglePick, toggleSide } from "../merge";
+import { allTaken, buildOutput, outputSides, Segment, Selection, sideLines, sideTaken, takeAll, togglePick, toggleSide } from "../merge";
 import { languageFor, monaco } from "../monaco";
 import { loadMerge, MergeLoad } from "../repo";
 import { showMenu } from "../ui";
@@ -23,6 +23,7 @@ function Editors(props: {
   onClose(): void;
 }) {
   const { ctx, path, segments } = props;
+  const [wrap, setWrap] = useState(false);
   const [sels, setSels] = useState<Selection[]>(() => segments.flatMap((s) => (s.kind === "conflict" ? [undefined] : [])));
   const [cur, setCur] = useState(0);
   const hosts = { a: useRef<HTMLDivElement>(null), b: useRef<HTMLDivElement>(null), out: useRef<HTMLDivElement>(null) };
@@ -105,6 +106,13 @@ function Editors(props: {
 
   useEffect(() => {
     const e = eds.current;
+    if (e) {
+      [e.a, e.b, e.out].forEach((ed) => ed.updateOptions({ wordWrap: wrap ? "on" : "off" }));
+    }
+  }, [wrap]);
+
+  useEffect(() => {
+    const e = eds.current;
     if (!e) {
       return;
     }
@@ -154,13 +162,19 @@ function Editors(props: {
       return;
     }
     e.out.setValue(built.text);
+    const sides = outputSides(segments, sels);
     decos.current.out?.set(
-      built.ranges.flatMap((r) =>
-        r.end >= r.start
+      sides.flatMap((side, i) =>
+        side
           ? [
               {
-                range: new monaco.Range(r.start, 1, r.end, 1),
-                options: { isWholeLine: true, className: "merge-out-fill", linesDecorationsClassName: "merge-out-bar" },
+                range: new monaco.Range(i + 1, 1, i + 1, 1),
+                options: {
+                  isWholeLine: true,
+                  className: `${COLORS[side]}-fill`,
+                  linesDecorationsClassName: `${COLORS[side]}-bar`,
+                  glyphMarginClassName: sides[i - 1] === side ? "" : `merge-tag ${side}`,
+                },
               },
             ]
           : [],
@@ -218,7 +232,8 @@ function Editors(props: {
 
   const head = (side: "a" | "b", name: string, sha: string) => {
     const on = allTaken(segments, sels, side);
-    const label = sha && sha !== name ? `Commit ${sha} on ` : "Commit ";
+    const bare = !sha || name.startsWith(sha);
+    const label = bare ? `Commit ${sha}` : `Commit ${sha} on `;
     return (
       <div className="merge-head">
         <label className="merge-take" title={on ? "Untake all" : "Take all"}>
@@ -227,7 +242,7 @@ function Editors(props: {
         <span className={`merge-badge ${side}`}>{side.toUpperCase()}</span>
         <span className="merge-name" title={name}>
           {label}
-          <em className={`merge-branch ${side}`}>{name}</em>
+          {!bare && <em className={`merge-branch ${side}`}>{name}</em>}
         </span>
       </div>
     );
@@ -236,6 +251,9 @@ function Editors(props: {
   const actions = (
     <>
       <span className="merge-encoding">UTF-8</span>
+      <button className={`btn-xs merge-wrap${wrap ? " on" : ""}`} title="Toggle word wrap" onClick={() => setWrap(!wrap)}>
+        {"\u2261"}
+      </button>
       <button className="btn-xs merge-tool" onClick={() => void A.openMergeTool(ctx, path)}>
         Open in external merge tool ↗
       </button>
