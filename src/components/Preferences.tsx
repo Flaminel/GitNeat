@@ -1,6 +1,7 @@
 import { ReactNode, useState } from "react";
 import { ExternalEditor, gitneat } from "../api";
 import { useStored } from "../ui";
+import { GitflowPage, HooksPage } from "./RepoConfig";
 import { AUTO_FETCH_MAX, CommitDefaults, MAX_COMMITS_MIN, RepoPrefs, Settings, SubmoduleAutoUpdate, TERMINAL_FONT_SIZE, TERMINAL_LINE_HEIGHT, TerminalCursor } from "../RepoView";
 
 const NO_EDITOR = "<None>";
@@ -8,7 +9,7 @@ const CUSTOM_EDITOR = "<Custom>";
 const CURSORS: TerminalCursor[] = ["block", "underline", "bar"];
 const AUTO_UPDATE_LABELS: Record<SubmoduleAutoUpdate, string> = { default: "Use global setting", enabled: "Enabled", disabled: "Disabled" };
 
-export type PrefsPage = "general" | "tools" | "ui" | "editor" | "terminal" | "commit";
+export type PrefsPage = "general" | "tools" | "ui" | "editor" | "terminal" | "commit" | "gitflow" | "hooks";
 
 const PAGE_ICONS: Record<PrefsPage, ReactNode> = {
   general: <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M8 1.5v2 M8 12.5v2 M1.5 8h2 M12.5 8h2 M3.4 3.4l1.4 1.4 M11.2 11.2l1.4 1.4 M3.4 12.6l1.4-1.4 M11.2 4.8l1.4-1.4" />,
@@ -17,6 +18,8 @@ const PAGE_ICONS: Record<PrefsPage, ReactNode> = {
   editor: <path d="M5.5 4.5l-3.5 3.5 3.5 3.5 M10.5 4.5l3.5 3.5-3.5 3.5 M9 3l-2 10" />,
   terminal: <path d="M2.5 4.5l4 3.5-4 3.5 M8 12h5.5" />,
   commit: <path d="M3.5 2.5h6l3 3v8h-9z M6 8.5h4 M6 11h4" />,
+  gitflow: <path d="M2.5 5.5h9 M9 3l2.5 2.5L9 8 M13.5 10.5h-9 M7 8l-2.5 2.5L7 13" />,
+  hooks: <path d="M5 3.5c-2 1-2 4 0 5s2 4 0 5 M11 3.5c2 1 2 4 0 5s-2 4 0 5" />,
 };
 
 const PAGES: { id: PrefsPage; label: string }[] = [
@@ -33,6 +36,7 @@ interface Props {
   setSettings(patch: Partial<Settings>): void;
   editors: ExternalEditor[];
   repoName: string | null;
+  repoPath: string | null;
   repoPrefs: RepoPrefs | null;
   setRepoPrefs(prefs: Partial<RepoPrefs>): void;
   onExit(): void;
@@ -233,6 +237,8 @@ export function Preferences(props: Props) {
         </Row>
       </>
     ),
+    gitflow: props.repoPath ? <GitflowPage cwd={props.repoPath} /> : null,
+    hooks: props.repoPath ? <HooksPage cwd={props.repoPath} skipHooks={commit.skipHooks} setSkipHooks={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, skipHooks: v } })} /> : null,
     commit: (
       <>
         <Check label="Push after each commit" checked={commit.push} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, push: v } })} />
@@ -258,7 +264,12 @@ export function Preferences(props: Props) {
       </>
     ),
   };
-  const title = page === "commit" ? "Commit" : PAGES.find((p) => p.id === page)?.label;
+  const REPO_PAGES: { id: PrefsPage; label: string }[] = [
+    { id: "gitflow", label: "Gitflow" },
+    { id: "hooks", label: "Git Hooks" },
+    { id: "commit", label: "Commit" },
+  ];
+  const title = [...PAGES, ...REPO_PAGES].find((p) => p.id === page)?.label;
   return (
     <div className="prefs">
       <nav className="prefs-nav">
@@ -278,12 +289,14 @@ export function Preferences(props: Props) {
           <>
             <div className="prefs-section repo">Repo-Specific Preferences</div>
             <div className="prefs-repo">Repo: {props.repoName}</div>
-            <button className={`prefs-item${page === "commit" ? " active" : ""}`} onClick={() => setPage("commit")}>
-              <svg className="prefs-icon" viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-                {PAGE_ICONS.commit}
-              </svg>
-              Commit
-            </button>
+            {REPO_PAGES.map((p) => (
+              <button key={p.id} className={`prefs-item${page === p.id ? " active" : ""}`} onClick={() => setPage(p.id)}>
+                <svg className="prefs-icon" viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                  {PAGE_ICONS[p.id]}
+                </svg>
+                {p.label}
+              </button>
+            ))}
           </>
         )}
       </nav>

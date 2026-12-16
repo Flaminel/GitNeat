@@ -499,6 +499,7 @@ export function App() {
             setSettings={(patch) => update((s) => ({ ...s, settings: { ...s.settings, ...patch } }))}
             editors={editors}
             repoName={activePath ? repoLabel(activePath, state.aliases) : null}
+            repoPath={activePath ?? null}
             repoPrefs={activePath ? state.prefs[activePath] ?? NO_PREFS : null}
             setRepoPrefs={(prefs) => activePath && update((s) => ({ ...s, prefs: { ...s.prefs, [activePath]: { ...(s.prefs[activePath] ?? NO_PREFS), ...prefs } } }))}
             onExit={() => setPrefsPage(null)}
