@@ -549,6 +549,18 @@ pub async fn load_file_history(cwd: &str, file: &str, limit: u32) -> Res<Vec<Val
     Ok(values(&read_log(&out)))
 }
 
+fn names_by_commit(out: &str) -> std::collections::HashMap<String, String> {
+    let mut map = std::collections::HashMap::new();
+    for block in out.split('\u{1}').filter(|b| !b.trim().is_empty()) {
+        let mut lines = block.lines();
+        let sha = lines.next().unwrap_or("").trim();
+        if let Some(path) = lines.map(str::trim).find(|l| !l.is_empty()) {
+            map.insert(sha.to_string(), path.to_string());
+        }
+    }
+    map
+}
+
 pub async fn load_file_history_page(cwd: &str, file: &str, scan: usize) -> Res<Value> {
     let count = format!("-n{}", scan + 1);
     let ids = git(cwd, &["rev-list", &count, "HEAD"]).await?;
@@ -557,9 +569,29 @@ pub async fn load_file_history_page(cwd: &str, file: &str, scan: usize) -> Res<V
     let window: HashSet<&str> = ids.iter().take(scan).copied().collect();
     let format = format!("--format=%H{FS}%P{FS}%an{FS}%ae{FS}%at{FS}%s{RS}");
     let out = git(cwd, &["log", "--follow", &format, "--", file]).await?;
+    let names = git(
+        cwd,
+        &[
+            "log",
+            "--follow",
+            "--name-only",
+            "--format=%x01%H",
+            "--",
+            file,
+        ],
+    )
+    .await?;
+    let paths = names_by_commit(&names);
     let commits: Vec<Value> = values(&read_log(&out))
         .into_iter()
         .filter(|c| c["sha"].as_str().is_some_and(|sha| window.contains(sha)))
+        .map(|mut c| {
+            let path = c["sha"].as_str().and_then(|sha| paths.get(sha)).cloned();
+            if let (Some(path), Some(map)) = (path, c.as_object_mut()) {
+                map.insert("path".into(), Value::String(path));
+            }
+            c
+        })
         .collect();
     let next = match ids.get(scan) {
         Some(sha) => {
@@ -902,6 +934,15 @@ mod tests {
         assert_eq!(all["end"], true);
         assert!(all["next"].is_null());
         assert!(!all["commits"].as_array().unwrap().is_empty());
+        assert!(all["commits"][0]["path"].is_string());
+    }
+
+    #[test]
+    fn names_by_commit_reads_the_path_of_each_commit() {
+        let out = "\u{1}aaa\n\nnew.txt\n\u{1}bbb\n\nold.txt\n";
+        let map = names_by_commit(out);
+        assert_eq!(map["aaa"], "new.txt");
+        assert_eq!(map["bbb"], "old.txt");
     }
 
     fn sh(dir: &std::path::Path, args: &[&str]) {

@@ -11,6 +11,7 @@ export interface Commit {
   subject: string;
   body?: string;
   stash?: string;
+  path?: string;
 }
 
 export type RefKind = "local" | "remote" | "tag";

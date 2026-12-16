@@ -682,9 +682,9 @@ function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; langu
   if (!commit) {
     body = <div className="diff-empty">{loading ? "Loading…" : "No history"}</div>;
   } else if (mode === "diff") {
-    body = <CommitDiff cwd={props.cwd} commit={commit} path={props.file.path} language={props.language} wrap={wrap} />;
+    body = <CommitDiff cwd={props.cwd} commit={commit} path={commit.path ?? props.file.path} language={props.language} wrap={wrap} />;
   } else {
-    body = <BlameTable cwd={props.cwd} path={props.file.path} rev={commit.sha} language={props.language} blame={blame} wrap={wrap} onShowCommit={props.onShowCommit} />;
+    body = <BlameTable cwd={props.cwd} path={commit.path ?? props.file.path} rev={commit.sha} language={props.language} blame={blame} wrap={wrap} onShowCommit={props.onShowCommit} />;
   }
   return (
     <div className="diff-view file-history-view">
