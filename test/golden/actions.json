@@ -1888,6 +1888,50 @@
    "marks": ""
   }
  },
+ "mergeInto": {
+  "ret": true,
+  "log": [
+   "task Merge side into merged",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/merged 5ccac368f9b2caf98392690fb050d38e3d522bf2  side work\nrefs/heads/side 5ccac368f9b2caf98392690fb050d38e3d522bf2  side work\nrefs/heads/unmerged 796f3aae9dc9b5989095275e329e942b234f2c7e  unmerged work\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n5ccac368f9b2caf98392690fb050d38e3d522bf2 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 side work\n\n796f3aae9dc9b5989095275e329e942b234f2c7e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 unmerged work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/mergeInto/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": ""
+  }
+ },
+ "mergeInto-squash": {
+  "ret": {
+   "summary": "Squashed commit of the following:",
+   "description": "commit 5ccac368f9b2caf98392690fb050d38e3d522bf2\nAuthor: t <t@x>\nDate:   Wed Jan 1 00:00:00 2020 +0000\n\n    side work"
+  },
+  "log": [
+   "task Merge side into merged",
+   "record {\"label\":\"Merge side into merged\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"merged\"}}",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/merged 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/side 5ccac368f9b2caf98392690fb050d38e3d522bf2  side work\nrefs/heads/unmerged 796f3aae9dc9b5989095275e329e942b234f2c7e  unmerged work\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n5ccac368f9b2caf98392690fb050d38e3d522bf2 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 side work\n\n796f3aae9dc9b5989095275e329e942b234f2c7e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 unmerged work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "A  s.txt\u0000",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/mergeInto-squash/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/merged\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/merged\n",
+   "diff": "",
+   "cached": "diff --git a/s.txt b/s.txt\nnew file mode 100644\nindex 0000000..b478595\n--- /dev/null\n+++ b/s.txt\n@@ -0,0 +1 @@\n+s\n",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": ""
+  }
+ },
  "mergeNoFf": {
   "ret": true,
   "log": [

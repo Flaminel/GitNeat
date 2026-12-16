@@ -51,6 +51,8 @@ struct MergeInto {
     back: String,
     #[serde(default)]
     stash: bool,
+    #[serde(default)]
+    squash: bool,
 }
 
 #[derive(Deserialize)]
@@ -367,17 +369,14 @@ async fn merge(cwd: &str, args: &Value) -> Res<Value> {
     list.extend(["--no-edit", &a.name]);
     let mut done = run(cwd, true, git(cwd, &list)).await?;
     if a.squash {
-        if let Some(text) = crate::loaders::git_path_text(cwd, "SQUASH_MSG").await {
-            let (summary, description) = crate::loaders::message_parts(&text);
-            done["message"] = json!({ "summary": summary, "description": description });
-        }
+        attach_squash_message(cwd, &mut done).await;
     }
     Ok(done)
 }
 
 async fn merge_into(cwd: &str, args: &Value) -> Res<Value> {
     let a: MergeInto = parse(args)?;
-    run(cwd, true, async {
+    let mut done = run(cwd, true, async {
         if a.stash {
             let message = format!(
                 "Auto stash before merge of \"{}\" and \"{}\"",
@@ -386,10 +385,26 @@ async fn merge_into(cwd: &str, args: &Value) -> Res<Value> {
             git(cwd, &["stash", "push", "-u", "-m", &message]).await?;
         }
         git(cwd, &["checkout", &a.target]).await?;
+        if a.squash {
+            return git(cwd, &["merge", "--squash", "--no-edit", &a.name])
+                .await
+                .map(|_| ());
+        }
         git(cwd, &["merge", "--no-edit", &a.name]).await?;
-        git(cwd, &["checkout", &a.back]).await
+        git(cwd, &["checkout", &a.back]).await.map(|_| ())
     })
-    .await
+    .await?;
+    if a.squash {
+        attach_squash_message(cwd, &mut done).await;
+    }
+    Ok(done)
+}
+
+async fn attach_squash_message(cwd: &str, done: &mut Value) {
+    if let Some(text) = crate::loaders::git_path_text(cwd, "SQUASH_MSG").await {
+        let (summary, description) = crate::loaders::message_parts(&text);
+        done["message"] = json!({ "summary": summary, "description": description });
+    }
 }
 
 async fn abort_merge_into(cwd: &str, args: &Value) -> Res<Value> {

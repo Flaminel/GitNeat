@@ -512,7 +512,16 @@ const backTo = (ctx: Ctx) => ctx.data.branch ?? ctx.data.head ?? "HEAD";
 
 export async function mergeInto(ctx: Ctx, name: string, target: string): Promise<boolean> {
   const back = backTo(ctx);
-  const ok = await go(ctx, `Merge ${name} into ${target}`, "mergeInto", { name, target, back, stash: ctx.data.status.length > 0 });
+  const squash = !!ctx.commitDefaults.squash;
+  let message: Done["message"];
+  const ok = await runNative(ctx, `Merge ${name} into ${target}`, async () => {
+    const done = await act(ctx.cwd, "mergeInto", { name, target, back, stash: ctx.data.status.length > 0, squash });
+    message = done.message;
+    return done;
+  });
+  if (ok && squash) {
+    setPending(ctx.cwd, message ?? { summary: `Squash merge ${name} into ${target}`, description: "" });
+  }
   if (!ok && (await act<boolean>(ctx.cwd, "mergeInProgress", {}))) {
     const question = `Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch ${target}. Do you want to do this now?`;
     void ctx.ui.banner(question, "Yes", "No").then((yes) => (yes ? undefined : go(ctx, "Abort merge", "abortMergeInto", { back })));

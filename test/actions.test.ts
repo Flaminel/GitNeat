@@ -294,6 +294,12 @@ S("mergeNoFf-squash", branches, async (ctx) => {
   await A.mergeNoFf(ctx, "side");
   return getPending(ctx.cwd);
 });
+S("mergeInto", branches, (ctx) => A.mergeInto(ctx, "side", "merged"));
+S("mergeInto-squash", branches, async (ctx) => {
+  ctx.commitDefaults.squash = true;
+  await A.mergeInto(ctx, "side", "merged");
+  return getPending(ctx.cwd);
+});
 S("merge-ff-squash", branches, async (ctx) => {
   ctx.commitDefaults.squash = true;
   await A.merge(ctx, "side");
