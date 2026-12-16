@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { ExternalEditor, gitneat } from "../api";
 import { useStored } from "../ui";
-import { GitflowPage, HooksPage } from "./RepoConfig";
+import { GitflowPage, HooksPage, LfsPage, SigningPage } from "./RepoConfig";
 import { AUTO_FETCH_MAX, CommitDefaults, MAX_COMMITS_MIN, RepoPrefs, Settings, SubmoduleAutoUpdate, TERMINAL_FONT_SIZE, TERMINAL_LINE_HEIGHT, TerminalCursor } from "../RepoView";
 
 const NO_EDITOR = "<None>";
@@ -9,7 +9,7 @@ const CUSTOM_EDITOR = "<Custom>";
 const CURSORS: TerminalCursor[] = ["block", "underline", "bar"];
 const AUTO_UPDATE_LABELS: Record<SubmoduleAutoUpdate, string> = { default: "Use global setting", enabled: "Enabled", disabled: "Disabled" };
 
-export type PrefsPage = "general" | "tools" | "ui" | "editor" | "terminal" | "commit" | "gitflow" | "hooks";
+export type PrefsPage = "general" | "tools" | "ui" | "editor" | "terminal" | "commit" | "gitflow" | "hooks" | "signing" | "lfs";
 
 const PAGE_ICONS: Record<PrefsPage, ReactNode> = {
   general: <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M8 1.5v2 M8 12.5v2 M1.5 8h2 M12.5 8h2 M3.4 3.4l1.4 1.4 M11.2 11.2l1.4 1.4 M3.4 12.6l1.4-1.4 M11.2 4.8l1.4-1.4" />,
@@ -20,12 +20,15 @@ const PAGE_ICONS: Record<PrefsPage, ReactNode> = {
   commit: <path d="M3.5 2.5h6l3 3v8h-9z M6 8.5h4 M6 11h4" />,
   gitflow: <path d="M2.5 5.5h9 M9 3l2.5 2.5L9 8 M13.5 10.5h-9 M7 8l-2.5 2.5L7 13" />,
   hooks: <path d="M5 3.5c-2 1-2 4 0 5s2 4 0 5 M11 3.5c2 1 2 4 0 5s-2 4 0 5" />,
+  signing: <path d="M3 13.5h4 M9.5 3l3.5 3.5-6 6L3 13.5l.5-4z" />,
+  lfs: <path d="M3.5 2.5h6l3 3v8h-9z M9 2.5v3.5h3.5" />,
 };
 
 const PAGES: { id: PrefsPage; label: string }[] = [
   { id: "general", label: "General" },
   { id: "tools", label: "External Tools" },
   { id: "ui", label: "UI Customization" },
+  { id: "signing", label: "Commit Signing" },
   { id: "editor", label: "Editor" },
   { id: "terminal", label: "In-App Terminal" },
 ];
@@ -239,6 +242,8 @@ export function Preferences(props: Props) {
     ),
     gitflow: props.repoPath ? <GitflowPage cwd={props.repoPath} /> : null,
     hooks: props.repoPath ? <HooksPage cwd={props.repoPath} skipHooks={commit.skipHooks} setSkipHooks={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, skipHooks: v } })} /> : null,
+    signing: props.repoPath ? <SigningPage cwd={props.repoPath} /> : null,
+    lfs: props.repoPath && props.repoName ? <LfsPage cwd={props.repoPath} repoName={props.repoName} /> : null,
     commit: (
       <>
         <Check label="Push after each commit" checked={commit.push} onChange={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, push: v } })} />
@@ -268,6 +273,7 @@ export function Preferences(props: Props) {
     { id: "gitflow", label: "Gitflow" },
     { id: "hooks", label: "Git Hooks" },
     { id: "commit", label: "Commit" },
+    { id: "lfs", label: "LFS" },
   ];
   const title = [...PAGES, ...REPO_PAGES].find((p) => p.id === page)?.label;
   return (

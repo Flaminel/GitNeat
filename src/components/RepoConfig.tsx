@@ -125,3 +125,96 @@ export function HooksPage({ cwd, skipHooks, setSkipHooks }: { cwd: string; skipH
     </>
   );
 }
+
+const SIGNING_KEYS = ["gpg.format", "gpg.program", "user.signingkey", "commit.gpgsign", "tag.gpgsign"];
+
+export function SigningPage({ cwd }: { cwd: string }) {
+  const [values, setValues] = useState<Record<string, string | null> | null>(null);
+  useEffect(() => {
+    let live = true;
+    gitneat()
+      .action(cwd, "getConfig", { keys: SIGNING_KEYS })
+      .then((got) => live && setValues(got as Record<string, string | null>));
+    return () => {
+      live = false;
+    };
+  }, [cwd]);
+  if (!values) {
+    return null;
+  }
+  const write = (key: string, value: string) => {
+    setValues({ ...values, [key]: value });
+    gitneat().action(cwd, "setConfig", { values: { [key]: value } });
+  };
+  const text = (key: string) => values[key] ?? "";
+  const format = text("gpg.format") === "ssh" ? "ssh" : "openpgp";
+  const input = (key: string) => <input className="prefs-input" value={text(key)} onChange={(e) => setValues({ ...values, [key]: e.target.value })} onBlur={(e) => write(key, e.target.value)} />;
+  return (
+    <>
+      <Row label="GPG Format">
+        <label className="prefs-check">
+          <input type="radio" checked={format === "openpgp"} onChange={() => write("gpg.format", "openpgp")} />
+          <span>OPENPGP</span>
+        </label>
+        <label className="prefs-check">
+          <input type="radio" checked={format === "ssh"} onChange={() => write("gpg.format", "ssh")} />
+          <span>SSH</span>
+        </label>
+      </Row>
+      <Row label="GPG Program" help='This is usually "gpg" or "gpg2" depending on the version you are using. You can also browse for the path directly.'>
+        {input("gpg.program")}
+      </Row>
+      <Row label="Signing Key">{input("user.signingkey")}</Row>
+      <Row label="Sign Commits by Default">
+        <label className="prefs-check">
+          <input type="checkbox" checked={text("commit.gpgsign") === "true"} onChange={(e) => write("commit.gpgsign", e.target.checked ? "true" : "")} />
+        </label>
+      </Row>
+      <Row label="Sign Tags by Default">
+        <label className="prefs-check">
+          <input type="checkbox" checked={text("tag.gpgsign") === "true"} onChange={(e) => write("tag.gpgsign", e.target.checked ? "true" : "")} />
+        </label>
+      </Row>
+    </>
+  );
+}
+
+export function LfsPage({ cwd, repoName }: { cwd: string; repoName: string }) {
+  const [ready, setReady] = useState<boolean | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let live = true;
+    gitneat()
+      .action(cwd, "getConfig", { keys: ["filter.lfs.clean"] })
+      .then((got) => live && setReady(Boolean((got as Record<string, string | null>)["filter.lfs.clean"])));
+    return () => {
+      live = false;
+    };
+  }, [cwd]);
+  if (ready === null) {
+    return null;
+  }
+  return (
+    <>
+      <h4 className="prefs-heading">Initialize LFS</h4>
+      <div className="prefs-help">{ready ? `LFS has been initialized on ${repoName}` : `LFS has not been initialized on ${repoName}`}</div>
+      {error && <div className="prefs-warn">{error}</div>}
+      {!ready && (
+        <button
+          className="primary"
+          onClick={async () => {
+            setError("");
+            try {
+              await gitneat().action(cwd, "lfsInit", {});
+              setReady(true);
+            } catch (e) {
+              setError(String((e as Error).message ?? e));
+            }
+          }}
+        >
+          Initialize LFS on This Repo
+        </button>
+      )}
+    </>
+  );
+}

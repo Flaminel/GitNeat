@@ -16,6 +16,9 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
     Some(match name {
         "getConfig" => get(cwd, args).await,
         "setConfig" => set(cwd, args).await,
+        "lfsInit" => git(cwd, &["lfs", "install", "--local"])
+            .await
+            .map(|_| json!({ "record": Value::Null })),
         _ => return None,
     })
 }
