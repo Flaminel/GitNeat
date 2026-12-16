@@ -917,6 +917,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: GitKraken shows the stash row as the short sha and subject of the base commit. GitNeat shows the stash message.
 - Limits: Windows and Linux were not run. The new CSS uses no macOS specific value.
 - Limits (eleventh pass): D151 widens Preferences. D152 and D153 cover Repo Management and the Clone and Init dialogs. The NEW tab page was compared by its strings only (D159).
+- Limits (twelfth pass): D162 adds the Preferences nav icons. D164 adds the activity log and the status bar buttons.
 
 ## D114. GitKraken parity, third pass
 - Evidence: A GitKraken right-click gives a `POPUP_MENU` call only after a left click in the window. Without the click, the call does not fire. The hook on `ipcRenderer.invoke` is enough. The Pull caret and the breadcrumb dropdowns are page elements, not native menus.
@@ -961,6 +962,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: The diff view header matches GitKraken in layout and controls. No difference was found.
 - Limits: Not compared: submodule row (the repository has none), drag and drop onto a remote branch, and Windows or Linux runs. The new CSS uses no macOS value. The traffic light position applies on macOS only.
 - Limits (eleventh pass): The diff header tooltips match (D157). The Windows and Linux code of the pass was read (D158). The two pane file history stays different.
+- Limits (twelfth pass): D160 builds the two pane file history. The Windows and Linux gap stays (D168).
 
 ## D116. GitKraken parity, fifth pass: drag and drop
 - Evidence: GitKraken builds the drop menu from the ancestry of the two refs, not from which one is current. The older ref gets `Fast-forward <old> to <new>` and `Merge <new> into <old>`. Two diverged refs get no Fast-forward. The merge then runs `Merge <dragged> into <target>`. A merge drop shows no banner (D126).
@@ -1239,3 +1241,51 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D159. GitKraken parity, eleventh pass: skipped captures
 - Skipped: The NEW tab page was not opened in GitKraken. A new tab, once closed, enters the Closed Recently list of the user. The strings of the page were read from the bundle: the search placeholder is `Search repositories`, as in GitNeat.
 - Skipped: The Clone and Init buttons were not submitted. The Forget All, Reset color and every preference control were not clicked.
+
+## D160. GitKraken parity, twelfth pass: file history and blame
+- Evidence: File History and File Blame in GitKraken open one view. The window shows no left panel and no right panel. The header reads `File History: <path>`, then UTF-8 and a close button. The left pane is 440 px wide and lists commits with an avatar, subject, short sha, age and author. The right pane has File View and Diff View in the center, and a wrap button and a Blame toggle at the right. File Blame opens the same view with Blame on.
+- Evidence: The blame gutter holds an avatar, the line number, the commit subject, the date as `MM/DD/YYYY` and a colored bar for each commit. The avatar, subject and date show only on the first line of a run. The right edge has a minimap.
+- Decision: `FileHistory` in `src/components/DiffView.tsx` draws the view. A click on a commit loads the file at that commit. File View shows the file with the blame gutter. Diff View shows the hunks of that commit. The color of the bar comes from the commit sha. `RepoView` hides both side panels for this view. The Blame and History buttons are gone from the normal diff toolbar, as in GitKraken.
+- Limits: GitNeat draws no minimap. GitNeat shows author initials, not photos. A rename in the history does not follow the old path.
+
+## D161. GitKraken parity, twelfth pass: hunk and line staging
+- Evidence: The bundle strings give `Stage Hunk`, `Unstage Hunk`, `Discard Hunk`, `Revert Hunk` and `Stage selected lines`. GitNeat uses the same labels.
+- Skipped: The live capture needs a working directory with a change. GitKraken shows the work in progress row only for an open repository. A scratch repository would need a new tab, and a new tab changes the tab list and the recent list of the user. The click was not made. The scratch worktree that was created for the attempt is removed.
+- Limits: The button placement was not compared with GitKraken.
+
+## D162. GitKraken parity, twelfth pass: Preferences
+- Evidence: Every page in the GitKraken nav has an icon at x 30 and the label at x 73. The pages are General, Profiles, SSH, Integrations, GitKraken AI, External Tools, Notifications, UI Customization, Commit Signing, Editor and In-App Terminal.
+- Decision: GitNeat draws its own icons for General, External Tools, UI Customization, Editor, In-App Terminal and Commit. The label sits at x 68 in GitNeat.
+- Decision: UI Customization gets `Show commit description in graph` with Always, On hover and Never. It writes the same stored value as the graph column menu. General gets `Use extended logging in activity log`.
+- Limits: Skipped because GitNeat has no feature behind them: Theme (one dark theme), the date and time formats and locale, spell checking, the avatar switch (GitNeat shows initials only), the graph column switches (the column menu does that), highlight of associated rows, and Launchpad.
+
+## D163. GitKraken parity, twelfth pass: app menu
+- Evidence: The macOS menu was read from the main process with `Menu.getApplicationMenu()` over the inspector (`--inspect=9335`). The Window menu has Minimize, Zoom, Tabs and Favorites with no line between. The Help menu has Open Command Palette, Keyboard Shortcuts, a line, View Support Documentation, Support Logs (View Error Logs, View Performance Logs, View Activity Logs), a line, two web links, a line and one more link. The app menu has no Repository Preferences item.
+- Evidence: GitKraken gives Undo the key Cmd+Z and Redo the key Shift+Cmd+Z in the Edit menu. GitNeat leaves the two items without a key, so a text field keeps its own undo.
+- Decision: GitNeat removes Repository Preferences and the Window menu line on macOS. Help gets the line and Support Logs with View Activity Logs. The Windows and Linux File menu keeps Repository Preferences.
+- Limits: Not built: About version line, update items, Install the CLI, Sign into a Different Account, Error and Performance logs, the web links and Relaunch. The first four need an updater or an account. The logs do not exist in GitNeat.
+
+## D164. GitKraken parity, twelfth pass: activity log and status bar
+- Evidence: Activity Logs opens a dialog that covers the window with a 20 px margin. The title is `Activity Logs` with a close button. The tabs are Application and Repository. The body is black. The status bar right side holds Activity Logs (list icon), Keyboard Shortcuts with the tooltip `Keyboard Shortcuts (⌘ + /)`, a promo gift, the zoom menu, Support and the version.
+- Decision: `run_git_with` records each git call in a ring buffer of 1000 entries: time, arguments, exit code, duration and stderr. The command `activity_log` returns it. Read only calls (status, log, rev-parse and similar) are marked. The dialog hides them. With `Use extended logging` on, the dialog shows them and the stderr text.
+- Decision: The palette gets `Activity Logs`. The status bar gets the Activity Logs and Keyboard Shortcuts buttons with own icons, and a Support link to the project page.
+- Limits: GitNeat has one tab, Repository. It has no application log. Loads through gix do not pass through `git`, so they are not in the log. The log is not saved to disk. The zoom stays a label, not a menu. The promo gift stays out (D11).
+
+## D165. GitKraken parity, twelfth pass: shortcut rows
+- Evidence: GitKraken lists `Select the Item to the Left` with arrow left or H. In GitNeat, H selects the head commit and arrow left does nothing. The two differ.
+- Decision: GitNeat adds no row. The list holds only keys that run.
+
+## D166. GitKraken parity, twelfth pass: worktree panel
+- Evidence: The Worktrees section header has a plus button `Add a new worktree`. It opens a panel `Create Worktree` with the fields Reference to checkout, Worktree branch to create and Working directory with Browse, and a green button. A new trial dialog of GitKraken covered the first capture. It was closed with Escape, not with Not Now.
+- Decision: GitNeat adds the plus button and the panel, with a tree icon in the header. The action `addWorktree` runs `git worktree add [-b branch] <dir> <ref>` and opens the new worktree in a tab. The old flow from the branch menu stays.
+- Limits: The Working directory field has no Browse button. The user types the path.
+
+## D167. GitKraken parity, twelfth pass: audit of areas without a decision
+- Evidence: The window title is `GitKraken Desktop` and GitNeat uses its own name. The status bar is covered by D164. The Submodules section does not show in a repository without submodules, so the add dialog was not reachable.
+- Skipped: Not compared in this pass: the interactive rebase view, the tag and branch create dialogs, the commit panel Tree view and View all files, commit templates, the compare view, the welcome state and the tab context menu. Each needs a capture that touches the tab list, the recent list or a repository other than the test one.
+
+## D168. GitKraken parity, twelfth pass: platforms
+- Evidence: No Windows or Linux machine or runner is available in this session. The CI workflow builds the three platforms but does not drive the UI.
+- Evidence: The new CSS has no platform value. The new Rust code in `git.rs` uses `std` time and a mutex. The menu change edits the macOS branch only. The key label for the status bar tooltip checks the platform.
+- Limits: No Windows or Linux run was made. The first run on those systems stays open.
+

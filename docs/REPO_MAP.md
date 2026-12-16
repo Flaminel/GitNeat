@@ -76,6 +76,7 @@ GitNeat has one frontend, one Rust core and two hosts (D108).
 | `src/App.tsx` | Tabs, saved state (with `layout`, D55), open repository. A tab without a path is a NEW tab (D51). |
 | `src/RepoView.tsx` | Layout of one tab: toolbar, left panel, center, right panel. Cache of the last loaded state for each open tab (`forgetRepos`) |
 | `src/components/` | UI parts: `Toolbar`, `Tabs`, `Sidebar`, `GraphView`, `DetailPanel`, `DiffView` (hunk, inline, split, blame, history), `NewTab` (NEW tab page: Open, Clone, Start buttons and the Recent list), `MergeView` (merge conflict tool), `RebaseModal` |
+| `src/components/ActivityLog.tsx` | Activity Logs dialog. The data comes from the `activity_log` command and the ring buffer in `rust/core/src/git.rs` (D164). |
 | `src/components/RepoModal.tsx` | Clone and Init modal (D96) |
 | `src/components/RepoManagement.tsx` | Repo Management tab: groups, batch fetch and pull, workspace modal (D100) |
 | `src/repoManagement.ts` | Workspace and group types, group order, All repositories list and caption rule (D100) |
@@ -145,6 +146,7 @@ GitNeat has one frontend, one Rust core and two hosts (D108).
 | Change hunk view syntax or bracket colors | `renderModelLine` in `src/components/DiffView.tsx`, `.bracket-*` in `src/styles.css` |
 | Change the image diff or its overlay (D91) | `ImageView` in `src/components/DiffView.tsx`, `load_images` in `rust/core/src/loaders.rs`, `.diff-image-*` in `src/styles.css` |
 | Change the compare view of several commits, or the compare against the working directory item (D93, D99) | `CompareInfo` in `src/components/DetailPanel.tsx`, `select` and `compareWip` in `src/RepoView.tsx`, `compare_actions` in `rust/core/src/menus/branch.rs`, `load_compare` in `rust/core/src/loaders.rs` |
+| Change the File History and Blame view (D160) | `FileHistory`, `BlameTable` and `CommitDiff` in `src/components/DiffView.tsx`, `.fh-*` and `.blame-*` in `src/styles.css`, `fullView` in `src/RepoView.tsx` |
 | Change the diff toolbar or modes | `DiffView` in `src/components/DiffView.tsx` |
 | Change hunk or line staging | `src/diff.ts` for the patch, `applyPatch` in `src/actions.ts` for the git call |
 | Change diff colors | `src/monaco.ts` (Monaco theme) and `.line.add`, `.line.del` in `src/styles.css` |
