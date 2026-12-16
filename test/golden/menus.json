@@ -315,7 +315,7 @@
  ],
  "behind / commit remote work / darwin: id mergeNoFf": [
   "task Merge origin/main",
-  "action merge {\"name\":\"origin/main\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/main\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / commit remote work / darwin: id rebaseOnto": [
@@ -764,7 +764,7 @@
  ],
  "behind / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / commit topic work / darwin: id pull": [
@@ -1944,7 +1944,7 @@
  ],
  "behind / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / ref local:topic panel=false / darwin: id pull": [
@@ -2138,7 +2138,7 @@
  ],
  "behind / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / ref local:topic panel=true / darwin: id pull": [
@@ -2337,7 +2337,7 @@
  ],
  "behind / ref remote:origin/main panel=false / darwin: id mergeNoFf": [
   "task Merge origin/main",
-  "action merge {\"name\":\"origin/main\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/main\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id rebaseOnto": [
@@ -2496,7 +2496,7 @@
  ],
  "behind / ref remote:origin/main panel=true / darwin: id mergeNoFf": [
   "task Merge origin/main",
-  "action merge {\"name\":\"origin/main\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/main\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id rebaseOnto": [
@@ -2735,7 +2735,7 @@
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id pull": [
@@ -2914,7 +2914,7 @@
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
-  "action merge {\"name\":\"origin/topic\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
@@ -3856,7 +3856,7 @@
  ],
  "branches / commit side work / darwin: id mergeNoFf": [
   "task Merge feature/deep",
-  "action merge {\"name\":\"feature/deep\",\"noFf\":true}",
+  "action merge {\"name\":\"feature/deep\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "branches / commit side work / darwin: id rebaseOnto": [
@@ -4060,7 +4060,7 @@
  ],
  "branches / commit unmerged work / darwin: id mergeNoFf": [
   "task Merge unmerged",
-  "action merge {\"name\":\"unmerged\",\"noFf\":true}",
+  "action merge {\"name\":\"unmerged\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "branches / commit unmerged work / darwin: id rebaseOnto": [
@@ -4920,7 +4920,7 @@
  ],
  "branches / ref local:feature/deep panel=false / darwin: id mergeNoFf": [
   "task Merge feature/deep",
-  "action merge {\"name\":\"feature/deep\",\"noFf\":true}",
+  "action merge {\"name\":\"feature/deep\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id rebaseOnto": [
@@ -5082,7 +5082,7 @@
  ],
  "branches / ref local:feature/deep panel=true / darwin: id mergeNoFf": [
   "task Merge feature/deep",
-  "action merge {\"name\":\"feature/deep\",\"noFf\":true}",
+  "action merge {\"name\":\"feature/deep\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id rebaseOnto": [
@@ -5863,7 +5863,7 @@
  ],
  "branches / ref local:unmerged panel=false / darwin: id mergeNoFf": [
   "task Merge unmerged",
-  "action merge {\"name\":\"unmerged\",\"noFf\":true}",
+  "action merge {\"name\":\"unmerged\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "branches / ref local:unmerged panel=false / darwin: id rebaseOnto": [
@@ -6025,7 +6025,7 @@
  ],
  "branches / ref local:unmerged panel=true / darwin: id mergeNoFf": [
   "task Merge unmerged",
-  "action merge {\"name\":\"unmerged\",\"noFf\":true}",
+  "action merge {\"name\":\"unmerged\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "branches / ref local:unmerged panel=true / darwin: id rebaseOnto": [
@@ -16547,7 +16547,7 @@
  ],
  "ff-head / commit feature two / darwin: id mergeNoFf": [
   "task Merge feature",
-  "action merge {\"name\":\"feature\",\"noFf\":true}",
+  "action merge {\"name\":\"feature\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "ff-head / commit feature two / darwin: id rebaseOnto": [
@@ -17369,7 +17369,7 @@
  ],
  "ff-head / ref local:feature panel=false / darwin: id mergeNoFf": [
   "task Merge feature",
-  "action merge {\"name\":\"feature\",\"noFf\":true}",
+  "action merge {\"name\":\"feature\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "ff-head / ref local:feature panel=false / darwin: id rebaseOnto": [
@@ -17531,7 +17531,7 @@
  ],
  "ff-head / ref local:feature panel=true / darwin: id mergeNoFf": [
   "task Merge feature",
-  "action merge {\"name\":\"feature\",\"noFf\":true}",
+  "action merge {\"name\":\"feature\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "ff-head / ref local:feature panel=true / darwin: id rebaseOnto": [
@@ -31310,7 +31310,7 @@
  ],
  "remote / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "remote / commit topic work / darwin: id pull": [
@@ -32421,7 +32421,7 @@
  ],
  "remote / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "remote / ref local:topic panel=false / darwin: id pull": [
@@ -32615,7 +32615,7 @@
  ],
  "remote / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "remote / ref local:topic panel=true / darwin: id pull": [
@@ -33241,7 +33241,7 @@
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id pull": [
@@ -33420,7 +33420,7 @@
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
-  "action merge {\"name\":\"origin/topic\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
@@ -34559,7 +34559,7 @@
  ],
  "slashes / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / commit topic work / darwin: id pull": [
@@ -34795,7 +34795,7 @@
  ],
  "slashes / commit x work / darwin: id mergeNoFf": [
   "task Merge feature/x",
-  "action merge {\"name\":\"feature/x\",\"noFf\":true}",
+  "action merge {\"name\":\"feature/x\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / commit x work / darwin: id pull": [
@@ -35842,7 +35842,7 @@
  ],
  "slashes / ref local:feature/x panel=false / darwin: id mergeNoFf": [
   "task Merge feature/x",
-  "action merge {\"name\":\"feature/x\",\"noFf\":true}",
+  "action merge {\"name\":\"feature/x\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id pull": [
@@ -36028,7 +36028,7 @@
  ],
  "slashes / ref local:feature/x panel=true / darwin: id mergeNoFf": [
   "task Merge feature/x",
-  "action merge {\"name\":\"feature/x\",\"noFf\":true}",
+  "action merge {\"name\":\"feature/x\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id pull": [
@@ -36652,7 +36652,7 @@
  ],
  "slashes / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / ref local:topic panel=false / darwin: id pull": [
@@ -36846,7 +36846,7 @@
  ],
  "slashes / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / ref local:topic panel=true / darwin: id pull": [
@@ -37795,7 +37795,7 @@
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id pull": [
@@ -37974,7 +37974,7 @@
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
-  "action merge {\"name\":\"origin/topic\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
@@ -43098,7 +43098,7 @@
  ],
  "tags-remote / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "tags-remote / commit topic work / darwin: id pull": [
@@ -44209,7 +44209,7 @@
  ],
  "tags-remote / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id pull": [
@@ -44403,7 +44403,7 @@
  ],
  "tags-remote / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id pull": [
@@ -45029,7 +45029,7 @@
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id pull": [
@@ -45208,7 +45208,7 @@
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
-  "action merge {\"name\":\"origin/topic\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
@@ -47798,7 +47798,7 @@
  ],
  "web / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / commit topic work / darwin: id pull": [
@@ -51945,7 +51945,7 @@
  ],
  "web / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref local:topic panel=false / darwin: id pull": [
@@ -52148,7 +52148,7 @@
  ],
  "web / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref local:topic panel=true / darwin: id pull": [
@@ -52931,7 +52931,7 @@
  ],
  "web / ref remote:bb/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id pull": [
@@ -53126,7 +53126,7 @@
  ],
  "web / ref remote:bb/topic panel=true / darwin: id mergeNoFf": [
   "task Merge bb/topic",
-  "action merge {\"name\":\"bb/topic\",\"noFf\":true}",
+  "action merge {\"name\":\"bb/topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id pullRequest": [
@@ -53895,7 +53895,7 @@
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id pull": [
@@ -54090,7 +54090,7 @@
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id mergeNoFf": [
   "task Merge mirror/topic",
-  "action merge {\"name\":\"mirror/topic\",\"noFf\":true}",
+  "action merge {\"name\":\"mirror/topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id pullRequest": [
@@ -54859,7 +54859,7 @@
  ],
  "web / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
-  "action merge {\"name\":\"topic\",\"noFf\":true}",
+  "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id pull": [
@@ -55054,7 +55054,7 @@
  ],
  "web / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
-  "action merge {\"name\":\"origin/topic\",\"noFf\":true}",
+  "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
   "refresh"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id pullRequest": [

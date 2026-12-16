@@ -493,9 +493,9 @@ export async function renameBranch(ctx: Ctx, name: string): Promise<void> {
   }
 }
 
-export async function merge(ctx: Ctx, name: string): Promise<boolean> {
+export async function merge(ctx: Ctx, name: string, noFf = false): Promise<boolean> {
   const squash = !!ctx.commitDefaults.squash;
-  const ok = await go(ctx, `Merge ${name}`, "merge", { name, noFf: false, squash });
+  const ok = await go(ctx, `Merge ${name}`, "merge", { name, noFf, squash });
   if (ok && squash) {
     setPending(ctx.cwd, { summary: `Squash merge ${name} into ${ctx.data.branch ?? "HEAD"}` });
   }
@@ -541,7 +541,7 @@ export function pullBranch(ctx: Ctx, ref: Ref) {
   return go(ctx, `Pull ${ref.name}`, "pullBranch", { name: ref.name, current: false, upstream: ref.upstream });
 }
 
-export const mergeNoFf = (ctx: Ctx, name: string) => go(ctx, `Merge ${name}`, "merge", { name, noFf: true });
+export const mergeNoFf = (ctx: Ctx, name: string) => merge(ctx, name, true);
 
 export function pull(ctx: Ctx, mode: PullMode = "ff") {
   if (mode === "fetch") {

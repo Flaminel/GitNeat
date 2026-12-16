@@ -288,6 +288,14 @@ S("merge-ff", branches, (ctx) => A.merge(ctx, "side"));
 S("merge-conflict", conflict, (ctx) => A.merge(ctx, "side"), { expect: /toast error/ });
 S("merge-error", base, (ctx) => A.merge(ctx, "nope"), { expect: /toast error/ });
 S("mergeNoFf", branches, (ctx) => A.mergeNoFf(ctx, "side"));
+S("mergeNoFf-squash", branches, (ctx) => {
+  ctx.commitDefaults.squash = true;
+  return A.mergeNoFf(ctx, "side");
+});
+S("merge-ff-squash", branches, (ctx) => {
+  ctx.commitDefaults.squash = true;
+  return A.merge(ctx, "side");
+});
 S("rebaseOnto", (d) => {
   branches(d);
   commit(d.repo, "m.txt", "m\n", "main work");
