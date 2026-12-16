@@ -129,6 +129,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   const [selected, setSelected] = useState<string | null>(cached?.selected ?? null);
   const [multi, setMulti] = useState<string[]>(cached?.multi ?? []);
   const [openFile, setOpenFile] = useState<OpenFile | null>(null);
+  const [refInput, setRefInput] = useState<{ sha: string; kind: "branch" | "tag"; done(name: string | null): void } | null>(null);
   const [rebase, setRebase] = useState<{ base: string | null; entries: TodoEntry[]; branch?: string } | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [undoStack, setUndoStack] = useState<UndoEntry[]>(cached?.undoStack ?? []);
@@ -286,6 +287,18 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
         openTab,
         openInEditor,
         openRebase: (base, entries, branch) => setRebase({ base, entries, branch }),
+        askRefName: (sha, kind) =>
+          new Promise((resolve) => {
+            setSelected(sha);
+            setRefInput({
+              sha,
+              kind,
+              done: (name) => {
+                setRefInput(null);
+                resolve(name);
+              },
+            });
+          }),
         compareWip: (sha) => {
           setSelected(sha);
           setMulti([sha, WIP]);
@@ -656,6 +669,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
             />
           ) : (
             <GraphView
+              refInput={refInput}
               commits={commits}
               rows={rows}
               refs={[...data.refs.filter((r) => (prefs.solo.length ? prefs.solo.includes(r.full) : !prefs.hidden.includes(r.full))), ...(detachedRef(data) ? [detachedRef(data) as Ref] : [])]}

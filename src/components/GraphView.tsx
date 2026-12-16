@@ -53,7 +53,63 @@ const DESC_MODES: { value: DescMode; label: string }[] = [
   { value: "never", label: "Never" },
 ];
 
+export interface RefInput {
+  sha: string;
+  kind: "branch" | "tag";
+  done(name: string | null): void;
+}
+
+function refNameError(name: string, kind: "branch" | "tag"): string | null {
+  if (!name.trim()) {
+    return `Must fill in ${kind} name`;
+  }
+  if (/\s/.test(name.trim())) {
+    return `Spaces are not allowed in ${kind} name`;
+  }
+  return null;
+}
+
+function RefNameInput(props: { input: RefInput }) {
+  const { input } = props;
+  const [error, setError] = useState<string | null>(null);
+  const settled = useRef(false);
+  const finish = (name: string | null) => {
+    if (!settled.current) {
+      settled.current = true;
+      input.done(name);
+    }
+  };
+  return (
+    <input
+      className={`ref-input${error ? " invalid" : ""}`}
+      data-testid="create-ref-form-control"
+      title={error ?? undefined}
+      placeholder={`enter ${input.kind} name`}
+      autoFocus
+      onClick={(e) => e.stopPropagation()}
+      onContextMenu={(e) => e.stopPropagation()}
+      onChange={() => setError(null)}
+      onBlur={() => finish(null)}
+      onKeyDown={(e) => {
+        e.stopPropagation();
+        if (e.key === "Escape") {
+          finish(null);
+        } else if (e.key === "Enter") {
+          const value = e.currentTarget.value;
+          const problem = refNameError(value, input.kind);
+          if (problem) {
+            setError(problem);
+          } else {
+            finish(value.trim());
+          }
+        }
+      }}
+    />
+  );
+}
+
 interface Props {
+  refInput: RefInput | null;
   commits: Commit[];
   rows: GraphRow[];
   refs: Ref[];
@@ -165,6 +221,7 @@ const RowView = memo(function RowView(props: {
   pills: Pill[];
   stashText?: string;
   ghost?: Pill;
+  refInput?: RefInput;
   graphWidth: number;
   refsWidth: number;
   cols: Columns;
@@ -295,7 +352,8 @@ const RowView = memo(function RowView(props: {
         onMouseLeave={leaveZone}
         onWheel={leaveZone}
       >
-        {!first && props.ghost && (
+        {props.refInput && <RefNameInput input={props.refInput} />}
+        {!props.refInput && !first && props.ghost && (
           <span className="pill ghost">
             {props.ghost.current && Icon.check}
             <span className="pill-label">{props.ghost.label}</span>
@@ -304,7 +362,7 @@ const RowView = memo(function RowView(props: {
             {props.ghost.tag && Icon.tag}
           </span>
         )}
-        {first && (
+        {first && !props.refInput && (
           <>
             {!expanded && (
               <>
@@ -759,6 +817,7 @@ export function GraphView(props: Props) {
                 stashText={stashTexts.get(commit.sha)}
                 pills={commit.stash ? [] : pillsFor(refsBySha.get(commit.sha) ?? [], props.linked)}
                 ghost={ghosts.get(i)}
+                refInput={props.refInput?.sha === commit.sha ? props.refInput : undefined}
                 graphWidth={graphWidth}
                 refsWidth={refsWidth}
                 cols={cols}

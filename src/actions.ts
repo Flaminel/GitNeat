@@ -20,6 +20,7 @@ export interface Ctx {
   openTab(path: string): void;
   openInEditor(path: string): void;
   openRebase(base: string | null, entries: TodoEntry[], branch?: string): void;
+  askRefName(sha: string, kind: "branch" | "tag"): Promise<string | null>;
   compareWip(sha: string): void;
   toggleHidden(full: string): void;
   setHidden(fulls: string[], hide: boolean): void;
@@ -297,9 +298,9 @@ export function openRef(ctx: Ctx, ref: Ref): Promise<unknown> | void {
 }
 
 export async function createBranch(ctx: Ctx, from: string): Promise<void> {
-  const v = await ctx.ui.prompt("Create branch", [{ name: "name", label: "Branch name", ref: true, placeholder: "feature/my-branch" }], "Create branch");
-  if (v?.name.trim()) {
-    await go(ctx, "Create branch", "createBranch", { name: v.name, from });
+  const name = await ctx.askRefName(from, "branch");
+  if (name) {
+    await go(ctx, "Create branch", "createBranch", { name, from });
   }
 }
 
@@ -365,15 +366,19 @@ export async function reset(ctx: Ctx, mode: "soft" | "mixed" | "hard", sha: stri
 }
 
 export async function createTag(ctx: Ctx, sha: string, annotated: boolean): Promise<void> {
-  const fields: Field[] = [{ name: "name", label: "Tag name", ref: true }];
-  if (annotated) {
-    fields.push({ name: "message", label: "Message", kind: "textarea" } as never);
-  }
-  const v = await ctx.ui.prompt(annotated ? "Create annotated tag" : "Create tag", fields, "Create tag");
-  if (!v?.name.trim()) {
+  const name = await ctx.askRefName(sha, "tag");
+  if (!name) {
     return;
   }
-  await go(ctx, "Create tag", "createTag", { sha, annotated, name: v.name, message: v.message });
+  let message: string | undefined;
+  if (annotated) {
+    const v = await ctx.ui.prompt("Create annotated tag", [{ name: "message", label: "Message", kind: "textarea" } as never], "Create tag");
+    if (!v) {
+      return;
+    }
+    message = v.message;
+  }
+  await go(ctx, "Create tag", "createTag", { sha, annotated, name, message });
 }
 
 export async function annotateTag(ctx: Ctx, ref: Ref): Promise<void> {

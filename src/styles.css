@@ -4341,3 +4341,19 @@ body[data-notify$="Right"] .toasts {
 .statusbar-link {
   color: #5bb5e8;
 }
+
+.ref-input {
+  width: calc(100% - 12px);
+  height: 24px;
+  margin: 0 6px;
+  padding: 0 8px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ref-input.invalid {
+  border-color: var(--red);
+}
