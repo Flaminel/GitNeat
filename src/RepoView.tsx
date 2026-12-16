@@ -505,7 +505,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
 
   useEffect(() => {
     const onRight = (e: KeyboardEvent) => {
-      if (e.code !== "KeyL" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || openFile || (e.target as HTMLElement).closest("input, textarea, select, .monaco-editor")) {
+      if ((e.code !== "KeyL" && e.key !== "ArrowRight") || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || openFile || (e.target as HTMLElement).closest("input, textarea, select, .monaco-editor")) {
         return;
       }
       const first = document.querySelector<HTMLElement>(".right-panel .files .file");

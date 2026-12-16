@@ -44,7 +44,7 @@ export const keymapGroups = (mac: boolean): KeymapGroup[] => {
       keymaps: [
         { label: "Select Previous Item", keys: ["↑", "K"] },
         { label: "Select Next Item", keys: ["↓", "J"] },
-        { label: "Select the Item to the Right", keys: ["L"] },
+        { label: "Select the Item to the Right", keys: ["→", "L"] },
         { label: "Select Next Item in Branch", keys: ["Shift J"] },
         { label: "Select Previous Item in Branch", keys: ["Shift K"] },
         { label: "Select First Item", keys: [`${mod} ${first}`] },
