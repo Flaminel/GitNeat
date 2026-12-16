@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { gitneat } from "../api";
+import { useUi } from "../ui";
 import { GITFLOW_DEFAULTS, GITFLOW_KEYS, GitflowConfig, loadGitflow } from "../gitflow";
 
 const GITFLOW_FIELDS: { key: (typeof GITFLOW_KEYS)[number]; label: string; header?: string }[] = [
@@ -28,6 +29,7 @@ export function GitflowPage({ cwd }: { cwd: string }) {
   const [form, setForm] = useState<GitflowConfig>(GITFLOW_DEFAULTS);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
+  const ui = useUi();
   useEffect(() => {
     let live = true;
     loadGitflow(cwd).then((config) => {
@@ -52,8 +54,10 @@ export function GitflowPage({ cwd }: { cwd: string }) {
     try {
       await gitneat().action(cwd, "gitflowInit", { values: form });
       setSaved(form);
+      ui.toast("Gitflow has been initialized", "success");
     } catch (e) {
       setError(String((e as Error).message ?? e));
+      ui.toast(String((e as Error).message ?? e), "error", "Failed initializing Gitflow");
     }
   };
   return (
