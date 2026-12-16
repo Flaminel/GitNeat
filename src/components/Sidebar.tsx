@@ -250,7 +250,7 @@ export function Sidebar({
   const locals = data.refs.filter((r) => r.kind === "local" && match(r.name));
   const remotes = data.refs.filter((r) => r.kind === "remote" && match(r.name));
   const tags = data.refs.filter((r) => r.kind === "tag" && match(r.name));
-  const allBranches = data.refs;
+  const allBranches = detached ? [...data.refs, detached] : data.refs;
   const visible = allBranches.filter((r) =>
     ctx.solo.length ? listed(ctx.solo, r.full) : !listed(ctx.hidden, r.full),
   ).length;
