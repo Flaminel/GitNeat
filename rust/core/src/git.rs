@@ -44,13 +44,18 @@ pub struct LogEntry {
 }
 
 const LOG_LIMIT: usize = 1000;
-const READ_ONLY: [&str; 17] = [
+const READ_ONLY: [&str; 22] = [
     "status",
     "log",
     "rev-parse",
     "rev-list",
     "show",
     "diff",
+    "diff-tree",
+    "diff-index",
+    "diff-files",
+    "name-rev",
+    "check-ignore",
     "for-each-ref",
     "cat-file",
     "ls-files",
@@ -73,7 +78,7 @@ pub fn is_read_only(args: &[String]) -> bool {
             .iter()
             .any(|a| a.starts_with("--get") || a == "-l" || a == "--list");
     }
-    if first == "stash" {
+    if first == "stash" || first == "worktree" {
         return args.get(1).is_some_and(|a| a == "list");
     }
     READ_ONLY.contains(&first)
@@ -276,6 +281,9 @@ mod tests {
     fn read_only_commands_are_marked() {
         assert!(is_read_only(&args(&["status", "--porcelain"])));
         assert!(is_read_only(&args(&["stash", "list"])));
+        assert!(is_read_only(&args(&["diff-tree", "-r", "a", "b"])));
+        assert!(is_read_only(&args(&["worktree", "list", "--porcelain"])));
+        assert!(!is_read_only(&args(&["worktree", "add", "x"])));
         assert!(is_read_only(&args(&["config", "--get", "user.name"])));
         assert!(!is_read_only(&args(&["commit", "-m", "x"])));
         assert!(!is_read_only(&args(&["stash", "push"])));
