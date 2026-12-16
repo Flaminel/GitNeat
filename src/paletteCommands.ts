@@ -29,6 +29,7 @@ export interface AppApi {
   clone(): unknown;
   init(): unknown;
   closeTab(): void;
+  shortcuts(): void;
   preferences(): unknown;
   zoom(step: number): void;
   toggleSetting(key: "toolbarLabels" | "syntaxHighlighting"): void;
@@ -94,10 +95,11 @@ export function buildCommands(app: AppApi, repo: RepoApi | null): Command[] {
     command("openProjects", "Open Workspaces", app.openManagement),
     command("cloneRepo", "Clone", app.clone),
     command("initRepo", "Initialize a Repo", app.init, { hidden: "initialize" }),
-    command("openInFileManager", "Open in File Manager", need((_, c) => gitneat().openPath(c.cwd)), { hidden: "folder explorer finder", flags: r }),
+    command("openInFileManager", "Open in file manager", need((_, c) => gitneat().openPath(c.cwd)), { hidden: "folder explorer finder", flags: r }),
     command("openInTerminal", "Open in default terminal", need((_, c) => app.openTerminal(c.cwd)), { hidden: "in-app terminal command line console", flags: r }),
-    command("openInExternalEditor", "Open in external editor", need((_, c) => app.openInEditor(c.cwd)), { hidden: "ide vscode code", flags: r }),
+    command("openInExternalEditor", "Open in External Editor", need((_, c) => app.openInEditor(c.cwd)), { hidden: "ide vscode code", flags: r }),
     command("closeRepo", "Close Tab", app.closeTab),
+    command("keyboardShortcuts", "Keyboard Shortcuts", app.shortcuts, { hidden: "keymap keys hotkeys" }),
     command("settings", "Settings", app.preferences, { hidden: "preferences options" }),
     command("viewWorkingDirChanges", "View Working Directory Changes", need((p, c) => c.data.status.length && p.showWip()), { hidden: "changes wip workdir working", flags: r }),
     command("createFile", "Create File", () => undefined, { domain: "createFile", hidden: "create new file", flags: r }),

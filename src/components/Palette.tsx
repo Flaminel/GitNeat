@@ -118,6 +118,7 @@ export function Palette({ start, app, frecency, setFrecency, onClose }: Props) {
           {loading && <span className="palette-loading">…</span>}
         </div>
         <div className="palette-list" ref={listRef}>
+          {!loading && matches.length === 0 && <div className="palette-empty">No results found</div>}
           {matches.map((item, i) => (
             <div key={item.id} className={`palette-item${i === index ? " selected" : ""}`} title={item.label} onMouseMove={() => setIndex(i)} onClick={() => choose(item)}>
               {item.prefix && <span className="palette-prefix">{item.prefix}</span>}
