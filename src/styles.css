@@ -4216,6 +4216,12 @@ body[data-notify$="Right"] .toasts {
   height: 16px;
 }
 
+.blame-table td.blame-avatar,
+.blame-table td.blame-date {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .blame-table .blame-info,
 .blame-table td.blame-date {
   height: 16px;
