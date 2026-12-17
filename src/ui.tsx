@@ -259,7 +259,7 @@ function BannerView({ request, close }: { request: BannerRequest; close: (values
           spellCheck={false}
           onChange={(e) => set(f.name, e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && request.choices.length) {
+            if (e.key === "Enter" && request.choices.length && !request.fields.some((x) => x.required && !(values[x.name] ?? "").trim())) {
               close({ ...values, choice: request.choices[0].value });
             }
           }}
@@ -271,7 +271,7 @@ function BannerView({ request, close }: { request: BannerRequest; close: (values
       <span>{request.message}</span>
       {inline.map(field)}
       {request.choices.map((c, i) => (
-        <button key={c.value} className={c.danger ? "banner-danger" : i === 0 ? "banner-yes" : ""} onClick={() => close({ ...values, choice: c.value })}>
+        <button key={c.value} className={c.danger ? "banner-danger" : i === 0 ? "banner-yes" : ""} disabled={request.fields.some((f) => f.required && !(values[f.name] ?? "").trim())} onClick={() => close({ ...values, choice: c.value })}>
           {c.label}
         </button>
       ))}

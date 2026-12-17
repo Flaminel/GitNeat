@@ -989,7 +989,7 @@
   "ret": null,
   "log": [
    "askRefName tag",
-   "prompt Create annotated tag [{\"name\":\"message\",\"label\":\"Message\",\"kind\":\"textarea\"}]",
+   "bar Message: | Submit | [{\"name\":\"message\",\"label\":\"Message\",\"placeholder\":\"Annotation message\",\"required\":true}]",
    "task Create tag",
    "refresh"
   ],
@@ -999,28 +999,6 @@
    "status": "",
    "stash": "",
    "worktrees": "worktree <tmp>/<R>/<T>/createTag-annotated/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
-   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
-   "branch": "refs/heads/main\n",
-   "diff": "",
-   "cached": "",
-   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
-   "marks": ""
-  }
- },
- "createTag-annotated-default": {
-  "ret": null,
-  "log": [
-   "askRefName tag",
-   "prompt Create annotated tag [{\"name\":\"message\",\"label\":\"Message\",\"kind\":\"textarea\"}]",
-   "task Create tag",
-   "refresh"
-  ],
-  "state": {
-   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/tags/v1 242789fb2e0652d7ba56f69c08620def223f250d  v1\n",
-   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
-   "status": "",
-   "stash": "",
-   "worktrees": "worktree <tmp>/<R>/<T>/createTag-annotated-default/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
    "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
    "branch": "refs/heads/main\n",
    "diff": "",

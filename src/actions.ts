@@ -388,13 +388,15 @@ export async function createTag(ctx: Ctx, sha: string, annotated: boolean): Prom
   }
   let message: string | undefined;
   if (annotated) {
-    const v = await ctx.ui.prompt("Create annotated tag", [{ name: "message", label: "Message", kind: "textarea" } as never], "Create tag");
+    const v = await ctx.ui.bar("Message:", [{ label: "Submit", value: "submit" }], [{ name: "message", label: "Message", placeholder: "Annotation message", required: true }]);
     if (!v) {
       return;
     }
     message = v.message;
   }
-  await go(ctx, "Create tag", "createTag", { sha, annotated, name, message });
+  if (await go(ctx, "Create tag", "createTag", { sha, annotated, name, message })) {
+    ctx.ui.toast(`refs/tags/${name}`, "success", annotated ? "Annotated Successfully" : "Created Successfully");
+  }
 }
 
 export type FlowKind = "feature" | "release" | "hotfix";

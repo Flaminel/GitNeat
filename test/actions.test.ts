@@ -260,8 +260,7 @@ S("reset-hard", dirty, (ctx) => A.reset(ctx, "hard", sha(ctx, "first")));
 S("reset-hard-declined", dirty, (ctx) => A.reset(ctx, "hard", sha(ctx, "first")), { confirm: false });
 S("reset-error", base, (ctx) => A.reset(ctx, "mixed", "nope"), { expect: /toast error/ });
 S("createTag", base, (ctx) => A.createTag(ctx, sha(ctx, "first"), false), { prompt: { name: " v1 " } });
-S("createTag-annotated", base, (ctx) => A.createTag(ctx, sha(ctx, "first"), true), { prompt: { name: "v1", message: "release one" } });
-S("createTag-annotated-default", base, (ctx) => A.createTag(ctx, sha(ctx, "first"), true), { prompt: { name: "v1", message: "" } });
+S("createTag-annotated", base, (ctx) => A.createTag(ctx, sha(ctx, "first"), true), { prompt: { name: "v1" }, answers: [{ choice: "submit", message: "release one" }] });
 S("createTag-exists", (d) => {
   base(d);
   g(d.repo, "tag", "v1");
