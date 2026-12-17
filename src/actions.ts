@@ -71,7 +71,7 @@ async function act<T = Done>(cwd: string, name: string, args: unknown): Promise<
   }
 }
 
-const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase onto|Cherry pick|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
+const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase|Cherry pick|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
 
 const SUBMODULE_SYNC = /^(Pull|Checkout|Merge|Rebase|Reset|Cherry|Revert|Apply|Pop|Continue|Skip|Abort)/;
 
@@ -89,7 +89,7 @@ async function runNative(ctx: Ctx, label: string, fn: () => Promise<Done>): Prom
       try {
         box.done = await fn();
       } catch (error) {
-        if (/^(Merge|Cherry pick|Finish (feature|release|hotfix))( |$)/.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|could not apply|^Command failed: git (merge|cherry-pick)/.test(error.message)) {
+        if (/^(Merge|Rebase|Cherry pick|Finish (feature|release|hotfix))( |$)/.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|could not apply|^Command failed: git (merge|cherry-pick)/.test(error.message)) {
           throw new GitError("There are merge conflicts that need to be resolved");
         }
         throw error;
@@ -473,23 +473,23 @@ export async function deleteRefs(ctx: Ctx, group: Ref[]): Promise<void> {
     return;
   }
   const local = group.find((r) => r.kind === "local");
-  if (local && group.length === 2 && local.upstream === group[1].name) {
-    await deleteBranch(ctx, local, true);
+  const message = local
+    ? `This is a destructive operation, are you sure you want to delete "${local.name}" at this node, including remotes?`
+    : `This is a destructive operation, are you sure you want to delete "${group[0].name}"?`;
+  if (!(await ctx.ui.banner(message, "Delete", "Cancel", true))) {
     return;
   }
-  const names = group.map((r) => r.name).join(", ");
-  if (!(await ctx.ui.confirm("Delete branches", `Delete ${names}?`, "Delete", true))) {
-    return;
-  }
+  const ordered = [...group.filter((r) => r.kind !== "local"), ...group.filter((r) => r.kind === "local")];
   await ctx.ui.task(
     "Delete branches",
     async () => {
-      for (const r of group) {
+      for (const r of ordered) {
         if (r.kind === "local") {
           await act(ctx.cwd, "deleteBranch", { name: r.name, upstream: r.upstream, alsoRemote: false, force: true });
         } else {
           await act(ctx.cwd, "deleteRemoteBranch", { remoteBranch: r.name });
         }
+        ctx.ui.toast("", "success", `Deleted: ${r.full}`);
       }
     },
     failTitle("Delete branches"),
@@ -552,6 +552,9 @@ export async function merge(ctx: Ctx, name: string, noFf = false): Promise<boole
   if (ok && squash) {
     setPending(ctx.cwd, message ?? { summary: `Squash merge ${name} into ${ctx.data.branch ?? "HEAD"}`, description: "" });
   }
+  if (ok && !squash) {
+    ctx.ui.toast(`${name} into ${ctx.data.branch ?? "HEAD"}`, "success", "Merged");
+  }
   return ok;
 }
 
@@ -568,6 +571,9 @@ export async function mergeInto(ctx: Ctx, name: string, target: string): Promise
   });
   if (ok && squash) {
     setPending(ctx.cwd, message ?? { summary: `Squash merge ${name} into ${target}`, description: "" });
+  }
+  if (ok && !squash) {
+    ctx.ui.toast(`${name} into ${target}`, "success", "Merged");
   }
   if (!ok && (await act<boolean>(ctx.cwd, "mergeInProgress", {}))) {
     const question = `Merge conflicts detected. To proceed with the merge, you must stash any changes and checkout branch ${target}. Do you want to do this now?`;
@@ -589,7 +595,12 @@ export async function rebaseBranch(ctx: Ctx, name: string, onto: string): Promis
 export const rebaseOnto = (ctx: Ctx, name: string) => go(ctx, `Rebase onto ${name}`, "rebaseOnto", { name });
 
 export function fastForward(ctx: Ctx, local: Ref, target: string) {
-  return go(ctx, "Fast-forward", "fastForward", { name: local.name, current: !!local.current, target });
+  return go(ctx, "Fast-forward", "fastForward", { name: local.name, current: !!local.current, target }).then((ok) => {
+    if (ok) {
+      ctx.ui.toast(`${target} into ${local.name}`, "success", "Merged");
+    }
+    return ok;
+  });
 }
 
 export function pullBranch(ctx: Ctx, ref: Ref) {
@@ -1186,7 +1197,12 @@ export function continueOperation(ctx: Ctx, op: Operation, message?: string) {
   if (op === "merge") {
     return go(ctx, "Commit merge", "continueOperation", { op, message });
   }
-  return go(ctx, `Continue ${op}`, "continueOperation", { op });
+  return go(ctx, `Continue ${op}`, "continueOperation", { op }).then((ok) => {
+    if (ok && op === "rebase") {
+      ctx.ui.toast("", "success", "Rebase Successful");
+    }
+    return ok;
+  });
 }
 
 export const abortOperation = (ctx: Ctx, op: Operation) => go(ctx, `Abort ${op}`, "abortOperation", { op });

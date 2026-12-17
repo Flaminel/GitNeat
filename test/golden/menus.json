@@ -299,12 +299,14 @@
  "behind / commit remote work / darwin: id fastForwardHead": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / commit remote work / darwin: id mergeNoFf": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / commit remote work / darwin: id rebaseOnto": [
   "task Rebase onto origin/main",
@@ -755,7 +757,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "behind / commit topic work / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "behind / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -763,12 +771,14 @@
  "behind / commit topic work / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / commit topic work / darwin: id pull": [
   "task Pull topic",
@@ -863,12 +873,14 @@
  "behind / drop local:main onto local:topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / drop local:main onto local:topic / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -933,12 +945,14 @@
  "behind / drop local:main onto remote:origin/main / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/main\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / drop local:main onto remote:origin/main / darwin: id mergeTarget": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / drop local:main onto remote:origin/main / darwin: id pushTo": [
   "task Push",
@@ -1008,12 +1022,14 @@
  "behind / drop local:main onto remote:origin/topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "behind / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "behind / drop local:main onto remote:origin/topic / darwin: id pushTo": [
   "task Push",
@@ -1063,7 +1079,8 @@
  "behind / drop local:topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / drop local:topic onto local:main / darwin: id merge": [
   "task Merge topic",
@@ -1073,7 +1090,8 @@
  "behind / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / drop local:topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -1141,7 +1159,8 @@
  "behind / drop remote:origin/main onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/main\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / drop remote:origin/main onto local:main / darwin: id merge": [
   "task Merge origin/main",
@@ -1151,7 +1170,8 @@
  "behind / drop remote:origin/main onto local:main / darwin: id mergeSource": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / drop remote:origin/main onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/main\"}",
@@ -1176,7 +1196,8 @@
  "behind / drop remote:origin/main onto local:topic / darwin: id mergeSource": [
   "task Merge origin/main into topic",
   "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into topic"
  ],
  "behind / drop remote:origin/main onto remote:origin/topic / darwin": null,
  "behind / drop remote:origin/topic onto local:main / darwin": [
@@ -1192,7 +1213,8 @@
  "behind / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "behind / drop remote:origin/topic onto local:main / darwin: id merge": [
   "task Merge origin/topic",
@@ -1202,7 +1224,8 @@
  "behind / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "behind / drop remote:origin/topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/topic\"}",
@@ -1994,7 +2017,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "behind / ref local:topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "behind / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -2002,12 +2031,14 @@
  "behind / ref local:topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / ref local:topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -2196,12 +2227,14 @@
  "behind / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / ref local:topic panel=true / darwin: id pull": [
   "task Pull topic",
@@ -2412,12 +2445,14 @@
  "behind / ref remote:origin/main panel=false / darwin: id fastForwardHead": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id mergeNoFf": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id rebaseOnto": [
   "task Rebase onto origin/main",
@@ -2571,12 +2606,14 @@
  "behind / ref remote:origin/main panel=true / darwin: id fastForwardHead": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id mergeNoFf": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id rebaseOnto": [
   "task Rebase onto origin/main",
@@ -2824,7 +2861,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -2832,12 +2875,14 @@
  "behind / ref remote:origin/topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -3011,12 +3056,14 @@
  "behind / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto origin/topic",
@@ -3882,12 +3929,14 @@
  "branches / commit side work / darwin: id fastForwardHead": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / commit side work / darwin: id mergeNoFf": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / commit side work / darwin: id rebaseOnto": [
   "task Rebase onto feature/deep",
@@ -4086,12 +4135,14 @@
  "branches / commit unmerged work / darwin: id fastForwardHead": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / commit unmerged work / darwin: id mergeNoFf": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / commit unmerged work / darwin: id rebaseOnto": [
   "task Rebase onto unmerged",
@@ -4148,7 +4199,8 @@
  "branches / drop local:feature/deep onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/deep\"}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / drop local:feature/deep onto local:main / darwin: id merge": [
   "task Merge feature/deep",
@@ -4158,7 +4210,8 @@
  "branches / drop local:feature/deep onto local:main / darwin: id mergeSource": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / drop local:feature/deep onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feature/deep\"}",
@@ -4205,12 +4258,14 @@
  "branches / drop local:feature/deep onto local:merged / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"feature/deep\"}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into merged"
  ],
  "branches / drop local:feature/deep onto local:merged / darwin: id mergeSource": [
   "task Merge feature/deep into merged",
   "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into merged"
  ],
  "branches / drop local:feature/deep onto local:merged / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"merged\",\"branch\":\"feature/deep\"}",
@@ -4244,7 +4299,8 @@
  "branches / drop local:feature/deep onto local:unmerged / darwin: id mergeSource": [
   "task Merge feature/deep into unmerged",
   "action mergeInto {\"name\":\"feature/deep\",\"target\":\"unmerged\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into unmerged"
  ],
  "branches / drop local:feature/deep onto local:unmerged / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"unmerged\",\"branch\":\"feature/deep\"}",
@@ -4298,12 +4354,14 @@
  "branches / drop local:main onto local:feature/deep / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/deep\"}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / drop local:main onto local:feature/deep / darwin: id mergeTarget": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / drop local:main onto local:feature/deep / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"feature/deep\"}",
@@ -4370,12 +4428,14 @@
  "branches / drop local:main onto local:unmerged / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"unmerged\"}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / drop local:main onto local:unmerged / darwin: id mergeTarget": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / drop local:main onto local:unmerged / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"unmerged\"}",
@@ -4421,12 +4481,14 @@
  "branches / drop local:merged onto local:feature/deep / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"feature/deep\"}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into merged"
  ],
  "branches / drop local:merged onto local:feature/deep / darwin: id mergeTarget": [
   "task Merge feature/deep into merged",
   "action mergeInto {\"name\":\"feature/deep\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into merged"
  ],
  "branches / drop local:merged onto local:feature/deep / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"merged\". Do you want to do this now?",
@@ -4457,12 +4519,14 @@
  "branches / drop local:merged onto local:unmerged / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"unmerged\"}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into merged"
  ],
  "branches / drop local:merged onto local:unmerged / darwin: id mergeTarget": [
   "task Merge unmerged into merged",
   "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into merged"
  ],
  "branches / drop local:merged onto local:unmerged / darwin: id rebaseOntoTarget": [
   "banner To start the rebase, you must checkout branch \"merged\". Do you want to do this now?",
@@ -4492,7 +4556,8 @@
  "branches / drop local:unmerged onto local:feature/deep / darwin: id mergeSource": [
   "task Merge unmerged into feature/deep",
   "action mergeInto {\"name\":\"unmerged\",\"target\":\"feature/deep\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into feature/deep"
  ],
  "branches / drop local:unmerged onto local:feature/deep / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"feature/deep\",\"branch\":\"unmerged\"}",
@@ -4525,7 +4590,8 @@
  "branches / drop local:unmerged onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"unmerged\"}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / drop local:unmerged onto local:main / darwin: id merge": [
   "task Merge unmerged",
@@ -4535,7 +4601,8 @@
  "branches / drop local:unmerged onto local:main / darwin: id mergeSource": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / drop local:unmerged onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"unmerged\"}",
@@ -4582,12 +4649,14 @@
  "branches / drop local:unmerged onto local:merged / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"merged\",\"current\":false,\"target\":\"unmerged\"}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into merged"
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id mergeSource": [
   "task Merge unmerged into merged",
   "action mergeInto {\"name\":\"unmerged\",\"target\":\"merged\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into merged"
  ],
  "branches / drop local:unmerged onto local:merged / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"merged\",\"branch\":\"unmerged\"}",
@@ -4963,12 +5032,14 @@
  "branches / ref local:feature/deep panel=false / darwin: id fastForwardHead": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id mergeNoFf": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id rebaseOnto": [
   "task Rebase onto feature/deep",
@@ -5125,12 +5196,14 @@
  "branches / ref local:feature/deep panel=true / darwin: id fastForwardHead": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id mergeNoFf": [
   "task Merge feature/deep",
   "action merge {\"name\":\"feature/deep\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/deep into main"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id rebaseOnto": [
   "task Rebase onto feature/deep",
@@ -5983,12 +6056,14 @@
  "branches / ref local:unmerged panel=false / darwin: id fastForwardHead": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / ref local:unmerged panel=false / darwin: id mergeNoFf": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / ref local:unmerged panel=false / darwin: id rebaseOnto": [
   "task Rebase onto unmerged",
@@ -6145,12 +6220,14 @@
  "branches / ref local:unmerged panel=true / darwin: id fastForwardHead": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / ref local:unmerged panel=true / darwin: id mergeNoFf": [
   "task Merge unmerged",
   "action merge {\"name\":\"unmerged\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success unmerged into main"
  ],
  "branches / ref local:unmerged panel=true / darwin: id rebaseOnto": [
   "task Rebase onto unmerged",
@@ -11537,7 +11614,8 @@
  "diverged / commit remote work / darwin: id merge": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "diverged / commit remote work / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/main\"}",
@@ -11946,7 +12024,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "diverged / commit topic work / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "diverged / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -11954,7 +12038,8 @@
  "diverged / commit topic work / darwin: id merge": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "diverged / commit topic work / darwin: id pull": [
   "task Pull topic",
@@ -12053,7 +12138,8 @@
  "diverged / drop local:main onto local:topic / darwin: id mergeSource": [
   "task Merge main into topic",
   "action mergeInto {\"name\":\"main\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into topic"
  ],
  "diverged / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
@@ -12236,7 +12322,8 @@
  "diverged / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "diverged / drop local:topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -12305,7 +12392,8 @@
  "diverged / drop remote:origin/main onto local:main / darwin: id mergeSource": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "diverged / drop remote:origin/main onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/main\"}",
@@ -12330,7 +12418,8 @@
  "diverged / drop remote:origin/main onto local:topic / darwin: id mergeSource": [
   "task Merge origin/main into topic",
   "action mergeInto {\"name\":\"origin/main\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into topic"
  ],
  "diverged / drop remote:origin/main onto remote:origin/topic / darwin": null,
  "diverged / drop remote:origin/topic onto local:main / darwin": [
@@ -12347,7 +12436,8 @@
  "diverged / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "diverged / drop remote:origin/topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/topic\"}",
@@ -13156,7 +13246,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "diverged / ref local:topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "diverged / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -13164,7 +13260,8 @@
  "diverged / ref local:topic panel=false / darwin: id merge": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "diverged / ref local:topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -13357,7 +13454,8 @@
  "diverged / ref local:topic panel=true / darwin: id merge": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "diverged / ref local:topic panel=true / darwin: id pull": [
   "task Pull topic",
@@ -13572,7 +13670,8 @@
  "diverged / ref remote:origin/main panel=false / darwin: id merge": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/main\"}",
@@ -13730,7 +13829,8 @@
  "diverged / ref remote:origin/main panel=true / darwin: id merge": [
   "task Merge origin/main",
   "action merge {\"name\":\"origin/main\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/main into main"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/main\"}",
@@ -13982,7 +14082,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -13990,7 +14096,8 @@
  "diverged / ref remote:origin/topic panel=false / darwin: id merge": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -14168,7 +14275,8 @@
  "diverged / ref remote:origin/topic panel=true / darwin: id merge": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/topic\"}",
@@ -15129,12 +15237,14 @@
  "ff-behind / commit second / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / commit second / darwin: id mergeIntoRef": [
   "task Merge feature into main",
   "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / commit second / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
@@ -15236,12 +15346,14 @@
  "ff-behind / drop local:feature onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / drop local:feature onto local:main / darwin: id mergeSource": [
   "task Merge feature into main",
   "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / drop local:feature onto local:main / darwin: id mergeTarget": [
   "task Merge main",
@@ -15287,7 +15399,8 @@
  "ff-behind / drop local:main onto local:feature / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / drop local:main onto local:feature / darwin: id merge": [
   "task Merge main",
@@ -15297,7 +15410,8 @@
  "ff-behind / drop local:main onto local:feature / darwin: id mergeTarget": [
   "task Merge feature into main",
   "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / drop local:main onto local:feature / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"main\"}",
@@ -16041,12 +16155,14 @@
  "ff-behind / ref local:main panel=false / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / ref local:main panel=false / darwin: id mergeIntoRef": [
   "task Merge feature into main",
   "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / ref local:main panel=false / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
@@ -16253,12 +16369,14 @@
  "ff-behind / ref local:main panel=true / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / ref local:main panel=true / darwin: id mergeIntoRef": [
   "task Merge feature into main",
   "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-behind / ref local:main panel=true / darwin: id moveDown": [
   "action movePlan {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"direction\":\"down\"}",
@@ -16789,12 +16907,14 @@
  "ff-head / commit feature two / darwin: id fastForwardHead": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / commit feature two / darwin: id mergeNoFf": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / commit feature two / darwin: id rebaseOnto": [
   "task Rebase onto feature",
@@ -17160,7 +17280,8 @@
  "ff-head / drop local:feature onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / drop local:feature onto local:main / darwin: id merge": [
   "task Merge feature",
@@ -17170,7 +17291,8 @@
  "ff-head / drop local:feature onto local:main / darwin: id mergeSource": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / drop local:feature onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feature\"}",
@@ -17233,12 +17355,14 @@
  "ff-head / drop local:main onto local:feature / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / drop local:main onto local:feature / darwin: id mergeTarget": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / drop local:main onto local:feature / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"feature\"}",
@@ -17626,12 +17750,14 @@
  "ff-head / ref local:feature panel=false / darwin: id fastForwardHead": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / ref local:feature panel=false / darwin: id mergeNoFf": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / ref local:feature panel=false / darwin: id rebaseOnto": [
   "task Rebase onto feature",
@@ -17788,12 +17914,14 @@
  "ff-head / ref local:feature panel=true / darwin: id fastForwardHead": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / ref local:feature panel=true / darwin: id mergeNoFf": [
   "task Merge feature",
   "action merge {\"name\":\"feature\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature into main"
  ],
  "ff-head / ref local:feature panel=true / darwin: id rebaseOnto": [
   "task Rebase onto feature",
@@ -20188,12 +20316,14 @@
  "merges / commit feature work / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / commit feature work / darwin: id mergeIntoRef": [
   "task Merge main into feat",
   "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / commit feature work / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feat\"}",
@@ -20713,7 +20843,8 @@
  "merges / drop local:feat onto local:main / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / drop local:feat onto local:main / darwin: id merge": [
   "task Merge feat",
@@ -20723,7 +20854,8 @@
  "merges / drop local:feat onto local:main / darwin: id mergeTarget": [
   "task Merge main into feat",
   "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / drop local:feat onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feat\"}",
@@ -20786,12 +20918,14 @@
  "merges / drop local:main onto local:feat / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / drop local:main onto local:feat / darwin: id mergeSource": [
   "task Merge main into feat",
   "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / drop local:main onto local:feat / darwin: id mergeTarget": [
   "task Merge feat",
@@ -21190,12 +21324,14 @@
  "merges / ref local:feat panel=false / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / ref local:feat panel=false / darwin: id mergeIntoRef": [
   "task Merge main into feat",
   "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / ref local:feat panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feat\"}",
@@ -21356,12 +21492,14 @@
  "merges / ref local:feat panel=true / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / ref local:feat panel=true / darwin: id mergeIntoRef": [
   "task Merge main into feat",
   "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into feat"
  ],
  "merges / ref local:feat panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feat\"}",
@@ -22575,7 +22713,8 @@
  "merging / commit side change / darwin: id merge": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "merging / commit side change / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -22657,7 +22796,8 @@
  "merging / drop local:main onto local:side / darwin: id mergeSource": [
   "task Merge main into side",
   "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\",\"stash\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into side"
  ],
  "merging / drop local:main onto local:side / darwin: id mergeTarget": [
   "task Merge side",
@@ -22708,7 +22848,8 @@
  "merging / drop local:side onto local:main / darwin: id mergeSource": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "merging / drop local:side onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -24320,7 +24461,8 @@
  "merging / ref local:side panel=false / darwin: id merge": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "merging / ref local:side panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -24481,7 +24623,8 @@
  "merging / ref local:side panel=true / darwin: id merge": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "merging / ref local:side panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -25355,7 +25498,8 @@
  "orphan / commit other work / darwin: id merge": [
   "task Merge other",
   "action merge {\"name\":\"other\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success other into main"
  ],
  "orphan / commit other work / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"other\"}",
@@ -25751,7 +25895,8 @@
  "orphan / drop local:main onto local:other / darwin: id mergeSource": [
   "task Merge main into other",
   "action mergeInto {\"name\":\"main\",\"target\":\"other\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into other"
  ],
  "orphan / drop local:main onto local:other / darwin: id mergeTarget": [
   "task Merge other",
@@ -25802,7 +25947,8 @@
  "orphan / drop local:other onto local:main / darwin: id mergeSource": [
   "task Merge other",
   "action merge {\"name\":\"other\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success other into main"
  ],
  "orphan / drop local:other onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"other\"}",
@@ -26508,7 +26654,8 @@
  "orphan / ref local:other panel=false / darwin: id merge": [
   "task Merge other",
   "action merge {\"name\":\"other\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success other into main"
  ],
  "orphan / ref local:other panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"other\"}",
@@ -26669,7 +26816,8 @@
  "orphan / ref local:other panel=true / darwin: id merge": [
   "task Merge other",
   "action merge {\"name\":\"other\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success other into main"
  ],
  "orphan / ref local:other panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"other\"}",
@@ -27579,7 +27727,8 @@
  "picking / commit side change / darwin: id merge": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "picking / commit side change / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -27661,7 +27810,8 @@
  "picking / drop local:main onto local:side / darwin: id mergeSource": [
   "task Merge main into side",
   "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"main\",\"stash\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into side"
  ],
  "picking / drop local:main onto local:side / darwin: id mergeTarget": [
   "task Merge side",
@@ -27712,7 +27862,8 @@
  "picking / drop local:side onto local:main / darwin: id mergeSource": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "picking / drop local:side onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -28720,7 +28871,8 @@
  "picking / ref local:side panel=false / darwin: id merge": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "picking / ref local:side panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -28881,7 +29033,8 @@
  "picking / ref local:side panel=true / darwin: id merge": [
   "task Merge side",
   "action merge {\"name\":\"side\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "picking / ref local:side panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"side\"}",
@@ -29880,7 +30033,8 @@
  "rebasing / drop local:main onto local:side / darwin: id mergeSource": [
   "task Merge main into side",
   "action mergeInto {\"name\":\"main\",\"target\":\"side\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\",\"stash\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into side"
  ],
  "rebasing / drop local:main onto local:side / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"side\",\"branch\":\"main\"}",
@@ -29914,7 +30068,8 @@
  "rebasing / drop local:side onto local:main / darwin: id mergeSource": [
   "task Merge side into main",
   "action mergeInto {\"name\":\"side\",\"target\":\"main\",\"back\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\",\"stash\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success side into main"
  ],
  "rebasing / drop local:side onto local:main / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"main\",\"branch\":\"side\"}",
@@ -31850,7 +32005,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "remote / commit topic work / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "remote / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -31858,12 +32019,14 @@
  "remote / commit topic work / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / commit topic work / darwin: id pull": [
   "task Pull topic",
@@ -31958,12 +32121,14 @@
  "remote / drop local:main onto local:topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / drop local:main onto local:topic / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -32029,12 +32194,14 @@
  "remote / drop local:main onto remote:origin/topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "remote / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "remote / drop local:main onto remote:origin/topic / darwin: id pushTo": [
   "task Push",
@@ -32084,7 +32251,8 @@
  "remote / drop local:topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / drop local:topic onto local:main / darwin: id merge": [
   "task Merge topic",
@@ -32094,7 +32262,8 @@
  "remote / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / drop local:topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -32170,7 +32339,8 @@
  "remote / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "remote / drop remote:origin/topic onto local:main / darwin: id merge": [
   "task Merge origin/topic",
@@ -32180,7 +32350,8 @@
  "remote / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "remote / drop remote:origin/topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/topic\"}",
@@ -33029,7 +33200,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "remote / ref local:topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "remote / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -33037,12 +33214,14 @@
  "remote / ref local:topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / ref local:topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -33231,12 +33410,14 @@
  "remote / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / ref local:topic panel=true / darwin: id pull": [
   "task Pull topic",
@@ -33903,7 +34084,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -33911,12 +34098,14 @@
  "remote / ref remote:origin/topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -34090,12 +34279,14 @@
  "remote / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto origin/topic",
@@ -35164,7 +35355,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "slashes / commit topic work / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "slashes / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -35172,12 +35369,14 @@
  "slashes / commit topic work / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / commit topic work / darwin: id pull": [
   "task Pull topic",
@@ -35408,12 +35607,14 @@
  "slashes / commit x work / darwin: id fastForwardHead": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / commit x work / darwin: id mergeNoFf": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / commit x work / darwin: id pull": [
   "toast error feature/x has no upstream."
@@ -35479,7 +35680,8 @@
  "slashes / drop local:feature/x onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/x\"}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / drop local:feature/x onto local:main / darwin: id merge": [
   "task Merge feature/x",
@@ -35489,7 +35691,8 @@
  "slashes / drop local:feature/x onto local:main / darwin: id mergeSource": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / drop local:feature/x onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feature/x\"}",
@@ -35532,7 +35735,8 @@
  "slashes / drop local:feature/x onto local:topic / darwin: id mergeSource": [
   "task Merge feature/x into topic",
   "action mergeInto {\"name\":\"feature/x\",\"target\":\"topic\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into topic"
  ],
  "slashes / drop local:feature/x onto local:topic / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"topic\",\"branch\":\"feature/x\"}",
@@ -35682,12 +35886,14 @@
  "slashes / drop local:main onto local:feature/x / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"feature/x\"}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / drop local:main onto local:feature/x / darwin: id mergeTarget": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / drop local:main onto local:feature/x / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"feature/x\"}",
@@ -35753,12 +35959,14 @@
  "slashes / drop local:main onto local:topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / drop local:main onto local:topic / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -35825,12 +36033,14 @@
  "slashes / drop local:main onto remote:origin/topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "slashes / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "slashes / drop local:main onto remote:origin/topic / darwin: id pushTo": [
   "task Push",
@@ -35881,7 +36091,8 @@
  "slashes / drop local:topic onto local:feature/x / darwin: id mergeSource": [
   "task Merge topic into feature/x",
   "action mergeInto {\"name\":\"topic\",\"target\":\"feature/x\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into feature/x"
  ],
  "slashes / drop local:topic onto local:feature/x / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"feature/x\",\"branch\":\"topic\"}",
@@ -35914,7 +36125,8 @@
  "slashes / drop local:topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / drop local:topic onto local:main / darwin: id merge": [
   "task Merge topic",
@@ -35924,7 +36136,8 @@
  "slashes / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / drop local:topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -36055,7 +36268,8 @@
  "slashes / drop remote:origin/topic onto local:feature/x / darwin: id mergeSource": [
   "task Merge origin/topic into feature/x",
   "action mergeInto {\"name\":\"origin/topic\",\"target\":\"feature/x\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into feature/x"
  ],
  "slashes / drop remote:origin/topic onto local:main / darwin": [
   {
@@ -36070,7 +36284,8 @@
  "slashes / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "slashes / drop remote:origin/topic onto local:main / darwin: id merge": [
   "task Merge origin/topic",
@@ -36080,7 +36295,8 @@
  "slashes / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "slashes / drop remote:origin/topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/topic\"}",
@@ -36472,12 +36688,14 @@
  "slashes / ref local:feature/x panel=false / darwin: id fastForwardHead": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id mergeNoFf": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id pull": [
   "toast error feature/x has no upstream."
@@ -36658,12 +36876,14 @@
  "slashes / ref local:feature/x panel=true / darwin: id fastForwardHead": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id mergeNoFf": [
   "task Merge feature/x",
   "action merge {\"name\":\"feature/x\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success feature/x into main"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id pull": [
   "toast error feature/x has no upstream."
@@ -37342,7 +37562,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "slashes / ref local:topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "slashes / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -37350,12 +37576,14 @@
  "slashes / ref local:topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / ref local:topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -37544,12 +37772,14 @@
  "slashes / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / ref local:topic panel=true / darwin: id pull": [
   "task Pull topic",
@@ -38548,7 +38778,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -38556,12 +38792,14 @@
  "slashes / ref remote:origin/topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -38735,12 +38973,14 @@
  "slashes / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto origin/topic",
@@ -40518,12 +40758,14 @@
  "tags / commit first / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / commit first / darwin: id mergeIntoRef": [
   "task Merge main into onTag",
   "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / commit first / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
@@ -40950,12 +41192,14 @@
  "tags / drop local:main onto local:onTag / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / drop local:main onto local:onTag / darwin: id mergeSource": [
   "task Merge main into onTag",
   "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / drop local:main onto local:onTag / darwin: id mergeTarget": [
   "task Merge onTag",
@@ -41001,7 +41245,8 @@
  "tags / drop local:onTag onto local:main / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / drop local:onTag onto local:main / darwin: id merge": [
   "task Merge onTag",
@@ -41011,7 +41256,8 @@
  "tags / drop local:onTag onto local:main / darwin: id mergeTarget": [
   "task Merge main into onTag",
   "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / drop local:onTag onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"onTag\"}",
@@ -41743,12 +41989,14 @@
  "tags / ref local:onTag panel=false / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / ref local:onTag panel=false / darwin: id mergeIntoRef": [
   "task Merge main into onTag",
   "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / ref local:onTag panel=false / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
@@ -41937,12 +42185,14 @@
  "tags / ref local:onTag panel=true / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / ref local:onTag panel=true / darwin: id mergeIntoRef": [
   "task Merge main into onTag",
   "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success main into onTag"
  ],
  "tags / ref local:onTag panel=true / darwin: id moveUp": [
   "action movePlan {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"direction\":\"up\"}",
@@ -44021,7 +44271,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "tags-remote / commit topic work / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "tags-remote / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -44029,12 +44285,14 @@
  "tags-remote / commit topic work / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / commit topic work / darwin: id pull": [
   "task Pull topic",
@@ -44129,12 +44387,14 @@
  "tags-remote / drop local:main onto local:topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / drop local:main onto local:topic / darwin: id rebaseInteractiveTarget": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -44200,12 +44460,14 @@
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id pushTo": [
   "task Push",
@@ -44255,7 +44517,8 @@
  "tags-remote / drop local:topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / drop local:topic onto local:main / darwin: id merge": [
   "task Merge topic",
@@ -44265,7 +44528,8 @@
  "tags-remote / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / drop local:topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"topic\"}",
@@ -44341,7 +44605,8 @@
  "tags-remote / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "tags-remote / drop remote:origin/topic onto local:main / darwin: id merge": [
   "task Merge origin/topic",
@@ -44351,7 +44616,8 @@
  "tags-remote / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "tags-remote / drop remote:origin/topic onto local:main / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"origin/topic\"}",
@@ -45200,7 +45466,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -45208,12 +45480,14 @@
  "tags-remote / ref local:topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -45402,12 +45676,14 @@
  "tags-remote / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id pull": [
   "task Pull topic",
@@ -46074,7 +46350,13 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branch | Delete topic and origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -46082,12 +46364,14 @@
  "tags-remote / ref remote:origin/topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -46261,12 +46545,14 @@
  "tags-remote / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id rebaseOnto": [
   "task Rebase onto origin/topic",
@@ -48877,7 +49163,17 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / commit topic work / darwin: id deleteAll": [
-  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "web / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -48885,12 +49181,14 @@
  "web / commit topic work / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / commit topic work / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / commit topic work / darwin: id pull": [
   "task Pull topic",
@@ -49048,12 +49346,14 @@
  "web / drop local:main onto local:topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / drop local:main onto local:topic / darwin: id mergeTarget": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / drop local:main onto local:topic / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=main&dest=topic"
@@ -49200,12 +49500,14 @@
  "web / drop local:main onto remote:bb/topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"bb/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success bb/topic into main"
  ],
  "web / drop local:main onto remote:bb/topic / darwin: id mergeTarget": [
   "task Merge bb/topic",
   "action merge {\"name\":\"bb/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success bb/topic into main"
  ],
  "web / drop local:main onto remote:bb/topic / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=main&dest=topic"
@@ -49357,12 +49659,14 @@
  "web / drop local:main onto remote:mirror/topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"mirror/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success mirror/topic into main"
  ],
  "web / drop local:main onto remote:mirror/topic / darwin: id mergeTarget": [
   "task Merge mirror/topic",
   "action merge {\"name\":\"mirror/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success mirror/topic into main"
  ],
  "web / drop local:main onto remote:mirror/topic / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=main&dest=topic"
@@ -49514,12 +49818,14 @@
  "web / drop local:main onto remote:origin/topic / darwin: id ffSource": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "web / drop local:main onto remote:origin/topic / darwin: id mergeTarget": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "web / drop local:main onto remote:origin/topic / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=main&dest=topic"
@@ -49650,7 +49956,8 @@
  "web / drop local:topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / drop local:topic onto local:main / darwin: id merge": [
   "task Merge topic",
@@ -49660,7 +49967,8 @@
  "web / drop local:topic onto local:main / darwin: id mergeSource": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / drop local:topic onto local:main / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=topic&dest=main"
@@ -50446,7 +50754,8 @@
  "web / drop remote:bb/topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"bb/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success bb/topic into main"
  ],
  "web / drop remote:bb/topic onto local:main / darwin: id merge": [
   "task Merge bb/topic",
@@ -50456,7 +50765,8 @@
  "web / drop remote:bb/topic onto local:main / darwin: id mergeSource": [
   "task Merge bb/topic",
   "action merge {\"name\":\"bb/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success bb/topic into main"
  ],
  "web / drop remote:bb/topic onto local:main / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=topic&dest=main"
@@ -51132,7 +51442,8 @@
  "web / drop remote:mirror/topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"mirror/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success mirror/topic into main"
  ],
  "web / drop remote:mirror/topic onto local:main / darwin: id merge": [
   "task Merge mirror/topic",
@@ -51142,7 +51453,8 @@
  "web / drop remote:mirror/topic onto local:main / darwin: id mergeSource": [
   "task Merge mirror/topic",
   "action merge {\"name\":\"mirror/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success mirror/topic into main"
  ],
  "web / drop remote:mirror/topic onto local:main / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=topic&dest=main"
@@ -51818,7 +52130,8 @@
  "web / drop remote:origin/topic onto local:main / darwin: id ffTarget": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":true,\"target\":\"origin/topic\"}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "web / drop remote:origin/topic onto local:main / darwin: id merge": [
   "task Merge origin/topic",
@@ -51828,7 +52141,8 @@
  "web / drop remote:origin/topic onto local:main / darwin: id mergeSource": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "web / drop remote:origin/topic onto local:main / darwin: id pr:0:0": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=topic&dest=main"
@@ -53096,7 +53410,17 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref local:topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "web / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -53104,12 +53428,14 @@
  "web / ref local:topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref local:topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref local:topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -53307,12 +53633,14 @@
  "web / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref local:topic panel=true / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref local:topic panel=true / darwin: id pull": [
   "task Pull topic",
@@ -54140,7 +54468,17 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -54148,12 +54486,14 @@
  "web / ref remote:bb/topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -54343,12 +54683,14 @@
  "web / ref remote:bb/topic panel=true / darwin: id fastForwardHead": [
   "task Merge bb/topic",
   "action merge {\"name\":\"bb/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success bb/topic into main"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id mergeNoFf": [
   "task Merge bb/topic",
   "action merge {\"name\":\"bb/topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success bb/topic into main"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id pullRequest": [
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=topic"
@@ -55162,7 +55504,17 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -55170,12 +55522,14 @@
  "web / ref remote:mirror/topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -55365,12 +55719,14 @@
  "web / ref remote:mirror/topic panel=true / darwin: id fastForwardHead": [
   "task Merge mirror/topic",
   "action merge {\"name\":\"mirror/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success mirror/topic into main"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id mergeNoFf": [
   "task Merge mirror/topic",
   "action merge {\"name\":\"mirror/topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success mirror/topic into main"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id pullRequest": [
   "openExternal https://gitlab.com/group/project/-/merge_requests/new?merge_request[source_branch]=topic"
@@ -56184,7 +56540,17 @@
   "toast success Deleted: refs/remotes/origin/topic"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id deleteAll": [
-  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes?",
+  "task Delete branches",
+  "action deleteRemoteBranch {\"remoteBranch\":\"bb/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"mirror/topic\"}",
+  "toast success ",
+  "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
+  "toast success ",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":true}",
+  "toast success ",
+  "refresh"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -56192,12 +56558,14 @@
  "web / ref remote:origin/topic panel=false / darwin: id fastForwardHead": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id mergeNoFf": [
   "task Merge topic",
   "action merge {\"name\":\"topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success topic into main"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id pull": [
   "task Pull topic",
@@ -56387,12 +56755,14 @@
  "web / ref remote:origin/topic panel=true / darwin: id fastForwardHead": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":false,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id mergeNoFf": [
   "task Merge origin/topic",
   "action merge {\"name\":\"origin/topic\",\"noFf\":true,\"squash\":false}",
-  "refresh"
+  "refresh",
+  "toast success origin/topic into main"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id pullRequest": [
   "openExternal https://github.com/owner/repo/compare/topic?expand=1"

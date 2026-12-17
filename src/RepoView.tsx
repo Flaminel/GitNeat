@@ -170,6 +170,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
   const [hasMore, setHasMore] = useState(true);
   const [shown, setShown] = useState(selected);
   const held = useRef(false);
+  const lastOperation = useRef<string | null>(null);
   const copied = useRef(false);
   const load = useCallback(async () => {
     const seq = ++loadSeq.current;
@@ -187,6 +188,10 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
       setError(null);
       setRefreshKey((k) => k + 1);
       setSelected((s) => s ?? (hasWip(next) ? WIP : next.head));
+      if (next.operation === "rebase" && lastOperation.current !== "rebase") {
+        setSelected(WIP);
+      }
+      lastOperation.current = next.operation;
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -718,7 +723,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
                       : M.commitMenu(ctx, c, commits.filter((x) => multi.includes(x.sha)))
                     : M.commitMenu(ctx, c)
               }
-              onRefMenu={(r) => M.refMenu(ctx, r)}
+              onRefMenu={(r) => M.refMenu(ctx, r, false, multi.length > 1 && multi.includes(r.sha) && !multi.includes(WIP) ? commits.filter((x) => multi.includes(x.sha)) : [])}
               onRefDrop={(source, target) => M.dropMenu(ctx, source, target)}
               onRefOpen={(r) => A.openRef(ctx, r)}
             />

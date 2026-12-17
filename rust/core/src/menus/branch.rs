@@ -511,8 +511,13 @@ pub(super) async fn ref_menu(
     env: &Env,
     reference: &RefIn,
     panel: bool,
+    selected: &[String],
+    wip: bool,
 ) -> Res<Vec<MenuSpec>> {
-    let info = range_info(cwd, &reference.sha).await?;
+    let mut info = range_info(cwd, &reference.sha).await?;
+    if selected.len() > 1 {
+        info.multi = Some(super::multi_info(cwd, env, selected, wip).await?);
+    }
     if reference.full == "HEAD" {
         return Ok(detached_menu(env, reference, &info, panel));
     }

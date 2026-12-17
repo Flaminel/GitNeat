@@ -561,7 +561,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   const stagedPaths = staged.map((e) => e.path);
 
   const operation = ctx.data.operation === "merge" || ctx.data.operation === "rebase" ? ctx.data.operation : null;
-  const inConflict = conflicted.length > 0;
+  const inConflict = conflicted.length > 0 || !!operation;
   const [opInfo, setOpInfo] = useState<OperationInfo | null>(null);
   useEffect(() => {
     setOpInfo(null);
@@ -737,7 +737,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           </span>
         )}
       </div>
-      {operation && conflicted.length > 0 && opInfo && opInfo.from && opInfo.to && (
+      {operation && opInfo && opInfo.from && opInfo.to && (
         <div className="conflicts-header">
           {operation === "rebase" ? "Rebasing" : "Merging"} <b className={`branch-badge ${operation === "rebase" ? "rebase-from" : "from"}`}>{opInfo.from}</b> {operation === "rebase" ? "onto" : "into"} <b className="branch-badge">{opInfo.to}</b>
         </div>
@@ -749,13 +749,15 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           You are in a detached HEAD state
         </div>
       )}
-      {conflicted.length > 0 && (
+      {inConflict && (
         <div className="stage-section">
           <div className="stage-head">
             <span>Conflicted Files ({conflicted.length})</span>
-            <button className="stage-btn conflict-btn" onClick={() => A.markResolved(ctx, conflicted.map((e) => e.path))}>
-              Mark All Resolved
-            </button>
+            {conflicted.length > 0 && (
+              <button className="stage-btn conflict-btn" onClick={() => A.markResolved(ctx, conflicted.map((e) => e.path))}>
+                Mark All Resolved
+              </button>
+            )}
           </div>
           <div className="files">
             <FileList
@@ -802,7 +804,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       )}
       <div className="stage-section">
         <div className="stage-head">
-          <span><span className="stage-caret">▾</span> {operation === "rebase" || conflicted.length > 0 ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
+          <span><span className="stage-caret">▾</span> {operation || conflicted.length > 0 ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
           {staged.length > 0 && (
             <button className="stage-btn unstage" onClick={() => A.unstageAll(ctx)}>
               Unstage All Changes

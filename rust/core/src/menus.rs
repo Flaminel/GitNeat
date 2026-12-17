@@ -152,6 +152,10 @@ struct RefArgs {
     reference: RefIn,
     #[serde(default)]
     panel: bool,
+    #[serde(default)]
+    selected: Vec<String>,
+    #[serde(default)]
+    wip: bool,
 }
 
 #[derive(Deserialize)]
@@ -792,7 +796,7 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
                 let on_remote = remote_tag_names(cwd, &a.env.remotes).await;
                 tag::tag_menu(&a.env, &a.reference, &info, a.panel, &on_remote)
             } else {
-                branch::ref_menu(cwd, &a.env, &a.reference, a.panel).await?
+                branch::ref_menu(cwd, &a.env, &a.reference, a.panel, &a.selected, a.wip).await?
             }
         }
         MenuKind::Wip => wip_menu(),

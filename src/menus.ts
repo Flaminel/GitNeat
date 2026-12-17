@@ -162,7 +162,7 @@ export async function commitMenu(ctx: Ctx, commit: Commit, selected: Commit[] = 
   );
 }
 
-export async function refMenu(ctx: Ctx, ref: Ref, panel = false): Promise<void> {
+export async function refMenu(ctx: Ctx, ref: Ref, panel = false, selected: Commit[] = []): Promise<void> {
   if (ref.kind === "tag") {
     return tagMenu(ctx, ref, panel);
   }
@@ -173,7 +173,7 @@ export async function refMenu(ctx: Ctx, ref: Ref, panel = false): Promise<void> 
     });
   }
   const group = panel ? [ref] : (refGroups(ctx.data.refs.filter((r) => r.sha === ref.sha && r.kind !== "tag")).find((g) => g.includes(ref)) ?? [ref]);
-  await present(ctx, "ref", { ...env(ctx, [ref.sha]), ref, panel }, branchHandlers(ctx, group));
+  await present(ctx, "ref", { ...env(ctx, [ref.sha, ...selected.map((c) => c.sha)]), ref, panel, selected: selected.map((c) => c.sha), wip: ctx.data.status.length > 0 }, branchHandlers(ctx, group, selected));
 }
 
 export function wipMenu(ctx: Ctx): Promise<void> {
