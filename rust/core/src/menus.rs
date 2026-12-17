@@ -387,17 +387,21 @@ fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
             item("editRemote", format!("Edit {name}")),
             item("removeRemote", format!("Remove {name}")),
         ],
-        flat(vec![web.map(|w| {
-            item("openRemoteWeb", format!("View {name} on {}", host(&w)))
+        flat(vec![web.as_ref().map(|w| {
+            item("openRemoteWeb", format!("View {name} on {}", host(w)))
         })]),
         vec![
             check("toggleHidden", "Hide", all_hidden),
             check("solo", "Solo", all_solo),
         ],
-        vec![item(
-            "copyRemoteUrl",
-            format!("Copy link to remote: {name}"),
-        )],
+        if web.is_some() {
+            vec![item(
+                "copyRemoteUrl",
+                format!("Copy link to remote: {name}"),
+            )]
+        } else {
+            Vec::new()
+        },
     ])
 }
 

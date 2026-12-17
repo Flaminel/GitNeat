@@ -1729,6 +1729,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "behind / ref local:main panel=true / darwin: id applyPatch": [
@@ -1740,8 +1751,14 @@
  "behind / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "behind / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "behind / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -2199,6 +2216,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "behind / ref local:topic panel=true / darwin: id checkout:0": [
@@ -2215,8 +2243,14 @@
  "behind / ref local:topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "behind / ref local:topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref local:topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref local:topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "behind / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2574,6 +2608,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "behind / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -2590,8 +2635,14 @@
  "behind / ref remote:origin/main panel=true / darwin: id copySha": [
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
+ "behind / ref remote:origin/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref remote:origin/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref remote:origin/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -3024,6 +3075,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -3040,8 +3102,14 @@
  "behind / ref remote:origin/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "behind / ref remote:origin/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref remote:origin/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref remote:origin/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -3192,13 +3260,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "behind / remote no web url / darwin: id copyRemoteUrl": [
@@ -3252,13 +3313,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: origin",
-   "id": "copyRemoteUrl"
   }
  ],
  "behind / remote origin / darwin: id copyRemoteUrl": [
@@ -5168,6 +5222,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "branches / ref local:feature/deep panel=true / darwin: id checkout:0": [
@@ -5184,8 +5249,14 @@
  "branches / ref local:feature/deep panel=true / darwin: id copySha": [
   "copy 5ccac368f9b2caf98392690fb050d38e3d522bf2"
  ],
+ "branches / ref local:feature/deep panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:feature/deep panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:feature/deep panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -5484,6 +5555,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "branches / ref local:main panel=true / darwin: id applyPatch": [
@@ -5495,8 +5577,14 @@
  "branches / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "branches / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "branches / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -5828,6 +5916,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "branches / ref local:merged panel=true / darwin: id applyPatch": [
@@ -5844,8 +5943,14 @@
  "branches / ref local:merged panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "branches / ref local:merged panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:merged panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:merged panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "branches / ref local:merged panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -6192,6 +6297,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "branches / ref local:unmerged panel=true / darwin: id checkout:0": [
@@ -6208,8 +6324,14 @@
  "branches / ref local:unmerged panel=true / darwin: id copySha": [
   "copy 796f3aae9dc9b5989095275e329e942b234f2c7e"
  ],
+ "branches / ref local:unmerged panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:unmerged panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:unmerged panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "branches / ref local:unmerged panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -6359,13 +6481,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "branches / remote no web url / darwin: id copyRemoteUrl": [
@@ -7674,6 +7789,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "detached / ref local:main panel=true / darwin: id checkout:0": [
@@ -7690,8 +7816,14 @@
  "detached / ref local:main panel=true / darwin: id copySha": [
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
+ "detached / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "detached / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "detached / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "detached / ref local:main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -8069,13 +8201,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "detached / remote no web url / darwin: id copyRemoteUrl": [
@@ -10181,6 +10306,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "dirty / ref local:main panel=true / darwin: id applyPatch": [
@@ -10192,8 +10328,14 @@
  "dirty / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "dirty / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "dirty / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "dirty / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "dirty / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -10336,13 +10478,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "dirty / remote no web url / darwin: id copyRemoteUrl": [
@@ -12958,6 +13093,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "diverged / ref local:main panel=true / darwin: id applyPatch": [
@@ -12969,8 +13115,14 @@
  "diverged / ref local:main panel=true / darwin: id copySha": [
   "copy cfd5853029db57cc46bef1b3f64ba22dd98caa4e"
  ],
+ "diverged / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "diverged / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -13426,6 +13578,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "diverged / ref local:topic panel=true / darwin: id checkout:0": [
@@ -13442,8 +13605,14 @@
  "diverged / ref local:topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "diverged / ref local:topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref local:topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref local:topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "diverged / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13797,6 +13966,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -13813,8 +13993,14 @@
  "diverged / ref remote:origin/main panel=true / darwin: id copySha": [
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
+ "diverged / ref remote:origin/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref remote:origin/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref remote:origin/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -14243,6 +14429,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -14259,8 +14456,14 @@
  "diverged / ref remote:origin/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "diverged / ref remote:origin/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref remote:origin/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref remote:origin/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -14409,13 +14612,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "diverged / remote no web url / darwin: id copyRemoteUrl": [
@@ -14469,13 +14665,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: origin",
-   "id": "copyRemoteUrl"
   }
  ],
  "diverged / remote origin / darwin: id copyRemoteUrl": [
@@ -15905,6 +16094,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "ff-behind / ref local:feature panel=true / darwin: id applyPatch": [
@@ -15916,8 +16116,14 @@
  "ff-behind / ref local:feature panel=true / darwin: id copySha": [
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
+ "ff-behind / ref local:feature panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-behind / ref local:feature panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-behind / ref local:feature panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -16334,6 +16540,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "ff-behind / ref local:main panel=true / darwin: id checkout:0": [
@@ -16350,8 +16567,14 @@
  "ff-behind / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "ff-behind / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-behind / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-behind / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "ff-behind / ref local:main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -16528,13 +16751,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "ff-behind / remote no web url / darwin: id copyRemoteUrl": [
@@ -17886,6 +18102,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "ff-head / ref local:feature panel=true / darwin: id checkout:0": [
@@ -17902,8 +18129,14 @@
  "ff-head / ref local:feature panel=true / darwin: id copySha": [
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
+ "ff-head / ref local:feature panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-head / ref local:feature panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-head / ref local:feature panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "ff-head / ref local:feature panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -18202,6 +18435,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "ff-head / ref local:main panel=true / darwin: id applyPatch": [
@@ -18213,8 +18457,14 @@
  "ff-head / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "ff-head / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-head / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-head / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "ff-head / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -18357,13 +18607,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "ff-head / remote no web url / darwin: id copyRemoteUrl": [
@@ -19723,6 +19966,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "linear / ref local:main panel=true / darwin: id applyPatch": [
@@ -19734,8 +19988,14 @@
  "linear / ref local:main panel=true / darwin: id copySha": [
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
+ "linear / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "linear / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "linear / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "linear / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -19878,13 +20138,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "linear / remote no web url / darwin: id copyRemoteUrl": [
@@ -21464,6 +21717,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "merges / ref local:feat panel=true / darwin: id checkout:0": [
@@ -21480,8 +21744,14 @@
  "merges / ref local:feat panel=true / darwin: id copySha": [
   "copy 9db25d7ba4ac63c00a7fcc6b6cf60801d6039732"
  ],
+ "merges / ref local:feat panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merges / ref local:feat panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merges / ref local:feat panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "merges / ref local:feat panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -21784,6 +22054,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "merges / ref local:main panel=true / darwin: id applyPatch": [
@@ -21795,8 +22076,14 @@
  "merges / ref local:main panel=true / darwin: id copySha": [
   "copy 83a4844ee340f8d2fdb41735089fab21d6360bc9"
  ],
+ "merges / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merges / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merges / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "merges / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -21939,13 +22226,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "merges / remote no web url / darwin: id copyRemoteUrl": [
@@ -24241,6 +24521,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "merging / ref local:main panel=true / darwin: id applyPatch": [
@@ -24252,8 +24543,14 @@
  "merging / ref local:main panel=true / darwin: id copySha": [
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
+ "merging / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merging / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merging / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "merging / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -24595,6 +24892,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "merging / ref local:side panel=true / darwin: id checkout:0": [
@@ -24611,8 +24919,14 @@
  "merging / ref local:side panel=true / darwin: id copySha": [
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
+ "merging / ref local:side panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merging / ref local:side panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merging / ref local:side panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "merging / ref local:side panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -24760,13 +25074,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "merging / remote no web url / darwin: id copyRemoteUrl": [
@@ -26434,6 +26741,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "orphan / ref local:main panel=true / darwin: id applyPatch": [
@@ -26445,8 +26763,14 @@
  "orphan / ref local:main panel=true / darwin: id copySha": [
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
+ "orphan / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "orphan / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "orphan / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "orphan / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -26788,6 +27112,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "orphan / ref local:other panel=true / darwin: id checkout:0": [
@@ -26804,8 +27139,14 @@
  "orphan / ref local:other panel=true / darwin: id copySha": [
   "copy 2cace293cf96ac84a76b6058f1ec240a52444885"
  ],
+ "orphan / ref local:other panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "orphan / ref local:other panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "orphan / ref local:other panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "orphan / ref local:other panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -26953,13 +27294,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "orphan / remote no web url / darwin: id copyRemoteUrl": [
@@ -28651,6 +28985,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "picking / ref local:main panel=true / darwin: id applyPatch": [
@@ -28662,8 +29007,14 @@
  "picking / ref local:main panel=true / darwin: id copySha": [
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
+ "picking / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "picking / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "picking / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "picking / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -29005,6 +29356,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "picking / ref local:side panel=true / darwin: id checkout:0": [
@@ -29021,8 +29383,14 @@
  "picking / ref local:side panel=true / darwin: id copySha": [
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
+ "picking / ref local:side panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "picking / ref local:side panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "picking / ref local:side panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "picking / ref local:side panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -29170,13 +29538,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "picking / remote no web url / darwin: id copyRemoteUrl": [
@@ -30836,6 +31197,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "rebasing / ref local:main panel=true / darwin: id checkout:0": [
@@ -30852,8 +31224,14 @@
  "rebasing / ref local:main panel=true / darwin: id copySha": [
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
+ "rebasing / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "rebasing / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "rebasing / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "rebasing / ref local:main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -31140,6 +31518,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "rebasing / ref local:side panel=true / darwin: id checkout:0": [
@@ -31156,8 +31545,14 @@
  "rebasing / ref local:side panel=true / darwin: id copySha": [
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
+ "rebasing / ref local:side panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "rebasing / ref local:side panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "rebasing / ref local:side panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "rebasing / ref local:side panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -31290,13 +31685,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "rebasing / remote no web url / darwin: id copyRemoteUrl": [
@@ -32912,6 +33300,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "remote / ref local:main panel=true / darwin: id applyPatch": [
@@ -32923,8 +33322,14 @@
  "remote / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "remote / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -33382,6 +33787,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": true
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "remote / ref local:topic panel=true / darwin: id checkout:0": [
@@ -33398,8 +33814,14 @@
  "remote / ref local:topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "remote / ref local:topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref local:topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref local:topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -33804,6 +34226,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": true
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "remote / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -33817,8 +34250,14 @@
  "remote / ref remote:origin/main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "remote / ref remote:origin/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref remote:origin/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref remote:origin/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -34247,6 +34686,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -34263,8 +34713,14 @@
  "remote / ref remote:origin/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "remote / ref remote:origin/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref remote:origin/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref remote:origin/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -34415,13 +34871,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "remote / remote no web url / darwin: id copyRemoteUrl": [
@@ -34475,13 +34924,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: origin",
-   "id": "copyRemoteUrl"
   }
  ],
  "remote / remote origin / darwin: id copyRemoteUrl": [
@@ -36848,6 +37290,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref local:feature/x panel=true / darwin: id checkout:0": [
@@ -36864,8 +37317,14 @@
  "slashes / ref local:feature/x panel=true / darwin: id copySha": [
   "copy 03fff521a23aa4ca8719b6b8e7ccbbeae2780e03"
  ],
+ "slashes / ref local:feature/x panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref local:feature/x panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref local:feature/x panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37274,6 +37733,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref local:main panel=true / darwin: id applyPatch": [
@@ -37285,8 +37755,14 @@
  "slashes / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "slashes / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -37744,6 +38220,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref local:topic panel=true / darwin: id checkout:0": [
@@ -37760,8 +38247,14 @@
  "slashes / ref local:topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "slashes / ref local:topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref local:topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref local:topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -38166,6 +38659,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -38179,8 +38683,14 @@
  "slashes / ref remote:origin/main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "slashes / ref remote:origin/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref remote:origin/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref remote:origin/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -38498,6 +39008,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id checkout:0": [
@@ -38511,8 +39032,14 @@
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "slashes / ref remote:origin/release/v1 panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref remote:origin/release/v1 panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -38941,6 +39468,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -38957,8 +39495,14 @@
  "slashes / ref remote:origin/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "slashes / ref remote:origin/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref remote:origin/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref remote:origin/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -39109,13 +39653,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "slashes / remote no web url / darwin: id copyRemoteUrl": [
@@ -39169,13 +39706,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: origin",
-   "id": "copyRemoteUrl"
   }
  ],
  "slashes / remote origin / darwin: id copyRemoteUrl": [
@@ -40268,6 +40798,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "stashed / ref local:main panel=true / darwin: id applyPatch": [
@@ -40279,8 +40820,14 @@
  "stashed / ref local:main panel=true / darwin: id copySha": [
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
+ "stashed / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "stashed / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "stashed / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "stashed / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -40423,13 +40970,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "stashed / remote no web url / darwin: id copyRemoteUrl": [
@@ -41751,6 +42291,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags / ref local:main panel=true / darwin: id applyPatch": [
@@ -41762,8 +42313,14 @@
  "tags / ref local:main panel=true / darwin: id copySha": [
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
+ "tags / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -42150,6 +42707,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": true
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags / ref local:onTag panel=true / darwin: id checkout:0": [
@@ -42166,8 +42734,14 @@
  "tags / ref local:onTag panel=true / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
+ "tags / ref local:onTag panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags / ref local:onTag panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags / ref local:onTag panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags / ref local:onTag panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -43556,13 +44130,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "tags / remote no web url / darwin: id copyRemoteUrl": [
@@ -45178,6 +45745,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags-remote / ref local:main panel=true / darwin: id applyPatch": [
@@ -45189,8 +45767,14 @@
  "tags-remote / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "tags-remote / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -45648,6 +46232,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags-remote / ref local:topic panel=true / darwin: id checkout:0": [
@@ -45664,8 +46259,14 @@
  "tags-remote / ref local:topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "tags-remote / ref local:topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref local:topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref local:topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -46070,6 +46671,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -46083,8 +46695,14 @@
  "tags-remote / ref remote:origin/main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "tags-remote / ref remote:origin/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref remote:origin/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -46513,6 +47131,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -46529,8 +47158,14 @@
  "tags-remote / ref remote:origin/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "tags-remote / ref remote:origin/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref remote:origin/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -47331,13 +47966,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "tags-remote / remote no web url / darwin: id copyRemoteUrl": [
@@ -47391,13 +48019,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: origin",
-   "id": "copyRemoteUrl"
   }
  ],
  "tags-remote / remote origin / darwin: id copyRemoteUrl": [
@@ -48276,13 +48897,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "unborn / remote no web url / darwin: id copyRemoteUrl": [
@@ -53051,6 +53665,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref local:main panel=true / darwin: id applyPatch": [
@@ -53062,8 +53687,14 @@
  "web / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -53605,6 +54236,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": true
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref local:topic panel=true / darwin: id checkout:0": [
@@ -53621,8 +54263,14 @@
  "web / ref local:topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref local:topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref local:topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref local:topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref local:topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54114,6 +54762,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": true
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:bb/main panel=true / darwin: id checkout:0": [
@@ -54127,8 +54786,14 @@
  "web / ref remote:bb/main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref remote:bb/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:bb/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:bb/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:bb/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54651,6 +55316,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:bb/topic panel=true / darwin: id checkout:0": [
@@ -54667,8 +55343,14 @@
  "web / ref remote:bb/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref remote:bb/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:bb/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:bb/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -55150,6 +55832,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:mirror/main panel=true / darwin: id checkout:0": [
@@ -55163,8 +55856,14 @@
  "web / ref remote:mirror/main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref remote:mirror/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:mirror/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:mirror/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -55687,6 +56386,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id checkout:0": [
@@ -55703,8 +56413,14 @@
  "web / ref remote:mirror/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref remote:mirror/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:mirror/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:mirror/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -56186,6 +56902,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:origin/main panel=true / darwin: id checkout:0": [
@@ -56199,8 +56926,14 @@
  "web / ref remote:origin/main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref remote:origin/main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:origin/main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:origin/main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:origin/main panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -56723,6 +57456,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:origin/topic panel=true / darwin: id checkout:0": [
@@ -56739,8 +57483,14 @@
  "web / ref remote:origin/topic panel=true / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref remote:origin/topic panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:origin/topic panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:origin/topic panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -58086,13 +58836,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "web / remote no web url / darwin: id copyRemoteUrl": [
@@ -59300,6 +60043,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "worktrees / ref local:main panel=true / darwin: id applyPatch": [
@@ -59311,8 +60065,14 @@
  "worktrees / ref local:main panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:main panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:main panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "worktrees / ref local:main panel=true / darwin: id delete:0": [
   "toast error Cannot delete currently checked out branch. Switch branches first."
@@ -59618,6 +60378,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "worktrees / ref local:wtb panel=true / darwin: id applyPatch": [
@@ -59629,8 +60400,14 @@
  "worktrees / ref local:wtb panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:wtb panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:wtb panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:wtb panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id delete:0": [
   "confirm Delete branch | Delete wtb?"
@@ -59939,6 +60716,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "worktrees / ref local:wtg panel=true / darwin: id applyPatch": [
@@ -59950,8 +60738,14 @@
  "worktrees / ref local:wtg panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:wtg panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:wtg panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:wtg panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id delete:0": [
   "confirm Delete branch | Delete wtg?"
@@ -60260,6 +61054,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "worktrees / ref local:wtl panel=true / darwin: id applyPatch": [
@@ -60271,8 +61076,14 @@
  "worktrees / ref local:wtl panel=true / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:wtl panel=true / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:wtl panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:wtl panel=true / darwin: id createTag": [
+  "askRefName tag"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id delete:0": [
   "confirm Delete branch | Delete wtl?"
@@ -60418,13 +61229,6 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Copy link to remote: local",
-   "id": "copyRemoteUrl"
   }
  ],
  "worktrees / remote no web url / darwin: id copyRemoteUrl": [

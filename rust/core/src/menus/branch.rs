@@ -531,10 +531,8 @@ pub(super) async fn ref_menu(
     };
     let flow = flow_branch(cwd, &group).await;
     let mut out = branch_groups(env, &group, &info, false, panel, flow);
-    if !panel {
-        out.push(sep());
-        out.extend(tag_actions());
-    }
+    out.push(sep());
+    out.extend(tag_actions());
     Ok(out)
 }
 
