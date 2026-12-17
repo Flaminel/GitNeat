@@ -163,7 +163,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
               items={[
                 ...(favs.length > 0 ? [{ label: "Favorites", header: true }] : []),
                 ...favs.map((p, i) => ({ label: repoLabel(p, aliases), hint: `${MOD}${i + 1}`, run: () => ctx.openTab(p) })),
-                { label: "Recently opened", header: true },
+                { label: "Recently opened", header: true, icon: Icon.clock },
                 ...recent
                   .filter((p) => p !== data.cwd && !favorites.includes(p))
                   .slice(0, RECENT_BREADCRUMBS)

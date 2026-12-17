@@ -93,6 +93,7 @@ export const Icon = {
   searchTool: svg(<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />, 20),
   sort: svg(<path d="M4 2.5v11 M2 11.5l2 2 2-2 M9 3h4l-4 4.5h4 M9 9.5h4 M9 13h4" />),
   plus: svg(<path d="M8 3v10 M3 8h10" />),
+  clock: svg(<g><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" /></g>, 13),
   refresh: svg(<path d="M13 8a5 5 0 1 1-1.5-3.5 M13 2.5v3h-3" />),
   collapseLeft: svg(
     <>
