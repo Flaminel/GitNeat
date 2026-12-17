@@ -669,6 +669,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: The mode, whitespace, wrap and navigation buttons stay disabled for an image file.
 - Reason: Task T30. Source `DiffImage-OldImage`, `DiffImage-NewImage`, `DiffImage-ShowDiffOverlay`, the `isImageExtension` list and the `diff-image` styles (`docs/EVIDENCE.md` section 12).
 - Limits: A side larger than 10 MB (Source `maxLoadFilesize`) has no image. If both sides are missing, the view shows "Binary file". Source matches the extension in lower case only. GitNeat also accepts upper case. The overlay does not scale with the window as Source does during a drag. The Tauri window was not started: the build and the tests passed, and the Rust test `images_load_from_commit_and_disk` covers the loader. The web view decides which formats it can draw, so tif can fail to show outside macOS.
+- Limits: Compared live in the twenty-fourth pass (D255). The image toolbar and File View differed and are fixed there.
 
 ## D92. Open in external diff or merge tool
 
@@ -1823,3 +1824,11 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: No new GitKraken tab was opened. The render bundle component `NewTabView` renders the heading "Repositories", then the buttons Open (folder-open icon), Clone (cloud-download icon) and Create (plus-square icon). The search input shows only if the recent list plus the first 8 favorites hold more than 10 entries. The sections are "Favorite" (first 8, shown if any match) and "Recent". A widget column holds the promo cards: Connect Integrations, Refer a Friend, AI Features, Explore Dev Tools with Resources, and Join your team.
 - Decision: `src/components/NewTab.tsx` shows the search field only if the recent list plus at most 8 favorites hold more than 10 entries. GitNeat showed it always.
 - Limits: The promo column and the Resources links stay out (D11). The Resources entries are Intro Tutorials, Release Notes and Documentation. GitKraken filters favorites with a case sensitive match. GitNeat matches without case for both lists. Pixel layout and spacing were not compared.
+
+## D255. GitKraken parity, twenty-fourth pass: image diff
+
+- Evidence: GitKraken 11.9 in a /tmp clone with a changed and an added PNG. The diff has no side-by-side, swipe or onion mode and no size label. It stacks "New image" with a toggle button (tooltip "Diff overlay old image") over "Old image". The render bundle scales both images to the panel width. The toggle shows the old image as a draggable overlay on the new image. GitNeat already drew this (D91).
+- Evidence: The path bar shows `BINARY` where a text file shows `UTF-8`. The toolbar of a changed image holds Unstaged, File View, Diff View and History. File View and Diff View are enabled. Blame is absent. The arrows and the mode buttons are disabled. File View shows only the current image with no header.
+- Evidence: A new file, image or text, staged or unstaged, shows no Blame and no History button. The toolbar of a new text file is Edit This File, Unstaged, File View and Diff View.
+- Decision: `src/components/DiffView.tsx` shows `BINARY` in the path bar of a binary file. It enables File View and Diff View for an image. File View shows one image. Blame is hidden for an image. Blame and History are hidden for a new file.
+- Limits: The overlay icon differs from the GitKraken glyph. A deleted image, a renamed image and a non-image binary file were not run in GitKraken. Corner radius and spacing of the File View image were not compared.

@@ -338,8 +338,16 @@ function HunkView(props: {
 
 const imageSrc = (image: ImageData) => `data:${image.mime};base64,${image.data}`;
 
-function ImageView(props: { images: ImageSides }) {
+function ImageView(props: { images: ImageSides; single: boolean }) {
   const { original, modified } = props.images;
+  if (props.single) {
+    const current = modified ?? original;
+    return (
+      <div className="diff-image">
+        <div className="diff-image-container">{current && <img className="diff-image-img" src={imageSrc(current)} />}</div>
+      </div>
+    );
+  }
   const [overlay, setOverlay] = useState(false);
   const [pos, setPos] = useState({ left: 10, top: 10 });
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
@@ -854,7 +862,8 @@ export function DiffView(props: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const binary = !!(diff?.binary || sides?.binary || isImagePath(file.path));
+  const isImage = isImagePath(file.path);
+  const binary = !!(diff?.binary || sides?.binary || isImage);
   const canStage = !ignoreWs && (kind === "unstaged" || kind === "staged");
   const status = !sides ? "M" : file.orig && file.orig !== file.path ? "R" : sides.original === "" && sides.modified !== "" ? "A" : sides.modified === "" && kind !== "unstaged" ? "D" : "M";
 
@@ -915,7 +924,7 @@ export function DiffView(props: Props) {
   } else if (!diff || !sides) {
     body = <div className="diff-empty">Loading diff...</div>;
   } else if (images && (images.original || images.modified)) {
-    body = <ImageView images={images} />;
+    body = <ImageView images={images} single={view === "file"} />;
   } else if (binary) {
     body = <div className="diff-empty">Binary file</div>;
   } else if (view === "file") {
@@ -966,7 +975,7 @@ export function DiffView(props: Props) {
           {file.path.slice(slash + 1)}
           {file.orig && file.orig !== file.path && <span className="dir"> (renamed from {file.orig})</span>}
         </span>
-        {!binary && <span className="diff-encoding">UTF-8</span>}
+        <span className="diff-encoding">{binary ? "BINARY" : "UTF-8"}</span>
         {(kind === "staged" || kind === "unstaged") && props.onStage && (
           <button className={`stage-btn${kind === "staged" ? " unstage" : ""}`} onClick={() => props.onStage?.(file.path, kind === "staged")}>
             {kind === "staged" ? "Unstage File" : "Stage File"}
@@ -1015,20 +1024,22 @@ export function DiffView(props: Props) {
             </span>
           )}
           <span className="tb-group">
-            <button className={`tb-btn${view === "file" ? " on" : ""}`} disabled={binary || (editing && view !== "file")} onClick={() => setView("file")}>
+            <button className={`tb-btn${view === "file" ? " on" : ""}`} disabled={(binary && !isImage) || (editing && view !== "file")} onClick={() => setView("file")}>
               File View
             </button>
-            <button className={`tb-btn${view === "diff" ? " on" : ""}`} disabled={binary || (editing && view === "file")} onClick={() => setView("diff")}>
+            <button className={`tb-btn${view === "diff" ? " on" : ""}`} disabled={(binary && !isImage) || (editing && view === "file")} onClick={() => setView("diff")}>
               Diff View
             </button>
           </span>
         </div>
         <div className="tb-region tb-right" data-testid="diff-options">
-          {!editing && (
+          {!editing && status !== "A" && !(isImage && images && !images.original) && (
             <span className="tb-group">
-              <button className="tb-btn" onClick={() => (props.onView ? props.onView("blame") : setView("blame"))}>
-                Blame
-              </button>
+              {!isImage && (
+                <button className="tb-btn" onClick={() => (props.onView ? props.onView("blame") : setView("blame"))}>
+                  Blame
+                </button>
+              )}
               <button className="tb-btn" onClick={() => (props.onView ? props.onView("history") : setView("history"))}>
                 History
               </button>

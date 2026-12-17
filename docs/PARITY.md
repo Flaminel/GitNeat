@@ -11,7 +11,7 @@ This file lists each surface of GitKraken 11.9 and the state of GitNeat against 
 
 ## Build note
 
-The rows come from the Limits lines of D1 to D253 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
+The rows come from the Limits lines of D1 to D255 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
 
 ## Status values
 
@@ -97,7 +97,7 @@ The rows come from the Limits lines of D1 to D253 and from the evidence lines of
 | Hunk and line staging buttons | match | D161, D227, D246 | Stage this line run in both apps. |
 | Inline and Split views | match | D234, D247 | Gutter plus not reproduced under CDP. Monaco glyphs are shared. |
 | Blame and file history view | match | D160, D175, D233, D246 | Rename run live. Right panel of the b.txt rename row is empty. |
-| Image diff | not compared | D91 | |
+| Image diff | match | D91, D255 | Overlay icon differs. Deleted and renamed images not run. |
 | Merge conflict editor | differs | D27, D140, D148 | Check marks and Output gate differ. |
 
 ## Repository tabs, management and Preferences
