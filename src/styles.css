@@ -2532,8 +2532,11 @@ a.sha {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  height: 44px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  box-sizing: border-box;
   font-size: 13px;
   -webkit-app-region: no-drag;
   background: rgb(61, 79, 128);
@@ -2542,6 +2545,8 @@ a.sha {
 .confirm-banner button {
   height: 24px;
   padding: 0 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 12px;
   font-weight: 600;
   border-radius: 2px;

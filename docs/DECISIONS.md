@@ -1549,4 +1549,9 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D209. Banner clicks lost in a wide window
 - Evidence: A user report: the push banner with the remote, the branch name, Submit and Cancel shows but no control reacts. It happens in a full screen window and not in a small one. The banner is `position: fixed` at the top. The tab bar below it has `-webkit-app-region: drag`. The tabs have `no-drag`. A banner control over a free part of the tab bar takes the drag region, and macOS uses the click to move the window. A small window has tabs under the controls, so they work. CDP mouse events skip this rule, so the harness could not show it.
 - Decision: `.confirm-banner` has `-webkit-app-region: no-drag`. All banners (push upstream, rename, discard, drop confirm) use the same class.
-- Limits: A real mouse test in a full screen window was not possible here. The computed style was checked over CDP. D203 and D200 describe banners that the harness answered over CDP only.
+- Limits: D210 covers the narrow layout of the same banner. A real mouse test in a full screen window was not possible here. The computed style was checked over CDP. D203 and D200 describe banners that the harness answered over CDP only.
+
+## D210. Banner layout in a narrow window
+- Evidence: A user report: the force push banner has dead buttons and its text runs out of the buttons in a small window. The banner had a fixed height of 44 px with no wrap. Dead buttons have the cause in D209.
+- Decision: `.confirm-banner` wraps its items and has a minimum height in place of a fixed height. Buttons keep their text on one line and do not shrink.
+- Limits: Not compared with GitKraken at a narrow width. A real mouse test in a narrow and a full screen window was not possible here.
