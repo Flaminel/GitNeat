@@ -244,7 +244,13 @@ const checkoutDone = (ctx: Ctx, name: string, ok: boolean): boolean => {
 export const checkoutRef = (ctx: Ctx, name: string) =>
   go(ctx, `Checkout ${name}`, "checkoutRef", { name }).then((ok) => (ctx.data.refs.some((r) => r.kind === "local" && r.name === name) ? checkoutDone(ctx, name, ok) : ok));
 
-export const checkoutCommit = (ctx: Ctx, sha: string) => go(ctx, `Checkout ${short(sha)}`, "checkoutCommit", { sha });
+export const checkoutCommit = (ctx: Ctx, sha: string) =>
+  go(ctx, `Checkout ${short(sha)}`, "checkoutCommit", { sha }).then((ok) => {
+    if (ok) {
+      ctx.ui.toast(sha, "success", "Checkout Successful");
+    }
+    return ok;
+  });
 
 export const autoFetch = (cwd: string, prune: boolean, recurse: boolean): Promise<boolean> =>
   act(cwd, "pull", { mode: "fetch", prune, recurse }).then(

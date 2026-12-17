@@ -201,6 +201,9 @@ fn checkout_error(error: String) -> String {
     let tail = "\nCommit, stash, or discard your changes first.";
     let message = conflict_error(error.clone(), "checkout");
     if message == error {
+        if error.contains("untracked working tree files would be overwritten by checkout") {
+            return error.lines().next().unwrap_or_default().to_string();
+        }
         error
     } else {
         message + tail
@@ -367,6 +370,15 @@ async fn create_tag(cwd: &str, args: &Value) -> Res<Value> {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn untracked_checkout_error_keeps_the_first_line() {
+        let raw = "error: The following untracked working tree files would be overwritten by checkout:\n\tn.txt\nPlease move or remove them before you switch branches.\nAborting".to_string();
+        assert_eq!(
+            checkout_error(raw),
+            "error: The following untracked working tree files would be overwritten by checkout:"
+        );
+    }
 
     fn sh(dir: &std::path::Path, args: &[&str]) {
         std::process::Command::new("git")

@@ -528,6 +528,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Rules: Undo does not restore an auto stash. Source does the same.
 - Limits: The conflict count comes from the tab-indented lines of the git error. Untracked file conflicts keep the git text, as in Source.
 - Limits: No manual check in the app. The comparison tests cover the actions and the prompts. The Tauri window was not started in this task.
+- Limits: Compared live in the twenty-fourth pass (D253). The conflict count, the autostash and the Undo text match. Two toast differences are closed there.
 
 ## D77. Graph columns and column settings
 
@@ -1806,3 +1807,12 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: No Windows or Linux machine and no runner exists. The task forbids a push.
 - Decision: The Rust core tests ran in the `rust:1` Linux container (aarch64). Result: 92 passed, 0 failed.
 - Limits: The Linux UI, the TypeScript tests on Linux and all runs on Windows did not happen.
+
+## D253. GitKraken parity, twenty-fourth pass: checkout with local changes
+
+- Evidence: GitKraken 11.9 in a /tmp clone. A modified tracked file and an untracked file that do not conflict: a double click on the branch checks out with no stash. The toast reads "Checkout Successful" and "refs/heads/other". Undo reads "Undo Successful" and `Checkout from "main" to "other"`, and the tree keeps both changes.
+- Evidence: A tracked file that the target branch also changes: the toast reads "Checkout Failed", "1 conflict prevents checkout." and "Commit, stash, or discard your changes first." No stash, no change to the tree. An untracked file that the target branch adds: the toast reads "Checkout Failed" and only the first git line, "error: The following untracked working tree files would be overwritten by checkout:". The render bundle uses `error.message` for the content.
+- Evidence: Checkout this commit with a dirty tree writes the stash `Auto stash before checking out "HEAD"` and shows "Checkout Successful" with the full sha.
+- Decision: `checkout_error` in `rust/core/src/actions/refs.rs` keeps only the first line of the untracked-files error. GitNeat showed the full git text.
+- Decision: `checkoutCommit` in `src/actions.ts` shows the toast "Checkout Successful" with the full sha. GitNeat showed no toast.
+- Limits: A submodule conflict and the checkout of a remote branch with a dirty tree were not run live. The conflict count and the autostash already matched.

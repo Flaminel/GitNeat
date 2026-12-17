@@ -76,7 +76,8 @@
  "behind / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "behind / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -263,7 +264,8 @@
  "behind / commit remote work / darwin: id checkoutCommit": [
   "task Checkout 005b19b",
   "action checkoutCommit {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
-  "refresh"
+  "refresh",
+  "toast success 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "behind / commit remote work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -461,7 +463,8 @@
  "behind / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "behind / commit second / darwin: id copyBranchName": [
   "copy main"
@@ -718,7 +721,8 @@
  "behind / commit topic work / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / commit topic work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -1571,7 +1575,8 @@
  "behind / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "behind / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -2006,7 +2011,8 @@
  "behind / ref local:topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / ref local:topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -2464,7 +2470,8 @@
  "behind / ref remote:origin/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 005b19b",
   "action checkoutCommit {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
-  "refresh"
+  "refresh",
+  "toast success 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -2894,7 +2901,8 @@
  "behind / ref remote:origin/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -3515,7 +3523,8 @@
  "branches / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "branches / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -3722,7 +3731,8 @@
  "branches / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "branches / commit second / darwin: id createAnnotatedTag": [
   "askRefName tag"
@@ -3986,7 +3996,8 @@
  "branches / commit side work / darwin: id checkoutCommit": [
   "task Checkout 5ccac36",
   "action checkoutCommit {\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ccac368f9b2caf98392690fb050d38e3d522bf2"
  ],
  "branches / commit side work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -4197,7 +4208,8 @@
  "branches / commit unmerged work / darwin: id checkoutCommit": [
   "task Checkout 796f3aa",
   "action checkoutCommit {\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
-  "refresh"
+  "refresh",
+  "toast success 796f3aae9dc9b5989095275e329e942b234f2c7e"
  ],
  "branches / commit unmerged work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -5103,7 +5115,8 @@
  "branches / ref local:feature/deep panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ccac36",
   "action checkoutCommit {\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ccac368f9b2caf98392690fb050d38e3d522bf2"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -5473,7 +5486,8 @@
  "branches / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "branches / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -5818,7 +5832,8 @@
  "branches / ref local:merged panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "branches / ref local:merged panel=false / darwin: id copyBranchName": [
   "copy merged"
@@ -6198,7 +6213,8 @@
  "branches / ref local:unmerged panel=false / darwin: id checkoutCommit": [
   "task Checkout 796f3aa",
   "action checkoutCommit {\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
-  "refresh"
+  "refresh",
+  "toast success 796f3aae9dc9b5989095275e329e942b234f2c7e"
  ],
  "branches / ref local:unmerged panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -6775,7 +6791,8 @@
  "detached / commit fifth / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
-  "refresh"
+  "refresh",
+  "toast success bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "detached / commit fifth / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -6914,7 +6931,8 @@
  "detached / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "detached / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -7055,7 +7073,8 @@
  "detached / commit fourth / darwin: id checkoutCommit": [
   "task Checkout 235cebb",
   "action checkoutCommit {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\"}",
-  "refresh"
+  "refresh",
+  "toast success 235cebbc6d7df6347a964c62d4c210f798da9f30"
  ],
  "detached / commit fourth / darwin: id copySha": [
   "copy 235cebbc6d7df6347a964c62d4c210f798da9f30"
@@ -7197,7 +7216,8 @@
  "detached / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "detached / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -7356,7 +7376,8 @@
  "detached / commit third / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "detached / commit third / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -7740,7 +7761,8 @@
  "detached / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
-  "refresh"
+  "refresh",
+  "toast success bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "detached / ref local:main panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -8034,7 +8056,8 @@
  "detached / ref tag:v1 panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "detached / ref tag:v1 panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -8154,7 +8177,8 @@
  "detached / ref tag:v1 panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "detached / ref tag:v1 panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -8480,7 +8504,8 @@
  "dirty / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "dirty / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -8657,7 +8682,8 @@
  "dirty / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "dirty / commit second / darwin: id compareWip": [
   "compareWip 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
@@ -10289,7 +10315,8 @@
  "dirty / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "dirty / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -11459,7 +11486,8 @@
  "diverged / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "diverged / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -11645,7 +11673,8 @@
  "diverged / commit local work / darwin: id checkoutCommit": [
   "task Checkout cfd5853",
   "action checkoutCommit {\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\"}",
-  "refresh"
+  "refresh",
+  "toast success cfd5853029db57cc46bef1b3f64ba22dd98caa4e"
  ],
  "diverged / commit local work / darwin: id copyBranchName": [
   "copy main"
@@ -11851,7 +11880,8 @@
  "diverged / commit remote work / darwin: id checkoutCommit": [
   "task Checkout 005b19b",
   "action checkoutCommit {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
-  "refresh"
+  "refresh",
+  "toast success 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "diverged / commit remote work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -12014,7 +12044,8 @@
  "diverged / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "diverged / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -12258,7 +12289,8 @@
  "diverged / commit topic work / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / commit topic work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -13069,7 +13101,8 @@
  "diverged / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout cfd5853",
   "action checkoutCommit {\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\"}",
-  "refresh"
+  "refresh",
+  "toast success cfd5853029db57cc46bef1b3f64ba22dd98caa4e"
  ],
  "diverged / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -13508,7 +13541,8 @@
  "diverged / ref local:topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / ref local:topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -13962,7 +13996,8 @@
  "diverged / ref remote:origin/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 005b19b",
   "action checkoutCommit {\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
-  "refresh"
+  "refresh",
+  "toast success 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -14388,7 +14423,8 @@
  "diverged / ref remote:origin/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -15021,7 +15057,8 @@
  "ff-behind / commit feature one / darwin: id checkoutCommit": [
   "task Checkout 653f553",
   "action checkoutCommit {\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\"}",
-  "refresh"
+  "refresh",
+  "toast success 653f553f49301332d97b220b23f2213e526925d6"
  ],
  "ff-behind / commit feature one / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -15198,7 +15235,8 @@
  "ff-behind / commit feature two / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
   "action checkoutCommit {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
-  "refresh"
+  "refresh",
+  "toast success 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-behind / commit feature two / darwin: id copyBranchName": [
   "copy feature"
@@ -15340,7 +15378,8 @@
  "ff-behind / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "ff-behind / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -15555,7 +15594,8 @@
  "ff-behind / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-behind / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -16124,7 +16164,8 @@
  "ff-behind / ref local:feature panel=false / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
   "action checkoutCommit {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
-  "refresh"
+  "refresh",
+  "toast success 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id copyBranchName": [
   "copy feature"
@@ -16497,7 +16538,8 @@
  "ff-behind / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-behind / ref local:main panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -17104,7 +17146,8 @@
  "ff-head / commit feature one / darwin: id checkoutCommit": [
   "task Checkout 653f553",
   "action checkoutCommit {\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\"}",
-  "refresh"
+  "refresh",
+  "toast success 653f553f49301332d97b220b23f2213e526925d6"
  ],
  "ff-head / commit feature one / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -17279,7 +17322,8 @@
  "ff-head / commit feature two / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
   "action checkoutCommit {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
-  "refresh"
+  "refresh",
+  "toast success 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-head / commit feature two / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -17435,7 +17479,8 @@
  "ff-head / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "ff-head / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -17602,7 +17647,8 @@
  "ff-head / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-head / commit second / darwin: id copyBranchName": [
   "copy main"
@@ -18129,7 +18175,8 @@
  "ff-head / ref local:feature panel=false / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
   "action checkoutCommit {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
-  "refresh"
+  "refresh",
+  "toast success 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
  "ff-head / ref local:feature panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -18499,7 +18546,8 @@
  "ff-head / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "ff-head / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -19021,7 +19069,8 @@
  "linear / commit fifth / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
-  "refresh"
+  "refresh",
+  "toast success bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "linear / commit fifth / darwin: id copyBranchName": [
   "copy main"
@@ -19163,7 +19212,8 @@
  "linear / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "linear / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -19316,7 +19366,8 @@
  "linear / commit fourth / darwin: id checkoutCommit": [
   "task Checkout 235cebb",
   "action checkoutCommit {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\"}",
-  "refresh"
+  "refresh",
+  "toast success 235cebbc6d7df6347a964c62d4c210f798da9f30"
  ],
  "linear / commit fourth / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -19471,7 +19522,8 @@
  "linear / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "linear / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -19630,7 +19682,8 @@
  "linear / commit third / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "linear / commit third / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -20029,7 +20082,8 @@
  "linear / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
-  "refresh"
+  "refresh",
+  "toast success bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "linear / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -20551,7 +20605,8 @@
  "merges / commit after merge / darwin: id checkoutCommit": [
   "task Checkout 83a4844",
   "action checkoutCommit {\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\"}",
-  "refresh"
+  "refresh",
+  "toast success 83a4844ee340f8d2fdb41735089fab21d6360bc9"
  ],
  "merges / commit after merge / darwin: id copyBranchName": [
   "copy main"
@@ -20748,7 +20803,8 @@
  "merges / commit feature work / darwin: id checkoutCommit": [
   "task Checkout 9db25d7",
   "action checkoutCommit {\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
-  "refresh"
+  "refresh",
+  "toast success 9db25d7ba4ac63c00a7fcc6b6cf60801d6039732"
  ],
  "merges / commit feature work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -20901,7 +20957,8 @@
  "merges / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "merges / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -21014,7 +21071,8 @@
  "merges / commit main work / darwin: id checkoutCommit": [
   "task Checkout 2300b22",
   "action checkoutCommit {\"sha\":\"2300b22a41f48c8d2bec4c6e0f840c8dfaddc73e\"}",
-  "refresh"
+  "refresh",
+  "toast success 2300b22a41f48c8d2bec4c6e0f840c8dfaddc73e"
  ],
  "merges / commit main work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -21134,7 +21192,8 @@
  "merges / commit merge feat / darwin: id checkoutCommit": [
   "task Checkout 3628932",
   "action checkoutCommit {\"sha\":\"3628932e4586ec57d6b1240b9fc95e9653bad34d\"}",
-  "refresh"
+  "refresh",
+  "toast success 3628932e4586ec57d6b1240b9fc95e9653bad34d"
  ],
  "merges / commit merge feat / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -21251,7 +21310,8 @@
  "merges / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "merges / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -21763,7 +21823,8 @@
  "merges / ref local:feat panel=false / darwin: id checkoutCommit": [
   "task Checkout 9db25d7",
   "action checkoutCommit {\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
-  "refresh"
+  "refresh",
+  "toast success 9db25d7ba4ac63c00a7fcc6b6cf60801d6039732"
  ],
  "merges / ref local:feat panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -22141,7 +22202,8 @@
  "merges / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 83a4844",
   "action checkoutCommit {\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\"}",
-  "refresh"
+  "refresh",
+  "toast success 83a4844ee340f8d2fdb41735089fab21d6360bc9"
  ],
  "merges / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -22636,7 +22698,8 @@
  "merging / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "merging / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -22817,7 +22880,8 @@
  "merging / commit main change / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "merging / commit main change / darwin: id compareWip": [
   "compareWip 5ce40140bc75257c66d76b6931441db7cba6445c"
@@ -22981,7 +23045,8 @@
  "merging / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "merging / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -23189,7 +23254,8 @@
  "merging / commit side change / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
   "action checkoutCommit {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
-  "refresh"
+  "refresh",
+  "toast success 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "merging / commit side change / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -24632,7 +24698,8 @@
  "merging / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "merging / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -24982,7 +25049,8 @@
  "merging / ref local:side panel=false / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
   "action checkoutCommit {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
-  "refresh"
+  "refresh",
+  "toast success 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "merging / ref local:side panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -25549,7 +25617,8 @@
  "orphan / commit fifth / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
-  "refresh"
+  "refresh",
+  "toast success bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "orphan / commit fifth / darwin: id copyBranchName": [
   "copy main"
@@ -25691,7 +25760,8 @@
  "orphan / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "orphan / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -25844,7 +25914,8 @@
  "orphan / commit fourth / darwin: id checkoutCommit": [
   "task Checkout 235cebb",
   "action checkoutCommit {\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\"}",
-  "refresh"
+  "refresh",
+  "toast success 235cebbc6d7df6347a964c62d4c210f798da9f30"
  ],
  "orphan / commit fourth / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -26042,7 +26113,8 @@
  "orphan / commit other work / darwin: id checkoutCommit": [
   "task Checkout 2cace29",
   "action checkoutCommit {\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
-  "refresh"
+  "refresh",
+  "toast success 2cace293cf96ac84a76b6058f1ec240a52444885"
  ],
  "orphan / commit other work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -26208,7 +26280,8 @@
  "orphan / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "orphan / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -26367,7 +26440,8 @@
  "orphan / commit third / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "orphan / commit third / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -26872,7 +26946,8 @@
  "orphan / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
-  "refresh"
+  "refresh",
+  "toast success bef32273f12205e8a446fb26c3b9a017061578da"
  ],
  "orphan / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -27222,7 +27297,8 @@
  "orphan / ref local:other panel=false / darwin: id checkoutCommit": [
   "task Checkout 2cace29",
   "action checkoutCommit {\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
-  "refresh"
+  "refresh",
+  "toast success 2cace293cf96ac84a76b6058f1ec240a52444885"
  ],
  "orphan / ref local:other panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -27762,7 +27838,8 @@
  "picking / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "picking / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -27943,7 +28020,8 @@
  "picking / commit main change / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "picking / commit main change / darwin: id compareWip": [
   "compareWip 5ce40140bc75257c66d76b6931441db7cba6445c"
@@ -28107,7 +28185,8 @@
  "picking / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "picking / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -28315,7 +28394,8 @@
  "picking / commit side change / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
   "action checkoutCommit {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
-  "refresh"
+  "refresh",
+  "toast success 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "picking / commit side change / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -29142,7 +29222,8 @@
  "picking / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "picking / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -29492,7 +29573,8 @@
  "picking / ref local:side panel=false / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
   "action checkoutCommit {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
-  "refresh"
+  "refresh",
+  "toast success 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "picking / ref local:side panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -30025,7 +30107,8 @@
  "rebasing / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "rebasing / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -30195,7 +30278,8 @@
  "rebasing / commit main change / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "rebasing / commit main change / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -30411,12 +30495,14 @@
  "rebasing / commit second / darwin: id checkoutCommit": [
   "task Checkout d30b575",
   "action checkoutCommit {\"sha\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
-  "refresh"
+  "refresh",
+  "toast success d30b575b520d05ead085b328d99ccf6b76dfc0b1"
  ],
  "rebasing / commit second / darwin: id checkoutCommit#1": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "rebasing / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -30631,7 +30717,8 @@
  "rebasing / commit side change / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
   "action checkoutCommit {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
-  "refresh"
+  "refresh",
+  "toast success 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "rebasing / commit side change / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -31392,7 +31479,8 @@
  "rebasing / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
-  "refresh"
+  "refresh",
+  "toast success 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
  "rebasing / ref local:main panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -31723,7 +31811,8 @@
  "rebasing / ref local:side panel=false / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
   "action checkoutCommit {\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
-  "refresh"
+  "refresh",
+  "toast success 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
  "rebasing / ref local:side panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -32211,7 +32300,8 @@
  "remote / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "remote / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -32434,7 +32524,8 @@
  "remote / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / commit second / darwin: id copyBranchName": [
   "copy main"
@@ -32707,7 +32798,8 @@
  "remote / commit topic work / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / commit topic work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -33477,7 +33569,8 @@
  "remote / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -33928,7 +34021,8 @@
  "remote / ref local:topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / ref local:topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -34422,7 +34516,8 @@
  "remote / ref remote:origin/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -34856,7 +34951,8 @@
  "remote / ref remote:origin/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -35543,7 +35639,8 @@
  "slashes / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "slashes / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -35797,7 +35894,8 @@
  "slashes / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / commit second / darwin: id createAnnotatedTag": [
   "askRefName tag"
@@ -36138,7 +36236,8 @@
  "slashes / commit topic work / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / commit topic work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -36403,7 +36502,8 @@
  "slashes / commit x work / darwin: id checkoutCommit": [
   "task Checkout 03fff52",
   "action checkoutCommit {\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
-  "refresh"
+  "refresh",
+  "toast success 03fff521a23aa4ca8719b6b8e7ccbbeae2780e03"
  ],
  "slashes / commit x work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -37495,7 +37595,8 @@
  "slashes / ref local:feature/x panel=false / darwin: id checkoutCommit": [
   "task Checkout 03fff52",
   "action checkoutCommit {\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
-  "refresh"
+  "refresh",
+  "toast success 03fff521a23aa4ca8719b6b8e7ccbbeae2780e03"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -37954,7 +38055,8 @@
  "slashes / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -38405,7 +38507,8 @@
  "slashes / ref local:topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / ref local:topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -38899,7 +39002,8 @@
  "slashes / ref remote:origin/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -39274,7 +39378,8 @@
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id copyBranchName": [
   "copy origin/release/v1"
@@ -39682,7 +39787,8 @@
  "slashes / ref remote:origin/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -40354,7 +40460,8 @@
  "stashed / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "stashed / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -40503,7 +40610,8 @@
  "stashed / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "stashed / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -40680,7 +40788,8 @@
  "stashed / commit third / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "stashed / commit third / darwin: id copyBranchName": [
   "copy main"
@@ -41078,7 +41187,8 @@
  "stashed / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "stashed / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -41687,7 +41797,8 @@
  "tags / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -41876,7 +41987,8 @@
  "tags / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags / commit second / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -42053,7 +42165,8 @@
  "tags / commit third / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "tags / commit third / darwin: id copyBranchName": [
   "copy main"
@@ -42581,7 +42694,8 @@
  "tags / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "tags / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -42942,7 +43056,8 @@
  "tags / ref local:onTag panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / ref local:onTag panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -43357,7 +43472,8 @@
  "tags / ref tag:annotated panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags / ref tag:annotated panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -43515,7 +43631,8 @@
  "tags / ref tag:annotated panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags / ref tag:annotated panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -43662,7 +43779,8 @@
  "tags / ref tag:head-tag panel=false / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id copyTagName": [
   "copy head-tag"
@@ -43787,7 +43905,8 @@
  "tags / ref tag:head-tag panel=true / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
-  "refresh"
+  "refresh",
+  "toast success fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id copyTagName": [
   "copy head-tag"
@@ -43933,7 +44052,8 @@
  "tags / ref tag:light panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / ref tag:light panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -44091,7 +44211,8 @@
  "tags / ref tag:light panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / ref tag:light panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -44254,7 +44375,8 @@
  "tags / ref tag:twin panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / ref tag:twin panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -44412,7 +44534,8 @@
  "tags / ref tag:twin panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags / ref tag:twin panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -44750,7 +44873,8 @@
  "tags-remote / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags-remote / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -44973,7 +45097,8 @@
  "tags-remote / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / commit second / darwin: id copyBranchName": [
   "copy main"
@@ -45246,7 +45371,8 @@
  "tags-remote / commit topic work / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / commit topic work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -46016,7 +46142,8 @@
  "tags-remote / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -46467,7 +46594,8 @@
  "tags-remote / ref local:topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -46961,7 +47089,8 @@
  "tags-remote / ref remote:origin/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -47395,7 +47524,8 @@
  "tags-remote / ref remote:origin/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -47795,7 +47925,8 @@
  "tags-remote / ref tag:v0 panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -47973,7 +48104,8 @@
  "tags-remote / ref tag:v0 panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -48137,7 +48269,8 @@
  "tags-remote / ref tag:v1 panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id copyTagName": [
   "copy v1"
@@ -48279,7 +48412,8 @@
  "tags-remote / ref tag:v1 panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id copyTagName": [
   "copy v1"
@@ -49571,7 +49705,8 @@
  "web / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "web / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -49854,7 +49989,8 @@
  "web / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / commit second / darwin: id copyBranchName": [
   "copy main"
@@ -50207,7 +50343,8 @@
  "web / commit topic work / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / commit topic work / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -53953,7 +54090,8 @@
  "web / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -54484,7 +54622,8 @@
  "web / ref local:topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref local:topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -55062,7 +55201,8 @@
  "web / ref remote:bb/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:bb/main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -55586,7 +55726,8 @@
  "web / ref remote:bb/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -56137,7 +56278,8 @@
  "web / ref remote:mirror/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -56661,7 +56803,8 @@
  "web / ref remote:mirror/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -57212,7 +57355,8 @@
  "web / ref remote:origin/main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref remote:origin/main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -57736,7 +57880,8 @@
  "web / ref remote:origin/topic panel=false / darwin: id checkoutCommit": [
   "task Checkout 79f8dde",
   "action checkoutCommit {\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
-  "refresh"
+  "refresh",
+  "toast success 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -58223,7 +58368,8 @@
  "web / ref tag:v1 panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "web / ref tag:v1 panel=false / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -58500,7 +58646,8 @@
  "web / ref tag:v1 panel=true / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "web / ref tag:v1 panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -58766,7 +58913,8 @@
  "web / ref tag:v2 panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref tag:v2 panel=false / darwin: id copyTagName": [
   "copy v2"
@@ -59010,7 +59158,8 @@
  "web / ref tag:v2 panel=true / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "web / ref tag:v2 panel=true / darwin: id copyTagName": [
   "copy v2"
@@ -59609,7 +59758,8 @@
  "worktrees / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
   "action checkoutCommit {\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
-  "refresh"
+  "refresh",
+  "toast success 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
  "worktrees / commit first / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -59887,7 +60037,8 @@
  "worktrees / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / commit second / darwin: id createAnnotatedTag": [
   "askRefName tag"
@@ -60445,7 +60596,8 @@
  "worktrees / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:main panel=false / darwin: id copyBranchName": [
   "copy main"
@@ -60770,7 +60922,8 @@
  "worktrees / ref local:wtb panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id copyBranchName": [
   "copy wtb"
@@ -61116,7 +61269,8 @@
  "worktrees / ref local:wtg panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id copyBranchName": [
   "copy wtg"
@@ -61462,7 +61616,8 @@
  "worktrees / ref local:wtl panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
-  "refresh"
+  "refresh",
+  "toast success 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id copyBranchName": [
   "copy wtl"

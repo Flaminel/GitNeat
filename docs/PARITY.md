@@ -11,7 +11,7 @@ This file lists each surface of GitKraken 11.9 and the state of GitNeat against 
 
 ## Build note
 
-The rows come from the Limits lines of D1 to D252 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
+The rows come from the Limits lines of D1 to D253 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
 
 ## Status values
 
@@ -76,7 +76,7 @@ The rows come from the Limits lines of D1 to D252 and from the evidence lines of
 | Escape in banners and dialogs | match | D107, D217, D226, D228, D238 | |
 | Create tag flow and toasts | match | D215, D226 | |
 | Create branch input and toast | match | D171, D203 | |
-| Checkout with local changes | not compared | D76 | |
+| Checkout with local changes | match | D76, D253 | Submodule conflict and remote checkout with a dirty tree not run. |
 | Merge, fast-forward, delete toasts | match | D200, D211 | |
 | Merge, rebase, cherry-pick, revert, stash conflicts | match | D198, D206, D207, D208, D213, D219 | |
 | Interactive rebase view | differs | D170, D219, D232, D251 | Full view built. No branch color on pills, no Fixup list item. |
