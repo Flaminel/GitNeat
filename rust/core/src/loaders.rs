@@ -553,19 +553,32 @@ struct FileChange {
     status: char,
     path: String,
     from: Option<String>,
+    to: Option<String>,
 }
 
-fn names_by_commit(out: &str) -> std::collections::HashMap<String, FileChange> {
+fn names_by_commit(out: &str, file: &str) -> std::collections::HashMap<String, FileChange> {
     let mut map = std::collections::HashMap::new();
     for block in out.split('\u{1}').filter(|b| !b.trim().is_empty()) {
         let mut lines = block.lines();
         let sha = lines.next().unwrap_or("").trim();
-        if let Some(line) = lines.map(str::trim).find(|l| !l.is_empty()) {
+        for line in lines.map(str::trim).filter(|l| !l.is_empty()) {
             let parts: Vec<&str> = line.split('\t').collect();
             let status = parts[0].chars().next().unwrap_or('M');
-            let path = parts.last().copied().unwrap_or("").to_string();
-            let from = (parts.len() > 2).then(|| parts[1].to_string());
-            map.insert(sha.to_string(), FileChange { status, path, from });
+            let change = if parts.len() > 2 {
+                if parts[2] == file {
+                    FileChange { status, path: file.to_string(), from: Some(parts[1].to_string()), to: None }
+                } else if parts[1] == file {
+                    FileChange { status, path: file.to_string(), from: None, to: Some(parts[2].to_string()) }
+                } else {
+                    continue;
+                }
+            } else if parts.get(1) == Some(&file) {
+                FileChange { status, path: file.to_string(), from: None, to: None }
+            } else {
+                continue;
+            };
+            map.insert(sha.to_string(), change);
+            break;
         }
     }
     map
@@ -578,21 +591,22 @@ pub async fn load_file_history_page(cwd: &str, file: &str, scan: usize) -> Res<V
     let end = ids.len() <= scan;
     let window: HashSet<&str> = ids.iter().take(scan).copied().collect();
     let format = format!("--format=%H{FS}%P{FS}%an{FS}%ae{FS}%at{FS}%s{RS}");
-    let out = git(cwd, &["log", "--follow", &format, "--", file]).await?;
-    let names = git(
-        cwd,
-        &[
-            "log",
-            "--follow",
-            "--name-status",
-            "--format=%x01%H",
-            "--",
-            file,
-        ],
-    )
-    .await?;
-    let paths = names_by_commit(&names);
-    let commits: Vec<Value> = values(&read_log(&out))
+    let out = git(cwd, &["log", &format, "--", file]).await?;
+    let listed = values(&read_log(&out));
+    let shas: Vec<&str> = listed
+        .iter()
+        .filter_map(|c| c["sha"].as_str())
+        .filter(|sha| window.contains(sha))
+        .collect();
+    let mut names_args = vec!["log", "--no-walk=unsorted", "--name-status", "-M", "--relative", "--format=%x01%H"];
+    names_args.extend(shas.iter().copied());
+    let names = if shas.is_empty() {
+        String::new()
+    } else {
+        git(cwd, &names_args).await?
+    };
+    let paths = names_by_commit(&names, file);
+    let commits: Vec<Value> = listed
         .into_iter()
         .filter(|c| c["sha"].as_str().is_some_and(|sha| window.contains(sha)))
         .map(|mut c| {
@@ -602,6 +616,9 @@ pub async fn load_file_history_page(cwd: &str, file: &str, scan: usize) -> Res<V
                 map.insert("status".into(), Value::String(change.status.to_string()));
                 if let Some(from) = &change.from {
                     map.insert("from".into(), Value::String(from.clone()));
+                }
+                if let Some(to) = &change.to {
+                    map.insert("to".into(), Value::String(to.clone()));
                 }
             }
             c
@@ -929,6 +946,17 @@ mod tests {
     use super::*;
 
     #[test]
+    fn rename_names_the_other_side() {
+        let out = "\u{1}aaa\n\nR100\tb.txt\tc.txt\n\u{1}bbb\n\nA\tb.txt\n";
+        let new = names_by_commit(out, "c.txt");
+        assert_eq!(new["aaa"].from.as_deref(), Some("b.txt"));
+        assert!(!new.contains_key("bbb"));
+        let old = names_by_commit(out, "b.txt");
+        assert_eq!(old["aaa"].to.as_deref(), Some("c.txt"));
+        assert_eq!(old["bbb"].status, 'A');
+    }
+
+    #[test]
     fn short_name_cuts_suffix() {
         assert_eq!(short_name("remotes/origin/main~2"), "origin/main");
         assert_eq!(short_name("side^0"), "side");
@@ -939,7 +967,7 @@ mod tests {
 
     #[tokio::test]
     async fn file_history_page_windows_the_scan() {
-        let file = "../../package.json";
+        let file = "Cargo.toml";
         let small = load_file_history_page(".", file, 1).await.unwrap();
         assert_eq!(small["end"], false);
         assert!(small["next"]["sha"].is_string());
@@ -949,18 +977,6 @@ mod tests {
         assert!(all["next"].is_null());
         assert!(!all["commits"].as_array().unwrap().is_empty());
         assert!(all["commits"][0]["path"].is_string());
-    }
-
-    #[test]
-    fn names_by_commit_reads_the_path_of_each_commit() {
-        let out = "\u{1}aaa\n\nR100\told.txt\tnew.txt\n\u{1}bbb\n\nA\told.txt\n";
-        let map = names_by_commit(out);
-        assert_eq!(map["aaa"].path, "new.txt");
-        assert_eq!(map["aaa"].status, 'R');
-        assert_eq!(map["aaa"].from.as_deref(), Some("old.txt"));
-        assert_eq!(map["bbb"].path, "old.txt");
-        assert_eq!(map["bbb"].status, 'A');
-        assert!(map["bbb"].from.is_none());
     }
 
     fn sh(dir: &std::path::Path, args: &[&str]) {

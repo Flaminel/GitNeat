@@ -4150,6 +4150,15 @@ body[data-notify$="Right"] .toasts {
   margin-right: 10px;
 }
 
+.fh-status-link {
+  color: rgb(64, 197, 236);
+  text-decoration: none;
+}
+
+.fh-status-link:hover {
+  text-decoration: underline;
+}
+
 .fh-status.added {
   border-top-color: var(--green);
 }

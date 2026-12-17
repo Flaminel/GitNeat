@@ -661,6 +661,7 @@ function CommitDiff(props: { cwd: string; commit: Commit; path: string; language
 }
 
 function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; language: string; onClose(): void; onShowCommit(sha: string): void }) {
+  const [path, setPath] = useState(props.file.path);
   const [history, setHistory] = useState<FileHistoryPage | null>(null);
   const [pages, setPages] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -669,20 +670,23 @@ function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; langu
   const [blame, setBlame] = useState(props.blame);
   const [wrap, setWrap] = useStored<boolean>("diff.wordWrap", false);
   useEffect(() => {
+    setPath(props.file.path);
+  }, [props.file.path]);
+  useEffect(() => {
     setPages(1);
     setHistory(null);
-  }, [props.cwd, props.file.path]);
+  }, [props.cwd, path]);
   useEffect(() => {
     let live = true;
     setLoading(true);
-    loadFileHistoryPage(props.cwd, props.file.path, pages).then(
+    loadFileHistoryPage(props.cwd, path, pages).then(
       (h) => live && (setHistory(h), setLoading(false)),
       () => live && (setHistory({ commits: [], end: true, next: null }), setLoading(false)),
     );
     return () => {
       live = false;
     };
-  }, [props.cwd, props.file.path, pages]);
+  }, [props.cwd, path, pages]);
   const commit = history?.commits.find((c) => c.sha === picked) ?? history?.commits[0] ?? null;
   let footer;
   if (loading) {
@@ -705,14 +709,14 @@ function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; langu
   if (!commit) {
     body = <div className="diff-empty">{loading ? "Loading…" : "No history"}</div>;
   } else if (mode === "diff") {
-    body = <CommitDiff cwd={props.cwd} commit={commit} path={commit.path ?? props.file.path} language={props.language} wrap={wrap} />;
+    body = <CommitDiff cwd={props.cwd} commit={commit} path={commit.path ?? path} language={props.language} wrap={wrap} />;
   } else {
-    body = <BlameTable cwd={props.cwd} path={commit.path ?? props.file.path} rev={commit.sha} language={props.language} blame={blame} wrap={wrap} onShowCommit={props.onShowCommit} />;
+    body = <BlameTable cwd={props.cwd} path={commit.path ?? path} rev={commit.sha} language={props.language} blame={blame} wrap={wrap} onShowCommit={props.onShowCommit} />;
   }
   return (
     <div className="diff-view file-history-view">
       <div className="diff-path-bar">
-        <span className="diff-path">File History: {props.file.path}</span>
+        <span className="diff-path">File History: {path}</span>
         <span className="diff-encoding">UTF-8</span>
         <button className="icon-btn diff-close" title="Close" onClick={props.onClose}>
           ×
@@ -733,7 +737,23 @@ function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; langu
               {kind && (
                 <div className={`fh-status ${kind}`}>
                   <span className="fh-status-label">{kind === "added" ? "ADDED" : kind === "deleted" ? "DELETED" : "RENAMED"}</span>
-                  <span>{kind === "renamed" && c.from ? `from ${c.from}` : c.path ?? props.file.path}</span>
+                  {kind === "renamed" && (c.from || c.to) ? (
+                    <a
+                      className="fh-status-link"
+                      href="#"
+                      title={c.from ?? c.to}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setPicked(null);
+                        setPath((c.from ?? c.to) as string);
+                      }}
+                    >
+                      {c.from ? ` from ${c.from}` : ` to ${c.to}`}
+                    </a>
+                  ) : (
+                    <span>{c.path ?? path}</span>
+                  )}
                 </div>
               )}
             </div>
