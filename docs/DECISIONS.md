@@ -1437,4 +1437,5 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 
 ## D191. GitKraken parity, sixteenth pass: platforms
 - Evidence: Same as D184. The task forbids a push, so the CI matrix did not run.
-- Limits: The Linux UI and Windows did not run. The gap stays open. The container result is in the report of the pass.
+- Decision: The Rust core tests ran in the `rust:1` Linux container. The copy needs the package.json file committed, because `file_history_page_windows_the_scan` reads it. Result: 90 passed, 0 failed.
+- Limits: The Linux UI and Windows did not run. The gap stays open. 
