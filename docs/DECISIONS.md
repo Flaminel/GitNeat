@@ -1584,6 +1584,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: GitNeat shows the toasts `Undo Successful` and `Redo Successful`. A checkout entry reads `Checkout from "A" to "B"`. Other entries show their label. Live check: Undo and Redo of a checkout gave the same toast text in both apps. The push toast matched with no change.
 - Limits: A commit entry has the label `Commit` and no message in GitNeat, so its text differs from `Commit "message"`. Reset, rebase and discard entries were not compared. The Pull toasts and a rejected push against the bare remote were not run in this pass. D203 lists Undo and Redo as not re-run: this entry covers the checkout case only.
 - Limits (twenty-first pass): D223 adds the commit message to the label.
+- Limits (twenty-first pass): D225 runs the Pull toasts and the push banners against a bare remote. Only one text differed.
 
 ## D215. GitKraken parity, twentieth pass: create tag flow
 - Evidence: `Create tag here` and `Create annotated tag here` in the row menu of a commit open an input `enter tag name` at the branch column. A plain tag is created on Enter and shows the green toast `Created Successfully` with `refs/tags/v8`. An annotated tag shows a banner after the name: `Message:` with the input `Annotation message`, a `Submit` button that is dim while the input is empty, and `Cancel`. Enter in the input submits. The toast is `Annotated Successfully` with `refs/tags/v9`. The tag message in git is the text of the input.
@@ -1599,6 +1600,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The tab menu of GitKraken is `Close tab`, `Close other tabs`, `Close tabs to the right`, `Alias repository`, a separator and `Reopen Closed Tab`. The enabled states depend on the tab count. GitNeat has the same items in the same order. Escape in the push banner (`What remote/branch should "x" push to and pull from?`) does not close it in GitKraken. It does not close it in GitNeat. Cmd+K opens nothing in both apps.
 - Decision: No change. The menus, the Escape rule and the Cmd+K rule match.
 - Limits: Tab drag, the Repository dropdown with recent repositories, the Clone and Init dialogs, hunk and line staging, blame and file history toolbar, and Pull and Push error toasts against a bare remote were not compared in this pass. Escape in the other dialogs was not compared.
+- Limits (twenty-first pass): D225 covers Pull and Push against a bare remote.
 
 ## D218. GitKraken parity, twentieth pass: platforms
 - Evidence: No Windows or Linux machine and no self hosted runner exists. The task forbids a push, so the CI matrix did not run.
@@ -1634,3 +1636,8 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The Create Worktree panel of GitKraken has a list for the reference (D212). The Worktrees header has a refresh button and a plus button.
 - Decision: The reference is a list of the branches and tags of the repository with an empty first entry. The button stays disabled while it is empty. The Worktrees header has a refresh button before the plus button. Live check in GitNeat: the list shows and the button is disabled.
 - Limits: The GitKraken list may hold remote branches and commits. GitNeat lists the names in `refs`. A free sha cannot be typed any more. The GitKraken refresh tooltip text was not captured.
+
+## D225. GitKraken parity, twenty-first pass: Pull and Push toasts and banners against a bare remote
+- Evidence: Remote is a bare folder in `/tmp`, a second clone moves it. A Pull with the remote ahead gave the green toast `Pulled Successfully` with no text. Fetch All gave no toast. A Pull with local and remote commits made a merge commit `Merge remote-tracking branch 'origin/main'` and the same toast. Pull (fast-forward only) on a diverged branch gave the red toast `Pull Failed` with `Branch cannot be fast-forwarded`. A Push with the remote changed since the last fetch showed the banner `WARNING! 'refs/heads/main' has changed on the remote since the last fetch.` with `Fetch`, `Force Push Anyway` and `Cancel`. `Fetch` updated the remote ref and closed the banner with no push. The next Push showed `'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull.` with `Pull (fast-forward if possible)`, `Force Push` and `Cancel`. `Force Push` showed `Force push is a destructive action and cannot be undone. Are you sure?`.
+- Decision: The banner text with the changed remote uses the full ref name. All other texts and toasts already matched. Live check in GitNeat: the behind banner, the Pull toast and the push toast after Pull match.
+- Limits: A push that the remote rejects after the fetch check passes (a race) was not run. The Force Push confirm was cancelled and the force path was not run to the end in GitKraken.

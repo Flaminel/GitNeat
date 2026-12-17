@@ -738,7 +738,7 @@ export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<
         return;
       }
     } else {
-      const answerChanged = await ctx.ui.bar(`WARNING! '${name}' has changed on the remote since the last fetch.`, [
+      const answerChanged = await ctx.ui.bar(`WARNING! 'refs/heads/${name}' has changed on the remote since the last fetch.`, [
         { label: "Fetch", value: "fetch" },
         { label: "Force Push Anyway", value: "force", danger: true },
       ]);

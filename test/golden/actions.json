@@ -2391,7 +2391,7 @@
   "log": [
    "task Push",
    "refresh",
-   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []"
+   "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []"
   ],
   "state": {
    "refs": "refs/heads/main cfd5853029db57cc46bef1b3f64ba22dd98caa4e refs/remotes/origin/main local work\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
@@ -2413,7 +2413,7 @@
   "log": [
    "task Push",
    "refresh",
-   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
+   "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
    "task Fetch",
    "refresh"
   ],
@@ -2437,7 +2437,7 @@
   "log": [
    "task Push",
    "refresh",
-   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
+   "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
    "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []",
    "task Push",
    "refresh"
@@ -2462,7 +2462,7 @@
   "log": [
    "task Push",
    "refresh",
-   "bar WARNING! 'main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
+   "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
    "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []"
   ],
   "state": {
