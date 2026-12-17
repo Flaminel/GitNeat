@@ -104,6 +104,22 @@ struct UndoEntry {
     after: HeadState,
     discard: Option<super::discard::Discarded>,
     restore: Option<String>,
+    branch: Option<BranchOp>,
+    remote: Option<RemoteOp>,
+}
+
+#[derive(Deserialize, Serialize, Clone)]
+pub struct BranchOp {
+    pub name: String,
+    pub sha: String,
+    pub upstream: Option<String>,
+}
+
+#[derive(Deserialize, Serialize, Clone)]
+pub struct RemoteOp {
+    pub name: String,
+    pub pull: String,
+    pub push: String,
 }
 
 #[derive(Deserialize)]
@@ -175,6 +191,49 @@ async fn last_commit(cwd: &str) -> Res<Value> {
         .await
         .map(|sha| sha.trim().to_string())
         .ok();
+    if let Some(rest) = note.strip_prefix("delete_branch: ") {
+        let words: Vec<&str> = rest.split_whitespace().collect();
+        let sha = words
+            .last()
+            .map(|w| w.trim_matches(|c| c == '[' || c == ']'))
+            .unwrap_or_default();
+        let upstream = words.get(1).filter(|w| !w.starts_with('[') && words.len() > 2);
+        let (Some(name), false) = (words.first(), sha.is_empty()) else {
+            return Ok(Value::Null);
+        };
+        let detail = match upstream {
+            Some(up) => format!("Delete branch \"{name}\" tracking \"{up}\""),
+            None => format!("Delete branch \"{name}\""),
+        };
+        return Ok(json!({
+            "label": "Delete branch",
+            "detail": detail,
+            "before": after,
+            "after": after,
+            "branch": BranchOp {
+                name: name.to_string(),
+                sha: sha.to_string(),
+                upstream: upstream.map(|u| u.to_string()),
+            },
+        }));
+    }
+    if let Some(rest) = note.strip_prefix("remove_remote: ") {
+        let words: Vec<&str> = rest.split_whitespace().collect();
+        if words.len() < 3 {
+            return Ok(Value::Null);
+        }
+        return Ok(json!({
+            "label": "Remove remote",
+            "detail": format!("Remove remote \"{}\"", words[0]),
+            "before": after,
+            "after": after,
+            "remote": RemoteOp {
+                name: words[0].to_string(),
+                pull: words[1].to_string(),
+                push: words[2].to_string(),
+            },
+        }));
+    }
     let mut before = HeadState {
         head: previous.clone(),
         branch: after.branch.clone(),
@@ -272,11 +331,48 @@ fn soft_move(label: &str) -> bool {
     label.starts_with("Commit") || label.starts_with("Reset")
 }
 
+async fn restore_branch(cwd: &str, b: &BranchOp) -> Res<Value> {
+    git(cwd, &["branch", &b.name, &b.sha]).await?;
+    if let Some(upstream) = &b.upstream {
+        let tracking = format!("refs/remotes/{upstream}");
+        if raw(cwd, &["rev-parse", "--verify", "-q", &tracking], None, None)
+            .await
+            .code
+            == 0
+        {
+            let flag = format!("--set-upstream-to={upstream}");
+            git(cwd, &["branch", &flag, &b.name]).await?;
+        }
+    }
+    Ok(Value::Null)
+}
+
+async fn restore_remote(cwd: &str, r: &RemoteOp) -> Res<Value> {
+    git(cwd, &["remote", "add", &r.name, &r.pull]).await?;
+    if r.push != r.pull {
+        git(cwd, &["remote", "set-url", "--push", &r.name, &r.push]).await?;
+    }
+    Ok(Value::Null)
+}
+
+pub async fn log_note(cwd: &str, note: &str) {
+    let head = head_state(cwd).await;
+    if let Some(sha) = head.head {
+        let _ = git(cwd, &["update-ref", "-m", note, "HEAD", &sha]).await;
+    }
+}
+
 async fn undo(cwd: &str, args: &Value) -> Res<Value> {
     let a: Entry = parse(args)?;
     let e = a.entry;
     if let Some(d) = &e.discard {
         return super::discard::undo(cwd, d).await;
+    }
+    if let Some(b) = &e.branch {
+        return restore_branch(cwd, b).await;
+    }
+    if let Some(r) = &e.remote {
+        return restore_remote(cwd, r).await;
     }
     move_to(cwd, &e.after, &e.before, soft_move(&e.label)).await?;
     if let Some(sha) = &e.restore {
@@ -290,6 +386,14 @@ async fn redo(cwd: &str, args: &Value) -> Res<Value> {
     let e = a.entry;
     if let Some(d) = &e.discard {
         return super::discard::redo(cwd, d).await;
+    }
+    if let Some(b) = &e.branch {
+        git(cwd, &["branch", "-D", &b.name]).await?;
+        return Ok(Value::Null);
+    }
+    if let Some(r) = &e.remote {
+        git(cwd, &["remote", "remove", &r.name]).await?;
+        return Ok(Value::Null);
     }
     move_to(cwd, &e.before, &e.after, soft_move(&e.label)).await?;
     if e.restore.is_some() {

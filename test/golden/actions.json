@@ -1142,6 +1142,7 @@
   "log": [
    "banner This is a destructive operation, are you sure you want to delete \"merged\"? | Delete | Cancel",
    "task Delete branch",
+   "record {\"label\":\"Delete branch\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"branch\":{\"name\":\"merged\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"upstream\":null}}",
    "refresh"
   ],
   "state": {
@@ -1163,6 +1164,7 @@
   "log": [
    "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes? | Delete | Cancel",
    "task Delete branch",
+   "record {\"label\":\"Delete branch\",\"before\":{\"head\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"branch\":\"main\"},\"after\":{\"head\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"branch\":\"main\"},\"branch\":{\"name\":\"topic\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\",\"upstream\":\"origin/topic\"}}",
    "refresh"
   ],
   "state": {
@@ -1185,6 +1187,7 @@
   "log": [
    "banner This is a destructive operation, are you sure you want to delete \"extra\" at this node, including remotes? | Delete | Cancel",
    "task Delete branch",
+   "record {\"label\":\"Delete branch\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"branch\":{\"name\":\"extra\",\"sha\":\"b5d8a104ef756b999ee75aa5f76875e4408edbe3\",\"upstream\":\"origin/topic\"}}",
    "refresh"
   ],
   "state": {
@@ -1207,6 +1210,7 @@
   "log": [
    "banner This is a destructive operation, are you sure you want to delete \"unmerged\"? | Delete | Cancel",
    "task Delete branch",
+   "record {\"label\":\"Delete branch\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"branch\":{\"name\":\"unmerged\",\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\",\"upstream\":null}}",
    "refresh"
   ],
   "state": {
@@ -2900,6 +2904,7 @@
   "ret": null,
   "log": [
    "task Remove remote",
+   "record {\"label\":\"Remove remote\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"remote\":{\"name\":\"origin\",\"pull\":\"<tmp>/<R>/<T>/removeRemote/remote.git\",\"push\":\"<tmp>/<R>/<T>/removeRemote/remote.git\"}}",
    "refresh"
   ],
   "state": {
@@ -3868,6 +3873,36 @@
    "marks": ""
   }
  },
+ "undo-delete-branch": {
+  "ret": [
+   "Delete branch \"merged\"",
+   "  merged\n",
+   ""
+  ],
+  "log": [
+   "banner This is a destructive operation, are you sure you want to delete \"merged\"? | Delete | Cancel",
+   "task Delete branch",
+   "record {\"label\":\"Delete branch\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"branch\":{\"name\":\"merged\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"upstream\":null}}",
+   "refresh",
+   "task Undo Delete branch",
+   "refresh",
+   "task Redo Delete branch",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/side 5ccac368f9b2caf98392690fb050d38e3d522bf2  side work\nrefs/heads/unmerged 796f3aae9dc9b5989095275e329e942b234f2c7e  unmerged work\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n5ccac368f9b2caf98392690fb050d38e3d522bf2 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 side work\n\n796f3aae9dc9b5989095275e329e942b234f2c7e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 unmerged work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/undo-delete-branch/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": ""
+  }
+ },
  "undo-detach": {
   "ret": null,
   "log": [
@@ -3914,6 +3949,36 @@
    "cached": "diff --git a/b.txt b/b.txt\ndeleted file mode 100644\nindex f719efd..0000000\n--- a/b.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-two\n",
    "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
    "marks": ""
+  }
+ },
+ "undo-remove-remote": {
+  "ret": [
+   "Remove remote \"origin\"",
+   "origin\t<tmp>/<R>/<T>/undo-remove-remote/remote.git (fetch)\norigin\t<tmp>/<R>/<T>/undo-remove-remote/remote.git (push)\n",
+   ""
+  ],
+  "log": [
+   "task Remove remote",
+   "record {\"label\":\"Remove remote\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"remote\":{\"name\":\"origin\",\"pull\":\"<tmp>/<R>/<T>/undo-remove-remote/remote.git\",\"push\":\"<tmp>/<R>/<T>/undo-remove-remote/remote.git\"}}",
+   "refresh",
+   "task Undo Remove remote",
+   "refresh",
+   "task Redo Remove remote",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n79f8ddeb92578fdacf79819016baa08057a1978a 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 topic work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/undo-remove-remote/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": "",
+   "remoteRefs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a\n"
   }
  },
  "undo-reset": {

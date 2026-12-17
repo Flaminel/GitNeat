@@ -627,6 +627,22 @@ S("undo-reset-hard-dirty", dirty, async (ctx, d, h) => {
   await A.redo(ctx, h.recorded[0]);
   return [undone, g(d.repo, "status", "--short")];
 });
+S("undo-delete-branch", branches, async (ctx, d, h) => {
+  await A.deleteBranch(ctx, lref(ctx, "merged"));
+  const entry = h.recorded[0];
+  await A.undo(ctx, entry);
+  const undone = g(d.repo, "branch", "--list", "merged");
+  await A.redo(ctx, entry);
+  return [A.friendlyEntry(entry), undone, g(d.repo, "branch", "--list", "merged")];
+});
+S("undo-remove-remote", remote, async (ctx, d, h) => {
+  await A.removeRemote(ctx, "origin");
+  const entry = h.recorded[0];
+  await A.undo(ctx, entry);
+  const undone = g(d.repo, "remote", "-v");
+  await A.redo(ctx, entry);
+  return [A.friendlyEntry(entry), undone, g(d.repo, "remote", "-v")];
+});
 S("undo-dirty", base, async (ctx, d, h) => {
   await A.reset(ctx, "hard", sha(ctx, "first"));
   write(d.repo, "b.txt", "untracked\n");

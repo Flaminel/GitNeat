@@ -411,7 +411,19 @@ mod tests {
 
 async fn delete_branch(cwd: &str, args: &Value) -> Res<Value> {
     let a: DeleteBranch = parse(args)?;
-    run(cwd, true, async {
+    let local = format!("refs/heads/{}", a.name);
+    let sha = git(cwd, &["rev-parse", "--verify", "-q", &local])
+        .await
+        .map(|s| s.trim().to_string())
+        .ok();
+    let tracking = git(
+        cwd,
+        &["for-each-ref", "--format=%(upstream:short)", &local],
+    )
+    .await
+    .map(|s| s.trim().to_string())
+    .unwrap_or_default();
+    let mut done = run(cwd, true, async {
         if a.force {
             git(cwd, &["branch", "-D", &a.name]).await?;
         } else if let Err(error) = git(cwd, &["branch", "-d", &a.name]).await {
@@ -428,7 +440,28 @@ async fn delete_branch(cwd: &str, args: &Value) -> Res<Value> {
         }
         Ok(())
     })
-    .await
+    .await?;
+    if let Some(sha) = sha {
+        let note = if tracking.is_empty() {
+            format!("delete_branch: {} [{sha}]", a.name)
+        } else {
+            format!("delete_branch: {} {tracking} [{sha}]", a.name)
+        };
+        super::history::log_note(cwd, &note).await;
+        let head = super::head_state(cwd).await;
+        if head.head.is_some() {
+            done["record"] = json!({
+                "before": head,
+                "after": head,
+                "branch": {
+                    "name": a.name,
+                    "sha": sha,
+                    "upstream": (!tracking.is_empty()).then_some(tracking),
+                },
+            });
+        }
+    }
+    Ok(done)
 }
 
 async fn delete_remote_branch(cwd: &str, args: &Value) -> Res<Value> {

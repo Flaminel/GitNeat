@@ -48,6 +48,8 @@ export interface UndoEntry {
   after: HeadState;
   discard?: { sha: string; paths: string[] };
   restore?: string;
+  branch?: { name: string; sha: string; upstream?: string | null };
+  remote?: { name: string; pull: string; push: string };
 }
 
 const short = (sha: string) => sha.slice(0, 7);
@@ -58,7 +60,7 @@ interface Plan {
 }
 
 interface Done {
-  record: { before: HeadState; after: HeadState; discard?: { sha: string; paths: string[] }; restore?: string } | null;
+  record: { before: HeadState; after: HeadState; discard?: { sha: string; paths: string[] }; restore?: string; branch?: UndoEntry["branch"]; remote?: UndoEntry["remote"] } | null;
   toast?: string;
   notice?: string;
   message?: { summary: string; description: string };
@@ -192,6 +194,12 @@ export const friendlyEntry = (entry: UndoEntry): string => {
   const detail = (entry as Partial<ExternalUndo>).detail;
   if (detail) {
     return detail;
+  }
+  if (entry.branch) {
+    return entry.branch.upstream ? `Delete branch "${entry.branch.name}" tracking "${entry.branch.upstream}"` : `Delete branch "${entry.branch.name}"`;
+  }
+  if (entry.remote) {
+    return `Remove remote "${entry.remote.name}"`;
   }
   const paths = entry.discard?.paths ?? [];
   if (paths.length === 1) {

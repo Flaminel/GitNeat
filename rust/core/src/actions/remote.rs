@@ -1,6 +1,6 @@
 use super::{Res, git, head_state, needs_confirm, parse, run, split_remote};
 use serde::Deserialize;
-use serde_json::Value;
+use serde_json::{Value, json};
 use std::future::Future;
 
 #[derive(Deserialize)]
@@ -339,7 +339,27 @@ async fn remote_push_url(cwd: &str, args: &Value) -> Res<Value> {
 
 async fn remove_remote(cwd: &str, args: &Value) -> Res<Value> {
     let a: Name = parse(args)?;
-    run(cwd, true, git(cwd, &["remote", "remove", &a.name])).await
+    let pull = git(cwd, &["remote", "get-url", &a.name])
+        .await
+        .map(|s| s.trim().to_string())
+        .ok();
+    let push = git(cwd, &["remote", "get-url", "--push", &a.name])
+        .await
+        .map(|s| s.trim().to_string())
+        .ok();
+    let mut done = run(cwd, true, git(cwd, &["remote", "remove", &a.name])).await?;
+    if let (Some(pull), Some(push)) = (pull, push) {
+        super::history::log_note(cwd, &format!("remove_remote: {} {pull} {push}", a.name)).await;
+        let head = super::head_state(cwd).await;
+        if head.head.is_some() {
+            done["record"] = json!({
+                "before": head,
+                "after": head,
+                "remote": { "name": a.name, "pull": pull, "push": push },
+            });
+        }
+    }
+    Ok(done)
 }
 
 async fn fetch_remote(cwd: &str, args: &Value) -> Res<Value> {
