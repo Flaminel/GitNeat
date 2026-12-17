@@ -867,6 +867,45 @@ mod tests {
     }
 
     #[test]
+    fn tag_menu_with_two_remotes_follows_the_source() {
+        let env: Env = serde_json::from_value(json!({
+            "head": "bbb", "branch": "main",
+            "remotes": [{"name": "origin", "url": "u"}, {"name": "other", "url": "u"}],
+        }))
+        .unwrap();
+        let tag: RefIn = serde_json::from_value(json!({
+            "kind": "tag", "name": "v1", "full": "refs/tags/v1", "sha": "aaa",
+        }))
+        .unwrap();
+        let info: RangeInfo = serde_json::from_value(json!({
+            "ancestor": true, "isHead": false, "children": 1, "hasMerges": false, "descendant": false,
+        }))
+        .unwrap();
+        let spec = |on: &[Option<Vec<String>>]| tag::tag_menu(&env, &tag, &info, true, on);
+        let none = spec(&[Some(vec![]), Some(vec![])]);
+        let sub_labels = |menu: &[MenuSpec], title: &str| -> Vec<String> {
+            menu.iter()
+                .find(|m| m.label.as_deref() == Some(title))
+                .map(|m| m.submenu.iter().flatten().filter_map(|c| c.label.clone()).collect())
+                .unwrap_or_default()
+        };
+        assert_eq!(
+            sub_labels(&none, "Push tag to remote"),
+            ["Push v1 to origin", "Push v1 to other", "Push v1 to all remotes"]
+        );
+        let one = labels(&tidy(spec(&[Some(vec!["v1".to_string()]), Some(vec![])])));
+        assert!(one.contains(&"Push v1 to other".to_string()));
+        assert!(one.contains(&"Delete v1 from origin".to_string()));
+        assert!(one.contains(&"Fast-forward v1 to main".to_string()));
+        assert!(one.contains(&"Merge main into v1".to_string()));
+        let both = spec(&[Some(vec!["v1".to_string()]), Some(vec!["v1".to_string()])]);
+        assert_eq!(
+            sub_labels(&both, "Delete tag from remote"),
+            ["Delete v1 from origin", "Delete v1 from other", "Delete v1 from all remotes"]
+        );
+    }
+
+    #[test]
     fn tag_menu_at_head_keeps_only_the_rebase_item() {
         let at_head = tag_labels("aaa", &[Some(vec![])]);
         assert!(at_head.contains(&"Rebase develop onto v1".to_string()));

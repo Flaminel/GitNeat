@@ -332,7 +332,8 @@ async fn create_tag(cwd: &str, args: &Value) -> Res<Value> {
         args.extend(["-a", name, "-m", message, &a.sha]);
         return run(cwd, true, git(cwd, &args)).await;
     }
-    run(cwd, true, git(cwd, &["tag", name, &a.sha])).await
+    let force = if a.force { vec!["tag", "-f", name, &a.sha] } else { vec!["tag", name, &a.sha] };
+    run(cwd, true, git(cwd, &force)).await
 }
 
 async fn delete_branch(cwd: &str, args: &Value) -> Res<Value> {

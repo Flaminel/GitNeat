@@ -41201,6 +41201,14 @@
  ],
  "tags / ref tag:annotated panel=false / darwin": [
   {
+   "label": "Fast-forward annotated to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into annotated",
+   "id": "moveTagMerge"
+  },
+  {
    "label": "Rebase main onto annotated",
    "id": "rebaseOnto"
   },
@@ -41311,6 +41319,16 @@
   "refresh",
   "toast success Deleted: refs/tags/annotated"
  ],
+ "tags / ref tag:annotated panel=false / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"annotated\",\"force\":true}",
+  "refresh"
+ ],
+ "tags / ref tag:annotated panel=false / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"annotated\",\"force\":true}",
+  "refresh"
+ ],
  "tags / ref tag:annotated panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"annotated\"}",
   "openRebase [\"annotated\",[]]"
@@ -41342,6 +41360,14 @@
   "toggleSolo refs/tags/annotated"
  ],
  "tags / ref tag:annotated panel=true / darwin": [
+  {
+   "label": "Fast-forward annotated to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into annotated",
+   "id": "moveTagMerge"
+  },
   {
    "label": "Rebase main onto annotated",
    "id": "rebaseOnto"
@@ -41450,6 +41476,16 @@
   "action deleteTag {\"tag\":\"annotated\"}",
   "refresh",
   "toast success Deleted: refs/tags/annotated"
+ ],
+ "tags / ref tag:annotated panel=true / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"annotated\",\"force\":true}",
+  "refresh"
+ ],
+ "tags / ref tag:annotated panel=true / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"annotated\",\"force\":true}",
+  "refresh"
  ],
  "tags / ref tag:annotated panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"annotated\"}",
@@ -41741,6 +41777,14 @@
  ],
  "tags / ref tag:light panel=false / darwin": [
   {
+   "label": "Fast-forward light to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into light",
+   "id": "moveTagMerge"
+  },
+  {
    "label": "Rebase main onto light",
    "id": "rebaseOnto"
   },
@@ -41851,6 +41895,16 @@
   "refresh",
   "toast success Deleted: refs/tags/light"
  ],
+ "tags / ref tag:light panel=false / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"light\",\"force\":true}",
+  "refresh"
+ ],
+ "tags / ref tag:light panel=false / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"light\",\"force\":true}",
+  "refresh"
+ ],
  "tags / ref tag:light panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"light\"}",
   "openRebase [\"light\",[]]"
@@ -41882,6 +41936,14 @@
   "toggleSolo refs/tags/light"
  ],
  "tags / ref tag:light panel=true / darwin": [
+  {
+   "label": "Fast-forward light to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into light",
+   "id": "moveTagMerge"
+  },
   {
    "label": "Rebase main onto light",
    "id": "rebaseOnto"
@@ -41991,6 +42053,16 @@
   "refresh",
   "toast success Deleted: refs/tags/light"
  ],
+ "tags / ref tag:light panel=true / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"light\",\"force\":true}",
+  "refresh"
+ ],
+ "tags / ref tag:light panel=true / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"light\",\"force\":true}",
+  "refresh"
+ ],
  "tags / ref tag:light panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"light\"}",
   "openRebase [\"light\",[]]"
@@ -42025,6 +42097,14 @@
   "toggleHidden refs/tags/light"
  ],
  "tags / ref tag:twin panel=false / darwin": [
+  {
+   "label": "Fast-forward twin to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into twin",
+   "id": "moveTagMerge"
+  },
   {
    "label": "Rebase main onto twin",
    "id": "rebaseOnto"
@@ -42136,6 +42216,16 @@
   "refresh",
   "toast success Deleted: refs/tags/twin"
  ],
+ "tags / ref tag:twin panel=false / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"twin\",\"force\":true}",
+  "refresh"
+ ],
+ "tags / ref tag:twin panel=false / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"twin\",\"force\":true}",
+  "refresh"
+ ],
  "tags / ref tag:twin panel=false / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"twin\"}",
   "openRebase [\"twin\",[]]"
@@ -42167,6 +42257,14 @@
   "toggleSolo refs/tags/twin"
  ],
  "tags / ref tag:twin panel=true / darwin": [
+  {
+   "label": "Fast-forward twin to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into twin",
+   "id": "moveTagMerge"
+  },
   {
    "label": "Rebase main onto twin",
    "id": "rebaseOnto"
@@ -42275,6 +42373,16 @@
   "action deleteTag {\"tag\":\"twin\"}",
   "refresh",
   "toast success Deleted: refs/tags/twin"
+ ],
+ "tags / ref tag:twin panel=true / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"twin\",\"force\":true}",
+  "refresh"
+ ],
+ "tags / ref tag:twin panel=true / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"twin\",\"force\":true}",
+  "refresh"
  ],
  "tags / ref tag:twin panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"twin\"}",
@@ -45273,6 +45381,14 @@
    "type": "separator"
   },
   {
+   "label": "Fast-forward v0 to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into v0",
+   "id": "moveTagMerge"
+  },
+  {
    "label": "Rebase main onto v0",
    "id": "rebaseOnto"
   },
@@ -45390,6 +45506,16 @@
   "refresh",
   "toast success Deleted: v0 from origin"
  ],
+ "tags-remote / ref tag:v0 panel=false / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v0\",\"force\":true}",
+  "refresh"
+ ],
+ "tags-remote / ref tag:v0 panel=false / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v0\",\"force\":true}",
+  "refresh"
+ ],
  "tags-remote / ref tag:v0 panel=false / darwin: id pushTag:0": [
   "task Push tag",
   "action pushTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
@@ -45433,6 +45559,14 @@
   },
   {
    "type": "separator"
+  },
+  {
+   "label": "Fast-forward v0 to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into v0",
+   "id": "moveTagMerge"
   },
   {
    "label": "Rebase main onto v0",
@@ -45549,6 +45683,16 @@
   "action deleteTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
   "refresh",
   "toast success Deleted: v0 from origin"
+ ],
+ "tags-remote / ref tag:v0 panel=true / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v0\",\"force\":true}",
+  "refresh"
+ ],
+ "tags-remote / ref tag:v0 panel=true / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v0\",\"force\":true}",
+  "refresh"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id pushTag:0": [
   "task Push tag",
@@ -55100,16 +55244,19 @@
    "label": "Push tag to remote",
    "submenu": [
     {
-     "label": "bb",
+     "label": "Push v1 to bb",
      "id": "pushTag:0"
     },
     {
-     "label": "mirror",
+     "label": "Push v1 to mirror",
      "id": "pushTag:1"
     },
     {
-     "label": "origin",
+     "label": "Push v1 to origin",
      "id": "pushTag:2"
+    },
+    {
+     "type": "separator"
     },
     {
      "label": "Push v1 to all remotes",
@@ -55119,6 +55266,14 @@
   },
   {
    "type": "separator"
+  },
+  {
+   "label": "Fast-forward v1 to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into v1",
+   "id": "moveTagMerge"
   },
   {
    "label": "Rebase main onto v1",
@@ -55182,16 +55337,28 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete v1 from bb",
-   "id": "deleteTagRemote:0"
-  },
-  {
-   "label": "Delete v1 from mirror",
-   "id": "deleteTagRemote:1"
-  },
-  {
-   "label": "Delete v1 from origin",
-   "id": "deleteTagRemote:2"
+   "label": "Delete tag from remote",
+   "submenu": [
+    {
+     "label": "Delete v1 from bb",
+     "id": "deleteTagRemote:0"
+    },
+    {
+     "label": "Delete v1 from mirror",
+     "id": "deleteTagRemote:1"
+    },
+    {
+     "label": "Delete v1 from origin",
+     "id": "deleteTagRemote:2"
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Delete v1 from all remotes",
+     "id": "deleteTagAll"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -55243,6 +55410,21 @@
   "refresh",
   "toast success Deleted: refs/tags/v1"
  ],
+ "web / ref tag:v1 panel=false / darwin: id deleteTagAll": [
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from all remotes?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v1 from bb",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v1 from mirror",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v1 from origin"
+ ],
  "web / ref tag:v1 panel=false / darwin: id deleteTagRemote:0": [
   "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"bb\"?",
   "task Delete tag",
@@ -55263,6 +55445,16 @@
   "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh",
   "toast success Deleted: v1 from origin"
+ ],
+ "web / ref tag:v1 panel=false / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v1\",\"force\":true}",
+  "refresh"
+ ],
+ "web / ref tag:v1 panel=false / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v1\",\"force\":true}",
+  "refresh"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTag:0": [
   "task Push tag",
@@ -55331,16 +55523,19 @@
    "label": "Push tag to remote",
    "submenu": [
     {
-     "label": "bb",
+     "label": "Push v1 to bb",
      "id": "pushTag:0"
     },
     {
-     "label": "mirror",
+     "label": "Push v1 to mirror",
      "id": "pushTag:1"
     },
     {
-     "label": "origin",
+     "label": "Push v1 to origin",
      "id": "pushTag:2"
+    },
+    {
+     "type": "separator"
     },
     {
      "label": "Push v1 to all remotes",
@@ -55350,6 +55545,14 @@
   },
   {
    "type": "separator"
+  },
+  {
+   "label": "Fast-forward v1 to main",
+   "id": "moveTag"
+  },
+  {
+   "label": "Merge main into v1",
+   "id": "moveTagMerge"
   },
   {
    "label": "Rebase main onto v1",
@@ -55406,16 +55609,28 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete v1 from bb",
-   "id": "deleteTagRemote:0"
-  },
-  {
-   "label": "Delete v1 from mirror",
-   "id": "deleteTagRemote:1"
-  },
-  {
-   "label": "Delete v1 from origin",
-   "id": "deleteTagRemote:2"
+   "label": "Delete tag from remote",
+   "submenu": [
+    {
+     "label": "Delete v1 from bb",
+     "id": "deleteTagRemote:0"
+    },
+    {
+     "label": "Delete v1 from mirror",
+     "id": "deleteTagRemote:1"
+    },
+    {
+     "label": "Delete v1 from origin",
+     "id": "deleteTagRemote:2"
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Delete v1 from all remotes",
+     "id": "deleteTagAll"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -55472,6 +55687,21 @@
   "refresh",
   "toast success Deleted: refs/tags/v1"
  ],
+ "web / ref tag:v1 panel=true / darwin: id deleteTagAll": [
+  "banner This is a destructive operation, are you sure you want to delete \"v1\" from all remotes?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v1 from bb",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v1 from mirror",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v1 from origin"
+ ],
  "web / ref tag:v1 panel=true / darwin: id deleteTagRemote:0": [
   "banner This is a destructive operation, are you sure you want to delete \"v1\" from \"bb\"?",
   "task Delete tag",
@@ -55492,6 +55722,16 @@
   "action deleteTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh",
   "toast success Deleted: v1 from origin"
+ ],
+ "web / ref tag:v1 panel=true / darwin: id moveTag": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v1\",\"force\":true}",
+  "refresh"
+ ],
+ "web / ref tag:v1 panel=true / darwin: id moveTagMerge": [
+  "task Move tag",
+  "action createTag {\"sha\":\"HEAD\",\"annotated\":false,\"name\":\"v1\",\"force\":true}",
+  "refresh"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTag:0": [
   "task Push tag",
@@ -55563,16 +55803,19 @@
    "label": "Push tag to remote",
    "submenu": [
     {
-     "label": "bb",
+     "label": "Push v2 to bb",
      "id": "pushTag:0"
     },
     {
-     "label": "mirror",
+     "label": "Push v2 to mirror",
      "id": "pushTag:1"
     },
     {
-     "label": "origin",
+     "label": "Push v2 to origin",
      "id": "pushTag:2"
+    },
+    {
+     "type": "separator"
     },
     {
      "label": "Push v2 to all remotes",
@@ -55637,16 +55880,28 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete v2 from bb",
-   "id": "deleteTagRemote:0"
-  },
-  {
-   "label": "Delete v2 from mirror",
-   "id": "deleteTagRemote:1"
-  },
-  {
-   "label": "Delete v2 from origin",
-   "id": "deleteTagRemote:2"
+   "label": "Delete tag from remote",
+   "submenu": [
+    {
+     "label": "Delete v2 from bb",
+     "id": "deleteTagRemote:0"
+    },
+    {
+     "label": "Delete v2 from mirror",
+     "id": "deleteTagRemote:1"
+    },
+    {
+     "label": "Delete v2 from origin",
+     "id": "deleteTagRemote:2"
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Delete v2 from all remotes",
+     "id": "deleteTagAll"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -55694,6 +55949,21 @@
   "action deleteTag {\"tag\":\"v2\"}",
   "refresh",
   "toast success Deleted: refs/tags/v2"
+ ],
+ "web / ref tag:v2 panel=false / darwin: id deleteTagAll": [
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from all remotes?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v2 from bb",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v2 from mirror",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v2 from origin"
  ],
  "web / ref tag:v2 panel=false / darwin: id deleteTagRemote:0": [
   "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"bb\"?",
@@ -55779,16 +56049,19 @@
    "label": "Push tag to remote",
    "submenu": [
     {
-     "label": "bb",
+     "label": "Push v2 to bb",
      "id": "pushTag:0"
     },
     {
-     "label": "mirror",
+     "label": "Push v2 to mirror",
      "id": "pushTag:1"
     },
     {
-     "label": "origin",
+     "label": "Push v2 to origin",
      "id": "pushTag:2"
+    },
+    {
+     "type": "separator"
     },
     {
      "label": "Push v2 to all remotes",
@@ -55846,16 +56119,28 @@
    "id": "deleteTag"
   },
   {
-   "label": "Delete v2 from bb",
-   "id": "deleteTagRemote:0"
-  },
-  {
-   "label": "Delete v2 from mirror",
-   "id": "deleteTagRemote:1"
-  },
-  {
-   "label": "Delete v2 from origin",
-   "id": "deleteTagRemote:2"
+   "label": "Delete tag from remote",
+   "submenu": [
+    {
+     "label": "Delete v2 from bb",
+     "id": "deleteTagRemote:0"
+    },
+    {
+     "label": "Delete v2 from mirror",
+     "id": "deleteTagRemote:1"
+    },
+    {
+     "label": "Delete v2 from origin",
+     "id": "deleteTagRemote:2"
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "label": "Delete v2 from all remotes",
+     "id": "deleteTagAll"
+    }
+   ]
   },
   {
    "type": "separator"
@@ -55908,6 +56193,21 @@
   "action deleteTag {\"tag\":\"v2\"}",
   "refresh",
   "toast success Deleted: refs/tags/v2"
+ ],
+ "web / ref tag:v2 panel=true / darwin: id deleteTagAll": [
+  "banner This is a destructive operation, are you sure you want to delete \"v2\" from all remotes?",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
+  "refresh",
+  "toast success Deleted: v2 from bb",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
+  "refresh",
+  "toast success Deleted: v2 from mirror",
+  "task Delete tag",
+  "action deleteTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
+  "refresh",
+  "toast success Deleted: v2 from origin"
  ],
  "web / ref tag:v2 panel=true / darwin: id deleteTagRemote:0": [
   "banner This is a destructive operation, are you sure you want to delete \"v2\" from \"bb\"?",

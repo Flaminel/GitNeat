@@ -763,6 +763,22 @@ export async function deleteTag(ctx: Ctx, tag: string, remote?: string): Promise
   }
 }
 
+export async function deleteTagAll(ctx: Ctx, tag: string): Promise<void> {
+  const question = `This is a destructive operation, are you sure you want to delete "${tag}" from all remotes?`;
+  if (!(await ctx.ui.banner(question, "Delete", "Cancel", true))) {
+    return;
+  }
+  for (const remote of ctx.data.remotes) {
+    if (await go(ctx, "Delete tag", "deleteTag", { tag, remote: remote.name })) {
+      ctx.ui.toast(`Deleted: ${tag} from ${remote.name}`, "success");
+    }
+  }
+}
+
+export async function moveTag(ctx: Ctx, ref: Ref): Promise<void> {
+  await go(ctx, "Move tag", "createTag", { sha: "HEAD", annotated: false, name: ref.name, force: true });
+}
+
 export async function addRemote(ctx: Ctx): Promise<void> {
   const v = await ctx.ui.prompt(
     "Add Remote",
