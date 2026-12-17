@@ -2676,7 +2676,7 @@
  "pushTag": {
   "ret": true,
   "log": [
-   "task Push tag",
+   "task Push v1",
    "refresh"
   ],
   "state": {

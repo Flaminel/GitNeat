@@ -74,7 +74,7 @@ async function act<T = Done>(cwd: string, name: string, args: unknown): Promise<
   }
 }
 
-const failTitle = (label: string) => /^Push (?!tag$)/.test(label) ? `Push Failed: ${label.slice(5)}` : /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase|Reset|Cherry pick|Revert|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
+const failTitle = (label: string) => /^Push /.test(label) ? `Push Failed: ${label.slice(5)}` : /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase|Reset|Cherry pick|Revert|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
 
 const SUBMODULE_SYNC = /^(Pull|Checkout|Merge|Rebase|Reset|Cherry|Revert|Apply|Pop|Continue|Skip|Abort)/;
 
@@ -871,7 +871,7 @@ export async function editStash(ctx: Ctx, ref: string, text?: string): Promise<b
 }
 
 export async function pushTag(ctx: Ctx, tag: string, remote: string): Promise<boolean> {
-  const ok = await go(ctx, "Push tag", "pushTag", { tag, remote });
+  const ok = await go(ctx, `Push ${tag}`, "pushTag", { tag, remote });
   if (ok) {
     ctx.ui.toast(`${tag} to ${remote}`, "success", "Pushed Successfully");
   }

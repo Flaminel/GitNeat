@@ -47834,7 +47834,7 @@
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id pushTag:0": [
-  "task Push tag",
+  "task Push v0",
   "action pushTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v0 to origin"
@@ -48012,7 +48012,7 @@
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id pushTag:0": [
-  "task Push tag",
+  "task Push v0",
   "action pushTag {\"tag\":\"v0\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v0 to origin"
@@ -58291,33 +58291,33 @@
   "refresh"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTag:0": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v1 to bb"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTag:1": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v1 to mirror"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTag:2": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v1 to origin"
  ],
  "web / ref tag:v1 panel=false / darwin: id pushTagAll": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v1 to bb",
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v1 to mirror",
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v1 to origin"
@@ -58568,33 +58568,33 @@
   "refresh"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTag:0": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v1 to bb"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTag:1": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v1 to mirror"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTag:2": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v1 to origin"
  ],
  "web / ref tag:v1 panel=true / darwin: id pushTagAll": [
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v1 to bb",
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v1 to mirror",
-  "task Push tag",
+  "task Push v1",
   "action pushTag {\"tag\":\"v1\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v1 to origin"
@@ -58821,33 +58821,33 @@
   "toast success Deleted: v2 from origin"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTag:0": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v2 to bb"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTag:1": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v2 to mirror"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTag:2": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v2 to origin"
  ],
  "web / ref tag:v2 panel=false / darwin: id pushTagAll": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v2 to bb",
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v2 to mirror",
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v2 to origin"
@@ -59065,33 +59065,33 @@
   "toast success Deleted: v2 from origin"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTag:0": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v2 to bb"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTag:1": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v2 to mirror"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTag:2": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v2 to origin"
  ],
  "web / ref tag:v2 panel=true / darwin: id pushTagAll": [
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"bb\"}",
   "refresh",
   "toast success v2 to bb",
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"mirror\"}",
   "refresh",
   "toast success v2 to mirror",
-  "task Push tag",
+  "task Push v2",
   "action pushTag {\"tag\":\"v2\",\"remote\":\"origin\"}",
   "refresh",
   "toast success v2 to origin"
