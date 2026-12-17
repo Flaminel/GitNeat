@@ -509,7 +509,7 @@
   "toast success main to origin"
  ],
  "behind / commit second / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "behind / commit second / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -707,7 +707,8 @@
  "behind / commit topic work / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "behind / commit topic work / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -747,7 +748,11 @@
   "pickDirectory"
  ],
  "behind / commit topic work / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "behind / commit topic work / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -797,7 +802,7 @@
   "refresh"
  ],
  "behind / commit topic work / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "behind / commit topic work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -1608,7 +1613,7 @@
   "toast success main to origin"
  ],
  "behind / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "behind / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -1788,7 +1793,7 @@
   "toast success main to origin"
  ],
  "behind / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "behind / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -1984,7 +1989,8 @@
  "behind / ref local:topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "behind / ref local:topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -2024,7 +2030,11 @@
   "pickDirectory"
  ],
  "behind / ref local:topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "behind / ref local:topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -2074,7 +2084,7 @@
   "refresh"
  ],
  "behind / ref local:topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "behind / ref local:topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -2232,7 +2242,8 @@
  "behind / ref local:topic panel=true / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "behind / ref local:topic panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -2256,7 +2267,11 @@
   "pickDirectory"
  ],
  "behind / ref local:topic panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "behind / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
@@ -2287,7 +2302,7 @@
   "refresh"
  ],
  "behind / ref local:topic panel=true / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "behind / ref local:topic panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -2862,7 +2877,8 @@
  "behind / ref remote:origin/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -2902,7 +2918,11 @@
   "pickDirectory"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -2952,7 +2972,7 @@
   "refresh"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -3352,7 +3372,10 @@
   }
  ],
  "behind / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "behind / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -3754,7 +3777,8 @@
  "branches / commit second / darwin: id g1:checkout:0": [
   "task Checkout merged",
   "action checkoutRef {\"name\":\"merged\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/merged"
  ],
  "branches / commit second / darwin: id g1:checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -3774,7 +3798,11 @@
   "pickDirectory"
  ],
  "branches / commit second / darwin: id g1:delete:0": [
-  "confirm Delete branch | Delete merged?"
+  "banner This is a destructive operation, are you sure you want to delete \"merged\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"merged\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / commit second / darwin: id g1:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -3946,7 +3974,8 @@
  "branches / commit side work / darwin: id checkout:0": [
   "task Checkout feature/deep",
   "action checkoutRef {\"name\":\"feature/deep\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature/deep"
  ],
  "branches / commit side work / darwin: id checkoutCommit": [
   "task Checkout 5ccac36",
@@ -3978,7 +4007,11 @@
   "pickDirectory"
  ],
  "branches / commit side work / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature/deep?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature/deep\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature/deep\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / commit side work / darwin: id fastForwardHead": [
   "task Merge feature/deep",
@@ -3998,7 +4031,7 @@
   "refresh"
  ],
  "branches / commit side work / darwin: id renameBranch": [
-  "prompt Rename feature/deep"
+  "bar Rename 'feature/deep' to:"
  ],
  "branches / commit side work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
@@ -4152,7 +4185,8 @@
  "branches / commit unmerged work / darwin: id checkout:0": [
   "task Checkout unmerged",
   "action checkoutRef {\"name\":\"unmerged\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/unmerged"
  ],
  "branches / commit unmerged work / darwin: id checkoutCommit": [
   "task Checkout 796f3aa",
@@ -4184,7 +4218,11 @@
   "pickDirectory"
  ],
  "branches / commit unmerged work / darwin: id delete:0": [
-  "confirm Delete branch | Delete unmerged?"
+  "banner This is a destructive operation, are you sure you want to delete \"unmerged\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"unmerged\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / commit unmerged work / darwin: id fastForwardHead": [
   "task Merge unmerged",
@@ -4204,7 +4242,7 @@
   "refresh"
  ],
  "branches / commit unmerged work / darwin: id renameBranch": [
-  "prompt Rename unmerged"
+  "bar Rename 'unmerged' to:"
  ],
  "branches / commit unmerged work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
@@ -5049,7 +5087,8 @@
  "branches / ref local:feature/deep panel=false / darwin: id checkout:0": [
   "task Checkout feature/deep",
   "action checkoutRef {\"name\":\"feature/deep\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature/deep"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ccac36",
@@ -5081,7 +5120,11 @@
   "pickDirectory"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature/deep?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature/deep\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature/deep\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / ref local:feature/deep panel=false / darwin: id fastForwardHead": [
   "task Merge feature/deep",
@@ -5101,7 +5144,7 @@
   "refresh"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id renameBranch": [
-  "prompt Rename feature/deep"
+  "bar Rename 'feature/deep' to:"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
@@ -5238,7 +5281,8 @@
  "branches / ref local:feature/deep panel=true / darwin: id checkout:0": [
   "task Checkout feature/deep",
   "action checkoutRef {\"name\":\"feature/deep\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature/deep"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -5262,7 +5306,11 @@
   "pickDirectory"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature/deep?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature/deep\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature/deep\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / ref local:feature/deep panel=true / darwin: id fastForwardHead": [
   "task Merge feature/deep",
@@ -5282,7 +5330,7 @@
   "refresh"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id renameBranch": [
-  "prompt Rename feature/deep"
+  "bar Rename 'feature/deep' to:"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
@@ -5452,7 +5500,7 @@
   "refresh"
  ],
  "branches / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "branches / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -5603,7 +5651,7 @@
   "refresh"
  ],
  "branches / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "branches / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -5754,7 +5802,8 @@
  "branches / ref local:merged panel=false / darwin: id checkout:0": [
   "task Checkout merged",
   "action checkoutRef {\"name\":\"merged\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/merged"
  ],
  "branches / ref local:merged panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -5783,7 +5832,11 @@
   "pickDirectory"
  ],
  "branches / ref local:merged panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete merged?"
+  "banner This is a destructive operation, are you sure you want to delete \"merged\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"merged\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / ref local:merged panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -5799,7 +5852,7 @@
   "refresh"
  ],
  "branches / ref local:merged panel=false / darwin: id renameBranch": [
-  "prompt Rename merged"
+  "bar Rename 'merged' to:"
  ],
  "branches / ref local:merged panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -5935,7 +5988,8 @@
  "branches / ref local:merged panel=true / darwin: id checkout:0": [
   "task Checkout merged",
   "action checkoutRef {\"name\":\"merged\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/merged"
  ],
  "branches / ref local:merged panel=true / darwin: id copyBranchName": [
   "copy merged"
@@ -5956,7 +6010,11 @@
   "pickDirectory"
  ],
  "branches / ref local:merged panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete merged?"
+  "banner This is a destructive operation, are you sure you want to delete \"merged\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"merged\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / ref local:merged panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -5972,7 +6030,7 @@
   "refresh"
  ],
  "branches / ref local:merged panel=true / darwin: id renameBranch": [
-  "prompt Rename merged"
+  "bar Rename 'merged' to:"
  ],
  "branches / ref local:merged panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -6124,7 +6182,8 @@
  "branches / ref local:unmerged panel=false / darwin: id checkout:0": [
   "task Checkout unmerged",
   "action checkoutRef {\"name\":\"unmerged\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/unmerged"
  ],
  "branches / ref local:unmerged panel=false / darwin: id checkoutCommit": [
   "task Checkout 796f3aa",
@@ -6156,7 +6215,11 @@
   "pickDirectory"
  ],
  "branches / ref local:unmerged panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete unmerged?"
+  "banner This is a destructive operation, are you sure you want to delete \"unmerged\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"unmerged\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / ref local:unmerged panel=false / darwin: id fastForwardHead": [
   "task Merge unmerged",
@@ -6176,7 +6239,7 @@
   "refresh"
  ],
  "branches / ref local:unmerged panel=false / darwin: id renameBranch": [
-  "prompt Rename unmerged"
+  "bar Rename 'unmerged' to:"
  ],
  "branches / ref local:unmerged panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
@@ -6313,7 +6376,8 @@
  "branches / ref local:unmerged panel=true / darwin: id checkout:0": [
   "task Checkout unmerged",
   "action checkoutRef {\"name\":\"unmerged\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/unmerged"
  ],
  "branches / ref local:unmerged panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -6337,7 +6401,11 @@
   "pickDirectory"
  ],
  "branches / ref local:unmerged panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete unmerged?"
+  "banner This is a destructive operation, are you sure you want to delete \"unmerged\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"unmerged\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "branches / ref local:unmerged panel=true / darwin: id fastForwardHead": [
   "task Merge unmerged",
@@ -6357,7 +6425,7 @@
   "refresh"
  ],
  "branches / ref local:unmerged panel=true / darwin: id renameBranch": [
-  "prompt Rename unmerged"
+  "bar Rename 'unmerged' to:"
  ],
  "branches / ref local:unmerged panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
@@ -6520,7 +6588,10 @@
   }
  ],
  "branches / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "branches / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -6688,7 +6759,8 @@
  "detached / commit fifth / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "detached / commit fifth / darwin: id checkoutCommit": [
   "task Checkout bef3227",
@@ -6720,10 +6792,14 @@
   "pickDirectory"
  ],
  "detached / commit fifth / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "detached / commit fifth / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "detached / commit fifth / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to bef3227 and discard all changes?"
@@ -7648,7 +7724,8 @@
  "detached / ref local:main panel=false / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "detached / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout bef3227",
@@ -7680,10 +7757,14 @@
   "pickDirectory"
  ],
  "detached / ref local:main panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "detached / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "detached / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to bef3227 and discard all changes?"
@@ -7805,7 +7886,8 @@
  "detached / ref local:main panel=true / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "detached / ref local:main panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -7829,10 +7911,14 @@
   "pickDirectory"
  ],
  "detached / ref local:main panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "detached / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "detached / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to bef3227 and discard all changes?"
@@ -8240,7 +8326,10 @@
   }
  ],
  "detached / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "detached / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -8598,7 +8687,7 @@
   "refresh"
  ],
  "dirty / commit second / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "dirty / commit second / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -8851,7 +8940,10 @@
   "copy a.txt"
  ],
  "dirty / file a.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will permanently discard unstaged changes to \"a.txt\". Are you sure you want to continue?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -8910,7 +9002,10 @@
   "copy a.txt"
  ],
  "dirty / file a.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will permanently discard unstaged changes to \"a.txt\". Are you sure you want to continue?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -9153,7 +9248,10 @@
   "copy b.txt"
  ],
  "dirty / file b.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to b.txt?"
+  "banner This will discard all staged and unstaged changes to \"b.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"b.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file b.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -9212,7 +9310,10 @@
   "copy b.txt"
  ],
  "dirty / file b.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to b.txt?"
+  "banner This will discard all staged and unstaged changes to \"b.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"b.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file b.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -9535,7 +9636,10 @@
   "copy new.txt"
  ],
  "dirty / file new.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to new.txt?"
+  "banner This will discard all staged and unstaged changes to \"new.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"new.txt\",\"untracked\":true,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file new.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true,\"tool\":\"\"}"
@@ -9594,7 +9698,10 @@
   "copy new.txt"
  ],
  "dirty / file new.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to new.txt?"
+  "banner This will discard all staged and unstaged changes to \"new.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"new.txt\",\"untracked\":true,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file new.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true,\"tool\":\"\"}"
@@ -9837,7 +9944,10 @@
   "copy staged.txt"
  ],
  "dirty / file staged.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to staged.txt?"
+  "banner This will discard all staged and unstaged changes to \"staged.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"staged.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file staged.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -9896,7 +10006,10 @@
   "copy staged.txt"
  ],
  "dirty / file staged.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to staged.txt?"
+  "banner This will discard all staged and unstaged changes to \"staged.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"staged.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty / file staged.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -10203,7 +10316,7 @@
   "refresh"
  ],
  "dirty / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "dirty / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -10354,7 +10467,7 @@
   "refresh"
  ],
  "dirty / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "dirty / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -10517,7 +10630,10 @@
   }
  ],
  "dirty / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "dirty / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -10706,7 +10822,10 @@
   "copy a.txt"
  ],
  "dirty-win32 / file a.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will permanently discard unstaged changes to \"a.txt\". Are you sure you want to continue?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty-win32 / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -10857,7 +10976,10 @@
   "copy b.txt"
  ],
  "dirty-win32 / file b.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to b.txt?"
+  "banner This will discard all staged and unstaged changes to \"b.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"b.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty-win32 / file b.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -11048,7 +11170,10 @@
   "copy new.txt"
  ],
  "dirty-win32 / file new.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to new.txt?"
+  "banner This will discard all staged and unstaged changes to \"new.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"new.txt\",\"untracked\":true,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty-win32 / file new.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"new.txt\",\"untracked\":true,\"tool\":\"\"}"
@@ -11199,7 +11324,10 @@
   "copy staged.txt"
  ],
  "dirty-win32 / file staged.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to staged.txt?"
+  "banner This will discard all staged and unstaged changes to \"staged.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"staged.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "dirty-win32 / file staged.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"staged.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -11555,7 +11683,7 @@
   "toast success main to origin"
  ],
  "diverged / commit local work / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "diverged / commit local work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to cfd5853 and discard all changes?"
@@ -12109,7 +12237,8 @@
  "diverged / commit topic work / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "diverged / commit topic work / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -12149,7 +12278,11 @@
   "pickDirectory"
  ],
  "diverged / commit topic work / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "diverged / commit topic work / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -12197,7 +12330,7 @@
   "refresh"
  ],
  "diverged / commit topic work / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "diverged / commit topic work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -12968,7 +13101,7 @@
   "toast success main to origin"
  ],
  "diverged / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "diverged / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to cfd5853 and discard all changes?"
@@ -13152,7 +13285,7 @@
   "toast success main to origin"
  ],
  "diverged / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "diverged / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to cfd5853 and discard all changes?"
@@ -13348,7 +13481,8 @@
  "diverged / ref local:topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "diverged / ref local:topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -13388,7 +13522,11 @@
   "pickDirectory"
  ],
  "diverged / ref local:topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "diverged / ref local:topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -13436,7 +13574,7 @@
   "refresh"
  ],
  "diverged / ref local:topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "diverged / ref local:topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -13594,7 +13732,8 @@
  "diverged / ref local:topic panel=true / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "diverged / ref local:topic panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -13618,7 +13757,11 @@
   "pickDirectory"
  ],
  "diverged / ref local:topic panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "diverged / ref local:topic panel=true / darwin: id merge": [
   "task Merge topic",
@@ -13647,7 +13790,7 @@
   "refresh"
  ],
  "diverged / ref local:topic panel=true / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "diverged / ref local:topic panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -14218,7 +14361,8 @@
  "diverged / ref remote:origin/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -14258,7 +14402,11 @@
   "pickDirectory"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -14306,7 +14454,7 @@
   "refresh"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -14704,7 +14852,10 @@
   }
  ],
  "diverged / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "diverged / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -15068,7 +15219,7 @@
   "refresh"
  ],
  "ff-behind / commit feature two / darwin: id renameBranch": [
-  "prompt Rename feature"
+  "bar Rename 'feature' to:"
  ],
  "ff-behind / commit feature two / darwin: id reset:hard": [
   "confirm Hard reset | Reset feature to 2175d73 and discard all changes?"
@@ -15382,7 +15533,8 @@
  "ff-behind / commit second / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "ff-behind / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -15414,7 +15566,11 @@
   "pickDirectory"
  ],
  "ff-behind / commit second / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "ff-behind / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of feature?"
@@ -15461,7 +15617,7 @@
   "refresh"
  ],
  "ff-behind / commit second / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "ff-behind / commit second / darwin: id reset:hard": [
   "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
@@ -15987,7 +16143,7 @@
   "refresh"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id renameBranch": [
-  "prompt Rename feature"
+  "bar Rename 'feature' to:"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset feature to 2175d73 and discard all changes?"
@@ -16142,7 +16298,7 @@
   "refresh"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id renameBranch": [
-  "prompt Rename feature"
+  "bar Rename 'feature' to:"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset feature to 2175d73 and discard all changes?"
@@ -16317,7 +16473,8 @@
  "ff-behind / ref local:main panel=false / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "ff-behind / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -16349,7 +16506,11 @@
   "pickDirectory"
  ],
  "ff-behind / ref local:main panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "ff-behind / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of feature?"
@@ -16396,7 +16557,7 @@
   "refresh"
  ],
  "ff-behind / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "ff-behind / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
@@ -16556,7 +16717,8 @@
  "ff-behind / ref local:main panel=true / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "ff-behind / ref local:main panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -16580,7 +16742,11 @@
   "pickDirectory"
  ],
  "ff-behind / ref local:main panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "ff-behind / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of feature?"
@@ -16627,7 +16793,7 @@
   "refresh"
  ],
  "ff-behind / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "ff-behind / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
@@ -16790,7 +16956,10 @@
   }
  ],
  "ff-behind / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "ff-behind / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -17086,7 +17255,8 @@
  "ff-head / commit feature two / darwin: id checkout:0": [
   "task Checkout feature",
   "action checkoutRef {\"name\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature"
  ],
  "ff-head / commit feature two / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
@@ -17118,7 +17288,11 @@
   "pickDirectory"
  ],
  "ff-head / commit feature two / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "ff-head / commit feature two / darwin: id fastForwardHead": [
   "task Merge feature",
@@ -17138,7 +17312,7 @@
   "refresh"
  ],
  "ff-head / commit feature two / darwin: id renameBranch": [
-  "prompt Rename feature"
+  "bar Rename 'feature' to:"
  ],
  "ff-head / commit feature two / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
@@ -17447,7 +17621,7 @@
   "refresh"
  ],
  "ff-head / commit second / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "ff-head / commit second / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -17929,7 +18103,8 @@
  "ff-head / ref local:feature panel=false / darwin: id checkout:0": [
   "task Checkout feature",
   "action checkoutRef {\"name\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature"
  ],
  "ff-head / ref local:feature panel=false / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
@@ -17961,7 +18136,11 @@
   "pickDirectory"
  ],
  "ff-head / ref local:feature panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "ff-head / ref local:feature panel=false / darwin: id fastForwardHead": [
   "task Merge feature",
@@ -17981,7 +18160,7 @@
   "refresh"
  ],
  "ff-head / ref local:feature panel=false / darwin: id renameBranch": [
-  "prompt Rename feature"
+  "bar Rename 'feature' to:"
  ],
  "ff-head / ref local:feature panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
@@ -18118,7 +18297,8 @@
  "ff-head / ref local:feature panel=true / darwin: id checkout:0": [
   "task Checkout feature",
   "action checkoutRef {\"name\":\"feature\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature"
  ],
  "ff-head / ref local:feature panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -18142,7 +18322,11 @@
   "pickDirectory"
  ],
  "ff-head / ref local:feature panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "ff-head / ref local:feature panel=true / darwin: id fastForwardHead": [
   "task Merge feature",
@@ -18162,7 +18346,7 @@
   "refresh"
  ],
  "ff-head / ref local:feature panel=true / darwin: id renameBranch": [
-  "prompt Rename feature"
+  "bar Rename 'feature' to:"
  ],
  "ff-head / ref local:feature panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
@@ -18332,7 +18516,7 @@
   "refresh"
  ],
  "ff-head / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "ff-head / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -18483,7 +18667,7 @@
   "refresh"
  ],
  "ff-head / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "ff-head / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -18646,7 +18830,10 @@
   }
  ],
  "ff-head / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "ff-head / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -18851,7 +19038,7 @@
   "refresh"
  ],
  "linear / commit fifth / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "linear / commit fifth / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to bef3227 and discard all changes?"
@@ -19859,7 +20046,7 @@
   "refresh"
  ],
  "linear / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "linear / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to bef3227 and discard all changes?"
@@ -20014,7 +20201,7 @@
   "refresh"
  ],
  "linear / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "linear / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to bef3227 and discard all changes?"
@@ -20177,7 +20364,10 @@
   }
  ],
  "linear / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "linear / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -20378,7 +20568,7 @@
   "refresh"
  ],
  "merges / commit after merge / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "merges / commit after merge / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 83a4844 and discard all changes?"
@@ -20532,7 +20722,8 @@
  "merges / commit feature work / darwin: id checkout:0": [
   "task Checkout feat",
   "action checkoutRef {\"name\":\"feat\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feat"
  ],
  "merges / commit feature work / darwin: id checkoutCommit": [
   "task Checkout 9db25d7",
@@ -20564,7 +20755,11 @@
   "pickDirectory"
  ],
  "merges / commit feature work / darwin: id delete:0": [
-  "confirm Delete branch | Delete feat?"
+  "banner This is a destructive operation, are you sure you want to delete \"feat\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feat\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "merges / commit feature work / darwin: id fastForwardRef": [
   "task Fast-forward",
@@ -20588,7 +20783,7 @@
   "refresh"
  ],
  "merges / commit feature work / darwin: id renameBranch": [
-  "prompt Rename feat"
+  "bar Rename 'feat' to:"
  ],
  "merges / commit feature work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
@@ -21540,7 +21735,8 @@
  "merges / ref local:feat panel=false / darwin: id checkout:0": [
   "task Checkout feat",
   "action checkoutRef {\"name\":\"feat\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feat"
  ],
  "merges / ref local:feat panel=false / darwin: id checkoutCommit": [
   "task Checkout 9db25d7",
@@ -21572,7 +21768,11 @@
   "pickDirectory"
  ],
  "merges / ref local:feat panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete feat?"
+  "banner This is a destructive operation, are you sure you want to delete \"feat\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feat\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "merges / ref local:feat panel=false / darwin: id fastForwardRef": [
   "task Fast-forward",
@@ -21596,7 +21796,7 @@
   "refresh"
  ],
  "merges / ref local:feat panel=false / darwin: id renameBranch": [
-  "prompt Rename feat"
+  "bar Rename 'feat' to:"
  ],
  "merges / ref local:feat panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
@@ -21733,7 +21933,8 @@
  "merges / ref local:feat panel=true / darwin: id checkout:0": [
   "task Checkout feat",
   "action checkoutRef {\"name\":\"feat\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feat"
  ],
  "merges / ref local:feat panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -21757,7 +21958,11 @@
   "pickDirectory"
  ],
  "merges / ref local:feat panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete feat?"
+  "banner This is a destructive operation, are you sure you want to delete \"feat\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feat\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "merges / ref local:feat panel=true / darwin: id fastForwardRef": [
   "task Fast-forward",
@@ -21781,7 +21986,7 @@
   "refresh"
  ],
  "merges / ref local:feat panel=true / darwin: id renameBranch": [
-  "prompt Rename feat"
+  "bar Rename 'feat' to:"
  ],
  "merges / ref local:feat panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
@@ -21951,7 +22156,7 @@
   "refresh"
  ],
  "merges / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "merges / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 83a4844 and discard all changes?"
@@ -22102,7 +22307,7 @@
   "refresh"
  ],
  "merges / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "merges / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 83a4844 and discard all changes?"
@@ -22265,7 +22470,10 @@
   }
  ],
  "merges / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "merges / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -22627,7 +22835,7 @@
   "refresh"
  ],
  "merging / commit main change / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "merging / commit main change / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
@@ -22953,7 +23161,8 @@
  "merging / commit side change / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "merging / commit side change / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
@@ -22988,7 +23197,11 @@
   "pickDirectory"
  ],
  "merging / commit side change / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "merging / commit side change / darwin: id merge": [
   "task Merge side",
@@ -23006,7 +23219,7 @@
   "refresh"
  ],
  "merging / commit side change / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "merging / commit side change / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
@@ -23375,7 +23588,10 @@
   "copy a.txt"
  ],
  "merging / file a.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":true}",
+  "refresh"
  ],
  "merging / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -23434,7 +23650,10 @@
   "copy a.txt"
  ],
  "merging / file a.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":true}",
+  "refresh"
  ],
  "merging / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -23757,7 +23976,10 @@
   "copy ok.txt"
  ],
  "merging / file ok.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to ok.txt?"
+  "banner This will discard all staged and unstaged changes to \"ok.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"ok.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "merging / file ok.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -23816,7 +24038,10 @@
   "copy ok.txt"
  ],
  "merging / file ok.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to ok.txt?"
+  "banner This will discard all staged and unstaged changes to \"ok.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"ok.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "merging / file ok.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"ok.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -24059,7 +24284,10 @@
   "copy untracked.txt"
  ],
  "merging / file untracked.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to untracked.txt?"
+  "banner This will discard all staged and unstaged changes to \"untracked.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"untracked.txt\",\"untracked\":true,\"conflicted\":false}",
+  "refresh"
  ],
  "merging / file untracked.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true,\"tool\":\"\"}"
@@ -24118,7 +24346,10 @@
   "copy untracked.txt"
  ],
  "merging / file untracked.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to untracked.txt?"
+  "banner This will discard all staged and unstaged changes to \"untracked.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"untracked.txt\",\"untracked\":true,\"conflicted\":false}",
+  "refresh"
  ],
  "merging / file untracked.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"untracked.txt\",\"untracked\":true,\"tool\":\"\"}"
@@ -24414,7 +24645,7 @@
   "refresh"
  ],
  "merging / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "merging / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
@@ -24569,7 +24800,7 @@
   "refresh"
  ],
  "merging / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "merging / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
@@ -24721,7 +24952,8 @@
  "merging / ref local:side panel=false / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "merging / ref local:side panel=false / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
@@ -24753,7 +24985,11 @@
   "pickDirectory"
  ],
  "merging / ref local:side panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "merging / ref local:side panel=false / darwin: id merge": [
   "task Merge side",
@@ -24771,7 +25007,7 @@
   "refresh"
  ],
  "merging / ref local:side panel=false / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "merging / ref local:side panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
@@ -24908,7 +25144,8 @@
  "merging / ref local:side panel=true / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "merging / ref local:side panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -24932,7 +25169,11 @@
   "pickDirectory"
  ],
  "merging / ref local:side panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "merging / ref local:side panel=true / darwin: id merge": [
   "task Merge side",
@@ -24950,7 +25191,7 @@
   "refresh"
  ],
  "merging / ref local:side panel=true / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "merging / ref local:side panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
@@ -25113,7 +25354,10 @@
   }
  ],
  "merging / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "merging / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -25318,7 +25562,7 @@
   "refresh"
  ],
  "orphan / commit fifth / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "orphan / commit fifth / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to bef3227 and discard all changes?"
@@ -25768,7 +26012,8 @@
  "orphan / commit other work / darwin: id checkout:0": [
   "task Checkout other",
   "action checkoutRef {\"name\":\"other\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/other"
  ],
  "orphan / commit other work / darwin: id checkoutCommit": [
   "task Checkout 2cace29",
@@ -25800,7 +26045,11 @@
   "pickDirectory"
  ],
  "orphan / commit other work / darwin: id delete:0": [
-  "confirm Delete branch | Delete other?"
+  "banner This is a destructive operation, are you sure you want to delete \"other\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"other\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "orphan / commit other work / darwin: id merge": [
   "task Merge other",
@@ -25818,7 +26067,7 @@
   "refresh"
  ],
  "orphan / commit other work / darwin: id renameBranch": [
-  "prompt Rename other"
+  "bar Rename 'other' to:"
  ],
  "orphan / commit other work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
@@ -26634,7 +26883,7 @@
   "refresh"
  ],
  "orphan / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "orphan / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to bef3227 and discard all changes?"
@@ -26789,7 +27038,7 @@
   "refresh"
  ],
  "orphan / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "orphan / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to bef3227 and discard all changes?"
@@ -26941,7 +27190,8 @@
  "orphan / ref local:other panel=false / darwin: id checkout:0": [
   "task Checkout other",
   "action checkoutRef {\"name\":\"other\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/other"
  ],
  "orphan / ref local:other panel=false / darwin: id checkoutCommit": [
   "task Checkout 2cace29",
@@ -26973,7 +27223,11 @@
   "pickDirectory"
  ],
  "orphan / ref local:other panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete other?"
+  "banner This is a destructive operation, are you sure you want to delete \"other\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"other\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "orphan / ref local:other panel=false / darwin: id merge": [
   "task Merge other",
@@ -26991,7 +27245,7 @@
   "refresh"
  ],
  "orphan / ref local:other panel=false / darwin: id renameBranch": [
-  "prompt Rename other"
+  "bar Rename 'other' to:"
  ],
  "orphan / ref local:other panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
@@ -27128,7 +27382,8 @@
  "orphan / ref local:other panel=true / darwin: id checkout:0": [
   "task Checkout other",
   "action checkoutRef {\"name\":\"other\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/other"
  ],
  "orphan / ref local:other panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -27152,7 +27407,11 @@
   "pickDirectory"
  ],
  "orphan / ref local:other panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete other?"
+  "banner This is a destructive operation, are you sure you want to delete \"other\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"other\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "orphan / ref local:other panel=true / darwin: id merge": [
   "task Merge other",
@@ -27170,7 +27429,7 @@
   "refresh"
  ],
  "orphan / ref local:other panel=true / darwin: id renameBranch": [
-  "prompt Rename other"
+  "bar Rename 'other' to:"
  ],
  "orphan / ref local:other panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
@@ -27333,7 +27592,10 @@
   }
  ],
  "orphan / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "orphan / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -27695,7 +27957,7 @@
   "refresh"
  ],
  "picking / commit main change / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "picking / commit main change / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
@@ -28021,7 +28283,8 @@
  "picking / commit side change / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "picking / commit side change / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
@@ -28056,7 +28319,11 @@
   "pickDirectory"
  ],
  "picking / commit side change / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "picking / commit side change / darwin: id merge": [
   "task Merge side",
@@ -28074,7 +28341,7 @@
   "refresh"
  ],
  "picking / commit side change / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "picking / commit side change / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
@@ -28443,7 +28710,10 @@
   "copy a.txt"
  ],
  "picking / file a.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":true}",
+  "refresh"
  ],
  "picking / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -28502,7 +28772,10 @@
   "copy a.txt"
  ],
  "picking / file a.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":true}",
+  "refresh"
  ],
  "picking / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -28878,7 +29151,7 @@
   "refresh"
  ],
  "picking / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "picking / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
@@ -29033,7 +29306,7 @@
   "refresh"
  ],
  "picking / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "picking / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
@@ -29185,7 +29458,8 @@
  "picking / ref local:side panel=false / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "picking / ref local:side panel=false / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
@@ -29217,7 +29491,11 @@
   "pickDirectory"
  ],
  "picking / ref local:side panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "picking / ref local:side panel=false / darwin: id merge": [
   "task Merge side",
@@ -29235,7 +29513,7 @@
   "refresh"
  ],
  "picking / ref local:side panel=false / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "picking / ref local:side panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
@@ -29372,7 +29650,8 @@
  "picking / ref local:side panel=true / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "picking / ref local:side panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -29396,7 +29675,11 @@
   "pickDirectory"
  ],
  "picking / ref local:side panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "picking / ref local:side panel=true / darwin: id merge": [
   "task Merge side",
@@ -29414,7 +29697,7 @@
   "refresh"
  ],
  "picking / ref local:side panel=true / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "picking / ref local:side panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
@@ -29577,7 +29860,10 @@
   }
  ],
  "picking / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "picking / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -29875,7 +30161,8 @@
  "rebasing / commit main change / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "rebasing / commit main change / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
@@ -29910,10 +30197,14 @@
   "pickDirectory"
  ],
  "rebasing / commit main change / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "rebasing / commit main change / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "rebasing / commit main change / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 5ce4014 and discard all changes?"
@@ -30306,7 +30597,8 @@
  "rebasing / commit side change / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "rebasing / commit side change / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
@@ -30341,10 +30633,14 @@
   "pickDirectory"
  ],
  "rebasing / commit side change / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "rebasing / commit side change / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "rebasing / commit side change / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 9222b98 and discard all changes?"
@@ -30667,7 +30963,10 @@
   "copy a.txt"
  ],
  "rebasing / file a.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":true}",
+  "refresh"
  ],
  "rebasing / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -30726,7 +31025,10 @@
   "copy a.txt"
  ],
  "rebasing / file a.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":true}",
+  "refresh"
  ],
  "rebasing / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -31056,7 +31358,8 @@
  "rebasing / ref local:main panel=false / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "rebasing / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
@@ -31088,10 +31391,14 @@
   "pickDirectory"
  ],
  "rebasing / ref local:main panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "rebasing / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "rebasing / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 5ce4014 and discard all changes?"
@@ -31213,7 +31520,8 @@
  "rebasing / ref local:main panel=true / darwin: id checkout:0": [
   "task Checkout main",
   "action checkoutRef {\"name\":\"main\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/main"
  ],
  "rebasing / ref local:main panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -31237,10 +31545,14 @@
   "pickDirectory"
  ],
  "rebasing / ref local:main panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete main?"
+  "banner This is a destructive operation, are you sure you want to delete \"main\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"main\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "rebasing / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "rebasing / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 5ce4014 and discard all changes?"
@@ -31377,7 +31689,8 @@
  "rebasing / ref local:side panel=false / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "rebasing / ref local:side panel=false / darwin: id checkoutCommit": [
   "task Checkout 9222b98",
@@ -31409,10 +31722,14 @@
   "pickDirectory"
  ],
  "rebasing / ref local:side panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "rebasing / ref local:side panel=false / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "rebasing / ref local:side panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 9222b98 and discard all changes?"
@@ -31534,7 +31851,8 @@
  "rebasing / ref local:side panel=true / darwin: id checkout:0": [
   "task Checkout side",
   "action checkoutRef {\"name\":\"side\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/side"
  ],
  "rebasing / ref local:side panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -31558,10 +31876,14 @@
   "pickDirectory"
  ],
  "rebasing / ref local:side panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete side?"
+  "banner This is a destructive operation, are you sure you want to delete \"side\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"side\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "rebasing / ref local:side panel=true / darwin: id renameBranch": [
-  "prompt Rename side"
+  "bar Rename 'side' to:"
  ],
  "rebasing / ref local:side panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset HEAD to 9222b98 and discard all changes?"
@@ -31724,7 +32046,10 @@
   }
  ],
  "rebasing / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "rebasing / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -32142,7 +32467,7 @@
   "toast success main to origin"
  ],
  "remote / commit second / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "remote / commit second / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -32343,7 +32668,8 @@
  "remote / commit topic work / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "remote / commit topic work / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -32383,7 +32709,11 @@
   "pickDirectory"
  ],
  "remote / commit topic work / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "remote / commit topic work / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -32433,7 +32763,7 @@
   "refresh"
  ],
  "remote / commit topic work / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "remote / commit topic work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -33176,7 +33506,7 @@
   "toast success main to origin"
  ],
  "remote / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "remote / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -33359,7 +33689,7 @@
   "toast success main to origin"
  ],
  "remote / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "remote / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -33555,7 +33885,8 @@
  "remote / ref local:topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "remote / ref local:topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -33595,7 +33926,11 @@
   "pickDirectory"
  ],
  "remote / ref local:topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "remote / ref local:topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -33645,7 +33980,7 @@
   "refresh"
  ],
  "remote / ref local:topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "remote / ref local:topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -33803,7 +34138,8 @@
  "remote / ref local:topic panel=true / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "remote / ref local:topic panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -33827,7 +34163,11 @@
   "pickDirectory"
  ],
  "remote / ref local:topic panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "remote / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
@@ -33858,7 +34198,7 @@
   "refresh"
  ],
  "remote / ref local:topic panel=true / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "remote / ref local:topic panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -34111,7 +34451,7 @@
   "toast success main to origin"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -34473,7 +34813,8 @@
  "remote / ref remote:origin/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -34513,7 +34854,11 @@
   "pickDirectory"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -34563,7 +34908,7 @@
   "refresh"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -34963,7 +35308,10 @@
   }
  ],
  "remote / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "remote / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -35747,7 +36095,8 @@
  "slashes / commit topic work / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "slashes / commit topic work / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -35787,7 +36136,11 @@
   "pickDirectory"
  ],
  "slashes / commit topic work / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "slashes / commit topic work / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -35837,7 +36190,7 @@
   "refresh"
  ],
  "slashes / commit topic work / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "slashes / commit topic work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -36012,7 +36365,8 @@
  "slashes / commit x work / darwin: id checkout:0": [
   "task Checkout feature/x",
   "action checkoutRef {\"name\":\"feature/x\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature/x"
  ],
  "slashes / commit x work / darwin: id checkoutCommit": [
   "task Checkout 03fff52",
@@ -36044,7 +36398,11 @@
   "pickDirectory"
  ],
  "slashes / commit x work / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature/x?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature/x\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature/x\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "slashes / commit x work / darwin: id fastForwardHead": [
   "task Merge feature/x",
@@ -36070,7 +36428,7 @@
   "refresh"
  ],
  "slashes / commit x work / darwin: id renameBranch": [
-  "prompt Rename feature/x"
+  "bar Rename 'feature/x' to:"
  ],
  "slashes / commit x work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
@@ -37093,7 +37451,8 @@
  "slashes / ref local:feature/x panel=false / darwin: id checkout:0": [
   "task Checkout feature/x",
   "action checkoutRef {\"name\":\"feature/x\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature/x"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id checkoutCommit": [
   "task Checkout 03fff52",
@@ -37125,7 +37484,11 @@
   "pickDirectory"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature/x?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature/x\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature/x\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "slashes / ref local:feature/x panel=false / darwin: id fastForwardHead": [
   "task Merge feature/x",
@@ -37151,7 +37514,7 @@
   "refresh"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id renameBranch": [
-  "prompt Rename feature/x"
+  "bar Rename 'feature/x' to:"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
@@ -37306,7 +37669,8 @@
  "slashes / ref local:feature/x panel=true / darwin: id checkout:0": [
   "task Checkout feature/x",
   "action checkoutRef {\"name\":\"feature/x\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/feature/x"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -37330,7 +37694,11 @@
   "pickDirectory"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete feature/x?"
+  "banner This is a destructive operation, are you sure you want to delete \"feature/x\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"feature/x\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "slashes / ref local:feature/x panel=true / darwin: id fastForwardHead": [
   "task Merge feature/x",
@@ -37356,7 +37724,7 @@
   "refresh"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id renameBranch": [
-  "prompt Rename feature/x"
+  "bar Rename 'feature/x' to:"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
@@ -37609,7 +37977,7 @@
   "toast success main to origin"
  ],
  "slashes / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "slashes / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -37792,7 +38160,7 @@
   "toast success main to origin"
  ],
  "slashes / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "slashes / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -37988,7 +38356,8 @@
  "slashes / ref local:topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "slashes / ref local:topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -38028,7 +38397,11 @@
   "pickDirectory"
  ],
  "slashes / ref local:topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "slashes / ref local:topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -38078,7 +38451,7 @@
   "refresh"
  ],
  "slashes / ref local:topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "slashes / ref local:topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -38236,7 +38609,8 @@
  "slashes / ref local:topic panel=true / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "slashes / ref local:topic panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -38260,7 +38634,11 @@
   "pickDirectory"
  ],
  "slashes / ref local:topic panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "slashes / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
@@ -38291,7 +38669,7 @@
   "refresh"
  ],
  "slashes / ref local:topic panel=true / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "slashes / ref local:topic panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -38544,7 +38922,7 @@
   "toast success main to origin"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -39255,7 +39633,8 @@
  "slashes / ref remote:origin/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -39295,7 +39674,11 @@
   "pickDirectory"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -39345,7 +39728,7 @@
   "refresh"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -39745,7 +40128,10 @@
   }
  ],
  "slashes / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "slashes / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -40293,7 +40679,7 @@
   "refresh"
  ],
  "stashed / commit third / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "stashed / commit third / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -40691,7 +41077,7 @@
   "refresh"
  ],
  "stashed / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "stashed / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -40846,7 +41232,7 @@
   "refresh"
  ],
  "stashed / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "stashed / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -41060,7 +41446,10 @@
   }
  ],
  "stashed / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "stashed / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -41254,7 +41643,8 @@
  "tags / commit first / darwin: id checkout:0": [
   "task Checkout onTag",
   "action checkoutRef {\"name\":\"onTag\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/onTag"
  ],
  "tags / commit first / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -41286,7 +41676,11 @@
   "pickDirectory"
  ],
  "tags / commit first / darwin: id delete:0": [
-  "confirm Delete branch | Delete onTag?"
+  "banner This is a destructive operation, are you sure you want to delete \"onTag\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"onTag\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "tags / commit first / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 56bdf81 from the history of main?"
@@ -41327,7 +41721,7 @@
   "refresh"
  ],
  "tags / commit first / darwin: id renameBranch": [
-  "prompt Rename onTag"
+  "bar Rename 'onTag' to:"
  ],
  "tags / commit first / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
@@ -41658,7 +42052,7 @@
   "refresh"
  ],
  "tags / commit third / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "tags / commit third / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -42184,7 +42578,7 @@
   "refresh"
  ],
  "tags / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "tags / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -42339,7 +42733,7 @@
   "refresh"
  ],
  "tags / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "tags / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to fd618aa and discard all changes?"
@@ -42502,7 +42896,8 @@
  "tags / ref local:onTag panel=false / darwin: id checkout:0": [
   "task Checkout onTag",
   "action checkoutRef {\"name\":\"onTag\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/onTag"
  ],
  "tags / ref local:onTag panel=false / darwin: id checkoutCommit": [
   "task Checkout 56bdf81",
@@ -42534,7 +42929,11 @@
   "pickDirectory"
  ],
  "tags / ref local:onTag panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete onTag?"
+  "banner This is a destructive operation, are you sure you want to delete \"onTag\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"onTag\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "tags / ref local:onTag panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 56bdf81 from the history of main?"
@@ -42575,7 +42974,7 @@
   "refresh"
  ],
  "tags / ref local:onTag panel=false / darwin: id renameBranch": [
-  "prompt Rename onTag"
+  "bar Rename 'onTag' to:"
  ],
  "tags / ref local:onTag panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
@@ -42723,7 +43122,8 @@
  "tags / ref local:onTag panel=true / darwin: id checkout:0": [
   "task Checkout onTag",
   "action checkoutRef {\"name\":\"onTag\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/onTag"
  ],
  "tags / ref local:onTag panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -42747,7 +43147,11 @@
   "pickDirectory"
  ],
  "tags / ref local:onTag panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete onTag?"
+  "banner This is a destructive operation, are you sure you want to delete \"onTag\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"onTag\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "tags / ref local:onTag panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 56bdf81 from the history of main?"
@@ -42788,7 +43192,7 @@
   "refresh"
  ],
  "tags / ref local:onTag panel=true / darwin: id renameBranch": [
-  "prompt Rename onTag"
+  "bar Rename 'onTag' to:"
  ],
  "tags / ref local:onTag panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
@@ -44169,7 +44573,10 @@
   }
  ],
  "tags / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "tags / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -44587,7 +44994,7 @@
   "toast success main to origin"
  ],
  "tags-remote / commit second / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "tags-remote / commit second / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -44788,7 +45195,8 @@
  "tags-remote / commit topic work / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "tags-remote / commit topic work / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -44828,7 +45236,11 @@
   "pickDirectory"
  ],
  "tags-remote / commit topic work / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "tags-remote / commit topic work / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -44878,7 +45290,7 @@
   "refresh"
  ],
  "tags-remote / commit topic work / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "tags-remote / commit topic work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -45621,7 +46033,7 @@
   "toast success main to origin"
  ],
  "tags-remote / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "tags-remote / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -45804,7 +46216,7 @@
   "toast success main to origin"
  ],
  "tags-remote / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "tags-remote / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -46000,7 +46412,8 @@
  "tags-remote / ref local:topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -46040,7 +46453,11 @@
   "pickDirectory"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "tags-remote / ref local:topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -46090,7 +46507,7 @@
   "refresh"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -46248,7 +46665,8 @@
  "tags-remote / ref local:topic panel=true / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -46272,7 +46690,11 @@
   "pickDirectory"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "tags-remote / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
@@ -46303,7 +46725,7 @@
   "refresh"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -46556,7 +46978,7 @@
   "toast success main to origin"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -46918,7 +47340,8 @@
  "tags-remote / ref remote:origin/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id checkout:1": [
   "task Checkout origin/topic",
@@ -46958,7 +47381,11 @@
   "pickDirectory"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/topic\"?",
@@ -47008,7 +47435,7 @@
   "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -48058,7 +48485,10 @@
   }
  ],
  "tags-remote / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "tags-remote / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -48339,7 +48769,10 @@
   "copy a.txt"
  ],
  "unborn / file a.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "unborn / file a.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -48398,7 +48831,10 @@
   "copy a.txt"
  ],
  "unborn / file a.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to a.txt?"
+  "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"a.txt\",\"untracked\":false,\"conflicted\":false}",
+  "refresh"
  ],
  "unborn / file a.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"a.txt\",\"untracked\":false,\"tool\":\"\"}"
@@ -48641,7 +49077,10 @@
   "copy b.txt"
  ],
  "unborn / file b.txt unstaged / darwin: id discard": [
-  "confirm Discard changes | Discard all changes to b.txt?"
+  "banner This will discard all staged and unstaged changes to \"b.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"b.txt\",\"untracked\":true,\"conflicted\":false}",
+  "refresh"
  ],
  "unborn / file b.txt unstaged / darwin: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true,\"tool\":\"\"}"
@@ -48700,7 +49139,10 @@
   "copy b.txt"
  ],
  "unborn / file b.txt unstaged / win32: id discard": [
-  "confirm Discard changes | Discard all changes to b.txt?"
+  "banner This will discard all staged and unstaged changes to \"b.txt\". Are you sure you want to discard all changes to the file?",
+  "task Discard",
+  "action discardFile {\"path\":\"b.txt\",\"untracked\":true,\"conflicted\":false}",
+  "refresh"
  ],
  "unborn / file b.txt unstaged / win32: id openDiffTool": [
   "action openDiffTool {\"path\":\"b.txt\",\"untracked\":true,\"tool\":\"\"}"
@@ -48936,7 +49378,10 @@
   }
  ],
  "unborn / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "unborn / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -49449,7 +49894,7 @@
   "toast success main to origin"
  ],
  "web / commit second / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "web / commit second / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -49697,7 +50142,8 @@
  "web / commit topic work / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "web / commit topic work / darwin: id checkout:1": [
   "task Checkout bb/topic",
@@ -49753,7 +50199,11 @@
   "pickDirectory"
  ],
  "web / commit topic work / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "web / commit topic work / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
@@ -49824,7 +50274,7 @@
   "refresh"
  ],
  "web / commit topic work / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "web / commit topic work / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -53535,7 +53985,7 @@
   "toast success main to origin"
  ],
  "web / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "web / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -53724,7 +54174,7 @@
   "toast success main to origin"
  ],
  "web / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "web / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -53961,7 +54411,8 @@
  "web / ref local:topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "web / ref local:topic panel=false / darwin: id checkout:1": [
   "task Checkout bb/topic",
@@ -54017,7 +54468,11 @@
   "pickDirectory"
  ],
  "web / ref local:topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "web / ref local:topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
@@ -54088,7 +54543,7 @@
   "refresh"
  ],
  "web / ref local:topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "web / ref local:topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -54252,7 +54707,8 @@
  "web / ref local:topic panel=true / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "web / ref local:topic panel=true / darwin: id cherryPick": [
   "bar Do you want to immediately commit the cherry picked changes?"
@@ -54276,7 +54732,11 @@
   "pickDirectory"
  ],
  "web / ref local:topic panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "web / ref local:topic panel=true / darwin: id fastForwardHead": [
   "task Merge topic",
@@ -54307,7 +54767,7 @@
   "refresh"
  ],
  "web / ref local:topic panel=true / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "web / ref local:topic panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -54634,7 +55094,7 @@
   "toast success main to origin"
  ],
  "web / ref remote:bb/main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "web / ref remote:bb/main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -55053,7 +55513,8 @@
  "web / ref remote:bb/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id checkout:1": [
   "task Checkout bb/topic",
@@ -55109,7 +55570,11 @@
   "pickDirectory"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "web / ref remote:bb/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
@@ -55180,7 +55645,7 @@
   "refresh"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -55704,7 +56169,7 @@
   "toast success main to origin"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -56123,7 +56588,8 @@
  "web / ref remote:mirror/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id checkout:1": [
   "task Checkout bb/topic",
@@ -56179,7 +56645,11 @@
   "pickDirectory"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
@@ -56250,7 +56720,7 @@
   "refresh"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -56774,7 +57244,7 @@
   "toast success main to origin"
  ],
  "web / ref remote:origin/main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "web / ref remote:origin/main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -57193,7 +57663,8 @@
  "web / ref remote:origin/topic panel=false / darwin: id checkout:0": [
   "task Checkout topic",
   "action checkoutRef {\"name\":\"topic\"}",
-  "refresh"
+  "refresh",
+  "toast success refs/heads/topic"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id checkout:1": [
   "task Checkout bb/topic",
@@ -57249,7 +57720,11 @@
   "pickDirectory"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete topic?"
+  "banner This is a destructive operation, are you sure you want to delete \"topic\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"topic\",\"upstream\":\"origin/topic\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "web / ref remote:origin/topic panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/topic\"?",
@@ -57320,7 +57795,7 @@
   "refresh"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id renameBranch": [
-  "prompt Rename topic"
+  "bar Rename 'topic' to:"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
@@ -58945,7 +59420,10 @@
   }
  ],
  "web / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "web / wip / darwin: id stashAll": [
   "prompt Stash changes"
@@ -59430,7 +59908,11 @@
   "pickDirectory"
  ],
  "worktrees / commit second / darwin: id g1:delete:0": [
-  "confirm Delete branch | Delete wtb?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtb\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtb\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / commit second / darwin: id g1:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -59470,7 +59952,11 @@
   "pickDirectory"
  ],
  "worktrees / commit second / darwin: id g2:delete:0": [
-  "confirm Delete branch | Delete wtg?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtg\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtg\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / commit second / darwin: id g2:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -59510,7 +59996,11 @@
   "pickDirectory"
  ],
  "worktrees / commit second / darwin: id g3:delete:0": [
-  "confirm Delete branch | Delete wtl?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtl\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtl\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / commit second / darwin: id g3:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -59940,7 +60430,7 @@
   "refresh"
  ],
  "worktrees / ref local:main panel=false / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "worktrees / ref local:main panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -60091,7 +60581,7 @@
   "refresh"
  ],
  "worktrees / ref local:main panel=true / darwin: id renameBranch": [
-  "prompt Rename main"
+  "bar Rename 'main' to:"
  ],
  "worktrees / ref local:main panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -60249,7 +60739,11 @@
   "pickDirectory"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete wtb?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtb\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtb\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / ref local:wtb panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -60268,7 +60762,7 @@
   "openTab <root>/run/worktrees/wt"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id renameBranch": [
-  "prompt Rename wtb"
+  "bar Rename 'wtb' to:"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -60410,7 +60904,11 @@
   "askRefName tag"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete wtb?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtb\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtb\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / ref local:wtb panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -60429,7 +60927,7 @@
   "openTab <root>/run/worktrees/wt"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id renameBranch": [
-  "prompt Rename wtb"
+  "bar Rename 'wtb' to:"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -60587,7 +61085,11 @@
   "pickDirectory"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete wtg?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtg\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtg\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / ref local:wtg panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -60606,7 +61108,7 @@
   "openTab <root>/run/worktrees/wt-gone"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id renameBranch": [
-  "prompt Rename wtg"
+  "bar Rename 'wtg' to:"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -60748,7 +61250,11 @@
   "askRefName tag"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete wtg?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtg\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtg\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / ref local:wtg panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -60767,7 +61273,7 @@
   "openTab <root>/run/worktrees/wt-gone"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id renameBranch": [
-  "prompt Rename wtg"
+  "bar Rename 'wtg' to:"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -60925,7 +61431,11 @@
   "pickDirectory"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id delete:0": [
-  "confirm Delete branch | Delete wtl?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtl\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtl\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / ref local:wtl panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -60944,7 +61454,7 @@
   "openTab <root>/run/worktrees/wt-locked"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id renameBranch": [
-  "prompt Rename wtl"
+  "bar Rename 'wtl' to:"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -61086,7 +61596,11 @@
   "askRefName tag"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id delete:0": [
-  "confirm Delete branch | Delete wtl?"
+  "banner This is a destructive operation, are you sure you want to delete \"wtl\"?",
+  "task Delete branch",
+  "action deleteBranch {\"name\":\"wtl\",\"alsoRemote\":false,\"force\":false}",
+  "refresh",
+  "toast success "
  ],
  "worktrees / ref local:wtl panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -61105,7 +61619,7 @@
   "openTab <root>/run/worktrees/wt-locked"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id renameBranch": [
-  "prompt Rename wtl"
+  "bar Rename 'wtl' to:"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
@@ -61268,7 +61782,10 @@
   }
  ],
  "worktrees / wip / darwin: id discardAll": [
-  "confirm Discard all changes | Discard all changes, including untracked files?"
+  "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?",
+  "task Discard all",
+  "action discardAll {}",
+  "refresh"
  ],
  "worktrees / wip / darwin: id stashAll": [
   "prompt Stash changes"

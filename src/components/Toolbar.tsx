@@ -207,7 +207,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
           }
         />
         <ToolButton label="Push" icon={Icon.push} badge={current?.ahead} onClick={() => A.push(ctx)} disabled={detached} title={pushTitle} />
-        <ToolButton label="Branch" icon={Icon.branchTool} onClick={() => A.createBranch(ctx, "HEAD")} disabled={!data.head} />
+        <ToolButton label="Branch" icon={Icon.branchTool} onClick={() => A.createBranch(ctx, data.head ?? "HEAD")} disabled={!data.head} />
         <ToolButton label="Stash" icon={Icon.stashTool} onClick={() => A.stashQuick(ctx)} disabled={data.status.length === 0} />
         <ToolButton label="Pop" icon={Icon.popTool} onClick={() => A.stashPop(ctx)} disabled={data.stashes.length === 0} />
         <span className="tool-divider" />

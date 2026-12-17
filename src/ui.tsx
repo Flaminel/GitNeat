@@ -254,7 +254,17 @@ function BannerView({ request, close }: { request: BannerRequest; close: (values
     ) : (
       <span key={f.name} className="banner-field">
         {i > 0 && <span className="banner-slash">/</span>}
-        <input value={values[f.name]} placeholder={f.placeholder} spellCheck={false} onChange={(e) => set(f.name, e.target.value)} />
+        <input
+          value={values[f.name]}
+          placeholder={f.placeholder}
+          spellCheck={false}
+          onChange={(e) => set(f.name, e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && request.choices.length) {
+              close({ ...values, choice: request.choices[0].value });
+            }
+          }}
+        />
       </span>
     );
   return (

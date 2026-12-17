@@ -283,8 +283,8 @@ S("deleteBranch-remote-unmerged", (d) => {
 }, (ctx) => A.deleteBranch(ctx, lref(ctx, "extra"), true), { expect: /Branch not merged/ });
 S("deleteRemoteBranch", remote, (ctx) => A.deleteRemoteBranch(ctx, "origin/topic"));
 S("deleteRemoteBranch-error", remote, (ctx) => A.deleteRemoteBranch(ctx, "origin/nope"), { expect: /toast error/ });
-S("renameBranch", branches, (ctx) => A.renameBranch(ctx, "side"), { prompt: { name: "renamed" } });
-S("renameBranch-exists", branches, (ctx) => A.renameBranch(ctx, "side"), { prompt: { name: "merged" }, expect: /toast error/ });
+S("renameBranch", branches, (ctx) => A.renameBranch(ctx, "side"), { answers: [{ name: "renamed", choice: "submit" }] });
+S("renameBranch-exists", branches, (ctx) => A.renameBranch(ctx, "side"), { answers: [{ name: "merged", choice: "submit" }], expect: /toast error/ });
 S("merge-ff", branches, (ctx) => A.merge(ctx, "side"));
 S("merge-conflict", conflict, (ctx) => A.merge(ctx, "side"), { expect: /toast error/ });
 S("merge-error", base, (ctx) => A.merge(ctx, "nope"), { expect: /toast error/ });
@@ -671,7 +671,7 @@ function makeUi(s: Scenario, d: Dirs, h: Harness): Ctx["ui"] {
     },
     banner: async (message, ok, cancel) => {
       h.log.push(`banner ${message} | ${ok} | ${cancel}`);
-      return true;
+      return typeof s.confirm === "function" ? s.confirm(message) : (s.confirm ?? true);
     },
     bar: async (message, choices, fields) => {
       h.log.push(`bar ${message} | ${choices.map((c) => c.label).join(",")} | ${JSON.stringify(fields ?? [])}`);

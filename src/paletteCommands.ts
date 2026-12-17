@@ -80,7 +80,7 @@ export function buildCommands(app: AppApi, repo: RepoApi | null): Command[] {
     command("pull", "Pull", need((_, c) => A.pull(c, A.pullDefault(c))), { flags: attached }),
     command("push", "Push", need((_, c) => A.push(c)), { flags: attached }),
     command("fetchAll", "Fetch All", need((_, c) => A.pull(c, "fetch")), { flags: r }),
-    command("createBranch", "Create Branch", need((_, c) => c.data.head && A.createBranch(c, "HEAD")), { hidden: "Branch", flags: live }),
+    command("createBranch", "Create Branch", need((_, c) => c.data.head && A.createBranch(c, c.data.head)), { hidden: "Branch", flags: live }),
     command("renameBranch", "Rename Branch", need((_, c) => c.data.branch && A.renameBranch(c, c.data.branch)), { flags: attached }),
     command("createTag", "Create Tag", need((_, c) => c.data.head && A.createTag(c, c.data.head, false)), { hidden: "Tag", flags: live }),
     command("createAnnotatedTag", "Create Annotated Tag", need((_, c) => c.data.head && A.createTag(c, c.data.head, true)), { hidden: "Annotated Tag", flags: live }),

@@ -488,7 +488,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
         KeyZ: undo,
         KeyY: redo,
         "Shift+KeyZ": redo,
-        KeyB: () => ctx.data.head && A.createBranch(ctx, "HEAD"),
+        KeyB: () => ctx.data.head && A.createBranch(ctx, ctx.data.head),
         KeyL: () => A.pull(ctx, "fetch"),
         "Shift+KeyS": () => ctx.data.status.some((s) => s.work !== " " || s.index === "?") && A.stageAll(ctx).then(focusMessage),
         "Shift+KeyU": () => ctx.data.status.some((s) => s.index !== " " && s.index !== "?") && A.unstageAll(ctx),

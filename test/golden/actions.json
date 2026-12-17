@@ -1140,7 +1140,7 @@
  "deleteBranch-current": {
   "ret": null,
   "log": [
-   "confirm Delete branch | Delete main? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"main\"? | Delete | Cancel",
    "task Delete branch",
    "toast error error: cannot delete branch 'main' used by worktree at '<tmp>/<R>/<T>/deleteBranch-current/repo'",
    "refresh"
@@ -1162,7 +1162,7 @@
  "deleteBranch-merged": {
   "ret": null,
   "log": [
-   "confirm Delete branch | Delete merged? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"merged\"? | Delete | Cancel",
    "task Delete branch",
    "refresh"
   ],
@@ -1183,7 +1183,7 @@
  "deleteBranch-remote": {
   "ret": null,
   "log": [
-   "confirm Delete branch | Delete topic and origin/topic? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"topic\" at this node, including remotes? | Delete | Cancel",
    "task Delete branch",
    "refresh"
   ],
@@ -1205,7 +1205,7 @@
  "deleteBranch-remote-unmerged": {
   "ret": null,
   "log": [
-   "confirm Delete branch | Delete extra and origin/topic? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"extra\" at this node, including remotes? | Delete | Cancel",
    "task Delete branch",
    "confirm Branch not merged | extra is not fully merged. Delete anyway? | Force delete | true",
    "refresh"
@@ -1228,7 +1228,7 @@
  "deleteBranch-unmerged-no": {
   "ret": null,
   "log": [
-   "confirm Delete branch | Delete unmerged? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"unmerged\"? | Delete | Cancel",
    "task Delete branch",
    "confirm Branch not merged | unmerged is not fully merged. Delete anyway? | Force delete | true",
    "refresh"
@@ -1250,7 +1250,7 @@
  "deleteBranch-unmerged-yes": {
   "ret": null,
   "log": [
-   "confirm Delete branch | Delete unmerged? | Delete | true",
+   "banner This is a destructive operation, are you sure you want to delete \"unmerged\"? | Delete | Cancel",
    "task Delete branch",
    "confirm Branch not merged | unmerged is not fully merged. Delete anyway? | Force delete | true",
    "refresh"
@@ -1382,7 +1382,7 @@
  "discardAll": {
   "ret": null,
   "log": [
-   "confirm Discard all changes | Discard all changes, including untracked files? | Discard all | true",
+   "banner This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes? | Reset All | Cancel",
    "task Discard all",
    "refresh"
   ],
@@ -1403,7 +1403,7 @@
  "discardFile": {
   "ret": null,
   "log": [
-   "confirm Discard changes | Discard all changes to a.txt? | Discard | true",
+   "banner This will permanently discard unstaged changes to \"a.txt\". Are you sure you want to continue? | Discard Unstaged Changes | Cancel",
    "task Discard",
    "refresh"
   ],
@@ -1424,7 +1424,7 @@
  "discardFile-conflicted": {
   "ret": null,
   "log": [
-   "confirm Discard changes | Discard all changes to a.txt? | Discard | true",
+   "banner This will discard all staged and unstaged changes to \"a.txt\". Are you sure you want to discard all changes to the file? | Reset File | Cancel",
    "task Discard",
    "refresh"
   ],
@@ -1445,7 +1445,7 @@
  "discardFile-declined": {
   "ret": null,
   "log": [
-   "confirm Discard changes | Discard all changes to a.txt? | Discard | true"
+   "banner This will permanently discard unstaged changes to \"a.txt\". Are you sure you want to continue? | Discard Unstaged Changes | Cancel"
   ],
   "state": {
    "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\n",
@@ -1464,7 +1464,7 @@
  "discardFile-error": {
   "ret": null,
   "log": [
-   "confirm Discard changes | Discard all changes to missing.txt? | Discard | true",
+   "banner This will permanently discard unstaged changes to \"missing.txt\". Are you sure you want to continue? | Discard Unstaged Changes | Cancel",
    "task Discard",
    "toast error error: pathspec 'missing.txt' did not match any file(s) known to git",
    "refresh"
@@ -1486,7 +1486,7 @@
  "discardFile-untracked": {
   "ret": null,
   "log": [
-   "confirm Discard changes | Discard all changes to new.txt? | Discard | true",
+   "banner This will discard all staged and unstaged changes to \"new.txt\". Are you sure you want to discard all changes to the file? | Reset File | Cancel",
    "task Discard",
    "refresh"
   ],
@@ -3030,7 +3030,7 @@
  "renameBranch": {
   "ret": null,
   "log": [
-   "prompt Rename side [{\"name\":\"name\",\"label\":\"New name\",\"ref\":true,\"value\":\"side\"}]",
+   "bar Rename 'side' to: | Submit | [{\"name\":\"name\",\"label\":\"\",\"value\":\"side\"}]",
    "task Rename branch",
    "refresh"
   ],
@@ -3051,7 +3051,7 @@
  "renameBranch-exists": {
   "ret": null,
   "log": [
-   "prompt Rename side [{\"name\":\"name\",\"label\":\"New name\",\"ref\":true,\"value\":\"side\"}]",
+   "bar Rename 'side' to: | Submit | [{\"name\":\"name\",\"label\":\"\",\"value\":\"side\"}]",
    "task Rename branch",
    "toast error fatal: a branch named 'merged' already exists",
    "refresh"

@@ -205,7 +205,15 @@ export async function redo(ctx: Ctx, entry: UndoEntry): Promise<boolean> {
   return ok;
 }
 
-export const checkoutRef = (ctx: Ctx, name: string) => go(ctx, `Checkout ${name}`, "checkoutRef", { name });
+const checkoutDone = (ctx: Ctx, name: string, ok: boolean): boolean => {
+  if (ok) {
+    ctx.ui.toast(`refs/heads/${name}`, "success", "Checkout Successful");
+  }
+  return ok;
+};
+
+export const checkoutRef = (ctx: Ctx, name: string) =>
+  go(ctx, `Checkout ${name}`, "checkoutRef", { name }).then((ok) => (ctx.data.refs.some((r) => r.kind === "local" && r.name === name) ? checkoutDone(ctx, name, ok) : ok));
 
 export const checkoutCommit = (ctx: Ctx, sha: string) => go(ctx, `Checkout ${short(sha)}`, "checkoutCommit", { sha });
 
@@ -302,7 +310,7 @@ export function openRef(ctx: Ctx, ref: Ref): Promise<unknown> | void {
 export async function createBranch(ctx: Ctx, from: string): Promise<void> {
   const name = await ctx.askRefName(from, "branch");
   if (name) {
-    await go(ctx, "Create branch", "createBranch", { name, from });
+    checkoutDone(ctx, name, await go(ctx, "Create branch", "createBranch", { name, from }));
   }
 }
 
@@ -441,13 +449,22 @@ export async function annotateTag(ctx: Ctx, ref: Ref): Promise<void> {
 }
 
 export async function deleteBranch(ctx: Ctx, ref: Ref, alsoRemote = false): Promise<void> {
-  const ok = await ctx.ui.confirm("Delete branch", `Delete ${ref.name}${alsoRemote && ref.upstream ? ` and ${ref.upstream}` : ""}?`, "Delete", true);
-  if (!ok) {
+  const both = alsoRemote && !!ref.upstream;
+  const message = both
+    ? `This is a destructive operation, are you sure you want to delete "${ref.name}" at this node, including remotes?`
+    : `This is a destructive operation, are you sure you want to delete "${ref.name}"?`;
+  if (!(await ctx.ui.banner(message, "Delete", "Cancel", true))) {
     return;
   }
-  await runNative(ctx, "Delete branch", () =>
+  const ok = await runNative(ctx, "Delete branch", () =>
     forceable(ctx, "deleteBranch", { name: ref.name, upstream: ref.upstream, alsoRemote }, "force-delete", () => confirmForceDelete(ctx, ref.name)),
   );
+  if (ok) {
+    if (both) {
+      ctx.ui.toast("", "success", `Deleted: refs/remotes/${ref.upstream}`);
+    }
+    ctx.ui.toast("", "success", `Deleted: ${ref.full}`);
+  }
 }
 
 function deleteCurrentFailed(ctx: Ctx, ref: Ref): void {
@@ -535,9 +552,11 @@ export async function deleteRemoteBranch(ctx: Ctx, remoteBranch: string): Promis
 }
 
 export async function renameBranch(ctx: Ctx, name: string): Promise<void> {
-  const v = await ctx.ui.prompt(`Rename ${name}`, [{ name: "name", label: "New name", ref: true, value: name }], "Rename");
+  const v = await ctx.ui.bar(`Rename '${name}' to:`, [{ label: "Submit", value: "submit" }], [{ name: "name", label: "", value: name }]);
   if (v?.name.trim() && v.name.trim() !== name) {
-    await go(ctx, "Rename branch", "renameBranch", { name, newName: v.name });
+    if (await go(ctx, "Rename branch", "renameBranch", { name, newName: v.name.trim() })) {
+      ctx.ui.toast(`${name} to ${v.name.trim()}`, "success", "Rename Successful");
+    }
   }
 }
 
@@ -1083,8 +1102,21 @@ export const unstageFile = (ctx: Ctx, path: string) => go(ctx, "Unstage", "unsta
 
 export const unstageAll = (ctx: Ctx) => go(ctx, "Unstage all", "unstageAll", { hasHead: !!ctx.data.head });
 
+const confirmDiscard = (ctx: Ctx, paths: string[], reset: boolean): Promise<boolean> => {
+  const many = paths.length > 1;
+  const message = reset
+    ? many
+      ? "This will discard all staged and unstaged changes to the selected files. Are you sure you want to discard all selected changes?"
+      : `This will discard all staged and unstaged changes to "${paths[0]}". Are you sure you want to discard all changes to the file?`
+    : many
+      ? "This will permanently discard unstaged changes to the selected files. Are you sure you want to continue?"
+      : `This will permanently discard unstaged changes to "${paths[0]}". Are you sure you want to continue?`;
+  const label = reset ? (many ? "Reset Files" : "Reset File") : "Discard Unstaged Changes";
+  return ctx.ui.banner(message, label, "Cancel", true);
+};
+
 export async function discardFile(ctx: Ctx, path: string, untracked: boolean): Promise<void> {
-  if (!(await ctx.ui.confirm("Discard changes", `Discard all changes to ${path}?`, "Discard", true))) {
+  if (!(await confirmDiscard(ctx, [path], untracked || ctx.data.status.some((e) => e.path === path && e.index !== " " && e.index !== "?")))) {
     return;
   }
   const conflicted = ctx.data.status.some((e) => e.path === path && (e.index === "U" || e.work === "U"));
@@ -1096,11 +1128,8 @@ export const stageFiles = (ctx: Ctx, paths: string[]) => go(ctx, "Stage", "stage
 export const unstageFiles = (ctx: Ctx, paths: string[]) => go(ctx, "Unstage", "unstageFiles", { paths, hasHead: !!ctx.data.head });
 
 export async function discardFiles(ctx: Ctx, paths: string[], staged: boolean): Promise<boolean> {
-  const message =
-    paths.length === 1
-      ? `This will permanently discard changes to "${paths[0]}". Are you sure you want to continue?`
-      : "This will permanently discard changes to the selected files. Are you sure you want to continue?";
-  if (!(await ctx.ui.confirm("Discard changes", message, "Discard", true))) {
+  const reset = staged || ctx.data.status.some((e) => paths.includes(e.path) && (e.index === "?" || e.index === "A"));
+  if (!(await confirmDiscard(ctx, paths, reset))) {
     return false;
   }
   const files = paths.flatMap((path) => {
@@ -1169,7 +1198,7 @@ export async function savePatchWork(ctx: Ctx, paths: string[]): Promise<void> {
 }
 
 export async function discardAll(ctx: Ctx): Promise<void> {
-  if (!(await ctx.ui.confirm("Discard all changes", "Discard all changes, including untracked files?", "Discard all", true))) {
+  if (!(await ctx.ui.banner("This will discard all staged and unstaged changes, including new untracked files. Are you sure you want to discard all changes?", "Reset All", "Cancel", true))) {
     return;
   }
   await go(ctx, "Discard all", "discardAll", {});

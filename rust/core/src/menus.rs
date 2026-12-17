@@ -612,14 +612,17 @@ fn file_menu(a: &FileArgs) -> Vec<MenuSpec> {
         last.push(item("copyFilePath", "Copy file path"));
     }
     last.push(item("exportPatch", patch));
-    if removable {
-        last.push(item("deleteFile", "Delete file"));
-    }
+    let remove = if many || a.missing {
+        Vec::new()
+    } else {
+        vec![item("deleteFile", "Delete file")]
+    };
     groups(vec![
         changes,
         if many { Vec::new() } else { history },
         open,
         last,
+        remove,
     ])
 }
 
