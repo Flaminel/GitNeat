@@ -682,6 +682,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
               }}
               onPatch={(patch, action) => A.applyPatch(ctx, patch, action)}
               onView={(view) => setOpenFile({ ...openFile, view })}
+              onPalette={onPalette}
               bothKinds={bothKinds(data.status, openFile)}
               onSwitch={(kind) => setOpenFile({ ...openFile, source: kind === "staged" ? { kind: "staged" } : { kind: "unstaged", untracked: false } })}
               onShowCommit={(sha) => {

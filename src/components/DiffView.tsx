@@ -24,6 +24,7 @@ interface Props {
   bothKinds?: boolean;
   onSwitch?(kind: "staged" | "unstaged"): void;
   onView?(view: "blame" | "history"): void;
+  onPalette?(): void;
 }
 
 const I = {
@@ -192,6 +193,7 @@ function HunkView(props: {
   canStage: boolean;
   canRevert: boolean;
   onPatch(patch: string, action: PatchAction): Promise<unknown>;
+  onPalette?(): void;
 }) {
   const { diff, kind } = props;
   const [selected, setSelected] = useState<Map<number, Set<number>>>(new Map());
@@ -247,20 +249,27 @@ function HunkView(props: {
   };
 
   const lineMenu = (h: number, i: number) => {
-    if (!props.canStage || diff.hunks[h].lines[i].kind === "ctx") {
-      return;
-    }
+    const hunk = diff.hunks[h];
     const set = selected.get(h)?.has(i) ? (selected.get(h) as Set<number>) : new Set([i]);
     const many = set.size > 1;
-    const hunk = diff.hunks[h];
+    const stageable = props.canStage && hunk.lines[i].kind !== "ctx";
     const apply = (action: PatchAction) => {
       const patch = linesPatch(diff, hunk, set, action !== "stage");
       return patch ? props.onPatch(patch, action) : undefined;
     };
+    const copy = () => {
+      const picked = window.getSelection()?.toString();
+      const text = picked || [...set].sort((a, b) => a - b).map((n) => hunk.lines[n].text).join("\n");
+      return gitneat().copy(text);
+    };
     void showMenu([
-      kind === "unstaged" && { label: many ? "Discard selected lines" : "Discard this line", run: () => apply("discard") },
-      kind === "unstaged" && { label: many ? "Stage selected lines" : "Stage this line", run: () => apply("stage") },
-      kind === "staged" && { label: many ? "Unstage selected lines" : "Unstage this line", run: () => apply("unstage") },
+      stageable && kind === "unstaged" && { label: many ? "Discard selected lines" : "Discard this line", run: () => apply("discard") },
+      stageable && kind === "unstaged" && { label: many ? "Stage selected lines" : "Stage this line", run: () => apply("stage") },
+      stageable && kind === "staged" && { label: many ? "Unstage selected lines" : "Unstage this line", run: () => apply("unstage") },
+      "-" as const,
+      { label: "Copy", run: copy },
+      "-" as const,
+      { label: "Command Palette", accelerator: "F1", enabled: !!props.onPalette, run: () => props.onPalette?.() },
     ]);
   };
 
@@ -924,7 +933,7 @@ export function DiffView(props: Props) {
       diff.hunks.length === 0 ? (
         <div className="diff-empty">{status === "D" ? "File was deleted" : "File contents are unchanged"}</div>
       ) : (
-        <HunkView diff={diff} sides={sides} language={language} kind={kind} wrap={wrap} canStage={canStage} canRevert={(kind === "commit" || kind === "worktree") && status === "M"} onPatch={props.onPatch} />
+        <HunkView diff={diff} sides={sides} language={language} kind={kind} wrap={wrap} canStage={canStage} canRevert={(kind === "commit" || kind === "worktree") && status === "M"} onPatch={props.onPatch} onPalette={props.onPalette} />
       );
   } else {
     body = (
