@@ -267,8 +267,7 @@ S("createTag-exists", (d) => {
   g(d.repo, "tag", "v1");
 }, (ctx) => A.createTag(ctx, sha(ctx, "first"), false), { prompt: { name: "v1" }, expect: /already exists/ });
 S("deleteBranch-merged", branches, (ctx) => A.deleteBranch(ctx, lref(ctx, "merged")));
-S("deleteBranch-unmerged-yes", branches, (ctx) => A.deleteBranch(ctx, lref(ctx, "unmerged")), { expect: /Branch not merged/ });
-S("deleteBranch-unmerged-no", branches, (ctx) => A.deleteBranch(ctx, lref(ctx, "unmerged")), { confirm: (title) => title !== "Branch not merged", expect: /Branch not merged/ });
+S("deleteBranch-unmerged", branches, (ctx) => A.deleteBranch(ctx, lref(ctx, "unmerged")));
 S("deleteBranch-current", base, (ctx) => A.deleteBranch(ctx, lref(ctx, "main")), { expect: /toast error/ });
 S("deleteBranch-remote", (d) => {
   remote(d);
@@ -280,7 +279,7 @@ S("deleteBranch-remote-unmerged", (d) => {
   commit(d.repo, "e.txt", "e\n", "extra work");
   g(d.repo, "branch", "--set-upstream-to=origin/topic", "extra");
   g(d.repo, "checkout", "-q", "main");
-}, (ctx) => A.deleteBranch(ctx, lref(ctx, "extra"), true), { expect: /Branch not merged/ });
+}, (ctx) => A.deleteBranch(ctx, lref(ctx, "extra"), true));
 S("deleteRemoteBranch", remote, (ctx) => A.deleteRemoteBranch(ctx, "origin/topic"));
 S("deleteRemoteBranch-error", remote, (ctx) => A.deleteRemoteBranch(ctx, "origin/nope"), { expect: /toast error/ });
 S("renameBranch", branches, (ctx) => A.renameBranch(ctx, "side"), { answers: [{ name: "renamed", choice: "submit" }] });

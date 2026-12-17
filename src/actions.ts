@@ -131,8 +131,7 @@ async function forceable(ctx: Ctx, name: string, args: object, kind: string, ask
   }
 }
 
-const confirmForceDelete = (ctx: Ctx, name: string) =>
-  ctx.ui.confirm("Branch not merged", `${name} is not fully merged. Delete anyway?`, "Force delete", true);
+const confirmForceDelete = () => Promise.resolve(true);
 
 export type PullMode = "ff" | "ff-only" | "rebase" | "fetch";
 
@@ -457,7 +456,7 @@ export async function deleteBranch(ctx: Ctx, ref: Ref, alsoRemote = false): Prom
     return;
   }
   const ok = await runNative(ctx, "Delete branch", () =>
-    forceable(ctx, "deleteBranch", { name: ref.name, upstream: ref.upstream, alsoRemote }, "force-delete", () => confirmForceDelete(ctx, ref.name)),
+    forceable(ctx, "deleteBranch", { name: ref.name, upstream: ref.upstream, alsoRemote }, "force-delete", confirmForceDelete),
   );
   if (ok) {
     if (both) {

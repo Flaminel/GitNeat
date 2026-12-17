@@ -1207,7 +1207,6 @@
   "log": [
    "banner This is a destructive operation, are you sure you want to delete \"extra\" at this node, including remotes? | Delete | Cancel",
    "task Delete branch",
-   "confirm Branch not merged | extra is not fully merged. Delete anyway? | Force delete | true",
    "refresh"
   ],
   "state": {
@@ -1225,34 +1224,11 @@
    "remoteRefs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n"
   }
  },
- "deleteBranch-unmerged-no": {
+ "deleteBranch-unmerged": {
   "ret": null,
   "log": [
    "banner This is a destructive operation, are you sure you want to delete \"unmerged\"? | Delete | Cancel",
    "task Delete branch",
-   "confirm Branch not merged | unmerged is not fully merged. Delete anyway? | Force delete | true",
-   "refresh"
-  ],
-  "state": {
-   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/merged 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\nrefs/heads/side 5ccac368f9b2caf98392690fb050d38e3d522bf2  side work\nrefs/heads/unmerged 796f3aae9dc9b5989095275e329e942b234f2c7e  unmerged work\n",
-   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n5ccac368f9b2caf98392690fb050d38e3d522bf2 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 side work\n\n796f3aae9dc9b5989095275e329e942b234f2c7e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 unmerged work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
-   "status": "",
-   "stash": "",
-   "worktrees": "worktree <tmp>/<R>/<T>/deleteBranch-unmerged-no/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
-   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
-   "branch": "refs/heads/main\n",
-   "diff": "",
-   "cached": "",
-   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
-   "marks": ""
-  }
- },
- "deleteBranch-unmerged-yes": {
-  "ret": null,
-  "log": [
-   "banner This is a destructive operation, are you sure you want to delete \"unmerged\"? | Delete | Cancel",
-   "task Delete branch",
-   "confirm Branch not merged | unmerged is not fully merged. Delete anyway? | Force delete | true",
    "refresh"
   ],
   "state": {
@@ -1260,7 +1236,7 @@
    "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n5ccac368f9b2caf98392690fb050d38e3d522bf2 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 side work\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
    "status": "",
    "stash": "",
-   "worktrees": "worktree <tmp>/<R>/<T>/deleteBranch-unmerged-yes/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "worktrees": "worktree <tmp>/<R>/<T>/deleteBranch-unmerged/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
    "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
    "branch": "refs/heads/main\n",
    "diff": "",

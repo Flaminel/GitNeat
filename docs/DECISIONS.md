@@ -1503,7 +1503,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D200. GitKraken parity, nineteenth pass: Merge, Fast-forward and Delete both
 - Evidence: On `/tmp` clones with the Squash setting off (GitKraken Commit page, read only). `Merge topic into main` made a merge commit `Merge branch 'topic'` and showed the toast `Merged` with `topic into main`. `Fast-forward main to topic` moved `main` and showed the same toast. `Delete del and origin/del` showed a banner `This is a destructive operation, are you sure you want to delete "del" at this node, including remotes?` with `Delete` and `Cancel`. The toasts were `Deleted: refs/remotes/origin/del` then `Deleted: refs/heads/del`. The bare remote lost the branch. A single `Delete ff-renamed` showed the banner `...delete "ff-renamed"?` and the toast `Deleted: refs/heads/ff-renamed`. No pending message was set with Squash off.
 - Decision: The menu merge, the merge into a branch and the fast-forward show the toast `Merged`. Delete both and a single delete use the banner and the toasts above. Live check: git state, toasts and banner text match.
-- Limits: The merge toast also shows for a merge from a drop, because both use one action. The drop toast was not captured. The Squash on path keeps D186 and shows no toast. A delete of an unmerged branch keeps the Force delete dialog of GitNeat.
+- Limits: The merge toast also shows for a merge from a drop, because both use one action. The drop toast was not captured. The Squash on path keeps D186 and shows no toast. A delete of an unmerged branch keeps the Force delete dialog of GitNeat. (Twentieth pass: D211 removes the dialog.)
 - Limits (twentieth pass): D207 captures the merge from a drop with no conflict: the toast is `Merged`, as for the menu item.
 
 ## D201. GitKraken parity, nineteenth pass: commit file menu
@@ -1555,3 +1555,8 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: A user report: the force push banner has dead buttons and its text runs out of the buttons in a small window. The banner had a fixed height of 44 px with no wrap. Dead buttons have the cause in D209.
 - Decision: `.confirm-banner` wraps its items and has a minimum height in place of a fixed height. Buttons keep their text on one line and do not shrink.
 - Limits: Not compared with GitKraken at a narrow width. A real mouse test in a narrow and a full screen window was not possible here.
+
+## D211. GitKraken parity, twentieth pass: delete of an unmerged branch
+- Evidence: `Delete unm` on a branch with a commit that no other branch holds showed the banner `This is a destructive operation, are you sure you want to delete "unm"?` with `Delete` and `Cancel`. A click on Delete removed the branch and showed the toast `Deleted: refs/heads/unm`. GitKraken showed no second prompt and no force text. GitNeat showed the same banner, then a dialog `Branch not merged` with `unm is not fully merged. Delete anyway?` and `Force delete`.
+- Decision: The delete of a local branch forces the delete after the banner. The dialog is gone. The tests and golden files follow.
+- Limits: The reflog of the GitKraken clone shows the branch tip, so a restore by sha works in both apps. D200 lists the dialog as a limit: it no longer applies.
