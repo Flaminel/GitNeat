@@ -440,3 +440,8 @@ Not found: the label CSS of the header, the internals of `GraphAvatar`, and the 
 - **Observed (left panel click)**: the click calls `selectCommit(stashOid)` (R 3318577). `selectCommitSaga` returns without a change if the commit is not loaded (R 2405401).
 - **Observed (edit stash message)**: `gitAmendStashMessage` (R 3963584) runs `stash push -u -m "Temp amend stash"`, a detached checkout of `stash@{n}^`, `stash apply --index`, `stash drop`, `stash push -m <new message>`, and restores the branch. The stash gets a new sha and moves to `stash@{0}`.
 
+
+## File history status line, push failure toasts and reflog texts (twenty-second pass)
+- **Observed (status line)**: the file history row component builds `commit-row-status` only for the deltas ADDED, DELETED and RENAMED. The strings are `File-StatusAdded`, `File-StatusDeleted`, `File-StatusRenamed`, `File-StatusRenamedFrom` and `File-StatusRenamedTo`. The CSS gives the colors `--green`, `--red` and `--blue`, the font size 10px and a 1px top border.
+- **Observed (push failure)**: `showPushFailureToast` shows the title `Error-PushFailedWithName` (`Push Failed: {0}`) and the message from `getErrorMessage`. The git runner splits the stderr lines that start with `remote:` (`parseGitStderrRemoteMessages`) into an INFO toast with the title `Git-RemoteMessage-Title` (`Remote: {0}`).
+- **Observed (reflog texts)**: the strings `ReflogActionReset` (`Reset to "{0}"`), `ReflogActionRebase` (`Rebase from "{0}"`), `ReflogActionSaveOne` and `ReflogActionSaveMany` feed the Undo and Redo toasts. GitKraken writes the entries `rebase: [<sha>]` and `discard: [<sha>]` to the reflog after the action.
