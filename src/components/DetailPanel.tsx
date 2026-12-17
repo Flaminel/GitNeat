@@ -579,13 +579,18 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
     wasOperation.current = !!operation;
   }, [operation, opInfo]);
 
-  const picking = ctx.data.operation === "cherry-pick";
+  const picking = ctx.data.operation === "cherry-pick" || ctx.data.operation === "revert";
   useEffect(() => {
     if (!picking) {
       return;
     }
     let live = true;
-    void loadOperation(ctx.cwd, "cherry-pick").then((info) => live && !summary && setSummary(info.summary));
+    void loadOperation(ctx.cwd, ctx.data.operation as "cherry-pick" | "revert").then((info) => {
+        if (live && !summary) {
+          setSummary(info.summary);
+          setDescription(info.description);
+        }
+      });
     return () => {
       live = false;
     };

@@ -644,20 +644,6 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
         onTerminal={() => setTerminalOpen(!terminalOpen)}
         searchDisabled={openFile !== null}
       />
-      {(data.operation === "cherry-pick" || data.operation === "revert") && (
-        <div className="op-banner">
-          <span>
-            A {data.operation} is in progress.
-            {data.status.some((e) => e.index === "U" || e.work === "U") ? " Resolve the conflicts and stage the files." : ""}
-          </span>
-          <button className="primary" onClick={() => A.continueOperation(ctx, data.operation)}>
-            Continue {data.operation}
-          </button>
-          <button className="danger" onClick={() => A.abortOperation(ctx, data.operation)}>
-            Abort {data.operation}
-          </button>
-        </div>
-      )}
       <div className="panes">
         <div className="pane" style={{ width: fullView ? 0 : leftRail ? 36 : leftWidth, display: fullView ? "none" : undefined }}>
           <Sidebar

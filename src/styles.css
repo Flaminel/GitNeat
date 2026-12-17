@@ -424,20 +424,6 @@ select:focus {
   }
 }
 
-.op-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 12px;
-  background: #4a3b16;
-  color: #f4e2b0;
-  flex-shrink: 0;
-}
-
-.op-banner span {
-  flex: 1;
-}
-
 .repo-view {
   display: flex;
   flex-direction: column;
