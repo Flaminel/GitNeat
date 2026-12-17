@@ -554,7 +554,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   const stagedPaths = staged.map((e) => e.path);
 
   const operation = ctx.data.operation === "merge" || ctx.data.operation === "rebase" ? ctx.data.operation : null;
-  const inConflict = conflicted.length > 0 || !!operation;
+  const inConflict = conflicted.length > 0 || operation === "rebase";
   const [opInfo, setOpInfo] = useState<OperationInfo | null>(null);
   useEffect(() => {
     setOpInfo(null);
@@ -730,7 +730,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
           </span>
         )}
       </div>
-      {operation && opInfo && opInfo.from && opInfo.to && (
+      {inConflict && operation && opInfo && opInfo.from && opInfo.to && (
         <div className="conflicts-header">
           {operation === "rebase" ? "Rebasing" : "Merging"} <b className={`branch-badge ${operation === "rebase" ? "rebase-from" : "from"}`}>{opInfo.from}</b> {operation === "rebase" ? "onto" : "into"} <b className="branch-badge">{opInfo.to}</b>
         </div>
@@ -797,7 +797,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       )}
       <div className="stage-section">
         <div className="stage-head">
-          <span><span className="stage-caret">▾</span> {operation || conflicted.length > 0 ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
+          <span><span className="stage-caret">▾</span> {inConflict ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
           {staged.length > 0 && (
             <button className="stage-btn unstage" onClick={() => A.unstageAll(ctx)}>
               Unstage All Changes

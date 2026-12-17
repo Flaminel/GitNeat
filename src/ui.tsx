@@ -119,9 +119,7 @@ export function UiProvider({ children }: { children: ReactNode }) {
   const toast = useCallback((text: string, kind: "error" | "info" | "success" = "info", title?: string) => {
     const id = ++nextId.current;
     setToasts((list) => [...list, { id, title, text, kind }]);
-    if (kind !== "error") {
-      setTimeout(() => setToasts((list) => list.filter((t) => t.id !== id)), 3500);
-    }
+    setTimeout(() => setToasts((list) => list.filter((t) => t.id !== id)), kind === "error" ? 10000 : 3500);
   }, []);
 
   const prompt = useCallback(

@@ -1236,7 +1236,13 @@ export function continueOperation(ctx: Ctx, op: Operation, message?: string) {
 
 export const abortOperation = (ctx: Ctx, op: Operation) => go(ctx, `Abort ${op}`, "abortOperation", { op });
 
-export const skipOperation = (ctx: Ctx) => go(ctx, "Skip commit", "skipOperation", {});
+export const skipOperation = (ctx: Ctx) =>
+  go(ctx, "Skip commit", "skipOperation", {}).then((ok) => {
+    if (ok) {
+      ctx.ui.toast("", "success", "Rebase Successful");
+    }
+    return ok;
+  });
 
 export const markResolved = (ctx: Ctx, paths: string[]) => go(ctx, "Mark resolved", "markResolved", { paths });
 

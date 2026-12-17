@@ -188,7 +188,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
       setError(null);
       setRefreshKey((k) => k + 1);
       setSelected((s) => s ?? (hasWip(next) ? WIP : next.head));
-      if (next.operation === "rebase" && lastOperation.current !== "rebase") {
+      if ((next.operation === "rebase" || next.operation === "merge") && lastOperation.current !== next.operation) {
         setSelected(WIP);
       }
       lastOperation.current = next.operation;
