@@ -582,6 +582,18 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
     wasOperation.current = !!operation;
   }, [operation, opInfo]);
 
+  const picking = ctx.data.operation === "cherry-pick";
+  useEffect(() => {
+    if (!picking) {
+      return;
+    }
+    let live = true;
+    void loadOperation(ctx.cwd, "cherry-pick").then((info) => live && !summary && setSummary(info.summary));
+    return () => {
+      live = false;
+    };
+  }, [picking, ctx.cwd]);
+
   useEffect(() => {
     if (amend && !summary && ctx.data.head) {
       loadHeadMessage(ctx.cwd).then((m) => {

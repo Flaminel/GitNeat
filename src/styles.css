@@ -2535,6 +2535,7 @@ a.sha {
   gap: 12px;
   height: 44px;
   font-size: 13px;
+  -webkit-app-region: no-drag;
   background: rgb(61, 79, 128);
 }
 
