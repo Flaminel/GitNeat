@@ -368,6 +368,9 @@ async fn cherry_pick(cwd: &str, args: &Value) -> Res<Value> {
 async fn revert(cwd: &str, args: &Value) -> Res<Value> {
     let a: Pick = parse(args)?;
     let mut list = vec!["revert", "--no-edit"];
+    if !a.commit {
+        list.push("-n");
+    }
     if a.parents > 1 {
         list.extend(["-m", "1"]);
     }

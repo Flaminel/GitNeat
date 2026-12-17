@@ -1,5 +1,5 @@
 import { gitneat } from "./api";
-import { Commit, DETACHED_REF, DiffSource, GitError, Operation, pullRequestUrl, Ref, RepoData, remoteWebUrl, samePath, Submodule } from "./repo";
+import { Commit, DETACHED_REF, DiffSource, GitError, Operation, pullRequestUrl, Ref, RepoData, remoteWebUrl, samePath, Submodule, stashParts } from "./repo";
 import { loadGitflow } from "./gitflow";
 import { Field, Layout, Ui } from "./ui";
 import { pendingText, resetPending, setPending } from "./pendingMessage";
@@ -71,7 +71,7 @@ async function act<T = Done>(cwd: string, name: string, args: unknown): Promise<
   }
 }
 
-const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase|Cherry pick|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
+const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase|Cherry pick|Revert|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
 
 const SUBMODULE_SYNC = /^(Pull|Checkout|Merge|Rebase|Reset|Cherry|Revert|Apply|Pop|Continue|Skip|Abort)/;
 
@@ -89,7 +89,7 @@ async function runNative(ctx: Ctx, label: string, fn: () => Promise<Done>): Prom
       try {
         box.done = await fn();
       } catch (error) {
-        if (/^(Merge|Rebase|Cherry pick|Finish (feature|release|hotfix))( |$)/.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|could not apply|^Command failed: git (merge|cherry-pick)/.test(error.message)) {
+        if (/^(Merge|Rebase|Cherry pick|Revert|Finish (feature|release|hotfix))( |$)/.test(label) && error instanceof Error && /CONFLICT|Automatic merge failed|could not apply|could not revert|^Command failed: git (merge|cherry-pick|revert)/.test(error.message)) {
           throw new GitError("There are merge conflicts that need to be resolved");
         }
         throw error;
@@ -339,7 +339,7 @@ export async function addWorktree(ctx: Ctx): Promise<void> {
   const v = await ctx.ui.prompt(
     "Create Worktree",
     [
-      { name: "ref", label: "Reference to checkout", required: true },
+      { name: "ref", label: "Reference to checkout", kind: "select", options: ["", ...ctx.data.refs.map((r) => r.name)], required: true },
       { name: "name", label: "Worktree branch to create", ref: true },
       { name: "dir", label: "Working directory", browse: true, required: true },
     ],
@@ -367,8 +367,15 @@ export async function cherryPick(ctx: Ctx, commit: Commit): Promise<boolean> {
   return go(ctx, "Cherry pick", "cherryPick", { sha: commit.sha, parents: commit.parents.length, commit: answer.choice === "yes" });
 }
 
-export function revert(ctx: Ctx, commit: Commit) {
-  return go(ctx, "Revert", "revert", { sha: commit.sha, parents: commit.parents.length });
+export async function revert(ctx: Ctx, commit: Commit): Promise<boolean> {
+  const answer = await ctx.ui.bar("Do you want to immediately commit the reverted changes?", [
+    { label: "Yes", value: "yes" },
+    { label: "No", value: "no" },
+  ]);
+  if (!answer) {
+    return false;
+  }
+  return go(ctx, "Revert", "revert", { sha: commit.sha, parents: commit.parents.length, commit: answer.choice === "yes" });
 }
 
 export async function reset(ctx: Ctx, mode: "soft" | "mixed" | "hard", sha: string): Promise<void> {
@@ -788,7 +795,12 @@ async function stashRestore(ctx: Ctx, ref: string, verb: "apply" | "pop", paths?
   if (paths) {
     return go(ctx, "Apply stashed files", "stashApplyFiles", { ref, paths });
   }
-  return go(ctx, verb === "pop" ? "Pop stash" : "Apply stash", verb === "pop" ? "stashPop" : "stashApply", { ref });
+  const ok = await go(ctx, verb === "pop" ? "Pop stash" : "Apply stash", verb === "pop" ? "stashPop" : "stashApply", { ref });
+  const stash = ctx.data.stashes.find((s) => s.ref === ref);
+  if (!ok && stash && !pendingText(ctx.cwd)) {
+    setPending(ctx.cwd, { summary: stashParts(stash.message).text });
+  }
+  return ok;
 }
 
 export const stashApplyFiles = (ctx: Ctx, ref: string, paths: string[]) => stashRestore(ctx, ref, "apply", paths);
@@ -1221,7 +1233,8 @@ export async function applyPatch(ctx: Ctx, patch: string, action: "stage" | "uns
 }
 
 export async function commit(ctx: Ctx, message: string, amend: boolean, options: { push?: boolean; noVerify?: boolean } = {}) {
-  if (!(await go(ctx, "Commit", "commit", { message, amend, noVerify: !!options.noVerify }))) {
+  const named: Ctx = { ...ctx, record: (entry) => ctx.record({ ...entry, label: `${amend ? "Commit amend" : "Commit"} "${message.split("\n")[0]}"` }) };
+  if (!(await go(named, "Commit", "commit", { message, amend, noVerify: !!options.noVerify }))) {
     return false;
   }
   if (options.push) {

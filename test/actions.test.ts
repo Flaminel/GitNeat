@@ -248,12 +248,13 @@ S("cherryPickMany-conflict", (d) => {
   linear(d);
   g(d.repo, "checkout", "-q", "-b", "target", "main~3");
 }, (ctx) => A.cherryPickMany(ctx, [by(ctx, "fifth")]), { expect: /toast error/ });
-S("revert", base, (ctx) => A.revert(ctx, by(ctx, "second")));
-S("revert-merge", merges, (ctx) => A.revert(ctx, by(ctx, "merge feat")));
+S("revert", base, (ctx) => A.revert(ctx, by(ctx, "second")), { answers: [{ choice: "yes" }] });
+S("revert-no-commit", base, (ctx) => A.revert(ctx, by(ctx, "second")), { answers: [{ choice: "no" }] });
+S("revert-merge", merges, (ctx) => A.revert(ctx, by(ctx, "merge feat")), { answers: [{ choice: "yes" }] });
 S("revert-conflict", (d) => {
   conflict(d);
   commit(d.repo, "a.txt", "main2\n", "main again");
-}, (ctx) => A.revert(ctx, by(ctx, "main change")), { expect: /toast error/ });
+}, (ctx) => A.revert(ctx, by(ctx, "main change")), { answers: [{ choice: "yes" }], expect: /toast error/ });
 S("reset-soft", base, (ctx) => A.reset(ctx, "soft", sha(ctx, "first")));
 S("reset-mixed", base, (ctx) => A.reset(ctx, "mixed", sha(ctx, "first")));
 S("reset-hard", dirty, (ctx) => A.reset(ctx, "hard", sha(ctx, "first")));

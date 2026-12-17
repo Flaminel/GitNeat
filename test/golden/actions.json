@@ -729,7 +729,7 @@
   "ret": true,
   "log": [
    "task Commit",
-   "record {\"label\":\"Commit\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"188a2c95751e235c7a4130a676ebfeefcb24246c\",\"branch\":\"main\"}}",
+   "record {\"label\":\"Commit \\\"third commit\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"188a2c95751e235c7a4130a676ebfeefcb24246c\",\"branch\":\"main\"}}",
    "refresh"
   ],
   "state": {
@@ -750,7 +750,7 @@
   "ret": true,
   "log": [
    "task Commit",
-   "record {\"label\":\"Commit\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"c4967ad4b40bfba72002c4bdc725314798d698f1\",\"branch\":\"main\"}}",
+   "record {\"label\":\"Commit amend \\\"amended\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"c4967ad4b40bfba72002c4bdc725314798d698f1\",\"branch\":\"main\"}}",
    "refresh"
   ],
   "state": {
@@ -3212,6 +3212,7 @@
  "revert": {
   "ret": true,
   "log": [
+   "bar Do you want to immediately commit the reverted changes? | Yes,No | []",
    "task Revert",
    "record {\"label\":\"Revert\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"f48b93f6601529a4e713102244b254151c6e52d2\",\"branch\":\"main\"}}",
    "refresh"
@@ -3233,8 +3234,9 @@
  "revert-conflict": {
   "ret": false,
   "log": [
+   "bar Do you want to immediately commit the reverted changes? | Yes,No | []",
    "task Revert",
-   "toast error error: could not revert 5ce4014... main change\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git revert --continue\".\nhint: You can instead skip this commit with \"git revert --skip\".\nhint: To abort and get back to the state before \"git revert\",\nhint: run \"git revert --abort\".\nhint: Disable this message with \"git config set advice.mergeConflict false\"",
+   "toast error There are merge conflicts that need to be resolved",
    "refresh"
   ],
   "state": {
@@ -3254,6 +3256,7 @@
  "revert-merge": {
   "ret": true,
   "log": [
+   "bar Do you want to immediately commit the reverted changes? | Yes,No | []",
    "task Revert",
    "record {\"label\":\"Revert\",\"before\":{\"head\":\"3628932e4586ec57d6b1240b9fc95e9653bad34d\",\"branch\":\"main\"},\"after\":{\"head\":\"6664dc3ca6a867ba467488d51c3770869b7a9b77\",\"branch\":\"main\"}}",
    "refresh"
@@ -3270,6 +3273,27 @@
    "cached": "",
    "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
    "marks": ""
+  }
+ },
+ "revert-no-commit": {
+  "ret": true,
+  "log": [
+   "bar Do you want to immediately commit the reverted changes? | Yes,No | []",
+   "task Revert",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "D  b.txt\u0000",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/revert-no-commit/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "diff --git a/b.txt b/b.txt\ndeleted file mode 100644\nindex f719efd..0000000\n--- a/b.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-two\n",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": "REVERT_HEAD"
   }
  },
  "rewriteMany-conflict": {
@@ -3823,13 +3847,13 @@
   "ret": null,
   "log": [
    "task Commit",
-   "record {\"label\":\"Commit\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"188a2c95751e235c7a4130a676ebfeefcb24246c\",\"branch\":\"main\"}}",
+   "record {\"label\":\"Commit \\\"third commit\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"188a2c95751e235c7a4130a676ebfeefcb24246c\",\"branch\":\"main\"}}",
    "refresh",
-   "task Undo Commit",
+   "task Undo Commit \"third commit\"",
    "refresh",
-   "task Redo Commit",
+   "task Redo Commit \"third commit\"",
    "refresh",
-   "task Undo Commit",
+   "task Undo Commit \"third commit\"",
    "refresh"
   ],
   "state": {
