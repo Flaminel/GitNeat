@@ -11,7 +11,7 @@ This file lists each surface of GitKraken 11.9 and the state of GitNeat against 
 
 ## Build note
 
-The rows come from the Limits lines of D1 to D242 and from the evidence lines of D198 to D242. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
+The rows come from the Limits lines of D1 to D252 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
 
 ## Status values
 
@@ -62,8 +62,8 @@ The rows come from the Limits lines of D1 to D242 and from the evidence lines of
 | Tab menu | match | D217 | Close other tabs not run (D229). |
 | Tab drag | match | D228 | |
 | App menu (native) | differs | D83, D102, D163 | Updater and account items are out. |
-| Pull dropdown | open | D63, D203, D236 | GitNeat sets the default on a pick. GitKraken runs the item once. |
-| Hunk view line menu | differs | D227, D234 | No Copy and no Command Palette. |
+| Pull dropdown | differs | D63, D203, D236, D243 | A pick runs once. A submenu sets the default: GitKraken uses a radio circle. |
+| Hunk view line menu | match | D227, D234, D247 | Copy and Command Palette added. |
 | Inline and Split line menu | match | D234 | |
 
 ## Dialogs, banners and toasts
@@ -79,11 +79,11 @@ The rows come from the Limits lines of D1 to D242 and from the evidence lines of
 | Checkout with local changes | not compared | D76 | |
 | Merge, fast-forward, delete toasts | match | D200, D211 | |
 | Merge, rebase, cherry-pick, revert, stash conflicts | match | D198, D206, D207, D208, D213, D219 | |
-| Interactive rebase view | differs | D170, D219, D232 | Dialog, not a full view. Needs a layout state. |
-| Undo and Redo toasts (checkout, commit, reset, rebase, discard) | match | D214, D223, D235 | Hard reset Undo not run in GitKraken. |
-| Undo and Redo toasts (delete branch, remove remote) | open | D235 | |
-| Pull toasts | match | D144, D225, D236 | Non-fast-forward non-current pull not run. |
-| Push toasts and errors | match | D214, D225, D237 | Real race and Push tag title not run. |
+| Interactive rebase view | differs | D170, D219, D232, D251 | Full view built. No branch color on pills, no Fixup list item. |
+| Undo and Redo toasts (checkout, commit, reset, rebase, discard) | match | D214, D223, D235, D244 | Hard reset Undo restores the changes. Snapshot is lost after a restart. |
+| Undo and Redo toasts (delete branch, remove remote) | match | D235, D245 | Multi delete and remote branch delete have no entry. |
+| Pull toasts | match | D144, D225, D236, D248 | Diverged non-current pull merges. GitKraken dirty-tree stash pop error not copied. |
+| Push toasts and errors | match | D214, D225, D237, D248 | Real race not built. Push tag title matches. |
 | Stash apply summary | match | D222, D240 | |
 | Clone and Init dialogs | differs | D96, D153, D226 | One dialog, two tabs. |
 | Gitflow panel and finish banner | differs | D177, D181, D185 | No own panel. |
@@ -94,9 +94,9 @@ The rows come from the Limits lines of D1 to D242 and from the evidence lines of
 | Surface | Status | Decisions | Note |
 |---|---|---|---|
 | Diff toolbar | match | D157, D227 | |
-| Hunk and line staging buttons | match | D161, D227 | Stage this line not run in GitKraken. |
-| Inline and Split views | match | D234 | No gutter plus in GitNeat. |
-| Blame and file history view | match | D160, D175, D233 | Rename not run live. |
+| Hunk and line staging buttons | match | D161, D227, D246 | Stage this line run in both apps. |
+| Inline and Split views | match | D234, D247 | Gutter plus not reproduced under CDP. Monaco glyphs are shared. |
+| Blame and file history view | match | D160, D175, D233, D246 | Rename run live. Right panel of the b.txt rename row is empty. |
 | Image diff | not compared | D91 | |
 | Merge conflict editor | differs | D27, D140, D148 | Check marks and Output gate differ. |
 
@@ -104,7 +104,7 @@ The rows come from the Limits lines of D1 to D242 and from the evidence lines of
 
 | Surface | Status | Decisions | Note |
 |---|---|---|---|
-| Repository dropdown, Recent rows | match | D228, D239 | Path tooltip not compared in GitNeat. |
+| Repository dropdown, Recent rows | match | D228, D239, D249 | Path tooltips use the native title. Tab tooltip has no bold name or icon. |
 | Repo Management tab | differs | D100, D152 | Cloud workspaces are out. |
 | NEW tab page | not compared | D159, D174 | Compared by strings only. |
 | Command palette | differs | D95, D154, D180 | Account and theme rows stay out. |
@@ -115,8 +115,8 @@ The rows come from the Limits lines of D1 to D242 and from the evidence lines of
 | Preferences: General, External Tools, Editor, In-App Terminal | differs | D151, D162, D197 | Monospace filter and End of Line are out. |
 | Preferences: UI Customization | differs | D197, D216 | Format fields, spell check, theme, initials, row highlight stay out. |
 | Preferences: Commit Signing, Gitflow, Git Hooks, Commit, LFS | differs | D177, D178, D179 | Generate key is out. |
-| Preferences: Encoding | open | D151, D190, D241 | Needs a per repository value and a decoder. |
+| Preferences: Encoding | differs | D151, D190, D241, D250 | Page and stored value added. No decoder. |
 | Preferences: Conflict Prevention | open | D151, D190, D241 | Needs a background merge check. |
 | Preferences: SSH, Notifications, Experimental | open | D204, D241 | Need a key generator, a host call, a git path. |
 | Preferences: Profiles, Integrations, AI, Issue Tracker, Team | out | D11, D204, D241 | |
-| Shell and platforms (Linux UI, Windows) | open | D205, D218, D231, D242 | Core tests ran on Linux in a container. UI and Windows never ran. |
+| Shell and platforms (Linux UI, Windows) | open | D205, D218, D231, D242, D252 | Core tests ran on Linux in a container. UI and Windows never ran. |
