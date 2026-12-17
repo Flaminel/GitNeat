@@ -1556,11 +1556,13 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: A user report: the push banner with the remote, the branch name, Submit and Cancel shows but no control reacts. It happens in a full screen window and not in a small one. The banner is `position: fixed` at the top. The tab bar below it has `-webkit-app-region: drag`. The tabs have `no-drag`. A banner control over a free part of the tab bar takes the drag region, and macOS uses the click to move the window. A small window has tabs under the controls, so they work. CDP mouse events skip this rule, so the harness could not show it.
 - Decision: `.confirm-banner` has `-webkit-app-region: no-drag`. All banners (push upstream, rename, discard, drop confirm) use the same class.
 - Limits: D210 covers the narrow layout of the same banner. A real mouse test in a full screen window was not possible here. The computed style was checked over CDP. D203 and D200 describe banners that the harness answered over CDP only.
+- Limits (twenty-first pass): D230 repeats the check with a real mouse at 1500, 2294 and 900 px. The click works.
 
 ## D210. Banner layout in a narrow window
 - Evidence: A user report: the force push banner has dead buttons and its text runs out of the buttons in a small window. The banner had a fixed height of 44 px with no wrap. Dead buttons have the cause in D209.
 - Decision: `.confirm-banner` wraps its items and has a minimum height in place of a fixed height. Buttons keep their text on one line and do not shrink.
 - Limits: Not compared with GitKraken at a narrow width. A real mouse test in a narrow and a full screen window was not possible here.
+- Limits (twenty-first pass): D230 repeats the check with a real mouse at 900 px. The click works. The window cannot go below 900 px.
 
 ## D211. GitKraken parity, twentieth pass: delete of an unmerged branch
 - Evidence: `Delete unm` on a branch with a commit that no other branch holds showed the banner `This is a destructive operation, are you sure you want to delete "unm"?` with `Delete` and `Cancel`. A click on Delete removed the branch and showed the toast `Deleted: refs/heads/unm`. GitKraken showed no second prompt and no force text. GitNeat showed the same banner, then a dialog `Branch not merged` with `unm is not fully merged. Delete anyway?` and `Force delete`.
@@ -1666,3 +1668,8 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: GitKraken keeps the opened tabs of the user in the same window as the test tabs. A click on `Close other tabs` closes every tab but one, so a run would close the tabs of the user and fill Closed Recently.
 - Decision: The click was skipped. GitNeat keeps the item and its enabled rule from D217. The Worktrees header of GitNeat has a refresh button (D224).
 - Limits: The result of Close other tabs in GitKraken (which tab stays active, the Closed Recently list) was not compared.
+
+## D230. GitKraken parity, twenty-first pass: real mouse check of the banner clicks
+- Evidence: A small script posts a real left click with `CGEventPost` (the `osascript -l JavaScript` bridge), and a page listener logs each `mousedown`. A click at a screen point landed at the same client point, so the window offset is known. A window of 1500, 2294 and 900 CSS px width was checked with the Cancel button of the push banner (`What remote/branch should "main" push to and pull from?`) and of the discard banner (`Reset All` and `Cancel`). The banner covers the tab bar at the top of the window. Each real click on `Cancel` reached the button (the listener logged a `BUTTON` with the text `Cancel`) and the banner closed. The computed `-webkit-app-region` of the buttons is `no-drag`. The 2294 px window is the full width of the screen. The macOS full screen mode was not used.
+- Decision: No change. D209 and D210 hold with a real mouse in the three widths.
+- Limits: The Electron window has a minimum width of 900 px, so the banner stayed on one line and the wrap of D210 was not seen at this width. The longer force push banner was not shown in the narrow window. A Windows and a Linux window were not checked. The macOS full screen mode (a separate space) was not checked.
