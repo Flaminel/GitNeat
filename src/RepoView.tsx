@@ -681,6 +681,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
                 void (staged ? A.unstageFile(ctx, p) : A.stageFile(ctx, p)).then(() => setOpenFile(null));
               }}
               onPatch={(patch, action) => A.applyPatch(ctx, patch, action)}
+              onView={(view) => setOpenFile({ ...openFile, view })}
               bothKinds={bothKinds(data.status, openFile)}
               onSwitch={(kind) => setOpenFile({ ...openFile, source: kind === "staged" ? { kind: "staged" } : { kind: "unstaged", untracked: false } })}
               onShowCommit={(sha) => {
@@ -744,6 +745,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
       {rebase && (
         <RebaseModal
           base={rebase.base}
+          branch={rebase.branch ?? data.branch ?? undefined}
           entries={rebase.entries}
           onCancel={() => setRebase(null)}
           onStart={(entries) => {

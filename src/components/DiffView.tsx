@@ -23,6 +23,7 @@ interface Props {
   onShowCommit(sha: string): void;
   bothKinds?: boolean;
   onSwitch?(kind: "staged" | "unstaged"): void;
+  onView?(view: "blame" | "history"): void;
 }
 
 const I = {
@@ -494,16 +495,35 @@ function MonacoDiff(props: {
     const addActions = (ed: monaco.editor.IStandaloneCodeEditor, side: "old" | "new") => {
       const unstaged = ed.createContextKey<boolean>(`gitneatUnstaged${side}`, false);
       const staged = ed.createContextKey<boolean>(`gitneatStaged${side}`, false);
+      const unstagedOne = ed.createContextKey<boolean>(`gitneatUnstagedOne${side}`, false);
+      const unstagedMany = ed.createContextKey<boolean>(`gitneatUnstagedMany${side}`, false);
+      const stagedOne = ed.createContextKey<boolean>(`gitneatStagedOne${side}`, false);
+      const stagedMany = ed.createContextKey<boolean>(`gitneatStagedMany${side}`, false);
       const sync = () => {
-        unstaged.set(latest.current.canStage && latest.current.kind === "unstaged");
-        staged.set(latest.current.canStage && latest.current.kind === "staged");
+        const sel = ed.getSelection();
+        const many = !!sel && sel.endLineNumber > sel.startLineNumber;
+        const u = latest.current.canStage && latest.current.kind === "unstaged";
+        const st = latest.current.canStage && latest.current.kind === "staged";
+        unstaged.set(u);
+        staged.set(st);
+        unstagedOne.set(u && !many);
+        unstagedMany.set(u && many);
+        stagedOne.set(st && !many);
+        stagedMany.set(st && many);
       };
       sync();
       ed.onDidFocusEditorWidget(sync);
+      ed.onDidChangeCursorSelection(sync);
       ed.onContextMenu(sync);
-      ed.addAction({ id: `gitneat.stage.${side}`, label: "Stage selected lines", contextMenuGroupId: "1_gitneat", precondition: `gitneatUnstaged${side}`, run: linesAction(side, "stage") });
-      ed.addAction({ id: `gitneat.discard.${side}`, label: "Discard selected lines", contextMenuGroupId: "1_gitneat", precondition: `gitneatUnstaged${side}`, run: linesAction(side, "discard") });
-      ed.addAction({ id: `gitneat.unstage.${side}`, label: "Unstage selected lines", contextMenuGroupId: "1_gitneat", precondition: `gitneatStaged${side}`, run: linesAction(side, "unstage") });
+      const add = (id: string, label: string, key: string, order: number, action: PatchAction) => {
+        ed.addAction({ id: `gitneat.${id}.${side}`, label, contextMenuGroupId: "1_gitneat", contextMenuOrder: order, precondition: `${key}${side}`, run: linesAction(side, action) });
+      };
+      add("discard.one", "Discard this line", "gitneatUnstagedOne", 1, "discard");
+      add("stage.one", "Stage this line", "gitneatUnstagedOne", 2, "stage");
+      add("discard.many", "Discard selected lines", "gitneatUnstagedMany", 1, "discard");
+      add("stage.many", "Stage selected lines", "gitneatUnstagedMany", 2, "stage");
+      add("unstage.one", "Unstage this line", "gitneatStagedOne", 1, "unstage");
+      add("unstage.many", "Unstage selected lines", "gitneatStagedMany", 1, "unstage");
     };
     addActions(editor.getModifiedEditor() as monaco.editor.IStandaloneCodeEditor, "new");
     addActions(editor.getOriginalEditor() as monaco.editor.IStandaloneCodeEditor, "old");
@@ -700,16 +720,25 @@ function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; langu
       </div>
       <div className="fh-split">
         <div className="fh-list">
-          {history?.commits.map((c) => (
-            <div key={c.sha} className={`fh-row${c.sha === commit?.sha ? " active" : ""}`} onClick={() => setPicked(c.sha)}>
+          {history?.commits.map((c) => {
+            const kind = c.status === "A" ? "added" : c.status === "D" ? "deleted" : c.status === "R" ? "renamed" : null;
+            return (
+            <div key={c.sha} className={`fh-row${c.sha === commit?.sha ? " active" : ""}${kind ? " has-status" : ""}`} onClick={() => setPicked(c.sha)}>
               <span className="fh-avatar">{initialsOf(c.author)}</span>
               <span className="fh-subject">{c.subject}</span>
               <span className="fh-sha">{c.sha.slice(0, 6)}</span>
               <span className="fh-meta">
                 {relativeTime(c.time) ?? "just now"} by {c.author}
               </span>
+              {kind && (
+                <div className={`fh-status ${kind}`}>
+                  <span className="fh-status-label">{kind === "added" ? "ADDED" : kind === "deleted" ? "DELETED" : "RENAMED"}</span>
+                  <span>{kind === "renamed" && c.from ? `from ${c.from}` : c.path ?? props.file.path}</span>
+                </div>
+              )}
             </div>
-          ))}
+            );
+          })}
           {footer}
         </div>
         <div className="fh-right">
@@ -968,10 +997,10 @@ export function DiffView(props: Props) {
         <div className="tb-region tb-right" data-testid="diff-options">
           {!editing && (
             <span className="tb-group">
-              <button className="tb-btn" onClick={() => setView("blame")}>
+              <button className="tb-btn" onClick={() => (props.onView ? props.onView("blame") : setView("blame"))}>
                 Blame
               </button>
-              <button className="tb-btn" onClick={() => setView("history")}>
+              <button className="tb-btn" onClick={() => (props.onView ? props.onView("history") : setView("history"))}>
                 History
               </button>
             </span>

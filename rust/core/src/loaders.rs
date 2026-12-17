@@ -549,13 +549,23 @@ pub async fn load_file_history(cwd: &str, file: &str, limit: u32) -> Res<Vec<Val
     Ok(values(&read_log(&out)))
 }
 
-fn names_by_commit(out: &str) -> std::collections::HashMap<String, String> {
+struct FileChange {
+    status: char,
+    path: String,
+    from: Option<String>,
+}
+
+fn names_by_commit(out: &str) -> std::collections::HashMap<String, FileChange> {
     let mut map = std::collections::HashMap::new();
     for block in out.split('\u{1}').filter(|b| !b.trim().is_empty()) {
         let mut lines = block.lines();
         let sha = lines.next().unwrap_or("").trim();
-        if let Some(path) = lines.map(str::trim).find(|l| !l.is_empty()) {
-            map.insert(sha.to_string(), path.to_string());
+        if let Some(line) = lines.map(str::trim).find(|l| !l.is_empty()) {
+            let parts: Vec<&str> = line.split('\t').collect();
+            let status = parts[0].chars().next().unwrap_or('M');
+            let path = parts.last().copied().unwrap_or("").to_string();
+            let from = (parts.len() > 2).then(|| parts[1].to_string());
+            map.insert(sha.to_string(), FileChange { status, path, from });
         }
     }
     map
@@ -574,7 +584,7 @@ pub async fn load_file_history_page(cwd: &str, file: &str, scan: usize) -> Res<V
         &[
             "log",
             "--follow",
-            "--name-only",
+            "--name-status",
             "--format=%x01%H",
             "--",
             file,
@@ -586,9 +596,13 @@ pub async fn load_file_history_page(cwd: &str, file: &str, scan: usize) -> Res<V
         .into_iter()
         .filter(|c| c["sha"].as_str().is_some_and(|sha| window.contains(sha)))
         .map(|mut c| {
-            let path = c["sha"].as_str().and_then(|sha| paths.get(sha)).cloned();
-            if let (Some(path), Some(map)) = (path, c.as_object_mut()) {
-                map.insert("path".into(), Value::String(path));
+            let change = c["sha"].as_str().and_then(|sha| paths.get(sha));
+            if let (Some(change), Some(map)) = (change, c.as_object_mut()) {
+                map.insert("path".into(), Value::String(change.path.clone()));
+                map.insert("status".into(), Value::String(change.status.to_string()));
+                if let Some(from) = &change.from {
+                    map.insert("from".into(), Value::String(from.clone()));
+                }
             }
             c
         })
@@ -939,10 +953,14 @@ mod tests {
 
     #[test]
     fn names_by_commit_reads_the_path_of_each_commit() {
-        let out = "\u{1}aaa\n\nnew.txt\n\u{1}bbb\n\nold.txt\n";
+        let out = "\u{1}aaa\n\nR100\told.txt\tnew.txt\n\u{1}bbb\n\nA\told.txt\n";
         let map = names_by_commit(out);
-        assert_eq!(map["aaa"], "new.txt");
-        assert_eq!(map["bbb"], "old.txt");
+        assert_eq!(map["aaa"].path, "new.txt");
+        assert_eq!(map["aaa"].status, 'R');
+        assert_eq!(map["aaa"].from.as_deref(), Some("old.txt"));
+        assert_eq!(map["bbb"].path, "old.txt");
+        assert_eq!(map["bbb"].status, 'A');
+        assert!(map["bbb"].from.is_none());
     }
 
     fn sh(dir: &std::path::Path, args: &[&str]) {

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { TodoAction, TodoEntry } from "../actions";
 import { gitneat } from "../api";
 
-const ACTIONS: TodoAction[] = ["pick", "reword", "squash", "fixup", "drop"];
+const ACTIONS: TodoAction[] = ["pick", "reword", "squash", "drop"];
 const LABEL: Record<TodoAction, string> = { pick: "Pick", reword: "Reword", squash: "Squash", fixup: "Fixup", drop: "Drop" };
 const KEYS: Record<string, TodoAction> = { p: "pick", r: "reword", s: "squash", f: "fixup", d: "drop" };
 
@@ -14,8 +14,8 @@ function normalize(list: TodoEntry[]): TodoEntry[] {
   return list;
 }
 
-export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; onCancel(): void; onStart(entries: TodoEntry[]): void }) {
-  const { base, onCancel, onStart } = props;
+export function RebaseModal(props: { base: string | null; branch?: string | null; entries: TodoEntry[]; onCancel(): void; onStart(entries: TodoEntry[]): void }) {
+  const { base, branch, onCancel, onStart } = props;
   const [entries, setEntries] = useState<TodoEntry[]>(() => normalize(props.entries));
   const mod = gitneat().platform === "darwin" ? "⌘" : "Ctrl";
 
@@ -52,7 +52,8 @@ export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; 
       <div className="modal rebase-modal" onMouseDown={(e) => e.stopPropagation()}>
         <h3>Interactive Rebase</h3>
         <p className="modal-message">
-          Rebasing {entries.length} commits onto <span className="rebase-sha">{base?.slice(0, 6) ?? "root"}</span>
+          Rebasing {branch ? <span className="rebase-ref">{branch}</span> : <>{entries.length} commits</>} onto{" "}
+          <span className="rebase-ref">{base?.slice(0, 40) ?? "root"}</span>
         </p>
         {order.map((i) => {
           const e = entries[i];
@@ -86,7 +87,6 @@ export function RebaseModal(props: { base: string | null; entries: TodoEntry[]; 
                     </option>
                   ))}
                 </select>
-                <span className="rebase-sha">{e.sha.slice(0, 7)}</span>
                 <span className="rebase-subject">{(e.message ?? e.subject).split("\n")[0]}</span>
                 <button className="rebase-move" disabled={i === entries.length - 1} onClick={() => move(i, 1)}>
                   ▲

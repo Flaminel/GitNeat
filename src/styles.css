@@ -2487,6 +2487,21 @@ a.sha {
   padding-left: 24px;
 }
 
+.rebase-ref {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--hover);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.rebase-row.pick select {
+  border-color: var(--green, #4caf50);
+}
+
+.rebase-row.drop select {
+  border-color: var(--red, #e5534b);
+}
+
 .rebase-sha {
   font-family: ui-monospace, Menlo, Consolas, monospace;
   color: var(--text-dim);
@@ -4109,6 +4124,54 @@ body[data-notify$="Right"] .toasts {
   padding: 0 10px 0 4px;
   border-bottom: 1px solid #2b2d32;
   cursor: pointer;
+}
+
+.fh-row.has-status {
+  height: 66px;
+  grid-template-rows: 22px 18px 22px;
+}
+
+.fh-status {
+  grid-column: 1 / 4;
+  align-self: end;
+  padding: 2px 6px 0;
+  margin: 0 -10px 0 -4px;
+  height: 22px;
+  box-sizing: border-box;
+  font-size: 10px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 1px solid;
+}
+
+.fh-status > span {
+  margin-right: 10px;
+}
+
+.fh-status.added {
+  border-top-color: var(--green);
+}
+
+.fh-status.added .fh-status-label {
+  color: var(--green);
+}
+
+.fh-status.deleted {
+  border-top-color: var(--red);
+}
+
+.fh-status.deleted .fh-status-label {
+  color: var(--red);
+}
+
+.fh-status.renamed {
+  border-top-color: var(--blue, #4a90d9);
+}
+
+.fh-status.renamed .fh-status-label {
+  color: var(--blue, #4a90d9);
 }
 
 .fh-row:hover {
