@@ -14,7 +14,7 @@ function normalize(list: TodoEntry[]): TodoEntry[] {
   return list;
 }
 
-export function RebaseModal(props: { base: string | null; branch?: string | null; entries: TodoEntry[]; onCancel(): void; onStart(entries: TodoEntry[]): void }) {
+export function RebaseView(props: { base: string | null; branch?: string | null; entries: TodoEntry[]; selected?: string | null; onSelect(sha: string): void; onCancel(): void; onStart(entries: TodoEntry[]): void }) {
   const { base, branch, onCancel, onStart } = props;
   const [entries, setEntries] = useState<TodoEntry[]>(() => normalize(props.entries));
   const mod = gitneat().platform === "darwin" ? "⌘" : "Ctrl";
@@ -48,20 +48,25 @@ export function RebaseModal(props: { base: string | null; branch?: string | null
   const order = entries.map((_, i) => i).reverse();
 
   return (
-    <div className="modal-backdrop" onMouseDown={onCancel}>
-      <div className="modal rebase-modal" onMouseDown={(e) => e.stopPropagation()}>
-        <h3>Interactive Rebase</h3>
-        <p className="modal-message">
-          Rebasing {branch ? <span className="rebase-ref">{branch}</span> : <>{entries.length} commits</>} onto{" "}
-          <span className="rebase-ref">{base?.slice(0, 40) ?? "root"}</span>
-        </p>
+    <div className="rebase-view">
+      <div className="rebase-head">
+        <b>Interactive Rebase</b>
+        <span className="rebase-title">
+          Rebasing {branch ? <span className="rebase-ref branch">{branch}</span> : `${entries.length} commits`} onto <span className="rebase-ref base">{base ? (/^[0-9a-f]{40}$/.test(base) ? base.slice(0, 6) : base.slice(0, 40)) : "root"}</span>
+        </span>
+        <button type="button" className="rebase-cancel" onClick={onCancel}>
+          Cancel Rebase
+        </button>
+      </div>
+      <div className="rebase-list">
         {order.map((i) => {
           const e = entries[i];
           return (
             <div key={e.sha}>
               <div
-                className={"rebase-row " + e.action + (e.action === "drop" ? " dropped" : "")}
+                className={"rebase-row " + e.action + (e.action === "drop" ? " dropped" : "") + (e.sha === props.selected ? " selected" : "")}
                 tabIndex={0}
+                onClick={() => props.onSelect(e.sha)}
                 onKeyDown={(ev) => {
                   if (ev.target !== ev.currentTarget) {
                     return;
@@ -80,7 +85,7 @@ export function RebaseModal(props: { base: string | null; branch?: string | null
                   }
                 }}
               >
-                <select value={e.action} onChange={(ev) => patch(i, { action: ev.target.value as TodoAction })}>
+                <select value={e.action} onChange={(ev) => patch(i, { action: ev.target.value as TodoAction })} onClick={(ev) => ev.stopPropagation()}>
                   {ACTIONS.map((a) => (
                     <option key={a} value={a} disabled={i === 0 && (a === "squash" || a === "fixup")}>
                       {LABEL[a]}
@@ -88,10 +93,10 @@ export function RebaseModal(props: { base: string | null; branch?: string | null
                   ))}
                 </select>
                 <span className="rebase-subject">{(e.message ?? e.subject).split("\n")[0]}</span>
-                <button className="rebase-move" disabled={i === entries.length - 1} onClick={() => move(i, 1)}>
+                <button className="rebase-move" disabled={i === entries.length - 1} onClick={(ev) => { ev.stopPropagation(); move(i, 1); }}>
                   ▲
                 </button>
-                <button className="rebase-move" disabled={i === 0} onClick={() => move(i, -1)}>
+                <button className="rebase-move" disabled={i === 0} onClick={(ev) => { ev.stopPropagation(); move(i, -1); }}>
                   ▼
                 </button>
               </div>
@@ -106,14 +111,16 @@ export function RebaseModal(props: { base: string | null; branch?: string | null
             </div>
           );
         })}
+      </div>
+      <div className="rebase-foot">
         <div className="rebase-shortcuts">
           shortcuts: Pick Squash Reword Drop {mod}+↑ Move Up {mod}+↓ Move Down
         </div>
-        <div className="modal-buttons">
+        <div className="rebase-buttons">
           <button type="button" onClick={() => setEntries(normalize(props.entries))}>
             Reset
           </button>
-          <button type="button" onClick={onCancel}>
+          <button type="button" className="rebase-danger" onClick={onCancel}>
             Cancel Rebase
           </button>
           <button type="button" className="primary" onClick={() => onStart(entries)}>

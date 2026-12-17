@@ -2459,8 +2459,62 @@ a.sha {
   gap: 8px;
 }
 
-.rebase-modal {
-  width: 680px;
+.toolbar.dim .tools,
+.toolbar.dim .busy {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.rebase-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.rebase-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.rebase-title {
+  flex: 1;
+}
+
+.rebase-cancel,
+.rebase-buttons .rebase-danger {
+  border-color: var(--red, #e5534b);
+  color: var(--red, #e5534b);
+}
+
+.rebase-list {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+}
+
+.rebase-row.selected {
+  background: var(--selected, #2d3a5c);
+}
+
+.rebase-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 8px 20px;
+}
+
+.rebase-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.rebase-buttons .primary {
+  border-color: var(--green, #4caf50);
 }
 
 .rebase-row {

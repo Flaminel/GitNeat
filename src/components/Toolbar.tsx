@@ -21,6 +21,7 @@ interface Props {
   terminalOpen: boolean;
   onTerminal(): void;
   searchDisabled: boolean;
+  dim?: boolean;
 }
 
 function ToolButton(props: { label: string; icon: React.ReactNode; onClick(): void; disabled?: boolean; badge?: number; onMenu?(): void; title?: string; active?: boolean }) {
@@ -124,7 +125,7 @@ function CrumbPopover({ items, footer, onClose }: { items: CrumbItem[]; footer?:
 
 const detachedText = (label: string) => `${label} is not available when in a detached HEAD state`;
 
-export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, undoHint, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal, searchDisabled }: Props) {
+export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel, undoHint, redoLabel, onUndo, onRedo, onPalette, terminalOpen, onTerminal, searchDisabled, dim }: Props) {
   const data = ctx.data;
   const current = data.refs.find((r) => r.current);
   const locals = data.refs.filter((r) => r.kind === "local");
@@ -149,7 +150,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
   const pullBlocked = detached && pullDefault !== "fetch";
   const pushTitle = detached ? detachedText("Push") : current?.upstream ? `Push to ${current.upstream}` : "Push";
   return (
-    <div className="toolbar">
+    <div className={`toolbar${dim ? " dim" : ""}`}>
       <div className="repo-switch">
         <div className="crumb-wrap">
           <button className={`crumb${popover === "repo" ? " open" : ""}`} onClick={() => setPopover(popover === "repo" ? null : "repo")}>

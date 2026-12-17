@@ -7,7 +7,7 @@ import { DetailPanel, OpenFile } from "./components/DetailPanel";
 import { DiffView } from "./components/DiffView";
 import { GraphView, SelectMode, WIP } from "./components/GraphView";
 import { MergeView } from "./components/MergeView";
-import { RebaseModal } from "./components/RebaseModal";
+import { RebaseView } from "./components/RebaseModal";
 import { Sidebar } from "./components/Sidebar";
 import { Toolbar } from "./components/Toolbar";
 import * as M from "./menus";
@@ -161,7 +161,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
       setExpandedInDiff(false);
     }
   }, [openFile]);
-  const fullView = !!openFile && (!!openFile.merge || openFile.view === "blame" || openFile.view === "history");
+  const fullView = !!rebase || !!openFile && (!!openFile.merge || openFile.view === "blame" || openFile.view === "history");
 const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
   const [rightCollapsed, setRightCollapsed] = useStoredFlag("right.collapsed", false);
   const [terminalOpen, setTerminalOpen] = useStoredFlag("terminal.open", false);
@@ -309,7 +309,13 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
         refresh: () => void load(),
         openTab,
         openInEditor,
-        openRebase: (base, entries, branch) => setRebase({ base, entries, branch }),
+        openRebase: (base, entries, branch) => {
+      setRebase({ base, entries, branch });
+      const newest = entries[entries.length - 1];
+      if (newest) {
+        select(newest.sha);
+      }
+    },
         askRefName: (sha, kind) =>
           new Promise((resolve) => {
             setSelected(sha);
@@ -649,6 +655,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
         terminalOpen={terminalOpen}
         onTerminal={() => setTerminalOpen(!terminalOpen)}
         searchDisabled={openFile !== null}
+        dim={!!rebase}
       />
       <div className="panes">
         <div className="pane" style={{ width: fullView ? 0 : leftRail ? 36 : leftWidth, display: fullView ? "none" : undefined }}>
@@ -669,7 +676,20 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
         </div>
         {!leftRail && !fullView && <Splitter value={leftWidth} set={setLeftWidth} min={180} max={600} />}
         <main className="center">
-          {openFile?.merge ? (
+          {rebase ? (
+            <RebaseView
+              base={rebase.base}
+              branch={rebase.branch ?? data.branch ?? undefined}
+              entries={rebase.entries}
+              selected={selected}
+              onSelect={select}
+              onCancel={() => setRebase(null)}
+              onStart={(entries) => {
+                setRebase(null);
+                void A.runTodo(ctx, rebase.base, entries, rebase.branch);
+              }}
+            />
+          ) : openFile?.merge ? (
             <MergeView ctx={ctx} path={openFile.path} onClose={() => setOpenFile(null)} />
           ) : openFile ? (
             <DiffView
@@ -735,7 +755,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
             </>
           )}
         </main>
-        {selected && !rightCollapsed && !fullView && (
+        {selected && !rightCollapsed && (!fullView || !!rebase) && (
           <>
             <Splitter value={rightWidth} set={setRightWidth} min={260} max={900} invert />
             <div className="pane" style={{ width: rightWidth }}>
@@ -744,18 +764,6 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
           </>
         )}
       </div>
-      {rebase && (
-        <RebaseModal
-          base={rebase.base}
-          branch={rebase.branch ?? data.branch ?? undefined}
-          entries={rebase.entries}
-          onCancel={() => setRebase(null)}
-          onStart={(entries) => {
-            setRebase(null);
-            void A.runTodo(ctx, rebase.base, entries, rebase.branch);
-          }}
-        />
-      )}
     </div>
   );
 }
