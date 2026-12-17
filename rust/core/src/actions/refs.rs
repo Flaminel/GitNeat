@@ -332,8 +332,67 @@ async fn create_tag(cwd: &str, args: &Value) -> Res<Value> {
         args.extend(["-a", name, "-m", message, &a.sha]);
         return run(cwd, true, git(cwd, &args)).await;
     }
-    let force = if a.force { vec!["tag", "-f", name, &a.sha] } else { vec!["tag", name, &a.sha] };
-    run(cwd, true, git(cwd, &force)).await
+    if a.force {
+        let old = format!("refs/tags/{name}");
+        let kind = git(cwd, &["cat-file", "-t", &old]).await.unwrap_or_default();
+        if kind.trim() == "tag" {
+            let message = git(cwd, &["tag", "-l", "--format=%(contents)", name])
+                .await
+                .unwrap_or_default();
+            let message = message.trim_end();
+            let message = if message.is_empty() { name } else { message };
+            let argv = ["tag", "-f", "-a", name, "-m", message, &a.sha];
+            return run(cwd, true, git(cwd, &argv)).await;
+        }
+        return run(cwd, true, git(cwd, &["tag", "-f", name, &a.sha])).await;
+    }
+    run(cwd, true, git(cwd, &["tag", name, &a.sha])).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn sh(dir: &std::path::Path, args: &[&str]) {
+        std::process::Command::new("git")
+            .args(["-c", "user.name=t", "-c", "user.email=t@x", "-c", "commit.gpgsign=false"])
+            .args(args)
+            .current_dir(dir)
+            .output()
+            .unwrap();
+    }
+
+    #[tokio::test]
+    async fn forced_tag_keeps_the_message_of_an_annotated_tag() {
+        let dir = std::env::temp_dir().join(format!("gitneat-tag-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        sh(&dir, &["init", "-q", "-b", "main"]);
+        std::fs::write(dir.join("f"), "a\n").unwrap();
+        sh(&dir, &["add", "."]);
+        sh(&dir, &["commit", "-q", "-m", "one"]);
+        sh(&dir, &["tag", "-a", "v1", "-m", "release one\n\nbody line"]);
+        sh(&dir, &["tag", "light"]);
+        std::fs::write(dir.join("f"), "b\n").unwrap();
+        sh(&dir, &["commit", "-q", "-am", "two"]);
+        let cwd = dir.to_str().unwrap();
+        let head = git(cwd, &["rev-parse", "HEAD"]).await.unwrap();
+        let head = head.trim();
+        for name in ["v1", "light"] {
+            let args = json!({"sha": head, "annotated": false, "name": name, "force": true});
+            create_tag(cwd, &args).await.unwrap();
+        }
+        let kind = git(cwd, &["cat-file", "-t", "v1"]).await.unwrap();
+        assert_eq!(kind.trim(), "tag");
+        let message = git(cwd, &["tag", "-l", "--format=%(contents)", "v1"]).await.unwrap();
+        assert_eq!(message.trim_end(), "release one\n\nbody line");
+        let target = git(cwd, &["rev-parse", "v1^{commit}"]).await.unwrap();
+        assert_eq!(target.trim(), head);
+        let kind = git(cwd, &["cat-file", "-t", "light"]).await.unwrap();
+        assert_eq!(kind.trim(), "commit");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
 
 async fn delete_branch(cwd: &str, args: &Value) -> Res<Value> {
