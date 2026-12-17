@@ -1289,13 +1289,13 @@ export async function createFile(ctx: Ctx, path: string): Promise<boolean> {
 }
 
 export async function deleteFile(ctx: Ctx, path: string): Promise<boolean> {
-  if (!(await ctx.ui.confirm("Delete File", `Are you sure you want to delete '${path}'?`, "Delete", true))) {
+  if (!(await ctx.ui.banner(`Are you sure you want to delete '${path}'?`, "Delete", "Cancel", true))) {
     return false;
   }
   const ok = await ctx.ui.task("Delete file", () => act(ctx.cwd, "deleteFile", { path }), `Delete file at path failed: ${path}.`);
   ctx.refresh();
   if (ok) {
-    ctx.ui.toast(`Deleted '${path}'`, "success");
+    ctx.ui.toast(`Deleted '${path}'`, "info");
   }
   return ok;
 }

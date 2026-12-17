@@ -533,10 +533,16 @@ fn file_menu(a: &FileArgs) -> Vec<MenuSpec> {
         ]);
     }
     let Some(w) = a.wip.as_ref() else {
+        let remove = if a.missing || !a.history {
+            Vec::new()
+        } else {
+            vec![item("deleteFile", "Delete file")]
+        };
         return groups(vec![
             history,
             open,
             vec![item("copyFilePath", "Copy file path")],
+            remove,
         ]);
     };
     if !w.panel {
