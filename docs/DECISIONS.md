@@ -1815,6 +1815,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: No Windows or Linux machine and no runner exists. The task forbids a push.
 - Decision: The Rust core tests ran in the `rust:1` Linux container (aarch64). Result: 92 passed, 0 failed.
 - Limits: The Linux UI, the TypeScript tests on Linux and all runs on Windows did not happen.
+- Limits (twenty-fourth pass): The core tests ran again on Linux aarch64 in the rust:1 container and passed (93). The Linux UI and Windows never ran.
 
 ## D253. GitKraken parity, twenty-fourth pass: checkout with local changes
 
