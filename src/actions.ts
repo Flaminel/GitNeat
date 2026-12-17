@@ -186,9 +186,15 @@ export interface UnsupportedUndo {
 
 export const lastCommit = (cwd: string): Promise<ExternalUndo | UnsupportedUndo | null> => act<ExternalUndo | UnsupportedUndo | null>(cwd, "lastCommit", {});
 
+const friendlyEntry = (entry: UndoEntry): string => {
+  const name = (state: HeadState) => state.branch ?? short(state.head ?? "");
+  return /^Checkout /.test(entry.label) ? `Checkout from "${name(entry.before)}" to "${name(entry.after)}"` : entry.label;
+};
+
 export async function undo(ctx: Ctx, entry: UndoEntry): Promise<boolean> {
   const ok = await ctx.ui.task(`Undo ${entry.label}`, () => act(ctx.cwd, "undo", { entry }));
   if (ok) {
+    ctx.ui.toast(friendlyEntry(entry), "success", "Undo Successful");
     await syncSubmodules(ctx);
   }
   ctx.refresh();
@@ -198,6 +204,7 @@ export async function undo(ctx: Ctx, entry: UndoEntry): Promise<boolean> {
 export async function redo(ctx: Ctx, entry: UndoEntry): Promise<boolean> {
   const ok = await ctx.ui.task(`Redo ${entry.label}`, () => act(ctx.cwd, "redo", { entry }));
   if (ok) {
+    ctx.ui.toast(friendlyEntry(entry), "success", "Redo Successful");
     await syncSubmodules(ctx);
   }
   ctx.refresh();
