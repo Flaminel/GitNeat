@@ -555,7 +555,7 @@ export function Sidebar({
               <div key={remote.name}>
                 <div className={`item folder remote-row${ctx.hidden.includes(`refs/remotes/${remote.name}/`) ? " hidden-ref" : ""}`} style={{ paddingLeft: 26 }} onClick={() => toggleFolder(id)} onContextMenu={() => M.remoteMenu(ctx, remote.name, remote.url)}>
                   <span className={`chevron${isClosed(id) ? "" : " open"}`}>›</span>
-                  <span className="item-icon">{Icon.remote}</span>
+                  <span className="item-icon">{/^(https?:\/\/|git@|ssh:\/\/(git@)?)github\.com[/:]/i.test(remote.url) ? Icon.github : Icon.remote}</span>
                   <span className="item-name">{remote.name}</span>
                 </div>
                 {!isClosed(id) && renderTree(buildTree(own, 1), 1, id)}

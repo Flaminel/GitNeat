@@ -332,9 +332,9 @@ export async function addWorktree(ctx: Ctx): Promise<void> {
   const v = await ctx.ui.prompt(
     "Create Worktree",
     [
-      { name: "ref", label: "Reference to checkout" },
+      { name: "ref", label: "Reference to checkout", required: true },
       { name: "name", label: "Worktree branch to create", ref: true },
-      { name: "dir", label: "Working directory", browse: true },
+      { name: "dir", label: "Working directory", browse: true, required: true },
     ],
     "Create Worktree",
     undefined,

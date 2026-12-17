@@ -13,6 +13,7 @@ export interface Field {
   options?: string[];
   ref?: boolean;
   browse?: boolean;
+  required?: boolean;
 }
 
 export type MenuItem = "-" | "" | false | null | undefined | { label: string; id?: string; run?: () => unknown; enabled?: boolean; submenu?: MenuItem[]; accelerator?: string; checked?: boolean };
@@ -398,7 +399,7 @@ function Dialog({ request, close }: { request: DialogRequest; close: () => void 
               </button>
             ))
           ) : (
-            <button type="submit" className={request.danger ? "danger" : "primary"} autoFocus={request.fields.length === 0}>
+            <button type="submit" className={request.danger ? "danger" : "primary"} autoFocus={request.fields.length === 0} disabled={request.fields.some((f) => f.required && !(values[f.name] ?? "").trim())}>
               {request.ok}
             </button>
           )}

@@ -376,6 +376,17 @@ fn host(web: &str) -> String {
         .to_ascii_lowercase()
 }
 
+fn service_name(web: &str) -> String {
+    let h = host(web);
+    match h.as_str() {
+        "github.com" => "GitHub.com".to_string(),
+        "gitlab.com" => "GitLab.com".to_string(),
+        "bitbucket.org" => "Bitbucket.org".to_string(),
+        "dev.azure.com" => "Azure DevOps".to_string(),
+        _ => h,
+    }
+}
+
 fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
     let web = web_base(url);
     let marker = format!("refs/remotes/{name}/");
@@ -388,7 +399,7 @@ fn remote_menu(env: &Env, name: &str, url: &str) -> Vec<MenuSpec> {
             item("removeRemote", format!("Remove {name}")),
         ],
         flat(vec![web.as_ref().map(|w| {
-            item("openRemoteWeb", format!("View {name} on {}", host(w)))
+            item("openRemoteWeb", format!("View {name} on {}", service_name(w)))
         })]),
         vec![
             check("toggleHidden", "Hide", all_hidden),

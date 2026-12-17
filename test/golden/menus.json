@@ -59093,7 +59093,7 @@
    "type": "separator"
   },
   {
-   "label": "View bb on bitbucket.org",
+   "label": "View bb on Bitbucket.org",
    "id": "openRemoteWeb"
   },
   {
@@ -59233,7 +59233,7 @@
    "type": "separator"
   },
   {
-   "label": "View mirror on gitlab.com",
+   "label": "View mirror on GitLab.com",
    "id": "openRemoteWeb"
   },
   {
@@ -59356,7 +59356,7 @@
    "type": "separator"
   },
   {
-   "label": "View origin on github.com",
+   "label": "View origin on GitHub.com",
    "id": "openRemoteWeb"
   },
   {
