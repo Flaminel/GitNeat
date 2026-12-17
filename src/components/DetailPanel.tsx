@@ -803,8 +803,8 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
       <div className="stage-section">
         <div className="stage-head">
           <span><span className="stage-caret">▾</span> {operation === "rebase" || conflicted.length > 0 ? "Resolved Files" : "Staged Files"} ({staged.length})</span>
-          {(staged.length > 0 || !(operation || inConflict)) && (
-            <button className="stage-btn unstage" disabled={!staged.length} onClick={() => A.unstageAll(ctx)}>
+          {staged.length > 0 && (
+            <button className="stage-btn unstage" onClick={() => A.unstageAll(ctx)}>
               Unstage All Changes
             </button>
           )}

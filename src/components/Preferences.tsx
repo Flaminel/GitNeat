@@ -121,6 +121,12 @@ export function Preferences(props: Props) {
   const mac = gitneat().platform === "darwin";
   const [wrap, setWrap] = useStored<boolean>("diff.wordWrap", false);
   const [desc, setDesc] = useStored<string>("graph.description", "always", (v) => v === "always" || v === "hover" || v === "never");
+  const [showRef, setShowRef] = useStored<boolean>("col.ref", true);
+  const [showGraph, setShowGraph] = useStored<boolean>("col.graph", true);
+  const [showMessage, setShowMessage] = useStored<boolean>("col.message", true);
+  const [showAuthor, setShowAuthor] = useStored<boolean>("col.author", false);
+  const [showDate, setShowDate] = useStored<boolean>("col.date", false);
+  const [showSha, setShowSha] = useStored<boolean>("col.sha", false);
   const { settings: s, setSettings: set, repoPrefs } = props;
   const [page, setPage] = useState<PrefsPage>(props.start);
   const editorLabel = s.externalEditor === "custom" ? CUSTOM_EDITOR : props.editors.find((e) => e.id === s.externalEditor)?.label ?? NO_EDITOR;
@@ -200,9 +206,15 @@ export function Preferences(props: Props) {
         </Row>
         <Check label="Show toolbar icon labels" checked={s.toolbarLabels} onChange={(v) => set({ toolbarLabels: v })} />
         <Check label="Show ghost branch/tag when hovering over or selecting a commit" checked={s.ghostPills} onChange={(v) => set({ ghostPills: v })} />
+        <Check label="Show branches and tags in graph" checked={showRef} onChange={setShowRef} />
+        <Check label="Show commit author in graph" checked={showAuthor} onChange={setShowAuthor} />
+        <Check label="Show commit date/time in graph" checked={showDate} onChange={setShowDate} />
+        <Check label="Show commit message in graph" checked={showMessage} onChange={setShowMessage} />
         <Row label="Show commit description in graph">
           <Select value={desc} onChange={setDesc} options={[["always", "Always"], ["hover", "On hover"], ["never", "Never"]]} />
         </Row>
+        <Check label="Show commit sha in graph" checked={showSha} onChange={setShowSha} />
+        <Check label="Show commit tree in graph" checked={showGraph} onChange={setShowGraph} />
       </>
     ),
     editor: (
