@@ -7,6 +7,7 @@ import * as M from "../menus";
 import { boundedYs, limitsFor, resizableHandles, sectionHeights } from "../leftPanel";
 import { detachedRef, joinPath, listed, Ref, RepoData, samePath, stashParts, Submodule } from "../repo";
 import { cap, MenuItem, showMenu, Splitter } from "../ui";
+import { compareTags } from "../tagOrder";
 import { Icon } from "./icons";
 
 interface Props {
@@ -28,17 +29,18 @@ interface TreeNode {
   name: string;
   children: Map<string, TreeNode>;
   ref?: Ref;
+  cmp?: (a: string, b: string) => number;
 }
 
-function buildTree(refs: Ref[], strip = 0): TreeNode {
-  const root: TreeNode = { name: "", children: new Map() };
+function buildTree(refs: Ref[], strip = 0, cmp?: TreeNode["cmp"]): TreeNode {
+  const root: TreeNode = { name: "", children: new Map(), cmp };
   for (const ref of refs) {
     const parts = ref.name.split("/").slice(strip);
     let node = root;
     parts.forEach((part, i) => {
       const key = i === parts.length - 1 ? `\0${part}` : part;
       if (!node.children.has(key)) {
-        node.children.set(key, { name: part, children: new Map() });
+        node.children.set(key, { name: part, children: new Map(), cmp });
       }
       node = node.children.get(key) as TreeNode;
     });
@@ -48,9 +50,8 @@ function buildTree(refs: Ref[], strip = 0): TreeNode {
 }
 
 function sortedEntries(node: TreeNode): [string, TreeNode][] {
-  return [...node.children.entries()].sort(([a], [b]) =>
-    a.replace("\0", "").localeCompare(b.replace("\0", ""), undefined, { numeric: true }),
-  );
+  const cmp = node.cmp ?? ((a: string, b: string) => a.localeCompare(b, undefined, { numeric: true }));
+  return [...node.children.entries()].sort(([a], [b]) => cmp(a.replace("\0", ""), b.replace("\0", "")));
 }
 
 function orderedRefs(node: TreeNode): Ref[] {
@@ -612,7 +613,7 @@ export function Sidebar({
           ))}
         </Section>
         <Section {...sectionProps("TAGS")} title="TAGS" icon={Icon.tag} count={tags.length} onMenu={groupMenu("TAGS", "tag", "tags")}>
-          {renderTree(buildTree(tags), 0, "tags")}
+          {renderTree(buildTree(tags, 0, compareTags), 0, "tags")}
         </Section>
         <Section
           {...sectionProps("SUBMODULES")}
