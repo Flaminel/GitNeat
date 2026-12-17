@@ -548,6 +548,7 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
   const pushAfter = pendingPush ?? ctx.commitDefaults.push;
   const skipHooks = pendingSkip ?? ctx.commitDefaults.skipHooks;
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [tab, setTab] = useState<"commit" | "stash">("commit");
   const [picked, setPicked] = useState<{ staged: boolean; paths: string[] }>({ staged: false, paths: [] });
   const [hook, setHook] = useState(false);
   const status = ctx.data.status;
@@ -616,11 +617,33 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
     }
   };
 
-  const baseLabel = !staged.length && !amend ? "Stage Changes to Commit" : amend ? "Amend previous commit" : `Commit changes to ${staged.length} file${staged.length === 1 ? "" : "s"}`;
-  const commitLabel = staged.length || amend ? `${baseLabel}${pushAfter ? " and Push" : ""}${skip ? " (Skip Hooks)" : ""}` : baseLabel;
+  const files = (n: number) => `${n} File${n === 1 ? "" : "s"}`;
+  const suffix = `${pushAfter ? " and Push" : ""}${skip ? " (Skip Hooks)" : ""}`;
+  const commitLabel = !staged.length && !amend
+    ? "Stage Changes to Commit"
+    : !summary.trim()
+      ? "Type a Message to Commit"
+      : amend
+        ? `Amend Previous Commit${suffix}`
+        : `Commit Changes to ${files(staged.length)}${suffix}`;
+  const stashLabel = !staged.length ? "Stage Changes to Stash" : !summary.trim() ? "Type a Message to Stash" : `Stash Changes to ${files(staged.length)}`;
+  const stashing = tab === "stash" && !operation;
+  const doStash = async () => {
+    if (await A.stashStaged(ctx, commitMessage())) {
+      setSummary("");
+      setDescription("");
+    }
+  };
   const canCommit = !!summary.trim() && (staged.length > 0 || amend);
   const commitKey = (e: React.KeyboardEvent) => {
     if (!(e.metaKey || e.ctrlKey) || e.key !== "Enter") {
+      return;
+    }
+    if (stashing) {
+      if (!e.shiftKey && summary.trim() && staged.length) {
+        e.preventDefault();
+        void doStash();
+      }
       return;
     }
     if (e.shiftKey && summary.trim() && status.length && !amend) {
@@ -804,9 +827,21 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
         </div>
       </div>
       <div className="commit-box">
-        <label className="check amend-row">
-          <input type="checkbox" checked={operation === "rebase" ? false : amend} disabled={operation === "rebase" || !ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend previous commit
-        </label>
+        {!operation && (
+          <div className="commit-tabs">
+            <button className={tab === "commit" ? "active" : ""} onClick={() => setTab("commit")}>
+              Commit
+            </button>
+            <button className={tab === "stash" ? "active" : ""} onClick={() => setTab("stash")}>
+              Stash
+            </button>
+          </div>
+        )}
+        {!stashing && (
+          <label className="check amend-row">
+            <input type="checkbox" checked={operation === "rebase" ? false : amend} disabled={operation === "rebase" || !ctx.data.head} onChange={(e) => setAmend(e.target.checked)} /> Amend previous commit
+          </label>
+        )}
         {operation === "rebase" ? (
           <div className="message-box rebase-message">
             <div>{opInfo ? `Rebasing commit ${opInfo.step} out of ${opInfo.total}` : ""}</div>
@@ -816,16 +851,18 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
         ) : (
           <div className="message-box">
             <div className="summary-row">
-              <input className="summary" placeholder="Commit summary" maxLength={200} value={summary} onChange={(e) => setSummary(e.target.value)} onKeyDown={commitKey} />
-              <SummaryCounter value={summary} />
+              <input className="summary" placeholder={stashing ? "Stash title" : "Commit summary"} maxLength={200} value={summary} onChange={(e) => setSummary(e.target.value)} onKeyDown={commitKey} />
+              {!stashing && <SummaryCounter value={summary} />}
             </div>
             <textarea className="description" placeholder="Description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} onKeyDown={commitKey} />
           </div>
         )}
-        <button className="commit-options-toggle" onClick={() => setOptionsOpen(!optionsOpen)}>
-          {optionsOpen ? "▾" : "›"} Commit options
-        </button>
-        {optionsOpen && (
+        {!stashing && (
+          <button className="commit-options-toggle" onClick={() => setOptionsOpen(!optionsOpen)}>
+            {optionsOpen ? "▾" : "›"} Commit options
+          </button>
+        )}
+        {optionsOpen && !stashing && (
           <div className="commit-options">
             <label className="check">
               <input type="checkbox" checked={pushAfter} disabled={operation === "rebase"} onChange={(e) => setPendingPush(e.target.checked)} /> Push after committing
@@ -859,6 +896,10 @@ function WipInfo({ ctx, openFile, onOpenFile }: Props) {
               {operation === "merge" ? "Abort Merge" : "Abort Rebase"}
             </button>
           </div>
+        ) : stashing ? (
+          <button className="commit-btn" disabled={!summary.trim() || !staged.length} onClick={doStash}>
+            {stashLabel}
+          </button>
         ) : (
           <button className="commit-btn" disabled={!canCommit} onClick={doCommit}>
             {commitLabel}

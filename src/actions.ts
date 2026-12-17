@@ -686,6 +686,8 @@ export async function stashSave(ctx: Ctx): Promise<void> {
   }
 }
 
+export const stashStaged = (ctx: Ctx, message: string) => go(ctx, "Stash", "stashStaged", { message });
+
 export const stashQuick = (ctx: Ctx) => go(ctx, "Stash", "stashSave", { message: `WIP on ${ctx.data.branch ?? "HEAD"}` });
 
 async function stashRestore(ctx: Ctx, ref: string, verb: "apply" | "pop", paths?: string[]): Promise<boolean> {

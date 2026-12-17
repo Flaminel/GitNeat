@@ -126,6 +126,7 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
     Some(match name {
         "stashSave" => stash_save(cwd, args).await,
         "stashPaths" => stash_paths(cwd, args).await,
+        "stashStaged" => stash_staged(cwd, args).await,
         "stashApply" => stash(cwd, "apply", args).await,
         "stashPop" => stash(cwd, "pop", args).await,
         "stashDrop" => stash(cwd, "drop", args).await,
@@ -151,6 +152,15 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
 async fn stash_save(cwd: &str, args: &Value) -> Res<Value> {
     let a: StashSave = parse(args)?;
     let mut list = vec!["stash", "push", "--include-untracked"];
+    if let Some(message) = a.message.as_deref().filter(|m| !m.is_empty()) {
+        list.extend(["-m", message]);
+    }
+    run(cwd, true, git(cwd, &list)).await
+}
+
+async fn stash_staged(cwd: &str, args: &Value) -> Res<Value> {
+    let a: StashSave = parse(args)?;
+    let mut list = vec!["stash", "push", "--staged"];
     if let Some(message) = a.message.as_deref().filter(|m| !m.is_empty()) {
         list.extend(["-m", message]);
     }
@@ -461,5 +471,28 @@ mod init_tests {
             std::fs::read_to_string(dir.path().join("n.txt")).unwrap(),
             "hi\n"
         );
+    }
+
+    #[tokio::test]
+    async fn stash_staged_leaves_unstaged_changes() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = dir.path().to_str().unwrap();
+        super::git(cwd, &["init", "-q"]).await.unwrap();
+        super::git(cwd, &["config", "user.name", "t"]).await.unwrap();
+        super::git(cwd, &["config", "user.email", "t@x"]).await.unwrap();
+        std::fs::write(dir.path().join("a"), "1\n").unwrap();
+        std::fs::write(dir.path().join("b"), "1\n").unwrap();
+        super::git(cwd, &["add", "."]).await.unwrap();
+        super::git(cwd, &["commit", "-q", "-m", "base"]).await.unwrap();
+        std::fs::write(dir.path().join("a"), "2\n").unwrap();
+        std::fs::write(dir.path().join("b"), "2\n").unwrap();
+        super::git(cwd, &["add", "a"]).await.unwrap();
+        super::stash_staged(cwd, &json!({"message": "only staged"}))
+            .await
+            .unwrap();
+        assert_eq!(std::fs::read_to_string(dir.path().join("a")).unwrap(), "1\n");
+        assert_eq!(std::fs::read_to_string(dir.path().join("b")).unwrap(), "2\n");
+        let list = super::git(cwd, &["stash", "list"]).await.unwrap();
+        assert!(list.contains("only staged"));
     }
 }

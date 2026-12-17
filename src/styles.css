@@ -4380,3 +4380,24 @@ body[data-notify$="Right"] .toasts {
   flex: 1;
   min-width: 0;
 }
+
+.commit-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.commit-tabs button {
+  padding: 4px 12px;
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  color: var(--text-dim);
+}
+
+.commit-tabs button.active {
+  color: var(--text);
+  background: var(--bg-raised, var(--bg));
+  border-color: var(--border);
+}
