@@ -169,9 +169,43 @@ async fn pull_branch(cwd: &str, args: &Value) -> Res<Value> {
     };
     let (remote, rest) = split_remote(upstream);
     let spec = format!("{rest}:refs/heads/{}", a.name);
-    let mut done = run(cwd, true, git(cwd, &["fetch", remote, &spec])).await?;
+    let mut done = match git(cwd, &["fetch", remote, &spec]).await {
+        Ok(_) => run(cwd, true, async { Ok(()) }).await?,
+        Err(error) if error.contains("non-fast-forward") || error.contains("rejected") => {
+            run(cwd, true, merge_other(cwd, &a.name, upstream)).await?
+        }
+        Err(error) => return Err(error),
+    };
     done["notice"] = Value::from("Pulled Successfully");
     Ok(done)
+}
+
+async fn merge_other(cwd: &str, name: &str, upstream: &str) -> Res<()> {
+    let dirty = !git(cwd, &["status", "--porcelain"]).await?.trim().is_empty();
+    let back = match git(cwd, &["symbolic-ref", "-q", "--short", "HEAD"]).await {
+        Ok(branch) => branch.trim().to_string(),
+        Err(_) => git(cwd, &["rev-parse", "HEAD"]).await?.trim().to_string(),
+    };
+    if dirty {
+        let message = format!("Auto stash before merge of \"{name}\" and \"{upstream}\"");
+        git(cwd, &["stash", "push", "--include-untracked", "-m", &message]).await?;
+    }
+    let outcome = async {
+        git(cwd, &["checkout", name]).await?;
+        let merged = git(cwd, &["merge", "--no-edit", upstream]).await;
+        if merged.is_err() {
+            let _ = git(cwd, &["merge", "--abort"]).await;
+        }
+        git(cwd, &["checkout", &back]).await?;
+        merged.map(|_| ())
+    }
+    .await;
+    if dirty {
+        git(cwd, &["stash", "pop"])
+            .await
+            .map_err(|_| "Could not apply stash".to_string())?;
+    }
+    outcome
 }
 
 fn prune_flag(args: &Value) -> &'static str {

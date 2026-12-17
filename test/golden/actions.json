@@ -2225,6 +2225,73 @@
    "remoteRefs": "refs/heads/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a\n"
   }
  },
+ "pullBranch-other-conflict": {
+  "ret": [
+   "",
+   "topic\n"
+  ],
+  "log": [
+   "task Pull main",
+   "toast error Command failed: git merge --no-edit origin/main",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main d4d55563367ca6706e4757b1ac16531684136530 refs/remotes/origin/main local r\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
+   "log": "d4d55563367ca6706e4757b1ac16531684136530 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 local r\n\n79f8ddeb92578fdacf79819016baa08057a1978a 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 topic work\n\n005b19bbe4ad843f7f6b4a844c4411359aa5d031 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 remote work\n\n10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/pullBranch-other-conflict/repo\nHEAD 79f8ddeb92578fdacf79819016baa08057a1978a\nbranch refs/heads/topic\n\n",
+   "head": "79f8ddeb92578fdacf79819016baa08057a1978a\n",
+   "branch": "refs/heads/topic\n",
+   "diff": "",
+   "cached": "",
+   "config": "remote.origin.url <tmp>/<R>/<T>/pullBranch-other-conflict/remote.git\nremote.origin.fetch +refs/heads/*:refs/remotes/origin/*\nbranch.main.remote origin\nbranch.main.merge refs/heads/main\nbranch.topic.remote origin\nbranch.topic.merge refs/heads/topic\n",
+   "marks": "",
+   "remoteRefs": "refs/heads/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a\n"
+  }
+ },
+ "pullBranch-other-diverged": {
+  "ret": true,
+  "log": [
+   "task Pull main",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 145552d2d6e828c32aaa2cf617a427853270219c refs/remotes/origin/main Merge remote-tracking branch 'origin/main'\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
+   "log": "145552d2d6e828c32aaa2cf617a427853270219c cfd5853029db57cc46bef1b3f64ba22dd98caa4e 005b19bbe4ad843f7f6b4a844c4411359aa5d031 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 Merge remote-tracking branch 'origin/main'\n\n79f8ddeb92578fdacf79819016baa08057a1978a 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 topic work\n\n005b19bbe4ad843f7f6b4a844c4411359aa5d031 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 remote work\n\ncfd5853029db57cc46bef1b3f64ba22dd98caa4e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 local work\n\n10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/pullBranch-other-diverged/repo\nHEAD 79f8ddeb92578fdacf79819016baa08057a1978a\nbranch refs/heads/topic\n\n",
+   "head": "79f8ddeb92578fdacf79819016baa08057a1978a\n",
+   "branch": "refs/heads/topic\n",
+   "diff": "",
+   "cached": "",
+   "config": "remote.origin.url <tmp>/<R>/<T>/pullBranch-other-diverged/remote.git\nremote.origin.fetch +refs/heads/*:refs/remotes/origin/*\nbranch.main.remote origin\nbranch.main.merge refs/heads/main\nbranch.topic.remote origin\nbranch.topic.merge refs/heads/topic\n",
+   "marks": "",
+   "remoteRefs": "refs/heads/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a\n"
+  }
+ },
+ "pullBranch-other-diverged-dirty": {
+  "ret": "?? new.txt\n",
+  "log": [
+   "task Pull main",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 145552d2d6e828c32aaa2cf617a427853270219c refs/remotes/origin/main Merge remote-tracking branch 'origin/main'\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a refs/remotes/origin/topic topic work\nrefs/remotes/origin/HEAD 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031  remote work\nrefs/remotes/origin/topic 79f8ddeb92578fdacf79819016baa08057a1978a  topic work\n",
+   "log": "145552d2d6e828c32aaa2cf617a427853270219c cfd5853029db57cc46bef1b3f64ba22dd98caa4e 005b19bbe4ad843f7f6b4a844c4411359aa5d031 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 Merge remote-tracking branch 'origin/main'\n\n79f8ddeb92578fdacf79819016baa08057a1978a 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 topic work\n\n005b19bbe4ad843f7f6b4a844c4411359aa5d031 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 remote work\n\ncfd5853029db57cc46bef1b3f64ba22dd98caa4e 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 local work\n\n10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "?? new.txt\u0000",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/pullBranch-other-diverged-dirty/repo\nHEAD 79f8ddeb92578fdacf79819016baa08057a1978a\nbranch refs/heads/topic\n\n",
+   "head": "79f8ddeb92578fdacf79819016baa08057a1978a\n",
+   "branch": "refs/heads/topic\n",
+   "diff": "",
+   "cached": "",
+   "config": "remote.origin.url <tmp>/<R>/<T>/pullBranch-other-diverged-dirty/remote.git\nremote.origin.fetch +refs/heads/*:refs/remotes/origin/*\nbranch.main.remote origin\nbranch.main.merge refs/heads/main\nbranch.topic.remote origin\nbranch.topic.merge refs/heads/topic\n",
+   "marks": "",
+   "remoteRefs": "refs/heads/main 005b19bbe4ad843f7f6b4a844c4411359aa5d031\nrefs/heads/topic 79f8ddeb92578fdacf79819016baa08057a1978a\n"
+  }
+ },
  "pullBranch-other-error": {
   "ret": false,
   "log": [

@@ -351,10 +351,28 @@ S("pullBranch-other", (d) => {
   remoteWork(d);
   g(d.repo, "checkout", "-q", "topic");
 }, (ctx) => A.pullBranch(ctx, lref(ctx, "main")));
-S("pullBranch-other-error", (d) => {
+S("pullBranch-other-diverged", (d) => {
   diverged(d, true);
   g(d.repo, "checkout", "-q", "topic");
-}, (ctx) => A.pullBranch(ctx, lref(ctx, "main")), { expect: /toast error/ });
+}, (ctx) => A.pullBranch(ctx, lref(ctx, "main")));
+S("pullBranch-other-diverged-dirty", (d) => {
+  diverged(d, true);
+  g(d.repo, "checkout", "-q", "topic");
+  write(d.repo, "new.txt", "new\n");
+}, async (ctx, d) => {
+  await A.pullBranch(ctx, lref(ctx, "main"));
+  return g(d.repo, "status", "--short");
+});
+S("pullBranch-other-conflict", (d) => {
+  remote(d);
+  remoteWork(d);
+  commit(d.repo, "r.txt", "other\n", "local r");
+  g(d.repo, "fetch", "-q", "origin");
+  g(d.repo, "checkout", "-q", "topic");
+}, async (ctx, d) => {
+  await A.pullBranch(ctx, lref(ctx, "main"));
+  return [g(d.repo, "status", "--short"), g(d.repo, "branch", "--show-current")];
+}, { expect: /toast error/ });
 S("pullBranch-no-upstream", branches, (ctx) => A.pullBranch(ctx, lref(ctx, "side")), { expect: /has no upstream/ });
 S("push-upstream", (d) => {
   remote(d);
