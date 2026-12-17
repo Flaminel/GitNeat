@@ -330,6 +330,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Reason: The copy had no feedback, so the click looked like it did nothing. Source changes the tooltip from "Copy" to "Copied!" (see `docs/EVIDENCE.md` section 10). Task T02 of the parity plan (D50).
 - Rules: "Copied!" shows only after the `clipboard` command returns without an error. The tooltip of the sha is "Copy".
 - Limits: GitNeat uses the native `title` tooltip, which cannot change while it shows. For this reason, the text shows next to the sha and not in the tooltip. It goes after 1 s, not when the mouse leaves.
+- Limits: D258 compares the sha click and the author tooltip in the commit panel (D52, D71).
 
 ## D53. A click on the commit message amends or rewords it
 
@@ -1849,3 +1850,9 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The render bundle function `loadMoreCommitsIfNecessary` fires when `scrollTop + height > rows * 28 - 1400`. That is 50 rows from the bottom. A 250 ms timer and the last height stop a second call. GitNeat fired at 20 rows.
 - Decision: `LOAD_MORE_ROWS` in `src/components/GraphView.tsx` is 50.
 - Limits: The trigger of GitKraken was read from the bundle. The live trigger point was not timed, because the profile of GitKraken keeps the loaded count per tab after the first scroll. The footer with lazy loading off needs a Preferences change and was not run.
+
+## D258. GitKraken parity, twenty-fourth pass: commit panel date and tooltips
+
+- Evidence: GitKraken 11.9 shows `authored 12/08/2025 @ 1:25 AM` in the commit panel. The month and the day have two digits (the moment format `MM/DD/YYYY`). GitNeat showed `12/8/2025`. A click on the sha shows a black "Copied!" bubble under it in GitKraken. A hover on the author name shows a black bubble with the email and an arrow.
+- Decision: `formatDateTime` and `formatDay` in `src/dateLocale.ts` use a 2-digit month and day. The commit panel and the blame gutter use them.
+- Limits: GitNeat shows the author email as a native `title`, not a bubble (D249). The "Copied!" bubble needs the clipboard: the CDP click did not show it in GitNeat, so the sha click was read from the code only. The graph date column (`formatGraphDate`) was not compared: the profile column layout is saved state and was not changed.
