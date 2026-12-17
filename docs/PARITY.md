@@ -11,7 +11,7 @@ This file lists each surface of GitKraken 11.9 and the state of GitNeat against 
 
 ## Build note
 
-The rows come from the Limits lines of D1 to D256 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
+The rows come from the Limits lines of D1 to D257 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
 
 ## Status values
 
@@ -37,7 +37,7 @@ The rows come from the Limits lines of D1 to D256 and from the evidence lines of
 | Rows during a merge conflict | match | D207, D221 | GitKraken does not dim rows. |
 | Search and counter | match | D62, D79 | Author filter is out. |
 | Graph keyboard navigation | differs | D60, D188 | Left row stays out. |
-| Lazy loading, commit pages | not compared | D7, D78, D81 | |
+| Lazy loading, commit pages | match | D7, D78, D81, D257 | Footer with lazy loading off not run (needs a Preferences change). |
 | Commit panel (summary, description, tabs) | differs | D193, D196 | Cloud Patch and AI tabs are out. |
 | Commit panel hidden in blame and history | match | D233 | |
 | Commit box during a conflict | differs | D125, D132 | Amend and options shown but off. |

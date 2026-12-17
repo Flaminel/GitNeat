@@ -8,7 +8,7 @@ import { relativeTime } from "../relativeTime";
 import { Icon } from "./icons";
 
 export const ROW_HEIGHT = 28;
-const LOAD_MORE_ROWS = 20;
+const LOAD_MORE_ROWS = 50;
 const LANE = 22;
 const GUTTER = 24;
 const GRAPH_RIGHT = 14;

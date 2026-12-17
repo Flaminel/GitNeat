@@ -551,6 +551,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Limits: Each step loads the whole log again, with the larger limit. Source loads pages of 200. A page of 2000 keeps the number of reloads low. A repository with 100000 commits reloads 50 times to reach the end. No manual check in the app: the Tauri window was not started in this task.
 - Superseded in part by D81: a step appends a page of 200 commits and does not reload the log.
 - Superseded in part by D84: the footer shows if lazy loading is off, and the first load count is the setting.
+- Limits: Compared live in the twenty-fourth pass (D257). The trigger distance changed there.
 
 ## D79. Search has no filter mode
 
@@ -573,6 +574,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Rules: The page skips log commits only. Stash rows do not count. A stash row goes before its base commit in the page that holds the base. The WIP row is only in the first load. `hasMore` is true if the last load or page returned a full count. A page does not start while a full load runs. A page result is dropped if a full load started after the page.
 - Rules: The settings `enableCommitsLazyLoading` and `maxCommitsInGraph` exist since D84.
 - Limits: Each page walks the full history to sort it by date (gix) or lets `git log --skip` walk the skipped commits (cli). The page time does not grow with the loaded count: about 190 ms (gix) and 220 ms (cli) per page on a repository with 100000 commits and a merge every 50 commits. A cache of the sort order can remove this cost. The page reads the refs again, but returns no refs, so a ref change shows only after the next refresh. No manual check in the app: the Tauri window was not started in this task.
+- Limits: Compared live in the twenty-fourth pass (D257). The trigger distance changed there.
 
 ## D82. Favorites, repository aliases and recent management
 
@@ -1840,3 +1842,10 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: GitKraken lane centers sit at 35 px + 22 px per lane from the left edge of the Graph column. The lane band ends at the column width. For 2 lanes the column is 82 px wide and for 6 lanes it is 170 px, so the width is 22 px per lane plus 38 px. GitNeat used 28 px (39 px to the first center) and 62 px per column.
 - Decision: `GUTTER` in `src/components/GraphView.tsx` is 24 px. The automatic width is `lanes * 22 + 24 + 14`, capped at 360. The first lane center moves to 35 px. The column is 24 px narrower.
 - Limits: The lane color rule for a reused column after a lane ends was not built in a test repo, and the render bundle holds no color table (the graph colors live in the shared graph package). Avatars differ (D12). The stored user width is not converted.
+
+## D257. GitKraken parity, twenty-fourth pass: lazy loading trigger
+
+- Evidence: A /tmp repo with 2500 commits built with `git fast-import`. Both apps load 2000 commits first, with no footer and no WIP row on a clean tree. Both load the next 200 when the scroll nears the bottom, and the scroll position stays where it was. GitKraken rebuilds the list and GitNeat appends (D81), with no visible jump in either.
+- Evidence: The render bundle function `loadMoreCommitsIfNecessary` fires when `scrollTop + height > rows * 28 - 1400`. That is 50 rows from the bottom. A 250 ms timer and the last height stop a second call. GitNeat fired at 20 rows.
+- Decision: `LOAD_MORE_ROWS` in `src/components/GraphView.tsx` is 50.
+- Limits: The trigger of GitKraken was read from the bundle. The live trigger point was not timed, because the profile of GitKraken keeps the loaded count per tab after the first scroll. The footer with lazy loading off needs a Preferences change and was not run.
