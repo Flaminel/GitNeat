@@ -258,7 +258,6 @@ S("revert-conflict", (d) => {
 S("reset-soft", base, (ctx) => A.reset(ctx, "soft", sha(ctx, "first")));
 S("reset-mixed", base, (ctx) => A.reset(ctx, "mixed", sha(ctx, "first")));
 S("reset-hard", dirty, (ctx) => A.reset(ctx, "hard", sha(ctx, "first")));
-S("reset-hard-declined", dirty, (ctx) => A.reset(ctx, "hard", sha(ctx, "first")), { confirm: false });
 S("reset-error", base, (ctx) => A.reset(ctx, "mixed", "nope"), { expect: /toast error/ });
 S("createTag", base, (ctx) => A.createTag(ctx, sha(ctx, "first"), false), { prompt: { name: " v1 " } });
 S("createTag-annotated", base, (ctx) => A.createTag(ctx, sha(ctx, "first"), true), { prompt: { name: "v1" }, answers: [{ choice: "submit", message: "release one" }] });
@@ -621,6 +620,13 @@ S("undo-changed", base, async (ctx, d, h) => {
   commit(d.repo, "x.txt", "x\n", "elsewhere");
   await A.undo(ctx, h.recorded[0]);
 }, { expect: /cannot undo/ });
+S("undo-reset-hard-dirty", dirty, async (ctx, d, h) => {
+  await A.reset(ctx, "hard", sha(ctx, "first"));
+  await A.undo(ctx, h.recorded[0]);
+  const undone = g(d.repo, "status", "--short");
+  await A.redo(ctx, h.recorded[0]);
+  return [undone, g(d.repo, "status", "--short")];
+});
 S("undo-dirty", base, async (ctx, d, h) => {
   await A.reset(ctx, "hard", sha(ctx, "first"));
   write(d.repo, "b.txt", "untracked\n");

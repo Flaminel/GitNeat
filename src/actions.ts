@@ -47,6 +47,7 @@ export interface UndoEntry {
   before: HeadState;
   after: HeadState;
   discard?: { sha: string; paths: string[] };
+  restore?: string;
 }
 
 const short = (sha: string) => sha.slice(0, 7);
@@ -57,7 +58,7 @@ interface Plan {
 }
 
 interface Done {
-  record: { before: HeadState; after: HeadState; discard?: { sha: string; paths: string[] } } | null;
+  record: { before: HeadState; after: HeadState; discard?: { sha: string; paths: string[] }; restore?: string } | null;
   toast?: string;
   notice?: string;
   message?: { summary: string; description: string };
@@ -393,12 +394,6 @@ export async function revert(ctx: Ctx, commit: Commit): Promise<boolean> {
 }
 
 export async function reset(ctx: Ctx, mode: "soft" | "mixed" | "hard", sha: string): Promise<void> {
-  if (mode === "hard") {
-    const ok = await ctx.ui.confirm("Hard reset", `Reset ${ctx.data.branch ?? "HEAD"} to ${short(sha)} and discard all changes?`, "Reset", true);
-    if (!ok) {
-      return;
-    }
-  }
   const subject = ctx.data.commits.find((c) => c.sha === sha)?.subject;
   await go(ctx, subject ? `Reset to "${subject}"` : "Reset", "reset", { mode, sha });
 }

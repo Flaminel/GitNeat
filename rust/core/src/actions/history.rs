@@ -103,6 +103,7 @@ struct UndoEntry {
     before: HeadState,
     after: HeadState,
     discard: Option<super::discard::Discarded>,
+    restore: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -277,7 +278,11 @@ async fn undo(cwd: &str, args: &Value) -> Res<Value> {
     if let Some(d) = &e.discard {
         return super::discard::undo(cwd, d).await;
     }
-    move_to(cwd, &e.after, &e.before, soft_move(&e.label)).await
+    move_to(cwd, &e.after, &e.before, soft_move(&e.label)).await?;
+    if let Some(sha) = &e.restore {
+        git(cwd, &["restore", &format!("--source={sha}"), "--staged", "--worktree", ":/"]).await?;
+    }
+    Ok(Value::Null)
 }
 
 async fn redo(cwd: &str, args: &Value) -> Res<Value> {
@@ -286,7 +291,11 @@ async fn redo(cwd: &str, args: &Value) -> Res<Value> {
     if let Some(d) = &e.discard {
         return super::discard::redo(cwd, d).await;
     }
-    move_to(cwd, &e.before, &e.after, soft_move(&e.label)).await
+    move_to(cwd, &e.before, &e.after, soft_move(&e.label)).await?;
+    if e.restore.is_some() {
+        git(cwd, &["reset", "-q", "--hard", "HEAD"]).await?;
+    }
+    Ok(Value::Null)
 }
 
 fn number(out: &str) -> u64 {

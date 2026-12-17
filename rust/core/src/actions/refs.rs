@@ -1,6 +1,6 @@
 use super::{Res, git, needs_confirm, parse, run, split_remote};
 use serde::Deserialize;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 #[derive(Deserialize)]
 struct Name {
@@ -313,7 +313,21 @@ async fn reset(cwd: &str, args: &Value) -> Res<Value> {
         argv.push("--recurse-submodules");
     }
     argv.push(&a.sha);
-    run(cwd, true, git(cwd, &argv)).await
+    let hard = matches!(a.mode, ResetMode::Hard);
+    let snapshot = if hard {
+        git(cwd, &["stash", "create"])
+            .await
+            .ok()
+            .map(|sha| sha.trim().to_string())
+            .filter(|sha| !sha.is_empty())
+    } else {
+        None
+    };
+    let mut done = run(cwd, true, git(cwd, &argv)).await?;
+    if let (Some(sha), Some(record)) = (snapshot, done["record"].as_object_mut()) {
+        record.insert("restore".into(), json!(sha));
+    }
+    Ok(done)
 }
 
 async fn create_tag(cwd: &str, args: &Value) -> Res<Value> {

@@ -114,7 +114,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "behind / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "behind / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -312,7 +314,9 @@
   "refresh"
  ],
  "behind / commit remote work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "behind / commit remote work / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -508,7 +512,9 @@
   "bar Rename 'main' to:"
  ],
  "behind / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "behind / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -799,7 +805,9 @@
   "bar Rename 'topic' to:"
  ],
  "behind / commit topic work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "behind / commit topic work / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -889,7 +897,9 @@
   "refresh"
  ],
  "behind / drop local:main onto local:topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "behind / drop local:main onto local:topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -966,7 +976,9 @@
   "refresh"
  ],
  "behind / drop local:main onto remote:origin/main / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "behind / drop local:main onto remote:origin/main / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -1043,7 +1055,9 @@
   "refresh"
  ],
  "behind / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "behind / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -1608,7 +1622,9 @@
   "bar Rename 'main' to:"
  ],
  "behind / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "behind / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -1786,7 +1802,9 @@
   "bar Rename 'main' to:"
  ],
  "behind / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "behind / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -2075,7 +2093,9 @@
   "bar Rename 'topic' to:"
  ],
  "behind / ref local:topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "behind / ref local:topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -2291,7 +2311,9 @@
   "bar Rename 'topic' to:"
  ],
  "behind / ref local:topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "behind / ref local:topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -2493,7 +2515,9 @@
   "refresh"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -2669,7 +2693,9 @@
   "refresh"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "behind / ref remote:origin/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -2955,7 +2981,9 @@
   "bar Rename 'topic' to:"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -3137,7 +3165,9 @@
   "refresh"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "behind / ref remote:origin/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -3523,7 +3553,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "branches / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "branches / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -3805,7 +3837,9 @@
   "refresh"
  ],
  "branches / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "branches / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -4006,7 +4040,9 @@
   "bar Rename 'feature/deep' to:"
  ],
  "branches / commit side work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
+  "task Reset to \"side work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
+  "refresh"
  ],
  "branches / commit side work / darwin: id reset:mixed": [
   "task Reset to \"side work\"",
@@ -4215,7 +4251,9 @@
   "bar Rename 'unmerged' to:"
  ],
  "branches / commit unmerged work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
+  "task Reset to \"unmerged work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
+  "refresh"
  ],
  "branches / commit unmerged work / darwin: id reset:mixed": [
   "task Reset to \"unmerged work\"",
@@ -4433,7 +4471,9 @@
   "refresh"
  ],
  "branches / drop local:main onto local:feature/deep / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
+  "task Reset to \"side work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
+  "refresh"
  ],
  "branches / drop local:main onto local:feature/deep / darwin: id reset:mixed": [
   "task Reset to \"side work\"",
@@ -4507,7 +4547,9 @@
   "refresh"
  ],
  "branches / drop local:main onto local:unmerged / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
+  "task Reset to \"unmerged work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
+  "refresh"
  ],
  "branches / drop local:main onto local:unmerged / darwin: id reset:mixed": [
   "task Reset to \"unmerged work\"",
@@ -5115,7 +5157,9 @@
   "bar Rename 'feature/deep' to:"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
+  "task Reset to \"side work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
+  "refresh"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id reset:mixed": [
   "task Reset to \"side work\"",
@@ -5299,7 +5343,9 @@
   "bar Rename 'feature/deep' to:"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ccac36 and discard all changes?"
+  "task Reset to \"side work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ccac368f9b2caf98392690fb050d38e3d522bf2\"}",
+  "refresh"
  ],
  "branches / ref local:feature/deep panel=true / darwin: id reset:mixed": [
   "task Reset to \"side work\"",
@@ -5467,7 +5513,9 @@
   "bar Rename 'main' to:"
  ],
  "branches / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "branches / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -5616,7 +5664,9 @@
   "bar Rename 'main' to:"
  ],
  "branches / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "branches / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -5815,7 +5865,9 @@
   "bar Rename 'merged' to:"
  ],
  "branches / ref local:merged panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "branches / ref local:merged panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -5991,7 +6043,9 @@
   "bar Rename 'merged' to:"
  ],
  "branches / ref local:merged panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "branches / ref local:merged panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -6198,7 +6252,9 @@
   "bar Rename 'unmerged' to:"
  ],
  "branches / ref local:unmerged panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
+  "task Reset to \"unmerged work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
+  "refresh"
  ],
  "branches / ref local:unmerged panel=false / darwin: id reset:mixed": [
   "task Reset to \"unmerged work\"",
@@ -6382,7 +6438,9 @@
   "bar Rename 'unmerged' to:"
  ],
  "branches / ref local:unmerged panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 796f3aa and discard all changes?"
+  "task Reset to \"unmerged work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"796f3aae9dc9b5989095275e329e942b234f2c7e\"}",
+  "refresh"
  ],
  "branches / ref local:unmerged panel=true / darwin: id reset:mixed": [
   "task Reset to \"unmerged work\"",
@@ -6754,7 +6812,9 @@
   "bar Rename 'main' to:"
  ],
  "detached / commit fifth / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "detached / commit fifth / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -6892,7 +6952,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "detached / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "detached / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -7024,7 +7086,9 @@
   "refresh"
  ],
  "detached / commit fourth / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 235cebb and discard all changes?"
+  "task Reset to \"fourth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\"}",
+  "refresh"
  ],
  "detached / commit fourth / darwin: id reset:mixed": [
   "task Reset to \"fourth\"",
@@ -7177,7 +7241,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "detached / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "detached / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -7334,7 +7400,9 @@
   "openRebase [\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",[]]"
  ],
  "detached / commit third / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "detached / commit third / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -7709,7 +7777,9 @@
   "bar Rename 'main' to:"
  ],
  "detached / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "detached / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -7861,7 +7931,9 @@
   "bar Rename 'main' to:"
  ],
  "detached / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "detached / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -7984,7 +8056,9 @@
   "toast success Deleted: refs/tags/v1"
  ],
  "detached / ref tag:v1 panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "detached / ref tag:v1 panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -8102,7 +8176,9 @@
   "toast success Deleted: refs/tags/v1"
  ],
  "detached / ref tag:v1 panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "detached / ref tag:v1 panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -8445,7 +8521,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "dirty / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "dirty / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -8622,7 +8700,9 @@
   "bar Rename 'main' to:"
  ],
  "dirty / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "dirty / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -10249,7 +10329,9 @@
   "bar Rename 'main' to:"
  ],
  "dirty / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "dirty / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -10398,7 +10480,9 @@
   "bar Rename 'main' to:"
  ],
  "dirty / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "dirty / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -11413,7 +11497,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "diverged / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "diverged / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -11610,7 +11696,9 @@
   "bar Rename 'main' to:"
  ],
  "diverged / commit local work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to cfd5853 and discard all changes?"
+  "task Reset to \"local work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\"}",
+  "refresh"
  ],
  "diverged / commit local work / darwin: id reset:mixed": [
   "task Reset to \"local work\"",
@@ -11812,7 +11900,9 @@
   "refresh"
  ],
  "diverged / commit remote work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "diverged / commit remote work / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -11968,7 +12058,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "diverged / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "diverged / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -12251,7 +12343,9 @@
   "bar Rename 'topic' to:"
  ],
  "diverged / commit topic work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "diverged / commit topic work / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -12340,7 +12434,9 @@
   "refresh"
  ],
  "diverged / drop local:main onto local:topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "diverged / drop local:main onto local:topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -12406,7 +12502,9 @@
   "refresh"
  ],
  "diverged / drop local:main onto remote:origin/main / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "diverged / drop local:main onto remote:origin/main / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -12472,7 +12570,9 @@
   "refresh"
  ],
  "diverged / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "diverged / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -13020,7 +13120,9 @@
   "bar Rename 'main' to:"
  ],
  "diverged / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to cfd5853 and discard all changes?"
+  "task Reset to \"local work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\"}",
+  "refresh"
  ],
  "diverged / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"local work\"",
@@ -13202,7 +13304,9 @@
   "bar Rename 'main' to:"
  ],
  "diverged / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to cfd5853 and discard all changes?"
+  "task Reset to \"local work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\"}",
+  "refresh"
  ],
  "diverged / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"local work\"",
@@ -13489,7 +13593,9 @@
   "bar Rename 'topic' to:"
  ],
  "diverged / ref local:topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "diverged / ref local:topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -13703,7 +13809,9 @@
   "bar Rename 'topic' to:"
  ],
  "diverged / ref local:topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "diverged / ref local:topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -13903,7 +14011,9 @@
   "refresh"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -14077,7 +14187,9 @@
   "refresh"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 005b19b and discard all changes?"
+  "task Reset to \"remote work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\"}",
+  "refresh"
  ],
  "diverged / ref remote:origin/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"remote work\"",
@@ -14361,7 +14473,9 @@
   "bar Rename 'topic' to:"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -14541,7 +14655,9 @@
   "refresh"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "diverged / ref remote:origin/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -14949,7 +15065,9 @@
   "openRebase [\"653f553f49301332d97b220b23f2213e526925d6\",[]]"
  ],
  "ff-behind / commit feature one / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 653f553 and discard all changes?"
+  "task Reset to \"feature one\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\"}",
+  "refresh"
  ],
  "ff-behind / commit feature one / darwin: id reset:mixed": [
   "task Reset to \"feature one\"",
@@ -15120,7 +15238,9 @@
   "bar Rename 'feature' to:"
  ],
  "ff-behind / commit feature two / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 2175d73 and discard all changes?"
+  "task Reset to \"feature two\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
  ],
  "ff-behind / commit feature two / darwin: id reset:mixed": [
   "task Reset to \"feature two\"",
@@ -15258,7 +15378,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "ff-behind / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "ff-behind / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -15514,7 +15636,9 @@
   "bar Rename 'main' to:"
  ],
  "ff-behind / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "ff-behind / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -15607,7 +15731,9 @@
   "refresh"
  ],
  "ff-behind / drop local:feature onto local:main / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "ff-behind / drop local:feature onto local:main / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -16038,7 +16164,9 @@
   "bar Rename 'feature' to:"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 2175d73 and discard all changes?"
+  "task Reset to \"feature two\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id reset:mixed": [
   "task Reset to \"feature two\"",
@@ -16191,7 +16319,9 @@
   "bar Rename 'feature' to:"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 2175d73 and discard all changes?"
+  "task Reset to \"feature two\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
  ],
  "ff-behind / ref local:feature panel=true / darwin: id reset:mixed": [
   "task Reset to \"feature two\"",
@@ -16448,7 +16578,9 @@
   "bar Rename 'main' to:"
  ],
  "ff-behind / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "ff-behind / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -16682,7 +16814,9 @@
   "bar Rename 'main' to:"
  ],
  "ff-behind / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset feature to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "ff-behind / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -16991,7 +17125,9 @@
   "pickDirectory"
  ],
  "ff-head / commit feature one / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 653f553 and discard all changes?"
+  "task Reset to \"feature one\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"653f553f49301332d97b220b23f2213e526925d6\"}",
+  "refresh"
  ],
  "ff-head / commit feature one / darwin: id reset:mixed": [
   "task Reset to \"feature one\"",
@@ -17197,7 +17333,9 @@
   "bar Rename 'feature' to:"
  ],
  "ff-head / commit feature two / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
+  "task Reset to \"feature two\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
  ],
  "ff-head / commit feature two / darwin: id reset:mixed": [
   "task Reset to \"feature two\"",
@@ -17335,7 +17473,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "ff-head / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "ff-head / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -17502,7 +17642,9 @@
   "bar Rename 'main' to:"
  ],
  "ff-head / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "ff-head / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -17640,7 +17782,9 @@
   "refresh"
  ],
  "ff-head / drop local:main onto local:feature / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
+  "task Reset to \"feature two\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
  ],
  "ff-head / drop local:main onto local:feature / darwin: id reset:mixed": [
   "task Reset to \"feature two\"",
@@ -18039,7 +18183,9 @@
   "bar Rename 'feature' to:"
  ],
  "ff-head / ref local:feature panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
+  "task Reset to \"feature two\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
  ],
  "ff-head / ref local:feature panel=false / darwin: id reset:mixed": [
   "task Reset to \"feature two\"",
@@ -18223,7 +18369,9 @@
   "bar Rename 'feature' to:"
  ],
  "ff-head / ref local:feature panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2175d73 and discard all changes?"
+  "task Reset to \"feature two\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
+  "refresh"
  ],
  "ff-head / ref local:feature panel=true / darwin: id reset:mixed": [
   "task Reset to \"feature two\"",
@@ -18391,7 +18539,9 @@
   "bar Rename 'main' to:"
  ],
  "ff-head / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "ff-head / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -18540,7 +18690,9 @@
   "bar Rename 'main' to:"
  ],
  "ff-head / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "ff-head / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -18909,7 +19061,9 @@
   "bar Rename 'main' to:"
  ],
  "linear / commit fifth / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "linear / commit fifth / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -19047,7 +19201,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "linear / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "linear / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -19204,7 +19360,9 @@
   "openRebase [\"235cebbc6d7df6347a964c62d4c210f798da9f30\",[]]"
  ],
  "linear / commit fourth / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 235cebb and discard all changes?"
+  "task Reset to \"fourth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\"}",
+  "refresh"
  ],
  "linear / commit fourth / darwin: id reset:mixed": [
   "task Reset to \"fourth\"",
@@ -19357,7 +19515,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "linear / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "linear / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -19514,7 +19674,9 @@
   "openRebase [\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",[]]"
  ],
  "linear / commit third / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "linear / commit third / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -19907,7 +20069,9 @@
   "bar Rename 'main' to:"
  ],
  "linear / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "linear / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -20060,7 +20224,9 @@
   "bar Rename 'main' to:"
  ],
  "linear / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "linear / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -20425,7 +20591,9 @@
   "bar Rename 'main' to:"
  ],
  "merges / commit after merge / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 83a4844 and discard all changes?"
+  "task Reset to \"after merge\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\"}",
+  "refresh"
  ],
  "merges / commit after merge / darwin: id reset:mixed": [
   "task Reset to \"after merge\"",
@@ -20638,7 +20806,9 @@
   "bar Rename 'feat' to:"
  ],
  "merges / commit feature work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
+  "task Reset to \"feature work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
+  "refresh"
  ],
  "merges / commit feature work / darwin: id reset:mixed": [
   "task Reset to \"feature work\"",
@@ -20752,7 +20922,9 @@
   "pickDirectory"
  ],
  "merges / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "merges / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -20863,7 +21035,9 @@
   "pickDirectory"
  ],
  "merges / commit main work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2300b22 and discard all changes?"
+  "task Reset to \"main work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2300b22a41f48c8d2bec4c6e0f840c8dfaddc73e\"}",
+  "refresh"
  ],
  "merges / commit main work / darwin: id reset:mixed": [
   "task Reset to \"main work\"",
@@ -20985,7 +21159,9 @@
   "openRebase [\"3628932e4586ec57d6b1240b9fc95e9653bad34d\",[]]"
  ],
  "merges / commit merge feat / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 3628932 and discard all changes?"
+  "task Reset to \"merge feat\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"3628932e4586ec57d6b1240b9fc95e9653bad34d\"}",
+  "refresh"
  ],
  "merges / commit merge feat / darwin: id reset:mixed": [
   "task Reset to \"merge feat\"",
@@ -21096,7 +21272,9 @@
   "pickDirectory"
  ],
  "merges / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "merges / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -21232,7 +21410,9 @@
   "refresh"
  ],
  "merges / drop local:main onto local:feat / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
+  "task Reset to \"feature work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
+  "refresh"
  ],
  "merges / drop local:main onto local:feat / darwin: id reset:mixed": [
   "task Reset to \"feature work\"",
@@ -21641,7 +21821,9 @@
   "bar Rename 'feat' to:"
  ],
  "merges / ref local:feat panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
+  "task Reset to \"feature work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
+  "refresh"
  ],
  "merges / ref local:feat panel=false / darwin: id reset:mixed": [
   "task Reset to \"feature work\"",
@@ -21829,7 +22011,9 @@
   "bar Rename 'feat' to:"
  ],
  "merges / ref local:feat panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9db25d7 and discard all changes?"
+  "task Reset to \"feature work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9db25d7ba4ac63c00a7fcc6b6cf60801d6039732\"}",
+  "refresh"
  ],
  "merges / ref local:feat panel=true / darwin: id reset:mixed": [
   "task Reset to \"feature work\"",
@@ -21997,7 +22181,9 @@
   "bar Rename 'main' to:"
  ],
  "merges / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 83a4844 and discard all changes?"
+  "task Reset to \"after merge\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\"}",
+  "refresh"
  ],
  "merges / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"after merge\"",
@@ -22146,7 +22332,9 @@
   "bar Rename 'main' to:"
  ],
  "merges / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 83a4844 and discard all changes?"
+  "task Reset to \"after merge\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\"}",
+  "refresh"
  ],
  "merges / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"after merge\"",
@@ -22489,7 +22677,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "merging / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "merging / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -22670,7 +22860,9 @@
   "bar Rename 'main' to:"
  ],
  "merging / commit main change / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "merging / commit main change / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -22836,7 +23028,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "merging / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "merging / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -23050,7 +23244,9 @@
   "bar Rename 'side' to:"
  ],
  "merging / commit side change / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "merging / commit side change / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -23133,7 +23329,9 @@
   "refresh"
  ],
  "merging / drop local:main onto local:side / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "merging / drop local:main onto local:side / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -24474,7 +24672,9 @@
   "bar Rename 'main' to:"
  ],
  "merging / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "merging / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -24627,7 +24827,9 @@
   "bar Rename 'main' to:"
  ],
  "merging / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "merging / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -24832,7 +25034,9 @@
   "bar Rename 'side' to:"
  ],
  "merging / ref local:side panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "merging / ref local:side panel=false / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -25014,7 +25218,9 @@
   "bar Rename 'side' to:"
  ],
  "merging / ref local:side panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "merging / ref local:side panel=true / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -25383,7 +25589,9 @@
   "bar Rename 'main' to:"
  ],
  "orphan / commit fifth / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "orphan / commit fifth / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -25521,7 +25729,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "orphan / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "orphan / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -25678,7 +25888,9 @@
   "openRebase [\"235cebbc6d7df6347a964c62d4c210f798da9f30\",[]]"
  ],
  "orphan / commit fourth / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 235cebb and discard all changes?"
+  "task Reset to \"fourth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"235cebbc6d7df6347a964c62d4c210f798da9f30\"}",
+  "refresh"
  ],
  "orphan / commit fourth / darwin: id reset:mixed": [
   "task Reset to \"fourth\"",
@@ -25882,7 +26094,9 @@
   "bar Rename 'other' to:"
  ],
  "orphan / commit other work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
+  "task Reset to \"other work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
+  "refresh"
  ],
  "orphan / commit other work / darwin: id reset:mixed": [
   "task Reset to \"other work\"",
@@ -26038,7 +26252,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "orphan / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "orphan / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -26195,7 +26411,9 @@
   "openRebase [\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",[]]"
  ],
  "orphan / commit third / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "orphan / commit third / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -26275,7 +26493,9 @@
   "refresh"
  ],
  "orphan / drop local:main onto local:other / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
+  "task Reset to \"other work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
+  "refresh"
  ],
  "orphan / drop local:main onto local:other / darwin: id reset:mixed": [
   "task Reset to \"other work\"",
@@ -26692,7 +26912,9 @@
   "bar Rename 'main' to:"
  ],
  "orphan / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "orphan / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -26845,7 +27067,9 @@
   "bar Rename 'main' to:"
  ],
  "orphan / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to bef3227 and discard all changes?"
+  "task Reset to \"fifth\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
+  "refresh"
  ],
  "orphan / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"fifth\"",
@@ -27050,7 +27274,9 @@
   "bar Rename 'other' to:"
  ],
  "orphan / ref local:other panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
+  "task Reset to \"other work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
+  "refresh"
  ],
  "orphan / ref local:other panel=false / darwin: id reset:mixed": [
   "task Reset to \"other work\"",
@@ -27232,7 +27458,9 @@
   "bar Rename 'other' to:"
  ],
  "orphan / ref local:other panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 2cace29 and discard all changes?"
+  "task Reset to \"other work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"2cace293cf96ac84a76b6058f1ec240a52444885\"}",
+  "refresh"
  ],
  "orphan / ref local:other panel=true / darwin: id reset:mixed": [
   "task Reset to \"other work\"",
@@ -27575,7 +27803,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "picking / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "picking / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -27756,7 +27986,9 @@
   "bar Rename 'main' to:"
  ],
  "picking / commit main change / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "picking / commit main change / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -27922,7 +28154,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "picking / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "picking / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -28136,7 +28370,9 @@
   "bar Rename 'side' to:"
  ],
  "picking / commit side change / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "picking / commit side change / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -28219,7 +28455,9 @@
   "refresh"
  ],
  "picking / drop local:main onto local:side / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "picking / drop local:main onto local:side / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -28944,7 +29182,9 @@
   "bar Rename 'main' to:"
  ],
  "picking / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "picking / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -29097,7 +29337,9 @@
   "bar Rename 'main' to:"
  ],
  "picking / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "picking / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -29302,7 +29544,9 @@
   "bar Rename 'side' to:"
  ],
  "picking / ref local:side panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "picking / ref local:side panel=false / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -29484,7 +29728,9 @@
   "bar Rename 'side' to:"
  ],
  "picking / ref local:side panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "picking / ref local:side panel=true / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -29803,7 +30049,9 @@
   "pickDirectory"
  ],
  "rebasing / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "rebasing / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -29987,7 +30235,9 @@
   "bar Rename 'main' to:"
  ],
  "rebasing / commit main change / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "rebasing / commit main change / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -30212,10 +30462,14 @@
   "prompt Edit commit message"
  ],
  "rebasing / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to d30b575 and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"d30b575b520d05ead085b328d99ccf6b76dfc0b1\"}",
+  "refresh"
  ],
  "rebasing / commit second / darwin: id reset:hard#1": [
-  "confirm Hard reset | Reset HEAD to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "rebasing / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -30417,7 +30671,9 @@
   "bar Rename 'side' to:"
  ],
  "rebasing / commit side change / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "rebasing / commit side change / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -31173,7 +31429,9 @@
   "bar Rename 'main' to:"
  ],
  "rebasing / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "rebasing / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -31325,7 +31583,9 @@
   "bar Rename 'main' to:"
  ],
  "rebasing / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 5ce4014 and discard all changes?"
+  "task Reset to \"main change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
+  "refresh"
  ],
  "rebasing / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"main change\"",
@@ -31500,7 +31760,9 @@
   "bar Rename 'side' to:"
  ],
  "rebasing / ref local:side panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "rebasing / ref local:side panel=false / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -31652,7 +31914,9 @@
   "bar Rename 'side' to:"
  ],
  "rebasing / ref local:side panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset HEAD to 9222b98 and discard all changes?"
+  "task Reset to \"side change\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"9222b9829b9268eb92c4bccbca68d557b8f672bd\"}",
+  "refresh"
  ],
  "rebasing / ref local:side panel=true / darwin: id reset:mixed": [
   "task Reset to \"side change\"",
@@ -31985,7 +32249,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "remote / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "remote / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -32232,7 +32498,9 @@
   "bar Rename 'main' to:"
  ],
  "remote / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "remote / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -32526,7 +32794,9 @@
   "bar Rename 'topic' to:"
  ],
  "remote / commit topic work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "remote / commit topic work / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -32616,7 +32886,9 @@
   "refresh"
  ],
  "remote / drop local:main onto local:topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "remote / drop local:main onto local:topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -32694,7 +32966,9 @@
   "refresh"
  ],
  "remote / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "remote / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -33267,7 +33541,9 @@
   "bar Rename 'main' to:"
  ],
  "remote / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "remote / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -33448,7 +33724,9 @@
   "bar Rename 'main' to:"
  ],
  "remote / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "remote / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -33737,7 +34015,9 @@
   "bar Rename 'topic' to:"
  ],
  "remote / ref local:topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "remote / ref local:topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -33953,7 +34233,9 @@
   "bar Rename 'topic' to:"
  ],
  "remote / ref local:topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "remote / ref local:topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -34204,7 +34486,9 @@
   "bar Rename 'main' to:"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -34371,7 +34655,9 @@
   "refresh"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "remote / ref remote:origin/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -34657,7 +34943,9 @@
   "bar Rename 'topic' to:"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -34839,7 +35127,9 @@
   "refresh"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "remote / ref remote:origin/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -35291,7 +35581,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "slashes / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "slashes / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -35651,7 +35943,9 @@
   "refresh"
  ],
  "slashes / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "slashes / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -35931,7 +36225,9 @@
   "bar Rename 'topic' to:"
  ],
  "slashes / commit topic work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "slashes / commit topic work / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -36167,7 +36463,9 @@
   "bar Rename 'feature/x' to:"
  ],
  "slashes / commit x work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
+  "task Reset to \"x work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
+  "refresh"
  ],
  "slashes / commit x work / darwin: id reset:mixed": [
   "task Reset to \"x work\"",
@@ -36439,7 +36737,9 @@
   "refresh"
  ],
  "slashes / drop local:main onto local:feature/x / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
+  "task Reset to \"x work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
+  "refresh"
  ],
  "slashes / drop local:main onto local:feature/x / darwin: id reset:mixed": [
   "task Reset to \"x work\"",
@@ -36512,7 +36812,9 @@
   "refresh"
  ],
  "slashes / drop local:main onto local:topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "slashes / drop local:main onto local:topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -36591,7 +36893,9 @@
   "refresh"
  ],
  "slashes / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "slashes / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -37251,7 +37555,9 @@
   "bar Rename 'feature/x' to:"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
+  "task Reset to \"x work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
+  "refresh"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id reset:mixed": [
   "task Reset to \"x work\"",
@@ -37459,7 +37765,9 @@
   "bar Rename 'feature/x' to:"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 03fff52 and discard all changes?"
+  "task Reset to \"x work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"03fff521a23aa4ca8719b6b8e7ccbbeae2780e03\"}",
+  "refresh"
  ],
  "slashes / ref local:feature/x panel=true / darwin: id reset:mixed": [
   "task Reset to \"x work\"",
@@ -37710,7 +38018,9 @@
   "bar Rename 'main' to:"
  ],
  "slashes / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "slashes / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -37891,7 +38201,9 @@
   "bar Rename 'main' to:"
  ],
  "slashes / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "slashes / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -38180,7 +38492,9 @@
   "bar Rename 'topic' to:"
  ],
  "slashes / ref local:topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "slashes / ref local:topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -38396,7 +38710,9 @@
   "bar Rename 'topic' to:"
  ],
  "slashes / ref local:topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "slashes / ref local:topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -38647,7 +38963,9 @@
   "bar Rename 'main' to:"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -38814,7 +39132,9 @@
   "refresh"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "slashes / ref remote:origin/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -38998,7 +39318,9 @@
   "refresh"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -39159,7 +39481,9 @@
   "refresh"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "slashes / ref remote:origin/release/v1 panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -39445,7 +39769,9 @@
   "bar Rename 'topic' to:"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -39627,7 +39953,9 @@
   "refresh"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "slashes / ref remote:origin/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -40064,7 +40392,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "stashed / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "stashed / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -40217,7 +40547,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "stashed / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "stashed / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -40388,7 +40720,9 @@
   "bar Rename 'main' to:"
  ],
  "stashed / commit third / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "stashed / commit third / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -40784,7 +41118,9 @@
   "bar Rename 'main' to:"
  ],
  "stashed / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "stashed / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -40937,7 +41273,9 @@
   "bar Rename 'main' to:"
  ],
  "stashed / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "stashed / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -41424,7 +41762,9 @@
   "bar Rename 'onTag' to:"
  ],
  "tags / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -41580,7 +41920,9 @@
   "openRebase [\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",[]]"
  ],
  "tags / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -41751,7 +42093,9 @@
   "bar Rename 'main' to:"
  ],
  "tags / commit third / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "tags / commit third / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -41844,7 +42188,9 @@
   "refresh"
  ],
  "tags / drop local:main onto local:onTag / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / drop local:main onto local:onTag / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -42275,7 +42621,9 @@
   "bar Rename 'main' to:"
  ],
  "tags / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "tags / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -42428,7 +42776,9 @@
   "bar Rename 'main' to:"
  ],
  "tags / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "tags / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -42667,7 +43017,9 @@
   "bar Rename 'onTag' to:"
  ],
  "tags / ref local:onTag panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / ref local:onTag panel=false / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -42883,7 +43235,9 @@
   "bar Rename 'onTag' to:"
  ],
  "tags / ref local:onTag panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / ref local:onTag panel=true / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -43044,7 +43398,9 @@
   "refresh"
  ],
  "tags / ref tag:annotated panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags / ref tag:annotated panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -43200,7 +43556,9 @@
   "refresh"
  ],
  "tags / ref tag:annotated panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags / ref tag:annotated panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -43328,7 +43686,9 @@
   "refresh"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "tags / ref tag:head-tag panel=false / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -43451,7 +43811,9 @@
   "refresh"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to fd618aa and discard all changes?"
+  "task Reset to \"third\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
+  "refresh"
  ],
  "tags / ref tag:head-tag panel=true / darwin: id reset:mixed": [
   "task Reset to \"third\"",
@@ -43612,7 +43974,9 @@
   "refresh"
  ],
  "tags / ref tag:light panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / ref tag:light panel=false / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -43768,7 +44132,9 @@
   "refresh"
  ],
  "tags / ref tag:light panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / ref tag:light panel=true / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -43929,7 +44295,9 @@
   "refresh"
  ],
  "tags / ref tag:twin panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / ref tag:twin panel=false / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -44085,7 +44453,9 @@
   "refresh"
  ],
  "tags / ref tag:twin panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags / ref tag:twin panel=true / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -44418,7 +44788,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "tags-remote / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags-remote / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -44665,7 +45037,9 @@
   "bar Rename 'main' to:"
  ],
  "tags-remote / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags-remote / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -44959,7 +45333,9 @@
   "bar Rename 'topic' to:"
  ],
  "tags-remote / commit topic work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "tags-remote / commit topic work / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -45049,7 +45425,9 @@
   "refresh"
  ],
  "tags-remote / drop local:main onto local:topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "tags-remote / drop local:main onto local:topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -45127,7 +45505,9 @@
   "refresh"
  ],
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "tags-remote / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -45700,7 +46080,9 @@
   "bar Rename 'main' to:"
  ],
  "tags-remote / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags-remote / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -45881,7 +46263,9 @@
   "bar Rename 'main' to:"
  ],
  "tags-remote / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags-remote / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -46170,7 +46554,9 @@
   "bar Rename 'topic' to:"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -46386,7 +46772,9 @@
   "bar Rename 'topic' to:"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "tags-remote / ref local:topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -46637,7 +47025,9 @@
   "bar Rename 'main' to:"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -46804,7 +47194,9 @@
   "refresh"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags-remote / ref remote:origin/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -47090,7 +47482,9 @@
   "bar Rename 'topic' to:"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -47272,7 +47666,9 @@
   "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "tags-remote / ref remote:origin/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -47453,7 +47849,9 @@
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags-remote / ref tag:v0 panel=false / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -47629,7 +48027,9 @@
   "refresh"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "tags-remote / ref tag:v0 panel=true / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -47774,7 +48174,9 @@
   "refresh"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags-remote / ref tag:v1 panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -47914,7 +48316,9 @@
   "refresh"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "tags-remote / ref tag:v1 panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -49214,7 +49618,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "web / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "web / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -49535,7 +49941,9 @@
   "bar Rename 'main' to:"
  ],
  "web / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -49913,7 +50321,9 @@
   "bar Rename 'topic' to:"
  ],
  "web / commit topic work / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / commit topic work / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -50090,7 +50500,9 @@
   "refresh"
  ],
  "web / drop local:main onto local:topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / drop local:main onto local:topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -50249,7 +50661,9 @@
   "refresh"
  ],
  "web / drop local:main onto remote:bb/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / drop local:main onto remote:bb/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -50408,7 +50822,9 @@
   "refresh"
  ],
  "web / drop local:main onto remote:mirror/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / drop local:main onto remote:mirror/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -50567,7 +50983,9 @@
   "refresh"
  ],
  "web / drop local:main onto remote:origin/topic / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / drop local:main onto remote:origin/topic / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -53622,7 +54040,9 @@
   "bar Rename 'main' to:"
  ],
  "web / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -53809,7 +54229,9 @@
   "bar Rename 'main' to:"
  ],
  "web / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -54176,7 +54598,9 @@
   "bar Rename 'topic' to:"
  ],
  "web / ref local:topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref local:topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -54398,7 +54822,9 @@
   "bar Rename 'topic' to:"
  ],
  "web / ref local:topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref local:topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -54723,7 +55149,9 @@
   "bar Rename 'main' to:"
  ],
  "web / ref remote:bb/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref remote:bb/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -54906,7 +55334,9 @@
   "openExternal https://bitbucket.org/team/repo/pull-requests/new?source=main"
  ],
  "web / ref remote:bb/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref remote:bb/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -55270,7 +55700,9 @@
   "bar Rename 'topic' to:"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -55468,7 +55900,9 @@
   "refresh"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref remote:bb/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -55790,7 +56224,9 @@
   "bar Rename 'main' to:"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -55973,7 +56409,9 @@
   "openExternal https://gitlab.com/group/project/-/merge_requests/new?merge_request[source_branch]=main"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref remote:mirror/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -56337,7 +56775,9 @@
   "bar Rename 'topic' to:"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -56535,7 +56975,9 @@
   "refresh"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref remote:mirror/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -56857,7 +57299,9 @@
   "bar Rename 'main' to:"
  ],
  "web / ref remote:origin/main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref remote:origin/main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -57040,7 +57484,9 @@
   "openExternal https://github.com/owner/repo/compare/main?expand=1"
  ],
  "web / ref remote:origin/main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref remote:origin/main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -57404,7 +57850,9 @@
   "bar Rename 'topic' to:"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -57602,7 +58050,9 @@
   "refresh"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 79f8dde and discard all changes?"
+  "task Reset to \"topic work\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"79f8ddeb92578fdacf79819016baa08057a1978a\"}",
+  "refresh"
  ],
  "web / ref remote:origin/topic panel=true / darwin: id reset:mixed": [
   "task Reset to \"topic work\"",
@@ -57882,7 +58332,9 @@
   "refresh"
  ],
  "web / ref tag:v1 panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "web / ref tag:v1 panel=false / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -58157,7 +58609,9 @@
   "refresh"
  ],
  "web / ref tag:v1 panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "web / ref tag:v1 panel=true / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -58404,7 +58858,9 @@
   "refresh"
  ],
  "web / ref tag:v2 panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref tag:v2 panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -58646,7 +59102,9 @@
   "refresh"
  ],
  "web / ref tag:v2 panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "web / ref tag:v2 panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -59189,7 +59647,9 @@
   "openRebase [\"56bdf81d54289222cdb6754b6f4612636ab70590\",[]]"
  ],
  "worktrees / commit first / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 56bdf81 and discard all changes?"
+  "task Reset to \"first\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"56bdf81d54289222cdb6754b6f4612636ab70590\"}",
+  "refresh"
  ],
  "worktrees / commit first / darwin: id reset:mixed": [
   "task Reset to \"first\"",
@@ -59624,7 +60084,9 @@
   "refresh"
  ],
  "worktrees / commit second / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / commit second / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -60023,7 +60485,9 @@
   "bar Rename 'main' to:"
  ],
  "worktrees / ref local:main panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:main panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -60172,7 +60636,9 @@
   "bar Rename 'main' to:"
  ],
  "worktrees / ref local:main panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:main panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -60351,7 +60817,9 @@
   "bar Rename 'wtb' to:"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -60514,7 +60982,9 @@
   "bar Rename 'wtb' to:"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -60693,7 +61163,9 @@
   "bar Rename 'wtg' to:"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -60856,7 +61328,9 @@
   "bar Rename 'wtg' to:"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -61035,7 +61509,9 @@
   "bar Rename 'wtl' to:"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id reset:mixed": [
   "task Reset to \"second\"",
@@ -61198,7 +61674,9 @@
   "bar Rename 'wtl' to:"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id reset:hard": [
-  "confirm Hard reset | Reset main to 10d7a0a and discard all changes?"
+  "task Reset to \"second\"",
+  "action reset {\"mode\":\"hard\",\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
+  "refresh"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id reset:mixed": [
   "task Reset to \"second\"",

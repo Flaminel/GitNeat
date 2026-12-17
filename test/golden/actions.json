@@ -3048,9 +3048,8 @@
  "reset-hard": {
   "ret": null,
   "log": [
-   "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
    "task Reset to \"first\"",
-   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"},\"restore\":\"0300f4f4025214a8aebfec468ecd1f879a9145c2\"}",
    "refresh"
   ],
   "state": {
@@ -3772,7 +3771,6 @@
  "undo-changed": {
   "ret": null,
   "log": [
-   "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
    "task Reset to \"first\"",
    "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh",
@@ -3898,7 +3896,6 @@
  "undo-dirty": {
   "ret": "D  b.txt\n?? b.txt\n",
   "log": [
-   "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
    "task Reset to \"first\"",
    "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh",
@@ -3922,7 +3919,6 @@
  "undo-reset": {
   "ret": null,
   "log": [
-   "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
    "task Reset to \"first\"",
    "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh",
@@ -3937,6 +3933,34 @@
    "status": "",
    "stash": "",
    "worktrees": "worktree <tmp>/<R>/<T>/undo-reset/repo\nHEAD 56bdf81d54289222cdb6754b6f4612636ab70590\nbranch refs/heads/main\n\n",
+   "head": "56bdf81d54289222cdb6754b6f4612636ab70590\n",
+   "branch": "refs/heads/main\n",
+   "diff": "",
+   "cached": "",
+   "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
+   "marks": ""
+  }
+ },
+ "undo-reset-hard-dirty": {
+  "ret": [
+   "M  a.txt\n?? new.txt\n",
+   "?? new.txt\n"
+  ],
+  "log": [
+   "task Reset to \"first\"",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"},\"restore\":\"0300f4f4025214a8aebfec468ecd1f879a9145c2\"}",
+   "refresh",
+   "task Undo Reset to \"first\"",
+   "refresh",
+   "task Redo Reset to \"first\"",
+   "refresh"
+  ],
+  "state": {
+   "refs": "refs/heads/main 56bdf81d54289222cdb6754b6f4612636ab70590  first\n",
+   "log": "56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "?? new.txt\u0000",
+   "stash": "",
+   "worktrees": "worktree <tmp>/<R>/<T>/undo-reset-hard-dirty/repo\nHEAD 56bdf81d54289222cdb6754b6f4612636ab70590\nbranch refs/heads/main\n\n",
    "head": "56bdf81d54289222cdb6754b6f4612636ab70590\n",
    "branch": "refs/heads/main\n",
    "diff": "",
