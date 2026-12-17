@@ -18,7 +18,7 @@ const CUSTOM_EDITOR = "<Custom>";
 const CURSORS: TerminalCursor[] = ["block", "underline", "bar"];
 const AUTO_UPDATE_LABELS: Record<SubmoduleAutoUpdate, string> = { default: "Use global setting", enabled: "Enabled", disabled: "Disabled" };
 
-export type PrefsPage = "general" | "tools" | "ui" | "editor" | "terminal" | "commit" | "gitflow" | "hooks" | "signing" | "lfs";
+export type PrefsPage = "general" | "tools" | "ui" | "editor" | "terminal" | "commit" | "encoding" | "gitflow" | "hooks" | "signing" | "lfs";
 
 const PAGE_ICONS: Record<PrefsPage, ReactNode> = {
   general: <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M8 1.5v2 M8 12.5v2 M1.5 8h2 M12.5 8h2 M3.4 3.4l1.4 1.4 M11.2 11.2l1.4 1.4 M3.4 12.6l1.4-1.4 M11.2 4.8l1.4-1.4" />,
@@ -27,6 +27,7 @@ const PAGE_ICONS: Record<PrefsPage, ReactNode> = {
   editor: <path d="M5.5 4.5l-3.5 3.5 3.5 3.5 M10.5 4.5l3.5 3.5-3.5 3.5 M9 3l-2 10" />,
   terminal: <path d="M2.5 4.5l4 3.5-4 3.5 M8 12h5.5" />,
   commit: <path d="M3.5 2.5h6l3 3v8h-9z M6 8.5h4 M6 11h4" />,
+  encoding: <path d="M3 3h10 M8 3v10 M5.5 13h5" />,
   gitflow: <path d="M2.5 5.5h9 M9 3l2.5 2.5L9 8 M13.5 10.5h-9 M7 8l-2.5 2.5L7 13" />,
   hooks: <path d="M5 3.5c-2 1-2 4 0 5s2 4 0 5 M11 3.5c2 1 2 4 0 5s-2 4 0 5" />,
   signing: <path d="M3 13.5h4 M9.5 3l3.5 3.5-6 6L3 13.5l.5-4z" />,
@@ -123,6 +124,8 @@ function Select({ value, onChange, options }: { value: string; onChange(v: strin
     </select>
   );
 }
+
+const ENCODINGS = ["GUESS ENCODING", "UTF-8", "UTF-8 BOM", "UTF-16LE", "UTF-16BE", "UTF-32LE", "UTF-32BE", "windows-1250", "windows-1251", "windows-1252", "windows-1253", "windows-1254", "windows-1255", "windows-1256", "windows-1257", "windows-1258", "Windows 874", "ISO-8859-1", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "Mac Roman", "CP437", "CP850", "CP852", "CP865", "CP866", "KOI8-R", "KOI8-U", "KOI8-RU", "KOI8-T", "GBK", "GB18030", "GB2312", "Big5", "Big5-HKSCS", "Shift_JIS", "EUC-JP", "EUC-KR"];
 
 const NOTIFY_POSITIONS = ["Top Left", "Top Right", "Bottom Left", "Bottom Right"];
 
@@ -274,6 +277,11 @@ export function Preferences(props: Props) {
         </Row>
       </>
     ),
+    encoding: (
+      <Row label="Default encoding" help="Default encoding when reading or writing files in this repo.">
+        <Select value={repoPrefs?.encoding ?? "UTF-8"} onChange={(v) => props.setRepoPrefs({ encoding: v })} options={ENCODINGS.map((e) => [e, e])} />
+      </Row>
+    ),
     gitflow: props.repoPath ? <GitflowPage cwd={props.repoPath} /> : null,
     hooks: props.repoPath ? <HooksPage cwd={props.repoPath} skipHooks={commit.skipHooks} setSkipHooks={(v) => props.setRepoPrefs({ commitDefaults: { ...commit, skipHooks: v } })} /> : null,
     signing: props.repoPath ? <SigningPage cwd={props.repoPath} /> : null,
@@ -307,6 +315,7 @@ export function Preferences(props: Props) {
     ),
   };
   const REPO_PAGES: { id: PrefsPage; label: string }[] = [
+    { id: "encoding", label: "Encoding" },
     { id: "gitflow", label: "Gitflow" },
     { id: "hooks", label: "Git Hooks" },
     { id: "commit", label: "Commit" },

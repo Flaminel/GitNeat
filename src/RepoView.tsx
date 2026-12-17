@@ -27,6 +27,7 @@ export interface RepoPrefs {
   sectionYsByKey?: Record<string, number>;
   commitDefaults?: CommitDefaults;
   autoUpdateSubmodules?: SubmoduleAutoUpdate;
+  encoding?: string;
 }
 
 export type SubmoduleAutoUpdate = "default" | "enabled" | "disabled";
