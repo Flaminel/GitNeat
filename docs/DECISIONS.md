@@ -400,6 +400,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Reason: Source shows the characters left before `commitMessageSoftLimit` (see `docs/EVIDENCE.md` section 10). Task T08 of the parity plan (D50).
 - Rules: The WIP commit form and the amend and reword form both show the counter. The counter counts code points. The tooltip is the Source text. The counter uses `--text-faint`, which has the value of the Source `--text-disabled` (0.4 alpha). The input keeps `maxLength` 200.
 - Limits: No manual check in the app: the screen was locked during T08.
+- Limits: Compared live in the twenty-fourth pass (D259).
 
 ## D62. Search result counter
 
@@ -622,6 +623,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: `RepoPrefs.commitDefaults` (`push`, `skipHooks`) holds the default of each repository, false at first. The app menu item "Repository Preferences..." (id `repo-preferences`) opens a dialog with "Push after each commit" and "Skip git hooks by default when committing". The dialog acts on the active tab.
 - Reason: Task T27. Source `CommitDetailPanel-CommitOptions`, `defaultCommitOptions`, `CommitPreferences-DefaultPushAfterCommit` and `CommitPreferences-DefaultSkipGitHooks` (`docs/EVIDENCE.md` section 10).
 - Limits: Only `pre-commit` and `commit-msg` count as hooks, because `--no-verify` skips only these two. Source has a full repository Preferences view with more sections and a Git hooks path setting. GitNeat has only the two commit defaults, in a plain dialog, and no menu item on Windows and Linux (D83). The push uses the normal push flow, so its prompts and force warnings apply. No manual check in the app: the Tauri window was not started in this task.
+- Limits: Compared live in the twenty-fourth pass (D259).
 
 ## D87. Stash detail and partial stash
 
@@ -1856,3 +1858,9 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: GitKraken 11.9 shows `authored 12/08/2025 @ 1:25 AM` in the commit panel. The month and the day have two digits (the moment format `MM/DD/YYYY`). GitNeat showed `12/8/2025`. A click on the sha shows a black "Copied!" bubble under it in GitKraken. A hover on the author name shows a black bubble with the email and an arrow.
 - Decision: `formatDateTime` and `formatDay` in `src/dateLocale.ts` use a 2-digit month and day. The commit panel and the blame gutter use them.
 - Limits: GitNeat shows the author email as a native `title`, not a bubble (D249). The "Copied!" bubble needs the clipboard: the CDP click did not show it in GitNeat, so the sha click was read from the code only. The graph date column (`formatGraphDate`) was not compared: the profile column layout is saved state and was not changed.
+
+## D259. GitKraken parity, twenty-fourth pass: summary counter and commit options
+
+- Evidence: A summary of 87 characters shows `-15` in orange at the right edge of the summary field in both apps. The "Commit options" row opens with the chevron and holds "Push after committing" in both apps. The commit button reads "Stage Changes to Commit" while nothing is staged.
+- Evidence: GitKraken shows a "Skip hooks" check only in a repository with hooks. The /tmp clone has none, so that check was not run.
+- Limits: The summary box of GitKraken fills the panel width and has a tab bar with icons (stash, cloud patch). GitNeat has the tabs Commit and Stash. The fields show no difference in text. The draft text was cleared in both apps.
