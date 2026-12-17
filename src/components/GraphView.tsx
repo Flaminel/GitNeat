@@ -10,8 +10,8 @@ import { Icon } from "./icons";
 export const ROW_HEIGHT = 28;
 const LOAD_MORE_ROWS = 20;
 const LANE = 22;
-const GUTTER = 28;
-const ZONE_MARGIN = 3;
+const GUTTER = 24;
+const GRAPH_RIGHT = 14;
 const ARC = 8;
 export const LANE_COLORS = 10;
 export const WIP = "WIP";
@@ -605,7 +605,7 @@ export function GraphView(props: Props) {
 
   const autoGraphWidth = useMemo(() => {
     const lanes = props.rows.reduce((max, r) => Math.max(max, r.width), 1);
-    return Math.min(lanes * LANE + 2 * GUTTER + 2 * ZONE_MARGIN, 360);
+    return Math.min(lanes * LANE + GUTTER + GRAPH_RIGHT, 360);
   }, [props.rows]);
   const graphWidth = graphUser > 0 ? graphUser : autoGraphWidth;
   const cols = useMemo<Columns>(() => {

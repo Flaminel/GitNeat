@@ -368,6 +368,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Header: 26 px with 12 px labels in sentence case. The message cell has no divider. The date label is 10 px with radius 2 at `right: 0`.
 - Reason: `docs/EVIDENCE.md` sections 3 and 13.
 - Limits: The selected row no longer has the blue `--selected` background. The 50 % lane band marks it. Task T39 adds the commit description after the subject. No side by side screenshot was taken: the screen was locked during T05.
+- Limits: Compared live in the twenty-fourth pass (D256). The lane x and the automatic graph width moved by that decision.
 
 ## D58. The graph shows the commit description after the subject
 
@@ -1832,3 +1833,10 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: A new file, image or text, staged or unstaged, shows no Blame and no History button. The toolbar of a new text file is Edit This File, Unstaged, File View and Diff View.
 - Decision: `src/components/DiffView.tsx` shows `BINARY` in the path bar of a binary file. It enables File View and Diff View for an image. File View shows one image. Blame is hidden for an image. Blame and History are hidden for a new file.
 - Limits: The overlay icon differs from the GitKraken glyph. A deleted image, a renamed image and a non-image binary file were not run in GitKraken. Corner radius and spacing of the File View image were not compared.
+
+## D256. GitKraken parity, twenty-fourth pass: graph lanes and width
+
+- Evidence: A /tmp repo built with `git commit-tree`: main, four side branches, a merge, an octopus merge of three branches, and a branch that stays open over 8 rows. GitKraken and GitNeat show the same row order, the same arc shape (radius 8 and a horizontal run at the row middle), the same node sizes (22 px ring, 12 px merge dot) and the same lane colors. Lane 0 is cyan, then blue, purple, magenta, pink and red. The octopus horizontal takes the color of its first side lane.
+- Evidence: GitKraken lane centers sit at 35 px + 22 px per lane from the left edge of the Graph column. The lane band ends at the column width. For 2 lanes the column is 82 px wide and for 6 lanes it is 170 px, so the width is 22 px per lane plus 38 px. GitNeat used 28 px (39 px to the first center) and 62 px per column.
+- Decision: `GUTTER` in `src/components/GraphView.tsx` is 24 px. The automatic width is `lanes * 22 + 24 + 14`, capped at 360. The first lane center moves to 35 px. The column is 24 px narrower.
+- Limits: The lane color rule for a reused column after a lane ends was not built in a test repo, and the render bundle holds no color table (the graph colors live in the shared graph package). Avatars differ (D12). The stored user width is not converted.

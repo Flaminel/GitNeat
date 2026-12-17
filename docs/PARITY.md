@@ -11,7 +11,7 @@ This file lists each surface of GitKraken 11.9 and the state of GitNeat against 
 
 ## Build note
 
-The rows come from the Limits lines of D1 to D255 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
+The rows come from the Limits lines of D1 to D256 and from the evidence lines of D198 to D252. The entries D1 to D111 describe the Source reference and the Rust port. They were not compared live with GitKraken, so their rows say `not compared`. The entries without a Limits line were not read in full. Check the decision before you trust a `match`.
 
 ## Status values
 
@@ -27,7 +27,7 @@ The rows come from the Limits lines of D1 to D255 and from the evidence lines of
 
 | Surface | Status | Decisions | Note |
 |---|---|---|---|
-| Graph lanes, geometry, colors | not compared | D6, D20, D57 | Colors follow the lane slot. |
+| Graph lanes, geometry, colors | match | D6, D20, D57, D256 | Reused column colors not built. |
 | Date break pills | match | D129 | |
 | Graph columns and column menu | differs | D77, D197 | No Changes column, fixed order. |
 | Avatars in the graph | differs | D12, D68, D115, D128 | Initials, not photos. |
