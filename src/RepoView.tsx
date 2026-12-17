@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "r
 import * as A from "./actions";
 import { Ctx, TodoEntry, UndoEntry } from "./actions";
 import { gitneat } from "./api";
-import { setGitTemplate } from "./pendingMessage";
+import { setGitTemplate, usePending } from "./pendingMessage";
 import { DetailPanel, OpenFile } from "./components/DetailPanel";
 import { DiffView } from "./components/DiffView";
 import { GraphView, SelectMode, WIP } from "./components/GraphView";
@@ -131,6 +131,7 @@ export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainS
   const ui = useUi();
   const { layout, set: setLayout } = useContext(LayoutContext);
   const cached = cache.get(path);
+  const pending = usePending(path);
   const [data, setData] = useState<RepoData | null>(cached?.data ?? null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(cached?.selected ?? null);
@@ -702,6 +703,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
                 deleted: data.status.filter((e) => e.index === "D" || e.work === "D").length,
               }}
               wipConflict={graphConflictText(data.status, data.branch ?? "HEAD")}
+              wipText={pending.summary.trim()}
               hasMore={hasMore}
               footerCount={showsFooter(settings.lazyLoad) ? data.commits.filter((c) => !c.stash).length : null}
               onPreferences={onPreferences}

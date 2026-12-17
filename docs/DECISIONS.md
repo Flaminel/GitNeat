@@ -1419,7 +1419,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 ## D187. GitKraken parity, sixteenth pass: tag menu, remotes and tag order
 - Evidence: GitKraken shows `Push X to origin` as a flat item only when exactly one remote lacks the tag. With two or more remotes that lack it, it shows the submenu `Push tag to remote` with `Push X to R` for each remote, a separator and `Push X to all remotes`. Delete follows the same rule with `Delete X from R` and the submenu `Delete tag from remote`. A tag at HEAD shows only `Rebase X onto tag` in the merge group. A tag behind HEAD adds `Fast-forward X to Y` and `Merge Y into X`. Both items move the tag to HEAD: a run of each moved the local tag and left the remotes alone. A tag ahead of HEAD or on a side branch shows the items GitNeat already had. The TAGS section sorts names that are not versions first, alphabetically, then versions newest first. The key is `compareSemverOrAlpha` in the render bundle.
 - Decision: GitNeat follows these rules. The new action `moveTag` runs `git tag -f`. The tag sort is in `src/tagOrder.ts`. A name counts as a version if it is a version or a short range such as `v4` or `1.x`.
-- Limits: GitNeat accepts the plain version forms. It does not parse range operators such as `^1.2` or `>=1`. The AI item `Explain Branch Changes` stays out (D11). GitKraken also sets a pending commit message `Squash merge main into v2` after `Merge main into v2` on a tag. GitNeat does not.
+- Limits: GitNeat accepts the plain version forms. It does not parse range operators such as `^1.2` or `>=1`. The AI item `Explain Branch Changes` stays out (D11). D192 adds the pending message after `Merge main into v2` on a tag.
 - Limits (seventeenth pass): A forced `createTag` on an annotated tag keeps the old message and stays annotated. The tagger and date change to the move.
 
 ## D188. GitKraken parity, sixteenth pass: Shift arrows
@@ -1440,3 +1440,8 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: Same as D184. The task forbids a push, so the CI matrix did not run.
 - Decision: The Rust core tests ran in the `rust:1` Linux container. The copy needs the package.json file committed, because `file_history_page_windows_the_scan` reads it. Result: 90 passed, 0 failed.
 - Limits: The Linux UI and Windows did not run. The gap stays open. 
+
+## D192. GitKraken parity, seventeenth pass: tag merge message
+- Evidence: In GitKraken 11.9 the tag menu item `Merge main into v2` moves the tag to HEAD and keeps it annotated with its old message. It also sets the pending commit summary `Squash merge main into v2`. The text shows in the WIP row of the graph and in the summary field once the working tree has a change. The item `Fast-forward v2 to main` sets no message. The text comes from `CommitMessage-SquashMerge`, which GitKraken also uses when `SQUASH_MSG` is missing.
+- Decision: The item `Merge X into T` on a tag runs the same move as Fast-forward, then sets the pending summary `Squash merge X into T`. The WIP row of the graph shows the pending summary in place of `// WIP`. Live check in GitNeat: after the item and a new file, the row and the form both read `Squash merge main into v2`.
+- Limits: The summary lives in the memory of the app, as in GitKraken. A restart clears it. D187 no longer lists this gap.

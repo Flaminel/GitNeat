@@ -125,6 +125,7 @@ interface Props {
   wipCount: number;
   wipSummary: { modified: number; added: number; deleted: number };
   wipConflict: string | null;
+  wipText: string;
   hasMore: boolean;
   footerCount: number | null;
   onPreferences(): void;
@@ -235,6 +236,7 @@ const RowView = memo(function RowView(props: {
   wipCount: number;
   wipSummary: { modified: number; added: number; deleted: number };
   wipConflict: string | null;
+  wipText: string;
   onSelect(sha: string, mode?: SelectMode): void;
   onCommitMenu(commit: Commit, e: MouseEvent): void;
   onRefMenu(ref: Ref, e: MouseEvent): void;
@@ -434,7 +436,7 @@ const RowView = memo(function RowView(props: {
           </span>
         ) : isWip ? (
           <span className="wip-label">
-            // WIP
+            {props.wipText || "// WIP"}
             <span className="wip-counts">
               {props.wipSummary.modified > 0 && <span className="wip-mod">✎ {props.wipSummary.modified}</span>}
               {props.wipSummary.added > 0 && <span className="wip-add">+ {props.wipSummary.added}</span>}
@@ -826,6 +828,7 @@ export function GraphView(props: Props) {
                 wipCount={props.wipCount}
                 wipSummary={props.wipSummary}
                 wipConflict={props.wipConflict}
+                wipText={props.wipText}
                 onSelect={props.onSelect}
                 onCommitMenu={props.onCommitMenu}
                 onRefMenu={props.onRefMenu}

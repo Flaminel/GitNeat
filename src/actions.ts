@@ -775,8 +775,14 @@ export async function deleteTagAll(ctx: Ctx, tag: string): Promise<void> {
   }
 }
 
-export async function moveTag(ctx: Ctx, ref: Ref): Promise<void> {
-  await go(ctx, "Move tag", "createTag", { sha: "HEAD", annotated: false, name: ref.name, force: true });
+export async function moveTag(ctx: Ctx, ref: Ref): Promise<boolean> {
+  return go(ctx, "Move tag", "createTag", { sha: "HEAD", annotated: false, name: ref.name, force: true });
+}
+
+export async function moveTagMerge(ctx: Ctx, ref: Ref): Promise<void> {
+  if (await moveTag(ctx, ref)) {
+    setPending(ctx.cwd, { summary: `Squash merge ${ctx.data.branch ?? "HEAD"} into ${ref.name}`, description: "" });
+  }
 }
 
 export async function addRemote(ctx: Ctx): Promise<void> {

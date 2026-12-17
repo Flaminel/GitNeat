@@ -193,7 +193,7 @@ function tagMenu(ctx: Ctx, ref: Ref, panel: boolean): Promise<void> {
     ...Object.fromEntries(remotes.map((r, i) => [`deleteTagRemote:${i}`, () => A.deleteTag(ctx, ref.name, r.name)])),
     deleteTagAll: () => A.deleteTagAll(ctx, ref.name),
     moveTag: () => A.moveTag(ctx, ref),
-    moveTagMerge: () => A.moveTag(ctx, ref),
+    moveTagMerge: () => A.moveTagMerge(ctx, ref),
     fastForwardHead: () => A.merge(ctx, ref.name),
     mergeNoFf: () => A.mergeNoFf(ctx, ref.name),
     copyTagName: () => gitneat().copy(ref.name),
