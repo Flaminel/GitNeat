@@ -4,7 +4,7 @@ import { Ctx } from "../actions";
 import { gitneat } from "../api";
 import * as M from "../menus";
 import { showMenu, Splitter, useStoredWidth } from "../ui";
-import { Commit, CommitDetail, CompareFile, DiffSource, FileChange, hasCommitHook, loadAllFiles, loadCommit, loadCompare, loadHeadMessage, loadOperation, isConflicted, OperationInfo, StatusEntry } from "../repo";
+import { Commit, CommitDetail, CompareFile, DiffSource, FileChange, hasCommitHook, loadAllFiles, loadCommit, loadCompare, loadHeadMessage, loadOperation, isConflicted, OperationInfo, stashParts, StatusEntry } from "../repo";
 import { wipBannerText } from "../conflictText";
 import { WIP } from "./GraphView";
 import { Icon } from "./icons";
@@ -330,7 +330,7 @@ function CommitInfo({ ctx, sha, openFile, onOpenFile, onSelectSha }: Props) {
     return <div className="detail-empty">{loadError ?? "Loading…"}</div>;
   }
   const stash = ctx.data.stashes.find((s) => s.sha === detail.sha);
-  const fullMessage = stash?.message ?? detail.message;
+  const fullMessage = stash ? stashParts(stash.message).text : detail.message;
   const [subject, ...body] = fullMessage.split("\n");
   const source: DiffSource = { kind: "commit", sha: detail.sha, parent: detail.parents[0] };
   const changed = new Map(detail.files.map((f) => [f.path, f]));
@@ -367,19 +367,12 @@ function CommitInfo({ ctx, sha, openFile, onOpenFile, onSelectSha }: Props) {
         </div>
       )}
       <div className="detail-head">
-        {stash ? "stash" : "commit"}:{" "}
+        commit:{" "}
         <b className="sha" onClick={() => gitneat().copy(detail.sha).then(() => setCopied(true))} title="Copy">
           {detail.sha.slice(0, 6)}
         </b>
         {copied && <span className="copied">Copied!</span>}
       </div>
-      {stash && (
-        <div className="stash-actions">
-          <button onClick={() => A.stashApply(ctx, stash.ref)}>Apply</button>
-          <button onClick={() => A.stashPop(ctx, stash.ref)}>Pop</button>
-          <button className="danger" onClick={() => A.stashDrop(ctx, stash.ref)}>Delete</button>
-        </div>
-      )}
       {editing ? (
         <div className="message-edit">
           <div className="summary-row">

@@ -413,7 +413,10 @@ const RowView = memo(function RowView(props: {
           {isWip ? (
             <circle cx={cx} cy={cy} r={10} fill="var(--bg)" stroke={color} strokeWidth={2} strokeDasharray="2" />
           ) : commit.stash ? (
-            <rect x={cx - 10} y={cy - 10} width={20} height={20} fill="var(--bg)" stroke={color} strokeWidth={2} strokeDasharray="2" />
+            <g>
+              <rect x={cx - 10} y={cy - 10} width={20} height={20} fill="var(--bg)" stroke={color} strokeWidth={2} strokeDasharray="2" />
+              <path transform={`translate(${cx - 7} ${cy - 7})`} d="M1 8l2-6h8l2 6v4H1z M1 8h3.5l1 2h3l1-2H13" fill="none" stroke={color} strokeWidth={1.2} strokeLinejoin="round" />
+            </g>
           ) : isMerge ? (
             <circle cx={cx} cy={cy} r={6} fill={color} />
           ) : (
