@@ -126,6 +126,11 @@ function toggle(list: string[], item: string): string[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 }
 
+const bothKinds = (status: RepoData["status"], file: { path: string; source: { kind: string } }): boolean => {
+  const entry = status.find((e) => e.path === file.path);
+  return (file.source.kind === "staged" || file.source.kind === "unstaged") && !!entry && entry.index !== " " && entry.index !== "?" && entry.index !== "U" && entry.work !== " " && entry.work !== "U";
+};
+
 const hasWip = (d: RepoData) => d.status.length > 0 || d.operation !== null;
 
 export function RepoView({ path, settings, onPreferences, prefs, setPrefs, mainSections, openTab, openInEditor, recent, favorites, aliases, onViewAll,onPalette, onPanels }: Props) {
@@ -676,6 +681,8 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
                 void (staged ? A.unstageFile(ctx, p) : A.stageFile(ctx, p)).then(() => setOpenFile(null));
               }}
               onPatch={(patch, action) => A.applyPatch(ctx, patch, action)}
+              bothKinds={bothKinds(data.status, openFile)}
+              onSwitch={(kind) => setOpenFile({ ...openFile, source: kind === "staged" ? { kind: "staged" } : { kind: "unstaged", untracked: false } })}
               onShowCommit={(sha) => {
                 setOpenFile(null);
                 select(sha);

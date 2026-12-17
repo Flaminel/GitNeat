@@ -2184,6 +2184,11 @@ a.sha {
   background: #2a2c31;
 }
 
+.hunk-btn.discard {
+  border-color: #d9534f;
+  color: #f0908c;
+}
+
 .hunk-btn.stage {
   border-color: #5cb85c;
   color: #8fd18f;

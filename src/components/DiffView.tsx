@@ -21,6 +21,8 @@ interface Props {
   onStage?(path: string, staged: boolean): void;
   onPatch(patch: string, action: PatchAction): Promise<unknown>;
   onShowCommit(sha: string): void;
+  bothKinds?: boolean;
+  onSwitch?(kind: "staged" | "unstaged"): void;
 }
 
 const I = {
@@ -255,9 +257,9 @@ function HunkView(props: {
       return patch ? props.onPatch(patch, action) : undefined;
     };
     void showMenu([
+      kind === "unstaged" && { label: many ? "Discard selected lines" : "Discard this line", run: () => apply("discard") },
       kind === "unstaged" && { label: many ? "Stage selected lines" : "Stage this line", run: () => apply("stage") },
       kind === "staged" && { label: many ? "Unstage selected lines" : "Unstage this line", run: () => apply("unstage") },
-      kind === "unstaged" && { label: many ? "Discard selected lines" : "Discard this line", run: () => apply("discard") },
     ]);
   };
 
@@ -271,7 +273,7 @@ function HunkView(props: {
               <span className="hunk-title">{hunk.header.replace(/^(@@[^@]*@@).*$/, "$1")}</span>
               {props.canStage && kind === "unstaged" && (
                 <>
-                  <button className="hunk-btn" onClick={() => props.onPatch(patch(), "discard")}>
+                  <button className="hunk-btn discard" onClick={() => props.onPatch(patch(), "discard")}>
                     Discard Hunk
                   </button>
                   <button className="hunk-btn stage" onClick={() => props.onPatch(patch(), "stage")}>
@@ -280,7 +282,7 @@ function HunkView(props: {
                 </>
               )}
               {props.canStage && kind === "staged" && (
-                <button className="hunk-btn" onClick={() => props.onPatch(patch(), "unstage")}>
+                <button className="hunk-btn discard" onClick={() => props.onPatch(patch(), "unstage")}>
                   Unstage Hunk
                 </button>
               )}
@@ -940,7 +942,18 @@ export function DiffView(props: Props) {
         <div className="tb-region tb-center">
           {(kind === "staged" || kind === "unstaged") && (
             <span className="tb-group">
-              <span className="tb-btn on tb-tag">{kind === "staged" ? "Staged" : "Unstaged"}</span>
+              {props.bothKinds ? (
+                <>
+                  <button className={`tb-btn${kind === "unstaged" ? " on" : ""}`} onClick={() => kind !== "unstaged" && props.onSwitch?.("unstaged")}>
+                    Unstaged
+                  </button>
+                  <button className={`tb-btn${kind === "staged" ? " on" : ""}`} onClick={() => kind !== "staged" && props.onSwitch?.("staged")}>
+                    Staged
+                  </button>
+                </>
+              ) : (
+                <span className="tb-btn on tb-tag">{kind === "staged" ? "Staged" : "Unstaged"}</span>
+              )}
             </span>
           )}
           <span className="tb-group">
@@ -953,6 +966,16 @@ export function DiffView(props: Props) {
           </span>
         </div>
         <div className="tb-region tb-right" data-testid="diff-options">
+          {!editing && (
+            <span className="tb-group">
+              <button className="tb-btn" onClick={() => setView("blame")}>
+                Blame
+              </button>
+              <button className="tb-btn" onClick={() => setView("history")}>
+                History
+              </button>
+            </span>
+          )}
           <span className="tb-group">
             <TbButton icon={I.up} title="Previous Change" disabled={disabled} onClick={() => jump(-1)} />
             <TbButton icon={I.down} title="Next Change" disabled={disabled} onClick={() => jump(1)} />
