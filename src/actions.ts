@@ -817,9 +817,17 @@ async function stashRestore(ctx: Ctx, ref: string, verb: "apply" | "pop", paths?
   if (paths) {
     return go(ctx, "Apply stashed files", "stashApplyFiles", { ref, paths });
   }
-  const ok = await go(ctx, verb === "pop" ? "Pop stash" : "Apply stash", verb === "pop" ? "stashPop" : "stashApply", { ref });
+  let conflict = false;
+  const ok = await runNative(ctx, verb === "pop" ? "Pop stash" : "Apply stash", async () => {
+    try {
+      return await act(ctx.cwd, verb === "pop" ? "stashPop" : "stashApply", { ref });
+    } catch (error) {
+      conflict = error instanceof Error && /merge conflicts that need to be resolved/.test(error.message);
+      throw error;
+    }
+  });
   const stash = ctx.data.stashes.find((s) => s.ref === ref);
-  if (!ok && stash && !pendingText(ctx.cwd)) {
+  if (!ok && conflict && stash && !pendingText(ctx.cwd)) {
     setPending(ctx.cwd, { summary: stashParts(stash.message).text });
   }
   return ok;

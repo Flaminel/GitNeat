@@ -7,7 +7,7 @@ const localeSample = (code: string): string => {
     return "";
   }
 };
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { ExternalEditor, gitneat } from "../api";
 import { useStored } from "../ui";
 import { GitflowPage, HooksPage, LfsPage, SigningPage } from "./RepoConfig";
@@ -128,6 +128,16 @@ const NOTIFY_POSITIONS = ["Top Left", "Top Right", "Bottom Left", "Bottom Right"
 
 export function Preferences(props: Props) {
   const mac = gitneat().platform === "darwin";
+  const { onExit } = props;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented) {
+        onExit();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onExit]);
   const [wrap, setWrap] = useStored<boolean>("diff.wordWrap", false);
   const [desc, setDesc] = useStored<string>("graph.description", "always", (v) => v === "always" || v === "hover" || v === "never");
   const [showRef, setShowRef] = useStored<boolean>("col.ref", true);
