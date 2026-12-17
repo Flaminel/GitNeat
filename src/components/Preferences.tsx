@@ -1,3 +1,12 @@
+import { DATE_LOCALES } from "../dateLocales";
+
+const localeSample = (code: string): string => {
+  try {
+    return new Intl.DateTimeFormat(code, { dateStyle: "long" }).format(new Date());
+  } catch {
+    return "";
+  }
+};
 import { ReactNode, useState } from "react";
 import { ExternalEditor, gitneat } from "../api";
 import { useStored } from "../ui";
@@ -203,6 +212,9 @@ export function Preferences(props: Props) {
       <>
         <Row label="Notification Location">
           <Select value={s.notifyPosition} onChange={(v) => set({ notifyPosition: v })} options={NOTIFY_POSITIONS.map((p) => [p, p])} />
+        </Row>
+        <Row label="Date/Time Locale">
+          <Select value={s.dateLocale} onChange={(v) => set({ dateLocale: v })} options={[["system", "System [system]"], ...DATE_LOCALES.map(([code, name]): [string, string] => [code, `${name} [${code}]: ${localeSample(code)}`])]} />
         </Row>
         <Check label="Show toolbar icon labels" checked={s.toolbarLabels} onChange={(v) => set({ toolbarLabels: v })} />
         <Check label="Show ghost branch/tag when hovering over or selecting a commit" checked={s.ghostPills} onChange={(v) => set({ ghostPills: v })} />

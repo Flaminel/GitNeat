@@ -20,6 +20,7 @@ import { Domain, EMPTY_FRECENCY, parseFrecency } from "./palette";
 import { AppApi } from "./paletteCommands";
 import { setEditorLook } from "./monaco";
 import { setToolSettings } from "./actions";
+import { setDateLocale } from "./dateLocale";
 import { Field, Layout, LayoutContext, legacyLayout, Ui, useUi } from "./ui";
 import pkg from "../package.json";
 
@@ -120,7 +121,7 @@ export function App() {
   const [panels, setPanels] = useState<{ left: boolean; details: boolean; terminal: boolean } | null>(null);
   const mac = gitneat().platform === "darwin";
 
-  const { editorFont, editorFontSize, editorTabSize, editorLineNumbers, mergeTool, diffTool, deleteOrig, notifyPosition } = state?.settings ?? DEFAULT_SETTINGS;
+  const { editorFont, editorFontSize, editorTabSize, editorLineNumbers, mergeTool, diffTool, deleteOrig, notifyPosition, dateLocale } = state?.settings ?? DEFAULT_SETTINGS;
   useEffect(() => {
     const { templateApply, templateSummary, templateDescription } = state?.settings ?? DEFAULT_SETTINGS;
     setTemplate(templateApply ? { summary: templateSummary, description: templateDescription } : null);
@@ -134,6 +135,9 @@ export function App() {
   useEffect(() => {
     setToolSettings({ mergeTool, diffTool, deleteOrig });
   }, [mergeTool, diffTool, deleteOrig]);
+  useEffect(() => {
+    setDateLocale(dateLocale);
+  }, [dateLocale]);
   useEffect(() => {
     document.body.dataset.notify = notifyPosition;
   }, [notifyPosition]);

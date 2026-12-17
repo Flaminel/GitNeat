@@ -1,3 +1,4 @@
+import { formatGraphDate } from "../dateLocale";
 import { memo, MouseEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { topologicalStep } from "../graphNav";
@@ -43,7 +44,6 @@ const REF_COMPACT = 32;
 const GRAPH_COMPACT = 150;
 const AUTHOR_DEFAULT = 130;
 
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "short", timeStyle: "short" });
 
 type Columns = Record<ColumnKey, boolean>;
 
@@ -472,7 +472,7 @@ const RowView = memo(function RowView(props: {
       )}
       {cols.date && (
         <div className="cell date" style={{ width: props.dateWidth }}>
-          {!isWip && dateFormat.format(commit.time * 1000)}
+          {!isWip && formatGraphDate(commit.time)}
         </div>
       )}
       {cols.sha && (

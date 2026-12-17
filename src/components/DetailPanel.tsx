@@ -4,6 +4,7 @@ import { Ctx } from "../actions";
 import { gitneat } from "../api";
 import * as M from "../menus";
 import { showMenu, Splitter, useStoredWidth } from "../ui";
+import { formatDateTime } from "../dateLocale";
 import { Commit, CommitDetail, CompareFile, DiffSource, FileChange, hasCommitHook, loadAllFiles, loadCommit, loadCompare, loadHeadMessage, loadOperation, isConflicted, OperationInfo, stashParts, StatusEntry } from "../repo";
 import { wipBannerText } from "../conflictText";
 import { WIP } from "./GraphView";
@@ -99,11 +100,7 @@ function FileList(props: {
   return <>{out}</>;
 }
 
-function formatDate(seconds: number): string {
-  const d = new Date(seconds * 1000);
-  const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()} @ ${time}`;
-}
+const formatDate = formatDateTime;
 
 const SUMMARY_SOFT_LIMIT = 72;
 

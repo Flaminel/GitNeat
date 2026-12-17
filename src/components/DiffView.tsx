@@ -1,3 +1,4 @@
+import { formatDay } from "../dateLocale";
 import { MouseEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { hunkPatch, Hunk, linesInRange, linesPatch, ParsedDiff } from "../diff";
 import { gitneat } from "../api";
@@ -590,7 +591,7 @@ function BlameTable(props: { cwd: string; path: string; rev?: string; language: 
                   <td className="blame-info" onClick={() => props.onShowCommit(l.sha)}>
                     {first && l.summary}
                   </td>
-                  <td className="blame-date">{first && new Date(l.time * 1000).toLocaleDateString("en-US")}</td>
+                  <td className="blame-date">{first && formatDay(l.time)}</td>
                 </>
               )}
               {!props.blame && <td className="ln">{i + 1}</td>}
@@ -670,7 +671,7 @@ function FileHistory(props: { cwd: string; file: OpenFile; blame: boolean; langu
     footer = (
       <div className="file-history-end">
         <span>
-          Searched until {new Date(history.next.time * 1000).toLocaleDateString()} ({history.next.sha.slice(0, 6)})
+          Searched until {formatDay(history.next.time)} ({history.next.sha.slice(0, 6)})
         </span>
         <button className="file-history-more" onClick={() => setPages(pages + 1)}>
           Go Deeper
