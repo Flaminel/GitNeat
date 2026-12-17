@@ -154,7 +154,7 @@ export function Toolbar({ ctx, recent, favorites, aliases, onViewAll, undoLabel,
         <div className="crumb-wrap">
           <button className={`crumb${popover === "repo" ? " open" : ""}`} onClick={() => setPopover(popover === "repo" ? null : "repo")}>
             <small>repository</small>
-            <b>{data.name}</b>
+            <b title={`${data.cwd.replace(/[\\/]+$/, "")}${data.cwd.includes("\\") ? "\\" : "/"}`}>{data.name}</b>
             <span className="crumb-caret">{popover === "repo" ? "▴" : "▾"}</span>
           </button>
           {popover === "repo" && (

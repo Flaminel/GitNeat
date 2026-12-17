@@ -46,7 +46,7 @@ export function Tabs(props: Props) {
         <div
           key={tab.path ?? `new-${i}`}
           className={`tab${i === props.active ? " active" : ""}`}
-          title={tab.path}
+          title={tab.path ? tabTip(tab.path) : undefined}
           draggable
           onDragStart={() => setDragging(i)}
           onDragOver={(e) => e.preventDefault()}
@@ -124,4 +124,10 @@ function WindowControls() {
       </button>
     </div>
   );
+}
+
+function tabTip(path: string): string {
+  const parts = path.split(/[\\/]/).filter(Boolean);
+  const name = parts.pop() ?? path;
+  return parts.length > 0 ? `${name}\n${parts.join("/")}/` : name;
 }
