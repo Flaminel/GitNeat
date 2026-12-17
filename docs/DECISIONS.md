@@ -1592,3 +1592,8 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Evidence: The tab menu of GitKraken is `Close tab`, `Close other tabs`, `Close tabs to the right`, `Alias repository`, a separator and `Reopen Closed Tab`. The enabled states depend on the tab count. GitNeat has the same items in the same order. Escape in the push banner (`What remote/branch should "x" push to and pull from?`) does not close it in GitKraken. It does not close it in GitNeat. Cmd+K opens nothing in both apps.
 - Decision: No change. The menus, the Escape rule and the Cmd+K rule match.
 - Limits: Tab drag, the Repository dropdown with recent repositories, the Clone and Init dialogs, hunk and line staging, blame and file history toolbar, and Pull and Push error toasts against a bare remote were not compared in this pass. Escape in the other dialogs was not compared.
+
+## D218. GitKraken parity, twentieth pass: platforms
+- Evidence: No Windows or Linux machine and no self hosted runner exists. The task forbids a push, so the CI matrix did not run.
+- Decision: The Rust core tests ran in the `rust:1` Linux container (aarch64) on a copy with three commits. Result: 92 passed, 0 failed.
+- Limits: The Linux UI and Windows did not run. The gap stays open.
