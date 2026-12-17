@@ -18,6 +18,7 @@ interface Props {
 }
 
 const FAVORITE_LIMIT = 8;
+const SEARCH_THRESHOLD = 10;
 
 export function NewTab(props: Props) {
   const { recent, favorites, aliases, onOpen } = props;
@@ -92,27 +93,29 @@ export function NewTab(props: Props) {
           Create
         </button>
       </div>
-      <div className="new-tab-find">
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
-          <path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />
-        </svg>
-        <input
-          className="new-tab-search"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          autoFocus
-          placeholder="Search repositories"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              setQuery("");
-            }
-          }}
-        />
-      </div>
+      {recent.length + Math.min(favorites.length, FAVORITE_LIMIT) > SEARCH_THRESHOLD && (
+        <div className="new-tab-find">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z M10.5 10.5L14 14" />
+          </svg>
+          <input
+            className="new-tab-search"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            autoFocus
+            placeholder="Search repositories"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setQuery("");
+              }
+            }}
+          />
+        </div>
+      )}
       {shownFavorites.length > 0 && (
         <div className="recent">
           <h4>Favorite</h4>

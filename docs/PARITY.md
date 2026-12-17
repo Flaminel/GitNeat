@@ -106,7 +106,7 @@ The rows come from the Limits lines of D1 to D253 and from the evidence lines of
 |---|---|---|---|
 | Repository dropdown, Recent rows | match | D228, D239, D249 | Path tooltips use the native title. Tab tooltip has no bold name or icon. |
 | Repo Management tab | differs | D100, D152 | Cloud workspaces are out. |
-| NEW tab page | not compared | D159, D174 | Compared by strings only. |
+| NEW tab page | differs | D159, D174, D254 | Structure from the bundle, no live capture. Promo column out. |
 | Command palette | differs | D95, D154, D180 | Account and theme rows stay out. |
 | Keyboard shortcuts modal | match | D156, D165 | |
 | Terminal panel | differs | D103, D155 | No suggestions, no Tab Behavior. |

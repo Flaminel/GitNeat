@@ -1249,6 +1249,7 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 
 ## D159. GitKraken parity, eleventh pass: skipped captures
 - Skipped: The NEW tab page was not opened in GitKraken. A new tab, once closed, enters the Closed Recently list of the user. The strings of the page were read from the bundle: the search placeholder is `Search repositories`, as in GitNeat.
+- Limits: D254 compares the page structure with the render bundle.
 - Skipped: The Clone and Init buttons were not submitted. The Forget All, Reset color and every preference control were not clicked.
 
 ## D160. GitKraken parity, twelfth pass: file history and blame
@@ -1816,3 +1817,9 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 - Decision: `checkout_error` in `rust/core/src/actions/refs.rs` keeps only the first line of the untracked-files error. GitNeat showed the full git text.
 - Decision: `checkoutCommit` in `src/actions.ts` shows the toast "Checkout Successful" with the full sha. GitNeat showed no toast.
 - Limits: A submodule conflict and the checkout of a remote branch with a dirty tree were not run live. The conflict count and the autostash already matched.
+
+## D254. GitKraken parity, twenty-fourth pass: NEW tab page structure
+
+- Evidence: No new GitKraken tab was opened. The render bundle component `NewTabView` renders the heading "Repositories", then the buttons Open (folder-open icon), Clone (cloud-download icon) and Create (plus-square icon). The search input shows only if the recent list plus the first 8 favorites hold more than 10 entries. The sections are "Favorite" (first 8, shown if any match) and "Recent". A widget column holds the promo cards: Connect Integrations, Refer a Friend, AI Features, Explore Dev Tools with Resources, and Join your team.
+- Decision: `src/components/NewTab.tsx` shows the search field only if the recent list plus at most 8 favorites hold more than 10 entries. GitNeat showed it always.
+- Limits: The promo column and the Resources links stay out (D11). The Resources entries are Intro Tutorials, Release Notes and Documentation. GitKraken filters favorites with a case sensitive match. GitNeat matches without case for both lists. Pixel layout and spacing were not compared.
