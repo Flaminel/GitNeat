@@ -569,9 +569,14 @@ export function Sidebar({
           icon={Icon.worktree}
           count={data.worktrees.length}
           actions={
-            <button className="icon-btn" title="Add a new worktree" onClick={() => A.addWorktree(ctx)}>
-              {Icon.plus}
-            </button>
+            <>
+              <button className="icon-btn" title="Refresh worktrees" onClick={() => ctx.refresh()}>
+                {Icon.refresh}
+              </button>
+              <button className="icon-btn" title="Add a new worktree" onClick={() => A.addWorktree(ctx)}>
+                {Icon.plus}
+              </button>
+            </>
           }
         >
           {data.worktrees.map((wt) => (
