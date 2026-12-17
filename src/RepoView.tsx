@@ -171,6 +171,7 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
   const [shown, setShown] = useState(selected);
   const held = useRef(false);
   const lastOperation = useRef<string | null>(null);
+  const hadConflict = useRef(false);
   const copied = useRef(false);
   const load = useCallback(async () => {
     const seq = ++loadSeq.current;
@@ -188,10 +189,12 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
       setError(null);
       setRefreshKey((k) => k + 1);
       setSelected((s) => s ?? (hasWip(next) ? WIP : next.head));
-      if (next.operation && lastOperation.current !== next.operation) {
+      const conflicted = next.status.some(isConflicted);
+      if ((next.operation && lastOperation.current !== next.operation) || (conflicted && !hadConflict.current)) {
         setSelected(WIP);
       }
       lastOperation.current = next.operation;
+      hadConflict.current = conflicted;
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
