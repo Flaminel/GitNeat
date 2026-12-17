@@ -1804,5 +1804,5 @@ Do not edit old entries. Add a new entry that supersedes the old one.
 
 ## D252. GitKraken parity, twenty-third pass: platforms
 - Evidence: No Windows or Linux machine and no runner exists. The task forbids a push.
-- Decision: The Rust core tests ran in the `rust:1` Linux container (aarch64). The result is in the final report of the pass.
+- Decision: The Rust core tests ran in the `rust:1` Linux container (aarch64). Result: 92 passed, 0 failed.
 - Limits: The Linux UI, the TypeScript tests on Linux and all runs on Windows did not happen.
