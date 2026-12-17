@@ -169,7 +169,9 @@ async fn pull_branch(cwd: &str, args: &Value) -> Res<Value> {
     };
     let (remote, rest) = split_remote(upstream);
     let spec = format!("{rest}:refs/heads/{}", a.name);
-    run(cwd, true, git(cwd, &["fetch", remote, &spec])).await
+    let mut done = run(cwd, true, git(cwd, &["fetch", remote, &spec])).await?;
+    done["notice"] = Value::from("Pulled Successfully");
+    Ok(done)
 }
 
 fn prune_flag(args: &Value) -> &'static str {
@@ -220,7 +222,7 @@ fn pull_argv<'a>(flags: &[&'a str]) -> Vec<&'a str> {
 }
 
 fn rejected(error: &str) -> bool {
-    ["rejected", "non-fast-forward", "fetch first"]
+    ["non-fast-forward", "fetch first", "Updates were rejected"]
         .iter()
         .any(|m| error.contains(m))
 }

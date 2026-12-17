@@ -625,7 +625,8 @@ S("undo-dirty", base, async (ctx, d, h) => {
   await A.reset(ctx, "hard", sha(ctx, "first"));
   write(d.repo, "b.txt", "untracked\n");
   await A.undo(ctx, h.recorded[0]);
-}, { expect: /toast error/ });
+  return g(d.repo, "status", "--short");
+});
 S("rangeInfo-head", linear, async (ctx) => [
   await A.rangeInfo(ctx.cwd, sha(ctx, "fifth")),
   await A.rangeInfo(ctx.cwd, sha(ctx, "third")),

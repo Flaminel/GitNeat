@@ -640,8 +640,8 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
         aliases={aliases}
         onViewAll={onViewAll}
         undoHint={blocked ?? undefined}
-        undoLabel={nextUndo === external && external ? external.detail : nextUndo?.label}
-        redoLabel={redoStack[redoStack.length - 1]?.label}
+        undoLabel={nextUndo ? A.friendlyEntry(nextUndo) : undefined}
+        redoLabel={redoStack.length ? A.friendlyEntry(redoStack[redoStack.length - 1]) : undefined}
         onUndo={undo}
         onRedo={redo}
         onPalette={onPalette}

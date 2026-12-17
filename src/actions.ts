@@ -71,7 +71,7 @@ async function act<T = Done>(cwd: string, name: string, args: unknown): Promise<
   }
 }
 
-const failTitle = (label: string) => /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase|Cherry pick|Revert|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
+const failTitle = (label: string) => /^Push (?!tag$)/.test(label) ? `Push Failed: ${label.slice(5)}` : /^(Apply|Pop) stash/.test(label) ? "Error Applying Stash" : /^Finish (feature|release|hotfix) /.test(label) ? label.replace(/^Finish/, "Failed to finish") : `${label.replace(/^(Checkout|Merge|Pull|Fetch|Rebase|Reset|Cherry pick|Revert|Undo|Redo|Continue|Abort) .+$/, "$1")} Failed`;
 
 const SUBMODULE_SYNC = /^(Pull|Checkout|Merge|Rebase|Reset|Cherry|Revert|Apply|Pop|Continue|Skip|Abort)/;
 
@@ -186,8 +186,22 @@ export interface UnsupportedUndo {
 
 export const lastCommit = (cwd: string): Promise<ExternalUndo | UnsupportedUndo | null> => act<ExternalUndo | UnsupportedUndo | null>(cwd, "lastCommit", {});
 
-const friendlyEntry = (entry: UndoEntry): string => {
+export const friendlyEntry = (entry: UndoEntry): string => {
   const name = (state: HeadState) => state.branch ?? short(state.head ?? "");
+  const detail = (entry as Partial<ExternalUndo>).detail;
+  if (detail) {
+    return detail;
+  }
+  const paths = entry.discard?.paths ?? [];
+  if (paths.length === 1) {
+    return `Discard "${paths[0]}"`;
+  }
+  if (paths.length > 1) {
+    return `Discard "${paths[0]}" and ${paths.length - 1} other file(s)`;
+  }
+  if (/^Rebase/.test(entry.label) && entry.before.head) {
+    return `Rebase from "${entry.before.head}"`;
+  }
   return /^Checkout /.test(entry.label) ? `Checkout from "${name(entry.before)}" to "${name(entry.after)}"` : entry.label;
 };
 
@@ -385,7 +399,8 @@ export async function reset(ctx: Ctx, mode: "soft" | "mixed" | "hard", sha: stri
       return;
     }
   }
-  await go(ctx, "Reset", "reset", { mode, sha });
+  const subject = ctx.data.commits.find((c) => c.sha === sha)?.subject;
+  await go(ctx, subject ? `Reset to "${subject}"` : "Reset", "reset", { mode, sha });
 }
 
 export async function createTag(ctx: Ctx, sha: string, annotated: boolean): Promise<void> {
@@ -698,7 +713,7 @@ export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<
   let mode: "plain" | "lease" | "hard" = "plain";
   for (let attempt = 0; attempt < PUSH_RETRIES; attempt += 1) {
     const box: { pending: "push-behind" | "push-remote-changed" | null } = { pending: null };
-    const ok = await runNative(ctx, "Push", async () => {
+    const ok = await runNative(ctx, `Push ${name}`, async () => {
       try {
         return await act(ctx.cwd, "push", { name, remote, upstream: ref?.upstream, answer, force: mode === "lease", hard: mode === "hard" });
       } catch (error) {
@@ -707,7 +722,14 @@ export async function push(ctx: Ctx, branch?: string, remote?: string): Promise<
         } else if (needsConfirm(error, "push-remote-changed")) {
           box.pending = "push-remote-changed";
         } else {
-          throw error;
+          const text = error instanceof Error ? error.message : String(error);
+          const lines = text.split("\n");
+          const remoteLines = lines.filter((l) => /^remote: /.test(l));
+          const errorLines = lines.filter((l) => /^error: /.test(l));
+          if (remoteLines.length) {
+            ctx.ui.toast(remoteLines.map((l) => l.trimEnd()).join("\n"), "info", `Remote: ${target}`);
+          }
+          throw errorLines.length ? new GitError(errorLines.join("\n")) : error;
         }
         return { record: null };
       }

@@ -2246,7 +2246,7 @@
  "push-behind-cancel": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []"
   ],
@@ -2268,11 +2268,11 @@
  "push-behind-force": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
    "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]",
-   "task Push",
+   "task Push main",
    "refresh"
   ],
   "state": {
@@ -2293,7 +2293,7 @@
  "push-behind-force-declined": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
    "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]"
@@ -2316,11 +2316,11 @@
  "push-behind-force-skip": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
    "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | [{\"name\":\"skip\",\"label\":\"Don't ask again\",\"kind\":\"checkbox\"}]",
-   "task Push",
+   "task Push main",
    "refresh"
   ],
   "state": {
@@ -2341,13 +2341,13 @@
  "push-behind-pull": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar 'refs/heads/main' is behind 'refs/remotes/origin/main'. Update your branch by doing a Pull. | Pull (fast-forward if possible),Force Push | []",
    "task Pull",
    "record {\"label\":\"Pull\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"005b19bbe4ad843f7f6b4a844c4411359aa5d031\",\"branch\":\"main\"}}",
    "refresh",
-   "task Push",
+   "task Push main",
    "refresh"
   ],
   "state": {
@@ -2368,7 +2368,7 @@
  "push-branch-remote": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push fresh",
    "refresh"
   ],
   "state": {
@@ -2389,7 +2389,7 @@
  "push-changed-cancel": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []"
   ],
@@ -2411,7 +2411,7 @@
  "push-changed-fetch": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
    "task Fetch",
@@ -2435,11 +2435,11 @@
  "push-changed-force": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
    "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []",
-   "task Push",
+   "task Push main",
    "refresh"
   ],
   "state": {
@@ -2460,7 +2460,7 @@
  "push-changed-force-declined": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh",
    "bar WARNING! 'refs/heads/main' has changed on the remote since the last fetch. | Fetch,Force Push Anyway | []",
    "bar Force push is a destructive action and cannot be undone. Are you sure? | Force Push | []"
@@ -2483,7 +2483,7 @@
  "push-error": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "toast error fatal: '<tmp>/<R>/<T>/push-error/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
    "refresh"
   ],
@@ -2543,7 +2543,7 @@
   "ret": null,
   "log": [
    "bar What remote/branch should \"fresh\" push to and pull from? | Submit | [{\"name\":\"remote\",\"label\":\"Remote\",\"kind\":\"select\",\"options\":[\"origin\"]},{\"name\":\"branch\",\"label\":\"Branch\",\"placeholder\":\"fresh\"}]",
-   "task Push",
+   "task Push fresh",
    "refresh"
   ],
   "state": {
@@ -2584,7 +2584,7 @@
  "push-upstream": {
   "ret": null,
   "log": [
-   "task Push",
+   "task Push main",
    "refresh"
   ],
   "state": {
@@ -3049,8 +3049,8 @@
   "ret": null,
   "log": [
    "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
-   "task Reset",
-   "record {\"label\":\"Reset\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
+   "task Reset to \"first\"",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh"
   ],
   "state": {
@@ -3089,8 +3089,8 @@
  "reset-mixed": {
   "ret": null,
   "log": [
-   "task Reset",
-   "record {\"label\":\"Reset\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
+   "task Reset to \"first\"",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh"
   ],
   "state": {
@@ -3110,8 +3110,8 @@
  "reset-soft": {
   "ret": null,
   "log": [
-   "task Reset",
-   "record {\"label\":\"Reset\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
+   "task Reset to \"first\"",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh"
   ],
   "state": {
@@ -3773,10 +3773,10 @@
   "ret": null,
   "log": [
    "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
-   "task Reset",
-   "record {\"label\":\"Reset\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
+   "task Reset to \"first\"",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh",
-   "task Undo Reset",
+   "task Undo Reset to \"first\"",
    "toast error The repository changed since this action. GitNeat cannot undo it.",
    "refresh"
   ],
@@ -3896,26 +3896,25 @@
   }
  },
  "undo-dirty": {
-  "ret": null,
+  "ret": "D  b.txt\n?? b.txt\n",
   "log": [
    "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
-   "task Reset",
-   "record {\"label\":\"Reset\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
+   "task Reset to \"first\"",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh",
-   "task Undo Reset",
-   "toast error error: Untracked working tree file 'b.txt' would be overwritten by merge.\nfatal: Could not reset index file to revision '10d7a0a1dd6bf16abc54c35a33581451ac1d42ba'.",
+   "task Undo Reset to \"first\"",
    "refresh"
   ],
   "state": {
-   "refs": "refs/heads/main 56bdf81d54289222cdb6754b6f4612636ab70590  first\n",
-   "log": "56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
-   "status": "?? b.txt\u0000",
+   "refs": "refs/heads/main 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba  second\n",
+   "log": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "status": "D  b.txt\u0000?? b.txt\u0000",
    "stash": "",
-   "worktrees": "worktree <tmp>/<R>/<T>/undo-dirty/repo\nHEAD 56bdf81d54289222cdb6754b6f4612636ab70590\nbranch refs/heads/main\n\n",
-   "head": "56bdf81d54289222cdb6754b6f4612636ab70590\n",
+   "worktrees": "worktree <tmp>/<R>/<T>/undo-dirty/repo\nHEAD 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\nbranch refs/heads/main\n\n",
+   "head": "10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\n",
    "branch": "refs/heads/main\n",
    "diff": "",
-   "cached": "",
+   "cached": "diff --git a/b.txt b/b.txt\ndeleted file mode 100644\nindex f719efd..0000000\n--- a/b.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-two\n",
    "config": "ERR Command failed: git config --get-regexp ^(branch|remote)\\.",
    "marks": ""
   }
@@ -3924,12 +3923,12 @@
   "ret": null,
   "log": [
    "confirm Hard reset | Reset main to 56bdf81 and discard all changes? | Reset | true",
-   "task Reset",
-   "record {\"label\":\"Reset\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
+   "task Reset to \"first\"",
+   "record {\"label\":\"Reset to \\\"first\\\"\",\"before\":{\"head\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\",\"branch\":\"main\"},\"after\":{\"head\":\"56bdf81d54289222cdb6754b6f4612636ab70590\",\"branch\":\"main\"}}",
    "refresh",
-   "task Undo Reset",
+   "task Undo Reset to \"first\"",
    "refresh",
-   "task Redo Reset",
+   "task Redo Reset to \"first\"",
    "refresh"
   ],
   "state": {

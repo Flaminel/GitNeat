@@ -205,11 +205,31 @@ async fn last_commit(cwd: &str) -> Res<Value> {
         .is_ok();
         before.branch = is_branch.then(|| from.to_string());
         ("Checkout", format!("Checkout from \"{from}\" to \"{to}\""))
+    } else if note.contains("rebase") && note.contains("(finish): returning to") {
+        let log = git(cwd, &["reflog", "-n", "500", "--format=%H\t%gs", "HEAD"])
+            .await
+            .unwrap_or_default();
+        let lines: Vec<&str> = log.lines().collect();
+        let start = lines
+            .iter()
+            .position(|l| l.contains("rebase") && l.contains("(start)"));
+        let Some(old) = start
+            .and_then(|i| lines.get(i + 1))
+            .and_then(|l| l.split('\t').next())
+        else {
+            return Ok(Value::Null);
+        };
+        before.head = Some(old.to_string());
+        ("Rebase", format!("Rebase from \"{old}\""))
     } else if note.starts_with("reset: moving to ") {
         if previous.is_none() {
             return Ok(Value::Null);
         }
-        ("Action", format!("Action with reflog message \"{note}\""))
+        if subject.is_empty() {
+            ("Action", format!("Action with reflog message \"{note}\""))
+        } else {
+            ("Reset", format!("Reset to \"{subject}\""))
+        }
     } else {
         if note.is_empty() {
             return Ok(Value::Null);
@@ -247,13 +267,17 @@ async fn move_to(cwd: &str, from: &HeadState, to: &HeadState, soft: bool) -> Res
     Ok(Value::Null)
 }
 
+fn soft_move(label: &str) -> bool {
+    label.starts_with("Commit") || label.starts_with("Reset")
+}
+
 async fn undo(cwd: &str, args: &Value) -> Res<Value> {
     let a: Entry = parse(args)?;
     let e = a.entry;
     if let Some(d) = &e.discard {
         return super::discard::undo(cwd, d).await;
     }
-    move_to(cwd, &e.after, &e.before, e.label.starts_with("Commit")).await
+    move_to(cwd, &e.after, &e.before, soft_move(&e.label)).await
 }
 
 async fn redo(cwd: &str, args: &Value) -> Res<Value> {
@@ -262,7 +286,7 @@ async fn redo(cwd: &str, args: &Value) -> Res<Value> {
     if let Some(d) = &e.discard {
         return super::discard::redo(cwd, d).await;
     }
-    move_to(cwd, &e.before, &e.after, e.label.starts_with("Commit")).await
+    move_to(cwd, &e.before, &e.after, soft_move(&e.label)).await
 }
 
 fn number(out: &str) -> u64 {
@@ -669,7 +693,7 @@ mod tests {
         sh(&dir, &["reset", "-q", "--soft", "HEAD~1"]);
         assert_eq!(
             detail(last_commit(cwd).await.unwrap()),
-            "Action with reflog message \"reset: moving to HEAD~1\""
+            "Reset to \"base\""
         );
         write_commit(&dir, "h", "a\n", "on side");
         sh(&dir, &["checkout", "-q", "main"]);
