@@ -713,7 +713,9 @@ const leftRail = leftCollapsed || (!!openFile && !expandedInDiff);
                 c.sha === WIP
                   ? M.wipMenu(ctx)
                   : multi.length > 1 && multi.includes(c.sha)
-                    ? M.multiMenu(ctx, commits.filter((x) => x.sha !== WIP && multi.includes(x.sha)), multi.includes(WIP))
+                    ? multi.includes(WIP)
+                      ? M.multiMenu(ctx, commits.filter((x) => x.sha !== WIP && multi.includes(x.sha)), true)
+                      : M.commitMenu(ctx, c, commits.filter((x) => multi.includes(x.sha)))
                     : M.commitMenu(ctx, c)
               }
               onRefMenu={(r) => M.refMenu(ctx, r)}

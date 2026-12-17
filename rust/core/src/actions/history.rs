@@ -118,6 +118,8 @@ struct RangeInfo {
     children: u64,
     has_merges: bool,
     descendant: bool,
+    can_move_down: bool,
+    rebase_ok: bool,
 }
 
 pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
@@ -267,8 +269,27 @@ fn number(out: &str) -> u64 {
     out.trim().parse().unwrap_or(0)
 }
 
+async fn parent_count(cwd: &str, rev: &str) -> usize {
+    let out = raw(cwd, &["show", "-s", "--format=%P", rev], None, None).await;
+    if out.code != 0 {
+        return 0;
+    }
+    out.stdout.split_whitespace().count()
+}
+
+async fn linear_range(cwd: &str, sha: &str) -> bool {
+    let range = format!("{sha}..HEAD");
+    let out = raw(cwd, &["rev-list", "--parents", &range], None, None).await;
+    if out.code != 0 {
+        return false;
+    }
+    let lines: Vec<&str> = out.stdout.lines().collect();
+    !lines.is_empty() && lines.iter().all(|l| l.split_whitespace().count() == 2)
+}
+
 async fn range_info(cwd: &str, args: &Value) -> Res<Value> {
     let a: Sha = parse(args)?;
+    let rebase_ok = linear_range(cwd, &a.sha).await;
     let anc = raw(
         cwd,
         &["merge-base", "--is-ancestor", &a.sha, "HEAD"],
@@ -298,21 +319,24 @@ async fn range_info(cwd: &str, args: &Value) -> Res<Value> {
             children: 0,
             has_merges: false,
             descendant,
+            can_move_down: false,
+            rebase_ok,
         }));
     }
     let range = format!("{}..HEAD", a.sha);
-    let parent_range = format!("{}~1..HEAD", a.sha);
     let count = git(cwd, &["rev-list", "--count", &range]).await?;
-    let merges = match git(cwd, &["rev-list", "--count", "--merges", &parent_range]).await {
-        Ok(out) => out,
-        Err(_) => git(cwd, &["rev-list", "--count", "--merges", "HEAD"]).await?,
-    };
+    let merges = git(cwd, &["rev-list", "--count", "--merges", &range]).await?;
+    let parent = format!("{}~1", a.sha);
+    let can_move_down =
+        parent_count(cwd, &a.sha).await == 1 && parent_count(cwd, &parent).await == 1;
     Ok(json!(RangeInfo {
         ancestor: true,
         is_head: head == a.sha,
         children: number(&count),
         has_merges: number(&merges) > 0,
         descendant: head == a.sha,
+        can_move_down,
+        rebase_ok,
     }))
 }
 

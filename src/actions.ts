@@ -450,6 +450,53 @@ export async function deleteBranch(ctx: Ctx, ref: Ref, alsoRemote = false): Prom
   );
 }
 
+function deleteCurrentFailed(ctx: Ctx, ref: Ref): void {
+  ctx.ui.toast("Cannot delete currently checked out branch. Switch branches first.", "error", `Delete Failed: ${ref.full}`);
+}
+
+export async function deleteRef(ctx: Ctx, ref: Ref): Promise<void> {
+  if (ref.current) {
+    deleteCurrentFailed(ctx, ref);
+    return;
+  }
+  if (ref.kind === "local") {
+    await deleteBranch(ctx, ref);
+    return;
+  }
+  await deleteRemoteBranch(ctx, ref.name);
+}
+
+export async function deleteRefs(ctx: Ctx, group: Ref[]): Promise<void> {
+  const current = group.find((r) => r.current);
+  if (current) {
+    deleteCurrentFailed(ctx, current);
+    return;
+  }
+  const local = group.find((r) => r.kind === "local");
+  if (local && group.length === 2 && local.upstream === group[1].name) {
+    await deleteBranch(ctx, local, true);
+    return;
+  }
+  const names = group.map((r) => r.name).join(", ");
+  if (!(await ctx.ui.confirm("Delete branches", `Delete ${names}?`, "Delete", true))) {
+    return;
+  }
+  await ctx.ui.task(
+    "Delete branches",
+    async () => {
+      for (const r of group) {
+        if (r.kind === "local") {
+          await act(ctx.cwd, "deleteBranch", { name: r.name, upstream: r.upstream, alsoRemote: false, force: true });
+        } else {
+          await act(ctx.cwd, "deleteRemoteBranch", { remoteBranch: r.name });
+        }
+      }
+    },
+    failTitle("Delete branches"),
+  );
+  ctx.refresh();
+}
+
 export async function deleteBranches(ctx: Ctx, refs: Ref[], folder?: string): Promise<boolean> {
   const n = refs.length;
   const message = folder
@@ -939,6 +986,13 @@ export async function moveCommit(ctx: Ctx, sha: string, direction: "up" | "down"
   }
 }
 
+export async function moveCommits(ctx: Ctx, shas: string[], direction: "up" | "down"): Promise<void> {
+  const plan = await act<Plan | null>(ctx.cwd, "movePlanMany", { shas, direction });
+  if (plan) {
+    await runTodo(ctx, plan.base, plan.entries);
+  }
+}
+
 export async function editMessage(ctx: Ctx, sha: string, isHead: boolean): Promise<void> {
   const current = await act<string>(ctx.cwd, "commitMessage", { sha });
   const v = await ctx.ui.prompt("Edit commit message", [{ name: "message", label: "Message", kind: "textarea", value: current }], "Save");
@@ -979,10 +1033,8 @@ export function cherryPickMany(ctx: Ctx, newestFirst: Commit[]) {
   return go(ctx, `Cherry pick ${shas.length} commits`, "cherryPickMany", { shas: newestFirst.map((c) => c.sha) });
 }
 
-const confirmRewrite = (ctx: Ctx, shas: string[], action: "drop" | "squash") => {
-  const label = action === "drop" ? `Drop ${shas.length} commits` : `Squash ${shas.length} commits`;
-  return ctx.ui.confirm(label, `${label} in ${ctx.data.branch ?? "HEAD"}? This rewrites history.`, action === "drop" ? "Drop" : "Squash", action === "drop");
-};
+const confirmRewrite = (ctx: Ctx, shas: string[], action: "drop" | "squash") =>
+  action === "drop" ? ctx.ui.banner(`Are you sure you want to drop ${shas.length} commits?`, "Drop commits", "Cancel", true) : Promise.resolve(true);
 
 export async function rewriteMany(ctx: Ctx, shas: string[], action: "drop" | "squash"): Promise<void> {
   const send = (confirmed: boolean) => act(ctx.cwd, "rewriteMany", { shas, action, confirmed });

@@ -2697,7 +2697,9 @@
     "isHead": false,
     "children": 0,
     "hasMerges": false,
-    "descendant": true
+    "descendant": true,
+    "canMoveDown": false,
+    "rebaseOk": false
    }
   ],
   "log": [],
@@ -2722,21 +2724,27 @@
     "isHead": true,
     "children": 0,
     "hasMerges": false,
-    "descendant": true
+    "descendant": true,
+    "canMoveDown": true,
+    "rebaseOk": false
    },
    {
     "ancestor": true,
     "isHead": false,
     "children": 2,
     "hasMerges": false,
-    "descendant": false
+    "descendant": false,
+    "canMoveDown": true,
+    "rebaseOk": true
    },
    {
     "ancestor": true,
     "isHead": false,
     "children": 4,
     "hasMerges": false,
-    "descendant": false
+    "descendant": false,
+    "canMoveDown": false,
+    "rebaseOk": true
    }
   ],
   "log": [],
@@ -2761,21 +2769,27 @@
     "isHead": false,
     "children": 2,
     "hasMerges": true,
-    "descendant": false
+    "descendant": false,
+    "canMoveDown": true,
+    "rebaseOk": false
    },
    {
     "ancestor": true,
     "isHead": false,
     "children": 3,
     "hasMerges": true,
-    "descendant": false
+    "descendant": false,
+    "canMoveDown": false,
+    "rebaseOk": false
    },
    {
     "ancestor": true,
     "isHead": true,
     "children": 0,
-    "hasMerges": true,
-    "descendant": true
+    "hasMerges": false,
+    "descendant": true,
+    "canMoveDown": false,
+    "rebaseOk": false
    }
   ],
   "log": [],
@@ -2800,21 +2814,27 @@
     "isHead": false,
     "children": 0,
     "hasMerges": false,
-    "descendant": false
+    "descendant": false,
+    "canMoveDown": false,
+    "rebaseOk": true
    },
    {
     "ancestor": true,
     "isHead": true,
     "children": 0,
     "hasMerges": false,
-    "descendant": true
+    "descendant": true,
+    "canMoveDown": true,
+    "rebaseOk": false
    },
    {
     "ancestor": false,
     "isHead": false,
     "children": 0,
     "hasMerges": false,
-    "descendant": false
+    "descendant": false,
+    "canMoveDown": false,
+    "rebaseOk": false
    }
   ],
   "log": [],
@@ -2839,7 +2859,9 @@
     "isHead": false,
     "children": 0,
     "hasMerges": false,
-    "descendant": false
+    "descendant": false,
+    "canMoveDown": false,
+    "rebaseOk": false
    }
   ],
   "log": [],
@@ -3299,7 +3321,7 @@
  "rewriteMany-conflict": {
   "ret": null,
   "log": [
-   "confirm Drop 1 commits | Drop 1 commits in main? This rewrites history. | Drop | true",
+   "banner Are you sure you want to drop 1 commits? | Drop commits | Cancel",
    "task Rebase",
    "toast error Rebasing (2/3)\rRebasing (3/3)\rerror: could not apply bef3227... fifth\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config set advice.mergeConflict false\"\nCould not apply bef3227...",
    "refresh"
@@ -3321,15 +3343,17 @@
  "rewriteMany-declined": {
   "ret": null,
   "log": [
-   "confirm Squash 2 commits | Squash 2 commits in main? This rewrites history. | Squash | false"
+   "task Rebase",
+   "record {\"label\":\"Rebase\",\"before\":{\"head\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"branch\":\"main\"},\"after\":{\"head\":\"447fc351e7b08e1e2e440cf79f89d79b9bcfaa6d\",\"branch\":\"main\"}}",
+   "refresh"
   ],
   "state": {
-   "refs": "refs/heads/main bef32273f12205e8a446fb26c3b9a017061578da  fifth\n",
-   "log": "bef32273f12205e8a446fb26c3b9a017061578da 235cebbc6d7df6347a964c62d4c210f798da9f30 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 fifth\n\n235cebbc6d7df6347a964c62d4c210f798da9f30 fd618aaac3ba9b4e85b331cb56b3b6618e248e36 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 fourth\n\nfd618aaac3ba9b4e85b331cb56b3b6618e248e36 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 third\n\n10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
+   "refs": "refs/heads/main 447fc351e7b08e1e2e440cf79f89d79b9bcfaa6d  fifth\n",
+   "log": "447fc351e7b08e1e2e440cf79f89d79b9bcfaa6d 866d4c57ed6d79c2f51a094543cc7b5110d0fa76 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 fifth\n\n866d4c57ed6d79c2f51a094543cc7b5110d0fa76 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 third\n\nfourth\n\n10d7a0a1dd6bf16abc54c35a33581451ac1d42ba 56bdf81d54289222cdb6754b6f4612636ab70590 t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 second\n\n56bdf81d54289222cdb6754b6f4612636ab70590  t t@x Wed Jan 1 00:00:00 2020 +0000 Wed Jan 1 00:00:00 2020 +0000 first\n\n",
    "status": "",
    "stash": "",
-   "worktrees": "worktree <tmp>/<R>/<T>/rewriteMany-declined/repo\nHEAD bef32273f12205e8a446fb26c3b9a017061578da\nbranch refs/heads/main\n\n",
-   "head": "bef32273f12205e8a446fb26c3b9a017061578da\n",
+   "worktrees": "worktree <tmp>/<R>/<T>/rewriteMany-declined/repo\nHEAD 447fc351e7b08e1e2e440cf79f89d79b9bcfaa6d\nbranch refs/heads/main\n\n",
+   "head": "447fc351e7b08e1e2e440cf79f89d79b9bcfaa6d\n",
    "branch": "refs/heads/main\n",
    "diff": "",
    "cached": "",
@@ -3340,7 +3364,7 @@
  "rewriteMany-drop": {
   "ret": null,
   "log": [
-   "confirm Drop 2 commits | Drop 2 commits in main? This rewrites history. | Drop | true",
+   "banner Are you sure you want to drop 2 commits? | Drop commits | Cancel",
    "task Rebase",
    "record {\"label\":\"Rebase\",\"before\":{\"head\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"branch\":\"main\"},\"after\":{\"head\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\",\"branch\":\"main\"}}",
    "refresh"
@@ -3381,7 +3405,6 @@
  "rewriteMany-squash": {
   "ret": null,
   "log": [
-   "confirm Squash 2 commits | Squash 2 commits in main? This rewrites history. | Squash | false",
    "task Rebase",
    "record {\"label\":\"Rebase\",\"before\":{\"head\":\"bef32273f12205e8a446fb26c3b9a017061578da\",\"branch\":\"main\"},\"after\":{\"head\":\"447fc351e7b08e1e2e440cf79f89d79b9bcfaa6d\",\"branch\":\"main\"}}",
    "refresh"

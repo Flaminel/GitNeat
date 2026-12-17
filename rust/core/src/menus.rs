@@ -118,6 +118,19 @@ pub struct RangeInfo {
     children: u64,
     has_merges: bool,
     descendant: bool,
+    can_move_down: bool,
+    rebase_ok: bool,
+    #[serde(default)]
+    multi: Option<Multi>,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+pub struct Multi {
+    n: usize,
+    squash: bool,
+    drop: bool,
+    up: bool,
+    down: bool,
 }
 
 #[derive(Deserialize)]
@@ -127,6 +140,8 @@ struct CommitArgs {
     commit: CommitRow,
     #[serde(default)]
     wip: bool,
+    #[serde(default)]
+    selected: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -218,7 +233,7 @@ fn has(value: &Option<String>) -> bool {
 }
 
 fn short(sha: &str) -> String {
-    sha.chars().take(7).collect()
+    sha.chars().take(6).collect()
 }
 
 fn item(id: impl Into<String>, label: impl Into<String>) -> MenuSpec {
@@ -669,14 +684,28 @@ fn drop_menu(env: &Env, source_full: &str, target: &RefIn, rel: Rel) -> Option<V
     items.iter().any(|i| !is_sep(i)).then_some(items)
 }
 
-async fn multi_menu(cwd: &str, env: &Env, shas: &[String], wip: bool) -> Res<Vec<MenuSpec>> {
+pub(super) async fn multi_info(
+    cwd: &str,
+    env: &Env,
+    shas: &[String],
+    wip: bool,
+) -> Res<Multi> {
     let n = shas.len();
     let mut all_in_history = !wip && env.operation.as_deref() != Some("rebase");
+    let mut all_down = true;
+    let mut any_head = false;
     for sha in shas {
         let info = range_info(cwd, sha).await?;
-        if !info.ancestor || info.has_merges {
+        let parents = env
+            .commits
+            .iter()
+            .find(|c| c.sha == *sha)
+            .map_or(0, |c| c.parents);
+        if !info.ancestor || info.has_merges || parents != 1 {
             all_in_history = false;
         }
+        all_down &= info.can_move_down;
+        any_head |= info.is_head;
     }
     let adjacent = all_in_history && {
         let chain = actions::git(cwd, &["rev-list", "--first-parent", "HEAD"]).await?;
@@ -691,11 +720,23 @@ async fn multi_menu(cwd: &str, env: &Env, shas: &[String], wip: bool) -> Res<Vec
                 .zip(positions.iter().min())
                 .is_some_and(|(hi, lo)| hi - lo + 1 == n)
     };
+    Ok(Multi {
+        n,
+        squash: adjacent,
+        drop: all_in_history,
+        up: adjacent && !any_head,
+        down: adjacent && all_down,
+    })
+}
+
+async fn multi_menu(cwd: &str, env: &Env, shas: &[String], wip: bool) -> Res<Vec<MenuSpec>> {
+    let multi = multi_info(cwd, env, shas, wip).await?;
+    let n = multi.n;
     let mut rewrite = Vec::new();
-    if adjacent {
+    if multi.squash {
         rewrite.push(item("squash", format!("Squash {n} commits")));
     }
-    if all_in_history {
+    if multi.drop {
         rewrite.push(item("drop", format!("Drop {n} commits")));
     }
     Ok(groups(vec![
@@ -742,7 +783,7 @@ pub async fn build(cwd: &str, kind: MenuKind, args: &Value) -> Res<Option<Vec<Me
     let items = match kind {
         MenuKind::Commit => {
             let a: CommitArgs = actions::parse(args)?;
-            branch::commit_menu(cwd, &a.env, &a.commit, a.wip).await?
+            branch::commit_menu(cwd, &a.env, &a.commit, a.wip, &a.selected).await?
         }
         MenuKind::Ref => {
             let a: RefArgs = actions::parse(args)?;
@@ -846,7 +887,7 @@ mod tests {
         }))
         .unwrap();
         let info: RangeInfo = serde_json::from_value(json!({
-            "ancestor": true, "isHead": false, "children": 1, "hasMerges": false, "descendant": false,
+            "ancestor": true, "isHead": false, "children": 1, "hasMerges": false, "descendant": false, "canMoveDown": false, "rebaseOk": false,
         }))
         .unwrap();
         labels(&tidy(tag::tag_menu(&env, &tag, &info, true, on_remote)))
@@ -878,7 +919,7 @@ mod tests {
         }))
         .unwrap();
         let info: RangeInfo = serde_json::from_value(json!({
-            "ancestor": true, "isHead": false, "children": 1, "hasMerges": false, "descendant": false,
+            "ancestor": true, "isHead": false, "children": 1, "hasMerges": false, "descendant": false, "canMoveDown": false, "rebaseOk": false,
         }))
         .unwrap();
         let spec = |on: &[Option<Vec<String>>]| tag::tag_menu(&env, &tag, &info, true, on);

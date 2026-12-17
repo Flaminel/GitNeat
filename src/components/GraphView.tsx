@@ -212,7 +212,8 @@ function pillsFor(refs: Ref[], linked: string[]): Pill[] {
   for (const t of refs.filter((r) => r.kind === "tag")) {
     pills.push({ key: t.full, label: t.name, ref: t, local: false, remote: false, tag: true, worktree: false, current: false });
   }
-  return pills.sort((a, b) => Number(b.current) - Number(a.current));
+  const rank = (p: Pill) => (p.current ? 0 : p.tag ? 4 : p.local && p.remote ? 1 : p.local ? 2 : 3);
+  return pills.sort((a, b) => rank(a) - rank(b));
 }
 
 const RowView = memo(function RowView(props: {

@@ -47,20 +47,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -416,15 +404,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -461,6 +453,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "behind / commit second / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "behind / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
@@ -483,6 +478,9 @@
  ],
  "behind / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "behind / commit second / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "behind / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -657,7 +655,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -681,12 +679,14 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
   },
@@ -753,6 +753,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "behind / commit topic work / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "behind / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -1479,15 +1482,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -1511,7 +1518,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "behind / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "behind / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -1524,11 +1545,20 @@
  "behind / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "behind / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "behind / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "behind / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "behind / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "behind / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -1639,15 +1669,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -1674,6 +1708,9 @@
    "checked": false
   }
  ],
+ "behind / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "behind / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -1682,6 +1719,9 @@
  ],
  "behind / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "behind / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -1854,7 +1894,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -1878,14 +1918,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "behind / ref local:topic panel=false / darwin: id checkout:0": [
@@ -1912,8 +1965,14 @@
  "behind / ref local:topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "behind / ref local:topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref local:topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref local:topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "behind / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -1933,6 +1992,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "behind / ref local:topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "behind / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -2293,6 +2355,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "behind / ref remote:origin/main panel=false / darwin: id checkout:0": [
@@ -2314,8 +2387,14 @@
  "behind / ref remote:origin/main panel=false / darwin: id copySha": [
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
+ "behind / ref remote:origin/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref remote:origin/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref remote:origin/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "behind / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2645,7 +2724,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -2669,14 +2748,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id checkout:0": [
@@ -2703,8 +2795,14 @@
  "behind / ref remote:origin/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "behind / ref remote:origin/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "behind / ref remote:origin/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "behind / ref remote:origin/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -2724,6 +2822,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "behind / ref remote:origin/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "behind / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -3255,20 +3356,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -3408,43 +3497,14 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
    "label": "main",
    "submenu": [
     {
-     "label": "Checkout this commit",
-     "id": "g0:checkoutCommit"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Create worktree from this commit",
-     "id": "g0:createWorktreeCommit"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Drop commit",
-     "id": "g0:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g0:moveDown"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Rename main",
-     "id": "g0:renameBranch"
+     "label": "Delete main",
+     "id": "g0:delete:0"
     },
     {
      "type": "separator"
@@ -3475,51 +3535,18 @@
    "label": "merged",
    "submenu": [
     {
-     "label": "Checkout",
-     "submenu": [
-      {
-       "label": "merged",
-       "id": "g1:checkout:0"
-      },
-      {
-       "label": "this commit",
-       "id": "g1:checkoutCommit"
-      }
-     ]
+     "label": "Checkout merged",
+     "id": "g1:checkout:0"
     },
     {
      "type": "separator"
     },
     {
-     "label": "Create worktree from",
-     "submenu": [
-      {
-       "label": "merged",
-       "id": "g1:createWorktree:0"
-      },
-      {
-       "label": "this commit",
-       "id": "g1:createWorktreeCommit"
-      }
-     ]
+     "label": "Create worktree from merged",
+     "id": "g1:createWorktree:0"
     },
     {
      "type": "separator"
-    },
-    {
-     "label": "Drop commit",
-     "id": "g1:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g1:moveDown"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Rename merged",
-     "id": "g1:renameBranch"
     },
     {
      "label": "Delete merged",
@@ -3599,6 +3626,9 @@
  ],
  "branches / commit second / darwin: id g0:createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "branches / commit second / darwin: id g0:delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "branches / commit second / darwin: id g0:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -4880,6 +4910,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "branches / ref local:feature/deep panel=false / darwin: id checkout:0": [
@@ -4901,8 +4942,14 @@
  "branches / ref local:feature/deep panel=false / darwin: id copySha": [
   "copy 5ccac368f9b2caf98392690fb050d38e3d522bf2"
  ],
+ "branches / ref local:feature/deep panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:feature/deep panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:feature/deep panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "branches / ref local:feature/deep panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -5169,15 +5216,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -5201,7 +5252,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "branches / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "branches / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -5214,11 +5279,20 @@
  "branches / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "branches / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "branches / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "branches / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "branches / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -5300,15 +5374,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -5335,6 +5413,9 @@
    "checked": false
   }
  ],
+ "branches / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "branches / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -5343,6 +5424,9 @@
  ],
  "branches / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "branches / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -5454,11 +5538,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename merged",
@@ -5490,7 +5574,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "branches / ref local:merged panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "branches / ref local:merged panel=false / darwin: id checkout:0": [
   "task Checkout merged",
@@ -5508,8 +5606,14 @@
  "branches / ref local:merged panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "branches / ref local:merged panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:merged panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:merged panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "branches / ref local:merged panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -5614,11 +5718,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename merged",
@@ -5652,6 +5756,9 @@
    "id": "solo",
    "checked": false
   }
+ ],
+ "branches / ref local:merged panel=true / darwin: id applyPatch": [
+  "openPatch"
  ],
  "branches / ref local:merged panel=true / darwin: id checkout:0": [
   "task Checkout merged",
@@ -5823,6 +5930,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "branches / ref local:unmerged panel=false / darwin: id checkout:0": [
@@ -5844,8 +5962,14 @@
  "branches / ref local:unmerged panel=false / darwin: id copySha": [
   "copy 796f3aae9dc9b5989095275e329e942b234f2c7e"
  ],
+ "branches / ref local:unmerged panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "branches / ref local:unmerged panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "branches / ref local:unmerged panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "branches / ref local:unmerged panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -6483,20 +6607,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 3 children of 56bdf81",
+   "label": "Interactive Rebase 3 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -6766,7 +6878,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 10d7a0a",
+   "label": "Interactive Rebase 2 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -6780,10 +6892,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -6925,7 +7033,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of fd618aa",
+   "label": "Interactive Rebase 1 children of fd618a",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -7332,6 +7440,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "detached / ref local:main panel=false / darwin: id checkout:0": [
@@ -7353,8 +7472,14 @@
  "detached / ref local:main panel=false / darwin: id copySha": [
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
+ "detached / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "detached / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "detached / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "detached / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -8018,20 +8143,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -8181,15 +8294,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -8233,6 +8350,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "dirty / commit second / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "dirty / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
@@ -8258,6 +8378,9 @@
  ],
  "dirty / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "dirty / commit second / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "dirty / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -9599,17 +9722,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -9641,17 +9753,6 @@
   {
    "label": "Cherry pick 2 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -9693,17 +9794,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -9735,17 +9825,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -9830,15 +9909,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -9862,7 +9945,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "dirty / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "dirty / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -9875,11 +9972,20 @@
  "dirty / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "dirty / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "dirty / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "dirty / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "dirty / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "dirty / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "dirty / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -9961,15 +10067,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -9996,6 +10106,9 @@
    "checked": false
   }
  ],
+ "dirty / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "dirty / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -10004,6 +10117,9 @@
  ],
  "dirty / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "dirty / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "dirty / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -10964,20 +11080,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 56bdf81",
+   "label": "Interactive Rebase 2 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -11139,8 +11243,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -11177,6 +11289,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "diverged / commit local work / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "diverged / commit local work / darwin: id checkoutCommit": [
   "task Checkout cfd5853",
   "action checkoutCommit {\"sha\":\"cfd5853029db57cc46bef1b3f64ba22dd98caa4e\"}",
@@ -11199,6 +11314,9 @@
  ],
  "diverged / commit local work / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "diverged / commit local work / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "diverged / commit local work / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit cfd5853 from the history of main?"
@@ -11504,7 +11622,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 10d7a0a",
+   "label": "Interactive Rebase 1 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -11518,10 +11636,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -11732,7 +11846,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -11756,12 +11870,14 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
   },
@@ -11828,6 +11944,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "diverged / commit topic work / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "diverged / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -12390,13 +12509,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -12425,17 +12537,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -12542,8 +12643,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -12567,7 +12676,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "diverged / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "diverged / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout cfd5853",
@@ -12580,11 +12703,20 @@
  "diverged / ref local:main panel=false / darwin: id copySha": [
   "copy cfd5853029db57cc46bef1b3f64ba22dd98caa4e"
  ],
+ "diverged / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "diverged / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "diverged / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "diverged / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "diverged / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit cfd5853 from the history of main?"
@@ -12702,8 +12834,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -12730,6 +12870,9 @@
    "checked": false
   }
  ],
+ "diverged / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "diverged / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -12738,6 +12881,9 @@
  ],
  "diverged / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "diverged / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit cfd5853 from the history of main?"
@@ -12910,7 +13056,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -12934,14 +13080,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "diverged / ref local:topic panel=false / darwin: id checkout:0": [
@@ -12968,8 +13127,14 @@
  "diverged / ref local:topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "diverged / ref local:topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref local:topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref local:topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "diverged / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -12989,6 +13154,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "diverged / ref local:topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "diverged / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -13347,6 +13515,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id checkout:0": [
@@ -13368,8 +13547,14 @@
  "diverged / ref remote:origin/main panel=false / darwin: id copySha": [
   "copy 005b19bbe4ad843f7f6b4a844c4411359aa5d031"
  ],
+ "diverged / ref remote:origin/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref remote:origin/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref remote:origin/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "diverged / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13697,7 +13882,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -13721,14 +13906,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id checkout:0": [
@@ -13755,8 +13953,14 @@
  "diverged / ref remote:origin/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "diverged / ref remote:origin/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "diverged / ref remote:origin/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "diverged / ref remote:origin/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -13776,6 +13980,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "diverged / ref remote:origin/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "diverged / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -14305,7 +14512,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 653f553",
+   "label": "Interactive Rebase 1 children of 653f55",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -14475,8 +14682,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename feature",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete feature",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -14513,6 +14728,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "ff-behind / commit feature two / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "ff-behind / commit feature two / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
   "action checkoutCommit {\"sha\":\"2175d7317dc973033dc5111248dafc1a1f5eea6c\"}",
@@ -14535,6 +14753,9 @@
  ],
  "ff-behind / commit feature two / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "ff-behind / commit feature two / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "ff-behind / commit feature two / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 2175d73 from the history of feature?"
@@ -14626,20 +14847,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 3 children of 56bdf81",
+   "label": "Interactive Rebase 3 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -14733,6 +14942,10 @@
    "id": "fastForwardRef"
   },
   {
+   "label": "Merge feature into main",
+   "id": "mergeIntoRef"
+  },
+  {
    "label": "Rebase feature onto main",
    "id": "rebaseOnto"
   },
@@ -14808,7 +15021,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 10d7a0a",
+   "label": "Interactive Rebase 2 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -14822,10 +15035,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -14920,6 +15129,11 @@
  "ff-behind / commit second / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
+  "refresh"
+ ],
+ "ff-behind / commit second / darwin: id mergeIntoRef": [
+  "task Merge feature into main",
+  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "ff-behind / commit second / darwin: id moveDown": [
@@ -15190,17 +15404,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -15232,17 +15435,6 @@
   {
    "label": "Cherry pick 4 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 4 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 4 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -15284,13 +15476,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -15319,17 +15504,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -15421,8 +15595,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename feature",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete feature",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -15446,7 +15628,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "ff-behind / ref local:feature panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "ff-behind / ref local:feature panel=false / darwin: id checkoutCommit": [
   "task Checkout 2175d73",
@@ -15459,11 +15655,20 @@
  "ff-behind / ref local:feature panel=false / darwin: id copySha": [
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
+ "ff-behind / ref local:feature panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-behind / ref local:feature panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "ff-behind / ref local:feature panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "ff-behind / ref local:feature panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "ff-behind / ref local:feature panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "ff-behind / ref local:feature panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 2175d73 from the history of feature?"
@@ -15552,8 +15757,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename feature",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete feature",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -15580,6 +15793,9 @@
    "checked": false
   }
  ],
+ "ff-behind / ref local:feature panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "ff-behind / ref local:feature panel=true / darwin: id copyBranchName": [
   "copy feature"
  ],
@@ -15588,6 +15804,9 @@
  ],
  "ff-behind / ref local:feature panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-behind / ref local:feature panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "ff-behind / ref local:feature panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 2175d73 from the history of feature?"
@@ -15633,6 +15852,10 @@
   {
    "label": "Fast-forward main to feature",
    "id": "fastForwardRef"
+  },
+  {
+   "label": "Merge feature into main",
+   "id": "mergeIntoRef"
   },
   {
    "label": "Rebase feature onto main",
@@ -15710,7 +15933,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 10d7a0a",
+   "label": "Interactive Rebase 2 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -15724,10 +15947,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -15762,6 +15981,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "ff-behind / ref local:main panel=false / darwin: id checkout:0": [
@@ -15783,8 +16013,14 @@
  "ff-behind / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "ff-behind / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-behind / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-behind / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "ff-behind / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -15805,6 +16041,11 @@
  "ff-behind / ref local:main panel=false / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
+  "refresh"
+ ],
+ "ff-behind / ref local:main panel=false / darwin: id mergeIntoRef": [
+  "task Merge feature into main",
+  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:main panel=false / darwin: id moveDown": [
@@ -15867,6 +16108,10 @@
    "id": "fastForwardRef"
   },
   {
+   "label": "Merge feature into main",
+   "id": "mergeIntoRef"
+  },
+  {
    "label": "Rebase feature onto main",
    "id": "rebaseOnto"
   },
@@ -15924,7 +16169,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 10d7a0a",
+   "label": "Interactive Rebase 2 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -15938,10 +16183,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -16012,6 +16253,11 @@
  "ff-behind / ref local:main panel=true / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"main\",\"current\":false,\"target\":\"feature\"}",
+  "refresh"
+ ],
+ "ff-behind / ref local:main panel=true / darwin: id mergeIntoRef": [
+  "task Merge feature into main",
+  "action mergeInto {\"name\":\"feature\",\"target\":\"main\",\"back\":\"feature\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "ff-behind / ref local:main panel=true / darwin: id moveDown": [
@@ -16632,20 +16878,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -16785,15 +17019,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -16830,6 +17068,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "ff-head / commit second / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "ff-head / commit second / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
   "action checkoutCommit {\"sha\":\"10d7a0a1dd6bf16abc54c35a33581451ac1d42ba\"}",
@@ -16852,6 +17093,9 @@
  ],
  "ff-head / commit second / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "ff-head / commit second / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "ff-head / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -17329,6 +17573,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "ff-head / ref local:feature panel=false / darwin: id checkout:0": [
@@ -17350,8 +17605,14 @@
  "ff-head / ref local:feature panel=false / darwin: id copySha": [
   "copy 2175d7317dc973033dc5111248dafc1a1f5eea6c"
  ],
+ "ff-head / ref local:feature panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-head / ref local:feature panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-head / ref local:feature panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "ff-head / ref local:feature panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -17618,15 +17879,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -17650,7 +17915,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "ff-head / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "ff-head / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -17663,11 +17942,20 @@
  "ff-head / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "ff-head / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "ff-head / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "ff-head / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "ff-head / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "ff-head / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "ff-head / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -17749,15 +18037,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -17784,6 +18076,9 @@
    "checked": false
   }
  ],
+ "ff-head / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "ff-head / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -17792,6 +18087,9 @@
  ],
  "ff-head / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "ff-head / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "ff-head / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -18093,8 +18391,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -18131,6 +18437,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "linear / commit fifth / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "linear / commit fifth / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
@@ -18153,6 +18462,9 @@
  ],
  "linear / commit fifth / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "linear / commit fifth / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "linear / commit fifth / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -18244,20 +18556,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 4 children of 56bdf81",
+   "label": "Interactive Rebase 4 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -18393,7 +18693,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 235cebb",
+   "label": "Interactive Rebase 1 children of 235ceb",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -18552,7 +18852,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 3 children of 10d7a0a",
+   "label": "Interactive Rebase 3 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -18566,10 +18866,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -18711,7 +19007,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of fd618aa",
+   "label": "Interactive Rebase 2 children of fd618a",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -18912,17 +19208,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -18954,17 +19239,6 @@
   {
    "label": "Cherry pick 5 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 5 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 5 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -19006,13 +19280,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -19041,17 +19308,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -19143,8 +19399,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -19168,7 +19432,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "linear / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "linear / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout bef3227",
@@ -19181,11 +19459,20 @@
  "linear / ref local:main panel=false / darwin: id copySha": [
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
+ "linear / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "linear / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "linear / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "linear / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "linear / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "linear / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -19274,8 +19561,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -19302,6 +19597,9 @@
    "checked": false
   }
  ],
+ "linear / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "linear / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -19310,6 +19608,9 @@
  ],
  "linear / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "linear / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "linear / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -19604,15 +19905,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -19649,6 +19954,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "merges / commit after merge / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "merges / commit after merge / darwin: id checkoutCommit": [
   "task Checkout 83a4844",
   "action checkoutCommit {\"sha\":\"83a4844ee340f8d2fdb41735089fab21d6360bc9\"}",
@@ -19671,6 +19979,9 @@
  ],
  "merges / commit after merge / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "merges / commit after merge / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "merges / commit after merge / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 83a4844 from the history of main?"
@@ -19720,12 +20031,12 @@
    "id": "fastForwardRef"
   },
   {
-   "label": "Rebase main onto feat",
-   "id": "rebaseOnto"
+   "label": "Merge main into feat",
+   "id": "mergeIntoRef"
   },
   {
-   "label": "Interactive Rebase main onto feat",
-   "id": "rebaseInteractive"
+   "label": "Rebase main onto feat",
+   "id": "rebaseOnto"
   },
   {
    "type": "separator"
@@ -19877,6 +20188,11 @@
  "merges / commit feature work / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "merges / commit feature work / darwin: id mergeIntoRef": [
+  "task Merge main into feat",
+  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "merges / commit feature work / darwin: id rebaseInteractive": [
@@ -20191,6 +20507,13 @@
    "type": "separator"
   },
   {
+   "label": "Interactive Rebase 1 children of 362893",
+   "id": "rebaseInteractiveCommit"
+  },
+  {
+   "type": "separator"
+  },
+  {
    "label": "Copy commit sha",
    "id": "copySha"
   },
@@ -20232,6 +20555,10 @@
  ],
  "merges / commit merge feat / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "merges / commit merge feat / darwin: id rebaseInteractiveCommit": [
+  "action rebaseRange {\"base\":\"3628932e4586ec57d6b1240b9fc95e9653bad34d\"}",
+  "openRebase [\"3628932e4586ec57d6b1240b9fc95e9653bad34d\",[]]"
  ],
  "merges / commit merge feat / darwin: id reset:hard": [
   "confirm Hard reset | Reset main to 3628932 and discard all changes?"
@@ -20673,17 +21000,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -20717,12 +21033,12 @@
    "id": "fastForwardRef"
   },
   {
-   "label": "Rebase main onto feat",
-   "id": "rebaseOnto"
+   "label": "Merge main into feat",
+   "id": "mergeIntoRef"
   },
   {
-   "label": "Interactive Rebase main onto feat",
-   "id": "rebaseInteractive"
+   "label": "Rebase main onto feat",
+   "id": "rebaseOnto"
   },
   {
    "type": "separator"
@@ -20821,6 +21137,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "merges / ref local:feat panel=false / darwin: id checkout:0": [
@@ -20842,8 +21169,14 @@
  "merges / ref local:feat panel=false / darwin: id copySha": [
   "copy 9db25d7ba4ac63c00a7fcc6b6cf60801d6039732"
  ],
+ "merges / ref local:feat panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merges / ref local:feat panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merges / ref local:feat panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "merges / ref local:feat panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -20857,6 +21190,11 @@
  "merges / ref local:feat panel=false / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "merges / ref local:feat panel=false / darwin: id mergeIntoRef": [
+  "task Merge main into feat",
+  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "merges / ref local:feat panel=false / darwin: id rebaseInteractive": [
@@ -20903,12 +21241,12 @@
    "id": "fastForwardRef"
   },
   {
-   "label": "Rebase main onto feat",
-   "id": "rebaseOnto"
+   "label": "Merge main into feat",
+   "id": "mergeIntoRef"
   },
   {
-   "label": "Interactive Rebase main onto feat",
-   "id": "rebaseInteractive"
+   "label": "Rebase main onto feat",
+   "id": "rebaseOnto"
   },
   {
    "type": "separator"
@@ -21020,6 +21358,11 @@
   "action fastForward {\"name\":\"feat\",\"current\":false,\"target\":\"main\"}",
   "refresh"
  ],
+ "merges / ref local:feat panel=true / darwin: id mergeIntoRef": [
+  "task Merge main into feat",
+  "action mergeInto {\"name\":\"main\",\"target\":\"feat\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
+  "refresh"
+ ],
  "merges / ref local:feat panel=true / darwin: id rebaseInteractive": [
   "action rebaseRange {\"base\":\"feat\"}",
   "openRebase [\"feat\",[]]"
@@ -21108,15 +21451,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -21140,7 +21487,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "merges / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "merges / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 83a4844",
@@ -21153,11 +21514,20 @@
  "merges / ref local:main panel=false / darwin: id copySha": [
   "copy 83a4844ee340f8d2fdb41735089fab21d6360bc9"
  ],
+ "merges / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merges / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "merges / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "merges / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "merges / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "merges / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 83a4844 from the history of main?"
@@ -21239,15 +21609,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -21274,6 +21648,9 @@
    "checked": false
   }
  ],
+ "merges / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "merges / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -21282,6 +21659,9 @@
  ],
  "merges / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merges / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "merges / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 83a4844 from the history of main?"
@@ -21572,20 +21952,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 56bdf81",
+   "label": "Interactive Rebase 2 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -21742,8 +22110,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -21787,6 +22163,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "merging / commit main change / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "merging / commit main change / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
@@ -21812,6 +22191,9 @@
  ],
  "merging / commit main change / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "merging / commit main change / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "merging / commit main change / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -21903,7 +22285,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 10d7a0a",
+   "label": "Interactive Rebase 1 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -21917,10 +22299,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -23407,13 +23785,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -23442,17 +23813,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -23544,8 +23904,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -23569,7 +23937,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "merging / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "merging / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
@@ -23582,11 +23964,20 @@
  "merging / ref local:main panel=false / darwin: id copySha": [
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
+ "merging / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merging / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "merging / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "merging / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "merging / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "merging / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -23675,8 +24066,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -23703,6 +24102,9 @@
    "checked": false
   }
  ],
+ "merging / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "merging / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -23711,6 +24113,9 @@
  ],
  "merging / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merging / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "merging / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -23862,6 +24267,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "merging / ref local:side panel=false / darwin: id checkout:0": [
@@ -23883,8 +24299,14 @@
  "merging / ref local:side panel=false / darwin: id copySha": [
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
+ "merging / ref local:side panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "merging / ref local:side panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "merging / ref local:side panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "merging / ref local:side panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -24357,8 +24779,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -24395,6 +24825,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "orphan / commit fifth / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "orphan / commit fifth / darwin: id checkoutCommit": [
   "task Checkout bef3227",
   "action checkoutCommit {\"sha\":\"bef32273f12205e8a446fb26c3b9a017061578da\"}",
@@ -24417,6 +24850,9 @@
  ],
  "orphan / commit fifth / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "orphan / commit fifth / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "orphan / commit fifth / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -24508,20 +24944,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 4 children of 56bdf81",
+   "label": "Interactive Rebase 4 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -24657,7 +25081,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 235cebb",
+   "label": "Interactive Rebase 1 children of 235ceb",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -25019,7 +25443,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 3 children of 10d7a0a",
+   "label": "Interactive Rebase 3 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -25033,10 +25457,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -25178,7 +25598,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of fd618aa",
+   "label": "Interactive Rebase 2 children of fd618a",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -25553,13 +25973,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -25588,17 +26001,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -25690,8 +26092,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -25715,7 +26125,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "orphan / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "orphan / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout bef3227",
@@ -25728,11 +26152,20 @@
  "orphan / ref local:main panel=false / darwin: id copySha": [
   "copy bef32273f12205e8a446fb26c3b9a017061578da"
  ],
+ "orphan / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "orphan / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "orphan / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "orphan / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "orphan / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "orphan / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -25821,8 +26254,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -25849,6 +26290,9 @@
    "checked": false
   }
  ],
+ "orphan / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "orphan / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -25857,6 +26301,9 @@
  ],
  "orphan / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "orphan / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "orphan / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit bef3227 from the history of main?"
@@ -26008,6 +26455,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "orphan / ref local:other panel=false / darwin: id checkout:0": [
@@ -26029,8 +26487,14 @@
  "orphan / ref local:other panel=false / darwin: id copySha": [
   "copy 2cace293cf96ac84a76b6058f1ec240a52444885"
  ],
+ "orphan / ref local:other panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "orphan / ref local:other panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "orphan / ref local:other panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "orphan / ref local:other panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -26492,20 +26956,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 56bdf81",
+   "label": "Interactive Rebase 2 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -26662,8 +27114,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -26707,6 +27167,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "picking / commit main change / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "picking / commit main change / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
   "action checkoutCommit {\"sha\":\"5ce40140bc75257c66d76b6931441db7cba6445c\"}",
@@ -26732,6 +27195,9 @@
  ],
  "picking / commit main change / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "picking / commit main change / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "picking / commit main change / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -26823,7 +27289,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 10d7a0a",
+   "label": "Interactive Rebase 1 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -26837,10 +27303,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -27723,13 +28185,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -27758,17 +28213,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -27860,8 +28304,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -27885,7 +28337,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "picking / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "picking / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 5ce4014",
@@ -27898,11 +28364,20 @@
  "picking / ref local:main panel=false / darwin: id copySha": [
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
+ "picking / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "picking / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "picking / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "picking / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "picking / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "picking / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -27991,8 +28466,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -28019,6 +28502,9 @@
    "checked": false
   }
  ],
+ "picking / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "picking / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -28027,6 +28513,9 @@
  ],
  "picking / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "picking / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "picking / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 5ce4014 from the history of main?"
@@ -28178,6 +28667,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "picking / ref local:side panel=false / darwin: id checkout:0": [
@@ -28199,8 +28699,14 @@
  "picking / ref local:side panel=false / darwin: id copySha": [
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
+ "picking / ref local:side panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "picking / ref local:side panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "picking / ref local:side panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "picking / ref local:side panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30018,6 +30524,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "rebasing / ref local:main panel=false / darwin: id checkout:0": [
@@ -30039,8 +30556,14 @@
  "rebasing / ref local:main panel=false / darwin: id copySha": [
   "copy 5ce40140bc75257c66d76b6931441db7cba6445c"
  ],
+ "rebasing / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "rebasing / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "rebasing / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "rebasing / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30305,6 +30828,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "rebasing / ref local:side panel=false / darwin: id checkout:0": [
@@ -30326,8 +30860,14 @@
  "rebasing / ref local:side panel=false / darwin: id copySha": [
   "copy 9222b9829b9268eb92c4bccbca68d557b8f672bd"
  ],
+ "rebasing / ref local:side panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "rebasing / ref local:side panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "rebasing / ref local:side panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "rebasing / ref local:side panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -30746,20 +31286,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -30932,19 +31460,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -30968,12 +31504,14 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": true
     }
    ]
   },
@@ -30988,6 +31526,9 @@
    "label": "Create annotated tag here",
    "id": "createAnnotatedTag"
   }
+ ],
+ "remote / commit second / darwin: id applyPatch": [
+  "openPatch"
  ],
  "remote / commit second / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -31021,11 +31562,17 @@
   "pickDirectory"
  ],
  "remote / commit second / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "remote / commit second / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "remote / commit second / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "remote / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -31203,7 +31750,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -31227,12 +31774,14 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
   },
@@ -31299,6 +31848,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "remote / commit topic work / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "remote / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -31926,19 +32478,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -31962,15 +32522,31 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": true
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "remote / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "remote / ref local:main panel=false / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -31988,8 +32564,14 @@
  "remote / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "remote / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -31998,11 +32580,17 @@
   "pickDirectory"
  ],
  "remote / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "remote / ref local:main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "remote / ref local:main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "remote / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -32116,15 +32704,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -32151,6 +32743,9 @@
    "checked": false
   }
  ],
+ "remote / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "remote / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -32159,6 +32754,9 @@
  ],
  "remote / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "remote / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -32331,7 +32929,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -32355,14 +32953,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "remote / ref local:topic panel=false / darwin: id checkout:0": [
@@ -32389,8 +33000,14 @@
  "remote / ref local:topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "remote / ref local:topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref local:topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref local:topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -32410,6 +33027,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "remote / ref local:topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "remote / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -32749,19 +33369,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -32785,15 +33413,31 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": true
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "remote / ref remote:origin/main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -32811,8 +33455,14 @@
  "remote / ref remote:origin/main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "remote / ref remote:origin/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref remote:origin/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref remote:origin/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -32821,11 +33471,17 @@
   "pickDirectory"
  ],
  "remote / ref remote:origin/main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "remote / ref remote:origin/main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "remote / ref remote:origin/main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "remote / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -32936,10 +33592,6 @@
   {
    "label": "Drop commit",
    "id": "dropCommit"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -33151,7 +33803,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -33175,14 +33827,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id checkout:0": [
@@ -33209,8 +33874,14 @@
  "remote / ref remote:origin/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "remote / ref remote:origin/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "remote / ref remote:origin/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "remote / ref remote:origin/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -33230,6 +33901,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "remote / ref remote:origin/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "remote / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -33827,20 +34501,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -33980,10 +34642,6 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
@@ -34005,55 +34663,30 @@
      "type": "separator"
     },
     {
-     "label": "Checkout",
-     "submenu": [
-      {
-       "label": "origin/main",
-       "id": "g0:checkout:0"
-      },
-      {
-       "label": "this commit",
-       "id": "g0:checkoutCommit"
-      }
-     ]
+     "label": "Checkout origin/main",
+     "id": "g0:checkout:0"
     },
     {
      "type": "separator"
     },
     {
-     "label": "Create worktree from",
-     "submenu": [
-      {
-       "label": "origin/main",
-       "id": "g0:createWorktree:0"
-      },
-      {
-       "label": "this commit",
-       "id": "g0:createWorktreeCommit"
-      }
-     ]
+     "label": "Create worktree from origin/main",
+     "id": "g0:createWorktree:0"
     },
     {
      "type": "separator"
     },
     {
-     "label": "Drop commit",
-     "id": "g0:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g0:moveDown"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Rename main",
-     "id": "g0:renameBranch"
+     "label": "Delete main",
+     "id": "g0:delete:0"
     },
     {
      "label": "Delete origin/main",
-     "id": "g0:delete:0"
+     "id": "g0:delete:1"
+    },
+    {
+     "label": "Delete main and origin/main",
+     "id": "g0:deleteAll"
     },
     {
      "type": "separator"
@@ -34077,59 +34710,32 @@
      "label": "Solo",
      "submenu": [
       {
-       "label": "Solo main",
-       "id": "g0:solo:0"
+       "label": "refs/heads/main",
+       "id": "g0:solo:0",
+       "checked": false
       },
       {
-       "label": "Solo origin/main",
-       "id": "g0:solo:1"
+       "label": "refs/remotes/origin/main",
+       "id": "g0:solo:1",
+       "checked": false
       }
      ]
     }
    ]
   },
   {
-   "label": "origin/release/v1",
+   "label": "release/v1",
    "submenu": [
     {
-     "label": "Checkout",
-     "submenu": [
-      {
-       "label": "origin/release/v1",
-       "id": "g1:checkout:0"
-      },
-      {
-       "label": "this commit",
-       "id": "g1:checkoutCommit"
-      }
-     ]
+     "label": "Checkout origin/release/v1",
+     "id": "g1:checkout:0"
     },
     {
      "type": "separator"
     },
     {
-     "label": "Create worktree from",
-     "submenu": [
-      {
-       "label": "origin/release/v1",
-       "id": "g1:createWorktree:0"
-      },
-      {
-       "label": "this commit",
-       "id": "g1:createWorktreeCommit"
-      }
-     ]
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Drop commit",
-     "id": "g1:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g1:moveDown"
+     "label": "Create worktree from origin/release/v1",
+     "id": "g1:createWorktree:0"
     },
     {
      "type": "separator"
@@ -34222,11 +34828,17 @@
   "pickDirectory"
  ],
  "slashes / commit second / darwin: id g0:delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "slashes / commit second / darwin: id g0:delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "slashes / commit second / darwin: id g0:deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "slashes / commit second / darwin: id g0:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -34452,7 +35064,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -34476,12 +35088,14 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
   },
@@ -34548,6 +35162,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "slashes / commit topic work / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "slashes / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -35802,6 +36419,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref local:feature/x panel=false / darwin: id checkout:0": [
@@ -35823,8 +36451,14 @@
  "slashes / ref local:feature/x panel=false / darwin: id copySha": [
   "copy 03fff521a23aa4ca8719b6b8e7ccbbeae2780e03"
  ],
+ "slashes / ref local:feature/x panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref local:feature/x panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref local:feature/x panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref local:feature/x panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -36157,19 +36791,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -36193,15 +36835,31 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "slashes / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "slashes / ref local:main panel=false / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -36219,8 +36877,14 @@
  "slashes / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "slashes / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -36229,11 +36893,17 @@
   "pickDirectory"
  ],
  "slashes / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "slashes / ref local:main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "slashes / ref local:main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "slashes / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -36347,15 +37017,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -36382,6 +37056,9 @@
    "checked": false
   }
  ],
+ "slashes / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "slashes / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -36390,6 +37067,9 @@
  ],
  "slashes / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "slashes / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -36562,7 +37242,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -36586,14 +37266,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref local:topic panel=false / darwin: id checkout:0": [
@@ -36620,8 +37313,14 @@
  "slashes / ref local:topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "slashes / ref local:topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref local:topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref local:topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -36641,6 +37340,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "slashes / ref local:topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "slashes / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -36980,19 +37682,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -37016,15 +37726,31 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "slashes / ref remote:origin/main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -37042,8 +37768,14 @@
  "slashes / ref remote:origin/main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "slashes / ref remote:origin/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref remote:origin/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref remote:origin/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37052,11 +37784,17 @@
   "pickDirectory"
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "slashes / ref remote:origin/main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "slashes / ref remote:origin/main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "slashes / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -37167,10 +37905,6 @@
   {
    "label": "Drop commit",
    "id": "dropCommit"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -37335,10 +38069,6 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
@@ -37367,6 +38097,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id checkout:0": [
@@ -37385,8 +38126,14 @@
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "slashes / ref remote:origin/release/v1 panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref remote:origin/release/v1 panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref remote:origin/release/v1 panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37490,10 +38237,6 @@
   {
    "label": "Drop commit",
    "id": "dropCommit"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -37705,7 +38448,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -37729,14 +38472,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id checkout:0": [
@@ -37763,8 +38519,14 @@
  "slashes / ref remote:origin/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "slashes / ref remote:origin/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "slashes / ref remote:origin/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "slashes / ref remote:origin/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -37784,6 +38546,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "slashes / ref remote:origin/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "slashes / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -38366,20 +39131,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 56bdf81",
+   "label": "Interactive Rebase 2 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -38515,7 +39268,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 10d7a0a",
+   "label": "Interactive Rebase 1 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -38529,10 +39282,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -38685,8 +39434,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -38723,6 +39480,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "stashed / commit third / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "stashed / commit third / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
@@ -38745,6 +39505,9 @@
  ],
  "stashed / commit third / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "stashed / commit third / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "stashed / commit third / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -38878,17 +39641,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -38920,17 +39672,6 @@
   {
    "label": "Cherry pick 3 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 3 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 3 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -38972,13 +39713,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -39007,17 +39741,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -39109,8 +39832,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -39134,7 +39865,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "stashed / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "stashed / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
@@ -39147,11 +39892,20 @@
  "stashed / ref local:main panel=false / darwin: id copySha": [
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
+ "stashed / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "stashed / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "stashed / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "stashed / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "stashed / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "stashed / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -39240,8 +39994,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -39268,6 +40030,9 @@
    "checked": false
   }
  ],
+ "stashed / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "stashed / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -39276,6 +40041,9 @@
  ],
  "stashed / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "stashed / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "stashed / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -39575,6 +40343,10 @@
    "id": "fastForwardRef"
   },
   {
+   "label": "Merge main into onTag",
+   "id": "mergeIntoRef"
+  },
+  {
    "label": "Rebase main onto onTag",
    "id": "rebaseOnto"
   },
@@ -39650,20 +40422,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 56bdf81",
+   "label": "Interactive Rebase 2 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -39758,6 +40518,11 @@
  "tags / commit first / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "tags / commit first / darwin: id mergeIntoRef": [
+  "task Merge main into onTag",
+  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "tags / commit first / darwin: id moveUp": [
@@ -39856,7 +40621,7 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 10d7a0a",
+   "label": "Interactive Rebase 1 children of 10d7a0",
    "id": "rebaseInteractiveCommit"
   },
   {
@@ -39870,10 +40635,6 @@
   {
    "label": "Move commit up",
    "id": "moveUp"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -40026,8 +40787,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -40064,6 +40833,9 @@
    "id": "createAnnotatedTag"
   }
  ],
+ "tags / commit third / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "tags / commit third / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
   "action checkoutCommit {\"sha\":\"fd618aaac3ba9b4e85b331cb56b3b6618e248e36\"}",
@@ -40086,6 +40858,9 @@
  ],
  "tags / commit third / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "tags / commit third / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "tags / commit third / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -40343,17 +41118,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -40385,17 +41149,6 @@
   {
    "label": "Cherry pick 3 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 3 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 3 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -40437,13 +41190,6 @@
    "type": "separator"
   },
   {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -40472,17 +41218,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -40574,8 +41309,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -40599,7 +41342,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "tags / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "tags / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout fd618aa",
@@ -40612,11 +41369,20 @@
  "tags / ref local:main panel=false / darwin: id copySha": [
   "copy fd618aaac3ba9b4e85b331cb56b3b6618e248e36"
  ],
+ "tags / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "tags / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "tags / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "tags / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "tags / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -40705,8 +41471,16 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -40733,6 +41507,9 @@
    "checked": false
   }
  ],
+ "tags / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "tags / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -40741,6 +41518,9 @@
  ],
  "tags / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "tags / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit fd618aa from the history of main?"
@@ -40786,6 +41566,10 @@
   {
    "label": "Fast-forward onTag to main",
    "id": "fastForwardRef"
+  },
+  {
+   "label": "Merge main into onTag",
+   "id": "mergeIntoRef"
   },
   {
    "label": "Rebase main onto onTag",
@@ -40863,20 +41647,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 56bdf81",
+   "label": "Interactive Rebase 2 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -40911,6 +41683,17 @@
    "label": "Solo",
    "id": "solo",
    "checked": true
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags / ref local:onTag panel=false / darwin: id checkout:0": [
@@ -40932,8 +41715,14 @@
  "tags / ref local:onTag panel=false / darwin: id copySha": [
   "copy 56bdf81d54289222cdb6754b6f4612636ab70590"
  ],
+ "tags / ref local:onTag panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags / ref local:onTag panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags / ref local:onTag panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags / ref local:onTag panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -40954,6 +41743,11 @@
  "tags / ref local:onTag panel=false / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "tags / ref local:onTag panel=false / darwin: id mergeIntoRef": [
+  "task Merge main into onTag",
+  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "tags / ref local:onTag panel=false / darwin: id moveUp": [
@@ -41008,6 +41802,10 @@
   {
    "label": "Fast-forward onTag to main",
    "id": "fastForwardRef"
+  },
+  {
+   "label": "Merge main into onTag",
+   "id": "mergeIntoRef"
   },
   {
    "label": "Rebase main onto onTag",
@@ -41067,20 +41865,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 2 children of 56bdf81",
+   "label": "Interactive Rebase 2 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -41151,6 +41937,11 @@
  "tags / ref local:onTag panel=true / darwin: id fastForwardRef": [
   "task Fast-forward",
   "action fastForward {\"name\":\"onTag\",\"current\":false,\"target\":\"main\"}",
+  "refresh"
+ ],
+ "tags / ref local:onTag panel=true / darwin: id mergeIntoRef": [
+  "task Merge main into onTag",
+  "action mergeInto {\"name\":\"main\",\"target\":\"onTag\",\"back\":\"main\",\"stash\":false,\"squash\":false}",
   "refresh"
  ],
  "tags / ref local:onTag panel=true / darwin: id moveUp": [
@@ -42666,20 +43457,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -42852,19 +43631,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -42888,12 +43675,14 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": false
     }
    ]
   },
@@ -42908,6 +43697,9 @@
    "label": "Create annotated tag here",
    "id": "createAnnotatedTag"
   }
+ ],
+ "tags-remote / commit second / darwin: id applyPatch": [
+  "openPatch"
  ],
  "tags-remote / commit second / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -42941,11 +43733,17 @@
   "pickDirectory"
  ],
  "tags-remote / commit second / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "tags-remote / commit second / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "tags-remote / commit second / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "tags-remote / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -43123,7 +43921,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -43147,12 +43945,14 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
   },
@@ -43219,6 +44019,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "tags-remote / commit topic work / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "tags-remote / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -43846,19 +44649,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -43882,15 +44693,31 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "tags-remote / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "tags-remote / ref local:main panel=false / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -43908,8 +44735,14 @@
  "tags-remote / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "tags-remote / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -43918,11 +44751,17 @@
   "pickDirectory"
  ],
  "tags-remote / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "tags-remote / ref local:main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "tags-remote / ref local:main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "tags-remote / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -44036,15 +44875,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -44071,6 +44914,9 @@
    "checked": false
   }
  ],
+ "tags-remote / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "tags-remote / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -44079,6 +44925,9 @@
  ],
  "tags-remote / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "tags-remote / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -44251,7 +45100,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -44275,14 +45124,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags-remote / ref local:topic panel=false / darwin: id checkout:0": [
@@ -44309,8 +45171,14 @@
  "tags-remote / ref local:topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "tags-remote / ref local:topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref local:topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref local:topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -44330,6 +45198,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "tags-remote / ref local:topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "tags-remote / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -44669,19 +45540,27 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete main",
    "id": "delete:0"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:1"
+  },
+  {
+   "label": "Delete main and origin/main",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -44705,15 +45584,31 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "tags-remote / ref remote:origin/main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id checkout:0": [
   "task Checkout origin/main",
@@ -44731,8 +45626,14 @@
  "tags-remote / ref remote:origin/main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "tags-remote / ref remote:origin/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref remote:origin/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -44741,11 +45642,17 @@
   "pickDirectory"
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "tags-remote / ref remote:origin/main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "tags-remote / ref remote:origin/main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "tags-remote / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -44856,10 +45763,6 @@
   {
    "label": "Drop commit",
    "id": "dropCommit"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -45071,7 +45974,7 @@
   },
   {
    "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -45095,14 +45998,27 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:1",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id checkout:0": [
@@ -45129,8 +46045,14 @@
  "tags-remote / ref remote:origin/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "tags-remote / ref remote:origin/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "tags-remote / ref remote:origin/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -45150,6 +46072,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "tags-remote / ref remote:origin/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branch | Delete topic and origin/topic?"
  ],
  "tags-remote / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -47216,20 +48141,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -47439,10 +48352,6 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
@@ -47453,20 +48362,32 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete bb/main",
+   "label": "Delete main",
    "id": "delete:0"
   },
   {
-   "label": "Delete mirror/main",
+   "label": "Delete bb/main",
    "id": "delete:1"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete mirror/main",
    "id": "delete:2"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:3"
+  },
+  {
+   "label": "Delete all \"main\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -47490,20 +48411,24 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing bb/main",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/main",
+     "id": "solo:1",
+     "checked": true
     },
     {
-     "label": "Solo mirror/main",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/main",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:3",
+     "checked": false
     }
    ]
   },
@@ -47518,6 +48443,9 @@
    "label": "Create annotated tag here",
    "id": "createAnnotatedTag"
   }
+ ],
+ "web / commit second / darwin: id applyPatch": [
+  "openPatch"
  ],
  "web / commit second / darwin: id checkout:0": [
   "task Checkout bb/main",
@@ -47567,25 +48495,31 @@
   "pickDirectory"
  ],
  "web / commit second / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "web / commit second / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/bb/main"
  ],
- "web / commit second / darwin: id delete:1": [
+ "web / commit second / darwin: id delete:2": [
   "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/mirror/main"
  ],
- "web / commit second / darwin: id delete:2": [
+ "web / commit second / darwin: id delete:3": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "web / commit second / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "web / commit second / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -47802,8 +48736,8 @@
    "id": "delete:3"
   },
   {
-   "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "label": "Delete all \"topic\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -47827,20 +48761,24 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo bb/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/topic",
+     "id": "solo:1",
+     "checked": false
     },
     {
-     "label": "Solo mirror/topic",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/topic",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:3",
+     "checked": false
     }
    ]
   },
@@ -47937,6 +48875,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "web / commit topic work / darwin: id deleteAll": [
+  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
  ],
  "web / commit topic work / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -51469,10 +52410,6 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
@@ -51483,20 +52420,32 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete bb/main",
+   "label": "Delete main",
    "id": "delete:0"
   },
   {
-   "label": "Delete mirror/main",
+   "label": "Delete bb/main",
    "id": "delete:1"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete mirror/main",
    "id": "delete:2"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:3"
+  },
+  {
+   "label": "Delete all \"main\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -51520,23 +52469,41 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing bb/main",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/main",
+     "id": "solo:1",
+     "checked": true
     },
     {
-     "label": "Solo mirror/main",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/main",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "web / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "web / ref local:main panel=false / darwin: id checkout:0": [
   "task Checkout bb/main",
@@ -51564,8 +52531,14 @@
  "web / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref local:main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -51580,25 +52553,31 @@
   "pickDirectory"
  ],
  "web / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "web / ref local:main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/bb/main"
  ],
- "web / ref local:main panel=false / darwin: id delete:1": [
+ "web / ref local:main panel=false / darwin: id delete:2": [
   "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/mirror/main"
  ],
- "web / ref local:main panel=false / darwin: id delete:2": [
+ "web / ref local:main panel=false / darwin: id delete:3": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "web / ref local:main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "web / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -51721,15 +52700,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -51756,6 +52739,9 @@
    "checked": false
   }
  ],
+ "web / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "web / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -51764,6 +52750,9 @@
  ],
  "web / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "web / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -51966,8 +52955,8 @@
    "id": "delete:3"
   },
   {
-   "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "label": "Delete all \"topic\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -51991,22 +52980,37 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo bb/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/topic",
+     "id": "solo:1",
+     "checked": false
     },
     {
-     "label": "Solo mirror/topic",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/topic",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref local:topic panel=false / darwin: id checkout:0": [
@@ -52043,8 +53047,14 @@
  "web / ref local:topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref local:topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref local:topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref local:topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref local:topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -52084,6 +53094,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "web / ref local:topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
  ],
  "web / ref local:topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -52448,10 +53461,6 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
@@ -52462,20 +53471,32 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete bb/main",
+   "label": "Delete main",
    "id": "delete:0"
   },
   {
-   "label": "Delete mirror/main",
+   "label": "Delete bb/main",
    "id": "delete:1"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete mirror/main",
    "id": "delete:2"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:3"
+  },
+  {
+   "label": "Delete all \"main\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -52499,23 +53520,41 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing bb/main",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/main",
+     "id": "solo:1",
+     "checked": true
     },
     {
-     "label": "Solo mirror/main",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/main",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "web / ref remote:bb/main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "web / ref remote:bb/main panel=false / darwin: id checkout:0": [
   "task Checkout bb/main",
@@ -52543,8 +53582,14 @@
  "web / ref remote:bb/main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref remote:bb/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:bb/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:bb/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:bb/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -52559,25 +53604,31 @@
   "pickDirectory"
  ],
  "web / ref remote:bb/main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "web / ref remote:bb/main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/bb/main"
  ],
- "web / ref remote:bb/main panel=false / darwin: id delete:1": [
+ "web / ref remote:bb/main panel=false / darwin: id delete:2": [
   "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/mirror/main"
  ],
- "web / ref remote:bb/main panel=false / darwin: id delete:2": [
+ "web / ref remote:bb/main panel=false / darwin: id delete:3": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "web / ref remote:bb/main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "web / ref remote:bb/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -52697,10 +53748,6 @@
   {
    "label": "Drop commit",
    "id": "dropCommit"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -52952,8 +53999,8 @@
    "id": "delete:3"
   },
   {
-   "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "label": "Delete all \"topic\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -52977,22 +54024,37 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo bb/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/topic",
+     "id": "solo:1",
+     "checked": false
     },
     {
-     "label": "Solo mirror/topic",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/topic",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:bb/topic panel=false / darwin: id checkout:0": [
@@ -53029,8 +54091,14 @@
  "web / ref remote:bb/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref remote:bb/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:bb/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:bb/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -53070,6 +54138,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "web / ref remote:bb/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
  ],
  "web / ref remote:bb/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -53412,10 +54483,6 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
@@ -53426,20 +54493,32 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete bb/main",
+   "label": "Delete main",
    "id": "delete:0"
   },
   {
-   "label": "Delete mirror/main",
+   "label": "Delete bb/main",
    "id": "delete:1"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete mirror/main",
    "id": "delete:2"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:3"
+  },
+  {
+   "label": "Delete all \"main\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -53463,23 +54542,41 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing bb/main",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/main",
+     "id": "solo:1",
+     "checked": true
     },
     {
-     "label": "Solo mirror/main",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/main",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "web / ref remote:mirror/main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id checkout:0": [
   "task Checkout bb/main",
@@ -53507,8 +54604,14 @@
  "web / ref remote:mirror/main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref remote:mirror/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:mirror/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:mirror/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -53523,25 +54626,31 @@
   "pickDirectory"
  ],
  "web / ref remote:mirror/main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "web / ref remote:mirror/main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/bb/main"
  ],
- "web / ref remote:mirror/main panel=false / darwin: id delete:1": [
+ "web / ref remote:mirror/main panel=false / darwin: id delete:2": [
   "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/mirror/main"
  ],
- "web / ref remote:mirror/main panel=false / darwin: id delete:2": [
+ "web / ref remote:mirror/main panel=false / darwin: id delete:3": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "web / ref remote:mirror/main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "web / ref remote:mirror/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -53661,10 +54770,6 @@
   {
    "label": "Drop commit",
    "id": "dropCommit"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -53916,8 +55021,8 @@
    "id": "delete:3"
   },
   {
-   "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "label": "Delete all \"topic\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -53941,22 +55046,37 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo bb/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/topic",
+     "id": "solo:1",
+     "checked": false
     },
     {
-     "label": "Solo mirror/topic",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/topic",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id checkout:0": [
@@ -53993,8 +55113,14 @@
  "web / ref remote:mirror/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref remote:mirror/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:mirror/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:mirror/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54034,6 +55160,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "web / ref remote:mirror/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
  ],
  "web / ref remote:mirror/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -54376,10 +55505,6 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
@@ -54390,20 +55515,32 @@
    "type": "separator"
   },
   {
+   "label": "Apply patch",
+   "id": "applyPatch"
+  },
+  {
    "label": "Rename main",
    "id": "renameBranch"
   },
   {
-   "label": "Delete bb/main",
+   "label": "Delete main",
    "id": "delete:0"
   },
   {
-   "label": "Delete mirror/main",
+   "label": "Delete bb/main",
    "id": "delete:1"
   },
   {
-   "label": "Delete origin/main",
+   "label": "Delete mirror/main",
    "id": "delete:2"
+  },
+  {
+   "label": "Delete origin/main",
+   "id": "delete:3"
+  },
+  {
+   "label": "Delete all \"main\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -54427,23 +55564,41 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Solo main",
-     "id": "solo:0"
+     "label": "refs/heads/main",
+     "id": "solo:0",
+     "checked": false
     },
     {
-     "label": "Stop soloing bb/main",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/main",
+     "id": "solo:1",
+     "checked": true
     },
     {
-     "label": "Solo mirror/main",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/main",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/main",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/main",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "web / ref remote:origin/main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "web / ref remote:origin/main panel=false / darwin: id checkout:0": [
   "task Checkout bb/main",
@@ -54471,8 +55626,14 @@
  "web / ref remote:origin/main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "web / ref remote:origin/main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:origin/main panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:origin/main panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:origin/main panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54487,25 +55648,31 @@
   "pickDirectory"
  ],
  "web / ref remote:origin/main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
+ ],
+ "web / ref remote:origin/main panel=false / darwin: id delete:1": [
   "banner This is a destructive operation, are you sure you want to delete \"bb/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"bb/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/bb/main"
  ],
- "web / ref remote:origin/main panel=false / darwin: id delete:1": [
+ "web / ref remote:origin/main panel=false / darwin: id delete:2": [
   "banner This is a destructive operation, are you sure you want to delete \"mirror/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"mirror/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/mirror/main"
  ],
- "web / ref remote:origin/main panel=false / darwin: id delete:2": [
+ "web / ref remote:origin/main panel=false / darwin: id delete:3": [
   "banner This is a destructive operation, are you sure you want to delete \"origin/main\"?",
   "task Delete remote branch",
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/main\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/main"
+ ],
+ "web / ref remote:origin/main panel=false / darwin: id deleteAll": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "web / ref remote:origin/main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -54625,10 +55792,6 @@
   {
    "label": "Drop commit",
    "id": "dropCommit"
-  },
-  {
-   "label": "Move commit down",
-   "id": "moveDown"
   },
   {
    "type": "separator"
@@ -54880,8 +56043,8 @@
    "id": "delete:3"
   },
   {
-   "label": "Delete topic and origin/topic",
-   "id": "deleteWithUpstream"
+   "label": "Delete all \"topic\" branches (local && remote)",
+   "id": "deleteAll"
   },
   {
    "type": "separator"
@@ -54905,22 +56068,37 @@
    "label": "Solo",
    "submenu": [
     {
-     "label": "Stop soloing topic",
-     "id": "solo:0"
+     "label": "refs/heads/topic",
+     "id": "solo:0",
+     "checked": true
     },
     {
-     "label": "Solo bb/topic",
-     "id": "solo:1"
+     "label": "refs/remotes/bb/topic",
+     "id": "solo:1",
+     "checked": false
     },
     {
-     "label": "Solo mirror/topic",
-     "id": "solo:2"
+     "label": "refs/remotes/mirror/topic",
+     "id": "solo:2",
+     "checked": false
     },
     {
-     "label": "Solo origin/topic",
-     "id": "solo:3"
+     "label": "refs/remotes/origin/topic",
+     "id": "solo:3",
+     "checked": false
     }
    ]
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
  ],
  "web / ref remote:origin/topic panel=false / darwin: id checkout:0": [
@@ -54957,8 +56135,14 @@
  "web / ref remote:origin/topic panel=false / darwin: id copySha": [
   "copy 79f8ddeb92578fdacf79819016baa08057a1978a"
  ],
+ "web / ref remote:origin/topic panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "web / ref remote:origin/topic panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "web / ref remote:origin/topic panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id createWorktree:0": [
   "pickDirectory"
@@ -54998,6 +56182,9 @@
   "action deleteRemoteBranch {\"remoteBranch\":\"origin/topic\"}",
   "refresh",
   "toast success Deleted: refs/remotes/origin/topic"
+ ],
+ "web / ref remote:origin/topic panel=false / darwin: id deleteAll": [
+  "confirm Delete branches | Delete topic, bb/topic, mirror/topic, origin/topic?"
  ],
  "web / ref remote:origin/topic panel=false / darwin: id deleteWithUpstream": [
   "confirm Delete branch | Delete topic and origin/topic?"
@@ -56750,20 +57937,8 @@
    "type": "separator"
   },
   {
-   "label": "Interactive Rebase 1 children of 56bdf81",
+   "label": "Interactive Rebase 1 children of 56bdf8",
    "id": "rebaseInteractiveCommit"
-  },
-  {
-   "label": "Edit commit message",
-   "id": "editMessage"
-  },
-  {
-   "label": "Drop commit",
-   "id": "dropCommit"
-  },
-  {
-   "label": "Move commit up",
-   "id": "moveUp"
   },
   {
    "type": "separator"
@@ -56903,43 +58078,14 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
-  },
-  {
    "type": "separator"
   },
   {
    "label": "main",
    "submenu": [
     {
-     "label": "Checkout this commit",
-     "id": "g0:checkoutCommit"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Create worktree from this commit",
-     "id": "g0:createWorktreeCommit"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Drop commit",
-     "id": "g0:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g0:moveDown"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Rename main",
-     "id": "g0:renameBranch"
+     "label": "Delete main",
+     "id": "g0:delete:0"
     },
     {
      "type": "separator"
@@ -56974,33 +58120,7 @@
      "id": "g1:openWorktree:0"
     },
     {
-     "label": "Checkout this commit",
-     "id": "g1:checkoutCommit"
-    },
-    {
      "type": "separator"
-    },
-    {
-     "label": "Create worktree from this commit",
-     "id": "g1:createWorktreeCommit"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Drop commit",
-     "id": "g1:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g1:moveDown"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Rename wtb",
-     "id": "g1:renameBranch"
     },
     {
      "label": "Delete wtb",
@@ -57039,33 +58159,7 @@
      "id": "g2:openWorktree:0"
     },
     {
-     "label": "Checkout this commit",
-     "id": "g2:checkoutCommit"
-    },
-    {
      "type": "separator"
-    },
-    {
-     "label": "Create worktree from this commit",
-     "id": "g2:createWorktreeCommit"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Drop commit",
-     "id": "g2:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g2:moveDown"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Rename wtg",
-     "id": "g2:renameBranch"
     },
     {
      "label": "Delete wtg",
@@ -57104,33 +58198,7 @@
      "id": "g3:openWorktree:0"
     },
     {
-     "label": "Checkout this commit",
-     "id": "g3:checkoutCommit"
-    },
-    {
      "type": "separator"
-    },
-    {
-     "label": "Create worktree from this commit",
-     "id": "g3:createWorktreeCommit"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Drop commit",
-     "id": "g3:dropCommit"
-    },
-    {
-     "label": "Move commit down",
-     "id": "g3:moveDown"
-    },
-    {
-     "type": "separator"
-    },
-    {
-     "label": "Rename wtl",
-     "id": "g3:renameBranch"
     },
     {
      "label": "Delete wtl",
@@ -57210,6 +58278,9 @@
  ],
  "worktrees / commit second / darwin: id g0:createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "worktrees / commit second / darwin: id g0:delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "worktrees / commit second / darwin: id g0:dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -57477,17 +58548,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -57519,17 +58579,6 @@
   {
    "label": "Cherry pick 2 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -57571,17 +58620,6 @@
    "type": "separator"
   },
   {
-   "label": "Squash 2 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 2 commits",
-   "id": "drop"
-  },
-  {
-   "type": "separator"
-  },
-  {
    "label": "Copy commit shas",
    "id": "copyShas"
   },
@@ -57613,17 +58651,6 @@
   {
    "label": "Cherry pick 1 commits",
    "id": "cherryPickMany"
-  },
-  {
-   "type": "separator"
-  },
-  {
-   "label": "Squash 1 commits",
-   "id": "squash"
-  },
-  {
-   "label": "Drop 1 commits",
-   "id": "drop"
   },
   {
    "type": "separator"
@@ -57708,15 +58735,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -57740,7 +58771,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "worktrees / ref local:main panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "worktrees / ref local:main panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -57753,11 +58798,20 @@
  "worktrees / ref local:main panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:main panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:main panel=false / darwin: id createBranch": [
   "askRefName branch"
  ],
+ "worktrees / ref local:main panel=false / darwin: id createTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:main panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
+ ],
+ "worktrees / ref local:main panel=false / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "worktrees / ref local:main panel=false / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -57839,15 +58893,19 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename main",
    "id": "renameBranch"
+  },
+  {
+   "label": "Delete main",
+   "id": "delete:0"
   },
   {
    "type": "separator"
@@ -57874,6 +58932,9 @@
    "checked": false
   }
  ],
+ "worktrees / ref local:main panel=true / darwin: id applyPatch": [
+  "openPatch"
+ ],
  "worktrees / ref local:main panel=true / darwin: id copyBranchName": [
   "copy main"
  ],
@@ -57882,6 +58943,9 @@
  ],
  "worktrees / ref local:main panel=true / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:main panel=true / darwin: id delete:0": [
+  "toast error Cannot delete currently checked out branch. Switch branches first."
  ],
  "worktrees / ref local:main panel=true / darwin: id dropCommit": [
   "confirm Drop commit | Remove commit 10d7a0a from the history of main?"
@@ -57979,11 +59043,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename wtb",
@@ -58015,7 +59079,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "worktrees / ref local:wtb panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -58028,8 +59106,14 @@
  "worktrees / ref local:wtb panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:wtb panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:wtb panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:wtb panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "worktrees / ref local:wtb panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -58127,11 +59211,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename wtb",
@@ -58165,6 +59249,9 @@
    "id": "solo",
    "checked": false
   }
+ ],
+ "worktrees / ref local:wtb panel=true / darwin: id applyPatch": [
+  "openPatch"
  ],
  "worktrees / ref local:wtb panel=true / darwin: id copyBranchName": [
   "copy wtb"
@@ -58277,11 +59364,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename wtg",
@@ -58313,7 +59400,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "worktrees / ref local:wtg panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -58326,8 +59427,14 @@
  "worktrees / ref local:wtg panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:wtg panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:wtg panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:wtg panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "worktrees / ref local:wtg panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -58425,11 +59532,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename wtg",
@@ -58463,6 +59570,9 @@
    "id": "solo",
    "checked": false
   }
+ ],
+ "worktrees / ref local:wtg panel=true / darwin: id applyPatch": [
+  "openPatch"
  ],
  "worktrees / ref local:wtg panel=true / darwin: id copyBranchName": [
   "copy wtg"
@@ -58575,11 +59685,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename wtl",
@@ -58611,7 +59721,21 @@
    "label": "Solo",
    "id": "solo",
    "checked": false
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "label": "Create tag here",
+   "id": "createTag"
+  },
+  {
+   "label": "Create annotated tag here",
+   "id": "createAnnotatedTag"
   }
+ ],
+ "worktrees / ref local:wtl panel=false / darwin: id applyPatch": [
+  "openPatch"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id checkoutCommit": [
   "task Checkout 10d7a0a",
@@ -58624,8 +59748,14 @@
  "worktrees / ref local:wtl panel=false / darwin: id copySha": [
   "copy 10d7a0a1dd6bf16abc54c35a33581451ac1d42ba"
  ],
+ "worktrees / ref local:wtl panel=false / darwin: id createAnnotatedTag": [
+  "askRefName tag"
+ ],
  "worktrees / ref local:wtl panel=false / darwin: id createBranch": [
   "askRefName branch"
+ ],
+ "worktrees / ref local:wtl panel=false / darwin: id createTag": [
+  "askRefName tag"
  ],
  "worktrees / ref local:wtl panel=false / darwin: id createWorktreeCommit": [
   "pickDirectory"
@@ -58723,11 +59853,11 @@
    "id": "dropCommit"
   },
   {
-   "label": "Move commit down",
-   "id": "moveDown"
+   "type": "separator"
   },
   {
-   "type": "separator"
+   "label": "Apply patch",
+   "id": "applyPatch"
   },
   {
    "label": "Rename wtl",
@@ -58761,6 +59891,9 @@
    "id": "solo",
    "checked": false
   }
+ ],
+ "worktrees / ref local:wtl panel=true / darwin: id applyPatch": [
+  "openPatch"
  ],
  "worktrees / ref local:wtl panel=true / darwin: id copyBranchName": [
   "copy wtl"

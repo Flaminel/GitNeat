@@ -67,9 +67,16 @@ function refGroups(refs: Ref[]): Ref[][] {
   return [...map.values()].map((g) => g.sort((a, b) => Number(a.kind !== "local") - Number(b.kind !== "local")));
 }
 
-function commitHandlers(ctx: Ctx, commit: Commit): Handlers {
+function commitHandlers(ctx: Ctx, commit: Commit, selected: Commit[] = []): Handlers {
   const sha = commit.sha;
+  const shas = selected.map((c) => c.sha);
   return {
+    cherryPickMany: () => A.cherryPickMany(ctx, selected),
+    squash: () => A.rewriteMany(ctx, shas, "squash"),
+    drop: () => A.rewriteMany(ctx, shas, "drop"),
+    savePatches: () => A.savePatches(ctx, shas),
+    moveManyUp: () => A.moveCommits(ctx, shas, "up"),
+    moveManyDown: () => A.moveCommits(ctx, shas, "down"),
     checkoutCommit: () => A.checkoutCommit(ctx, sha),
     createWorktreeCommit: () => A.createWorktree(ctx, sha),
     createBranch: () => A.createBranch(ctx, sha),
@@ -100,7 +107,7 @@ function soloHandlers(ctx: Ctx, group: Ref[]): Handlers {
   };
 }
 
-function branchHandlers(ctx: Ctx, group: Ref[]): Handlers {
+function branchHandlers(ctx: Ctx, group: Ref[], selected: Commit[] = []): Handlers {
   const ref = group[0];
   const local = group.find((r) => r.kind === "local");
   const remote = group.find((r) => r.kind === "remote");
@@ -108,7 +115,7 @@ function branchHandlers(ctx: Ctx, group: Ref[]): Handlers {
   const others = group.filter((r) => !r.current);
   const prRemote = remote && (ctx.data.remotes.find((r) => r.name === remote.name.split("/")[0]) ?? ctx.data.remotes.find((r) => r.name === "origin") ?? ctx.data.remotes[0]);
   return {
-    ...commitHandlers(ctx, commitFor(ctx, ref.sha)),
+    ...commitHandlers(ctx, commitFor(ctx, ref.sha), selected),
     ...soloHandlers(ctx, group),
     pull: () => local && A.pullBranch(ctx, local),
     push: () => local && A.push(ctx, local.name),
@@ -118,7 +125,7 @@ function branchHandlers(ctx: Ctx, group: Ref[]): Handlers {
     rebaseInteractive: () => A.startInteractiveRebase(ctx, ref.name),
     fastForwardHead: () => A.merge(ctx, ref.name),
     mergeNoFf: () => A.mergeNoFf(ctx, ref.name),
-    fastForwardRef: () => A.fastForward(ctx, ref, cur),
+    fastForwardRef: () => (ref.kind === "local" ? A.fastForward(ctx, ref, cur) : A.mergeInto(ctx, cur, ref.name)),
     merge: () => A.merge(ctx, ref.name),
     ...Object.fromEntries(
       others.filter((r) => r.worktree).map((r, i) => [`openWorktree:${i}`, () => ctx.openTab(r.worktree as string)]),
@@ -134,13 +141,15 @@ function branchHandlers(ctx: Ctx, group: Ref[]): Handlers {
     pullRequest: () =>
       gitneat().openExternal(compareWebUrl((prRemote as { url: string }).url, baseName(remote as Ref)) as string),
     renameBranch: () => local && A.renameBranch(ctx, local.name),
-    ...Object.fromEntries(others.map((r, i) => [`delete:${i}`, () => (r.kind === "local" ? A.deleteBranch(ctx, r) : A.deleteRemoteBranch(ctx, r.name))])),
-    deleteWithUpstream: () => local && A.deleteBranch(ctx, local, true),
+    ...Object.fromEntries(group.map((r, i) => [`delete:${i}`, () => A.deleteRef(ctx, r)])),
+    deleteAll: () => A.deleteRefs(ctx, group),
+    applyPatch: () => A.openAndApplyPatch(ctx),
+    mergeIntoRef: () => A.mergeInto(ctx, cur, ref.name),
     copyBranchName: () => gitneat().copy(ref.name),
   };
 }
 
-export async function commitMenu(ctx: Ctx, commit: Commit): Promise<void> {
+export async function commitMenu(ctx: Ctx, commit: Commit, selected: Commit[] = []): Promise<void> {
   if (commit.stash) {
     return stashMenu(ctx, commit.stash, commit.sha);
   }
@@ -148,8 +157,8 @@ export async function commitMenu(ctx: Ctx, commit: Commit): Promise<void> {
   await present(
     ctx,
     "commit",
-    { ...env(ctx, [commit.sha]), commit: { sha: commit.sha, parents: commit.parents.length }, wip: ctx.data.status.length > 0 },
-    Object.assign({ compareWip: () => ctx.compareWip(commit.sha) }, commitHandlers(ctx, commit), ...found.map((g, i) => prefixed(branchHandlers(ctx, g), found.length === 1 ? "" : `g${i}:`))),
+    { ...env(ctx, [commit.sha, ...selected.map((c) => c.sha)]), commit: { sha: commit.sha, parents: commit.parents.length }, wip: ctx.data.status.length > 0, selected: selected.map((c) => c.sha) },
+    Object.assign({ compareWip: () => ctx.compareWip(commit.sha) }, commitHandlers(ctx, commit, selected), ...found.map((g, i) => prefixed(branchHandlers(ctx, g, selected), found.length === 1 ? "" : `g${i}:`))),
   );
 }
 

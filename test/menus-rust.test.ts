@@ -420,6 +420,10 @@ function effectApi(platform: string, log: string[], chosen: string | null, nativ
       log.push("pickDirectory");
       return null;
     },
+    openPatch: async () => {
+      log.push("openPatch");
+      return null;
+    },
     saveFile: async (name: string, content: string) => {
       log.push(`saveFile ${name} ${content}`);
       return true;

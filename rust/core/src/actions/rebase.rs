@@ -68,6 +68,12 @@ struct MoveCommit {
 }
 
 #[derive(Deserialize)]
+struct MoveMany {
+    shas: Vec<String>,
+    direction: Direction,
+}
+
+#[derive(Deserialize)]
 struct Message {
     message: String,
 }
@@ -98,6 +104,7 @@ pub async fn call(cwd: &str, name: &str, args: &Value) -> Option<Res<Value>> {
         "runTodo" => run_todo_action(cwd, args).await,
         "dropPlan" => drop_plan(cwd, args).await,
         "movePlan" => move_plan(cwd, args).await,
+        "movePlanMany" => move_many_plan(cwd, args).await,
         "commitMessage" => commit_message(cwd, args).await,
         "amendMessage" => amend_message(cwd, args).await,
         "rewordPlan" => reword_plan(cwd, args).await,
@@ -227,6 +234,42 @@ async fn move_plan(cwd: &str, args: &Value) -> Res<Value> {
         return Ok(Value::Null);
     }
     entries.swap(i, i + 1);
+    plan(base, entries).await
+}
+
+async fn move_many_plan(cwd: &str, args: &Value) -> Res<Value> {
+    let a: MoveMany = parse(args)?;
+    let chain = git(cwd, &["rev-list", "--first-parent", "HEAD"]).await?;
+    let order: Vec<&str> = chain.lines().collect();
+    let position = |sha: &String| order.iter().position(|line| line == sha).unwrap_or(0);
+    let Some(oldest) = a.shas.iter().max_by_key(|sha| position(sha)) else {
+        return Ok(Value::Null);
+    };
+    let Some(below) = parent_of(cwd, oldest).await.filter(|t| !t.is_empty()) else {
+        return Ok(Value::Null);
+    };
+    let base = parent_of(cwd, &below).await;
+    let mut entries = rebase_range(cwd, base.as_deref(), None).await?;
+    let found: Vec<usize> = entries
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| a.shas.contains(&e.sha))
+        .map(|(i, _)| i)
+        .collect();
+    let (Some(&lo), Some(&hi)) = (found.first(), found.last()) else {
+        return Ok(Value::Null);
+    };
+    if a.direction == Direction::Down {
+        if lo == 0 {
+            return Ok(Value::Null);
+        }
+        entries[lo - 1..=hi].rotate_left(1);
+    } else {
+        if hi + 1 >= entries.len() {
+            return Ok(Value::Null);
+        }
+        entries[lo..=hi + 1].rotate_right(1);
+    }
     plan(base, entries).await
 }
 

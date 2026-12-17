@@ -38,25 +38,41 @@ fn commit_actions(env: &Env, info: &RangeInfo, variant: Variant) -> Vec<MenuSpec
         .is_head
         .then(|| item("editHeadMessage", "Edit commit message"));
     let revert = Some(item("revert", "Revert commit"));
+    let cherry = match &info.multi {
+        Some(m) => Some(item("cherryPickMany", format!("Cherry pick {} commits", m.n))),
+        None => (!info.is_head || variant == Variant::Detached)
+            .then(|| item("cherryPick", "Cherry pick commit")),
+    };
     let (first, second) = match variant {
         Variant::Branch | Variant::Detached => (edit_head, revert),
         Variant::Commit => (revert, edit_head),
     };
     flat(vec![
         Some(item("createBranch", "Create branch here")),
-        (!info.is_head || variant == Variant::Detached)
-            .then(|| item("cherryPick", "Cherry pick commit")),
+        cherry,
         reset_item(env),
         first,
         second,
     ])
 }
 
-fn rebase_actions(env: &Env, sha: &str, parents: usize, info: &RangeInfo) -> Vec<MenuSpec> {
-    if !info.ancestor || info.has_merges || env.operation.as_deref() == Some("rebase") {
+fn rebase_actions(
+    env: &Env,
+    sha: &str,
+    parents: usize,
+    info: &RangeInfo,
+    submenu: bool,
+) -> Vec<MenuSpec> {
+    if submenu || !info.ancestor || info.has_merges || env.operation.as_deref() == Some("rebase") {
         return Vec::new();
     }
     let not_head = !info.is_head;
+    let single = parents == 1;
+    let multi = info.multi.as_ref();
+    let drop = match multi {
+        Some(m) if m.drop => Some(item("drop", format!("Drop {} commits", m.n))),
+        _ => (single && multi.is_none()).then(|| item("dropCommit", "Drop commit")),
+    };
     flat(vec![
         not_head.then(|| {
             item(
@@ -68,14 +84,35 @@ fn rebase_actions(env: &Env, sha: &str, parents: usize, info: &RangeInfo) -> Vec
                 ),
             )
         }),
-        not_head.then(|| item("editMessage", "Edit commit message")),
-        Some(item("dropCommit", "Drop commit")),
-        not_head.then(|| item("moveUp", "Move commit up")),
-        (parents == 1).then(|| item("moveDown", "Move commit down")),
+        multi
+            .filter(|m| m.squash)
+            .map(|m| item("squash", format!("Squash {} commits", m.n))),
+        (not_head && single && multi.is_none()).then(|| item("editMessage", "Edit commit message")),
+        drop,
+        match multi {
+            Some(m) => m
+                .up
+                .then(|| item("moveManyUp", format!("Move {} commits up", m.n))),
+            None => (not_head && single).then(|| item("moveUp", "Move commit up")),
+        },
+        match multi {
+            Some(m) => m
+                .down
+                .then(|| item("moveManyDown", format!("Move {} commits down", m.n))),
+            None => (single && info.can_move_down).then(|| item("moveDown", "Move commit down")),
+        },
     ])
 }
 
-fn copy_actions(env: &Env, sha: &str) -> Vec<MenuSpec> {
+fn patch_item(info: &RangeInfo) -> MenuSpec {
+    if info.multi.is_some() {
+        item("savePatches", "Create patch from commits")
+    } else {
+        item("savePatch", "Create patch from commit")
+    }
+}
+
+fn copy_actions(env: &Env, sha: &str, info: &RangeInfo) -> Vec<MenuSpec> {
     let mut out = vec![item("copySha", "Copy commit sha")];
     let on_remote = env
         .commits
@@ -90,7 +127,7 @@ fn copy_actions(env: &Env, sha: &str) -> Vec<MenuSpec> {
             ));
         }
     }
-    out.push(item("savePatch", "Create patch from commit"));
+    out.push(patch_item(info));
     out
 }
 
@@ -137,7 +174,7 @@ pub(super) fn merge_items(env: &Env, r: &RefIn, info: &RangeInfo) -> Vec<MenuSpe
     let cur = current_name(env);
     let rebase = vec![
         Some(item("rebaseOnto", format!("Rebase {cur} onto {}", r.name))),
-        (!info.descendant).then(|| {
+        (info.rebase_ok && !info.descendant).then(|| {
             item(
                 "rebaseInteractive",
                 format!("Interactive Rebase {cur} onto {}", r.name),
@@ -153,19 +190,24 @@ pub(super) fn merge_items(env: &Env, r: &RefIn, info: &RangeInfo) -> Vec<MenuSpe
             Some(item("mergeNoFf", format!("Merge {} into {cur}", r.name))),
         ]
     } else if info.ancestor {
-        vec![(r.kind == RefKind::Local).then(|| {
-            item(
-                "fastForwardRef",
-                format!("Fast-forward {} to {cur}", r.name),
-            )
-        })]
+        let branch = r.kind != RefKind::Tag;
+        vec![
+            branch.then(|| {
+                item(
+                    "fastForwardRef",
+                    format!("Fast-forward {} to {cur}", r.name),
+                )
+            }),
+            branch.then(|| item("mergeIntoRef", format!("Merge {cur} into {}", r.name))),
+        ]
     } else {
         vec![Some(item("merge", format!("Merge {} into {cur}", r.name)))]
     };
     flat(lead.into_iter().chain(rebase).collect())
 }
 
-fn checkout_items(group: &[RefIn], panel: bool) -> Vec<MenuSpec> {
+fn checkout_items(group: &[RefIn], panel: bool, submenu: bool) -> Vec<MenuSpec> {
+    let lead = !panel && !submenu;
     let others: Vec<&RefIn> = group.iter().filter(|r| r.current != Some(true)).collect();
     let open: Vec<MenuSpec> = others
         .iter()
@@ -179,13 +221,15 @@ fn checkout_items(group: &[RefIn], panel: bool) -> Vec<MenuSpec> {
         })
         .collect();
     let refs: Vec<&RefIn> = others.into_iter().filter(|r| !has(&r.worktree)).collect();
-    if refs.len() + usize::from(!panel) > 1 {
+    if refs.len() + usize::from(lead) > 1 {
         let mut children: Vec<MenuSpec> = refs
             .iter()
             .enumerate()
             .map(|(i, r)| item(format!("checkout:{i}"), r.name.clone()))
             .collect();
-        children.push(item("checkoutCommit", "this commit"));
+        if lead {
+            children.push(item("checkoutCommit", "this commit"));
+        }
         let mut out = vec![sub("Checkout", children)];
         out.extend(open);
         return out;
@@ -196,24 +240,27 @@ fn checkout_items(group: &[RefIn], panel: bool) -> Vec<MenuSpec> {
         .map(|(i, r)| item(format!("checkout:{i}"), format!("Checkout {}", r.name)))
         .collect();
     out.extend(open);
-    if !panel {
+    if lead {
         out.push(item("checkoutCommit", "Checkout this commit"));
     }
     out
 }
 
-fn worktree_items(group: &[RefIn], panel: bool) -> Vec<MenuSpec> {
+fn worktree_items(group: &[RefIn], panel: bool, submenu: bool) -> Vec<MenuSpec> {
+    let lead = !panel && !submenu;
     let refs: Vec<&RefIn> = group
         .iter()
         .filter(|r| !has(&r.worktree) && r.current != Some(true))
         .collect();
-    if refs.len() + usize::from(!panel) > 1 {
+    if refs.len() + usize::from(lead) > 1 {
         let mut children: Vec<MenuSpec> = refs
             .iter()
             .enumerate()
             .map(|(i, r)| item(format!("createWorktree:{i}"), r.name.clone()))
             .collect();
-        children.push(item("createWorktreeCommit", "this commit"));
+        if lead {
+            children.push(item("createWorktreeCommit", "this commit"));
+        }
         return vec![sub("Create worktree from", children)];
     }
     let mut out: Vec<MenuSpec> = refs
@@ -226,7 +273,7 @@ fn worktree_items(group: &[RefIn], panel: bool) -> Vec<MenuSpec> {
             )
         })
         .collect();
-    if !panel {
+    if lead {
         out.push(item(
             "createWorktreeCommit",
             "Create worktree from this commit",
@@ -235,35 +282,27 @@ fn worktree_items(group: &[RefIn], panel: bool) -> Vec<MenuSpec> {
     out
 }
 
-fn delete_items(group: &[RefIn], local: Option<&RefIn>) -> Vec<MenuSpec> {
-    let upstream = local
-        .and_then(|l| l.upstream.as_deref().filter(|u| !u.is_empty()))
-        .and_then(|u| group.iter().find(|r| r.name == u));
+fn delete_items(group: &[RefIn]) -> Vec<MenuSpec> {
     let mut out: Vec<MenuSpec> = group
         .iter()
-        .filter(|r| r.current != Some(true))
         .enumerate()
         .map(|(i, r)| item(format!("delete:{i}"), format!("Delete {}", r.name)))
         .collect();
-    if let (Some(local), Some(upstream)) = (local, upstream)
-        && local.current != Some(true)
-    {
-        out.push(item(
-            "deleteWithUpstream",
-            format!("Delete {} and {}", local.name, upstream.name),
-        ));
+    match group {
+        [a, b] => out.push(item(
+            "deleteAll",
+            format!("Delete {} and {}", a.name, b.name),
+        )),
+        [first, _, ..] => out.push(item(
+            "deleteAll",
+            format!("Delete all \"{}\" branches (local && remote)", first.name),
+        )),
+        _ => {}
     }
     out
 }
 
 pub(super) fn solo_items(env: &Env, group: &[RefIn], panel: bool) -> Vec<MenuSpec> {
-    let solo = |r: &RefIn| {
-        if env.solo.contains(&r.full) {
-            "Stop soloing"
-        } else {
-            "Solo"
-        }
-    };
     if let [r] = group {
         return flat(vec![
             panel.then(|| check("toggleHidden", "Hide", env.hidden.contains(&r.full))),
@@ -273,7 +312,13 @@ pub(super) fn solo_items(env: &Env, group: &[RefIn], panel: bool) -> Vec<MenuSpe
     let children = group
         .iter()
         .enumerate()
-        .map(|(i, r)| item(format!("solo:{i}"), format!("{} {}", solo(r), r.name)))
+        .map(|(i, r)| {
+            check(
+                format!("solo:{i}"),
+                r.full.clone(),
+                env.solo.contains(&r.full),
+            )
+        })
         .collect();
     vec![sub("Solo", children)]
 }
@@ -323,25 +368,28 @@ fn branch_groups(
             remote.name.split('/').next().unwrap_or_default(),
         )
     });
-    let mut rename_delete: Vec<MenuSpec> = local
-        .map(|l| item("renameBranch", format!("Rename {}", l.name)))
-        .into_iter()
-        .collect();
-    rename_delete.extend(delete_items(group, local));
+    let mut rename_delete: Vec<MenuSpec> = Vec::new();
+    if let Some(l) = local.filter(|_| !submenu) {
+        if info.is_head {
+            rename_delete.push(item("applyPatch", "Apply patch"));
+        }
+        rename_delete.push(item("renameBranch", format!("Rename {}", l.name)));
+    }
+    rename_delete.extend(delete_items(group));
     groups(vec![
         pull,
         finish,
         merge,
-        checkout_items(group, panel),
-        worktree_items(group, panel),
+        checkout_items(group, panel, submenu),
+        worktree_items(group, panel, submenu),
         commit,
-        rebase_actions(env, &head.sha, parents, info),
+        rebase_actions(env, &head.sha, parents, info, submenu),
         pr.into_iter().collect(),
         rename_delete,
         flat(vec![
             Some(item("copyBranchName", "Copy branch name")),
             Some(item("copySha", "Copy commit sha")),
-            (!panel).then(|| item("savePatch", "Create patch from commit")),
+            (!panel).then(|| patch_item(info)),
         ]),
         solo_items(env, group, panel),
     ])
@@ -373,8 +421,12 @@ pub(super) async fn commit_menu(
     env: &Env,
     commit: &CommitRow,
     wip: bool,
+    selected: &[String],
 ) -> Res<Vec<MenuSpec>> {
-    let info = range_info(cwd, &commit.sha).await?;
+    let mut info = range_info(cwd, &commit.sha).await?;
+    if selected.len() > 1 {
+        info.multi = Some(super::multi_info(cwd, env, selected, wip).await?);
+    }
     let found = same_sha_groups(env, &commit.sha);
     if let [only] = found.as_slice() {
         let mut out = branch_groups(env, only, &info, false, false, false);
@@ -392,7 +444,7 @@ pub(super) async fn commit_menu(
         .enumerate()
         .map(|(i, g)| {
             sub(
-                g[0].name.clone(),
+                base_name(&g[0]).to_string(),
                 scoped(
                     branch_groups(env, g, &info, true, false, false),
                     &format!("g{i}:"),
@@ -407,10 +459,10 @@ pub(super) async fn commit_menu(
             "Create worktree from this commit",
         )],
         commit_actions(env, &info, Variant::Commit),
-        rebase_actions(env, &commit.sha, commit.parents, &info),
+        rebase_actions(env, &commit.sha, commit.parents, &info, false),
         submenus,
         if found.is_empty() {
-            copy_actions(env, &commit.sha)
+            copy_actions(env, &commit.sha, &info)
         } else {
             Vec::new()
         },
@@ -423,7 +475,7 @@ fn detached_menu(env: &Env, reference: &RefIn, info: &RangeInfo, panel: bool) ->
     let parents = parents_of(env, &reference.sha);
     groups(vec![
         commit_actions(env, info, Variant::Detached),
-        rebase_actions(env, &reference.sha, parents, info),
+        rebase_actions(env, &reference.sha, parents, info, false),
         flat(vec![
             Some(check("solo", "Solo", env.solo.contains(&reference.full))),
             panel.then(|| check("toggleHidden", "Hide", env.hidden.contains(&reference.full))),
@@ -473,7 +525,12 @@ pub(super) async fn ref_menu(
             .unwrap_or_else(|| vec![reference.clone()])
     };
     let flow = flow_branch(cwd, &group).await;
-    Ok(branch_groups(env, &group, &info, false, panel, flow))
+    let mut out = branch_groups(env, &group, &info, false, panel, flow);
+    if !panel {
+        out.push(sep());
+        out.extend(tag_actions());
+    }
+    Ok(out)
 }
 
 pub(super) fn refs_menu(env: &Env, fulls: &[String]) -> Vec<MenuSpec> {
